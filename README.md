@@ -3,7 +3,8 @@
 Прототип сайта GWM Middle East для внутреннего ревью, публикуется на GitHub Pages
 из ветки `main` (корень репозитория).
 
-- Сайт: https://alekseyfursa.github.io/GWM/ (открывает `Home.dc.html`)
+- Сайт: https://gwm-preview.github.io/ (открывает `Home.dc.html`)
+- Репозиторий: https://github.com/GWM-preview/gwm-preview.github.io
 - Пароль спрашивает экран в интерфейсе (`gate.js`); после ввода браузер его запоминает.
 
 ## Как обновить прототип
