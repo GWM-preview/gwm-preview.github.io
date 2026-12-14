@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="./gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<script src="./carousel.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css"><title>GWM — News</title></helmet>
+<div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
+<div class="gwm-rsp gwm-dsk gwm-news" data-screen-label="News" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
+    <sc-for list="{{ blobs }}" as="b" hint-placeholder-count="0">
+      <div style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; border-radius: 50%; background-color: {{ b.c }}; filter: blur(60px);"></div>
+    </sc-for>
+  </div>
+
+  <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
+    <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+  </div>
+
+  <!-- US-10.1 News -->
+  <sc-if value="{{ listView }}" hint-placeholder-val="{{ true }}">
+  <section data-name="Intro" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; padding: calc(108px * var(--sp, 1)) var(--px, 28px) calc(20px * var(--sp, 1)) var(--px, 28px);">
+    <h1 style="margin: 0; font-weight: 600; font-size: 44px; line-height: 44px; color: var(--fg);"><span style="display: var(--en);">News</span><span style="display: var(--ar);">الأخبار</span></h1>
+    <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Press releases, events and stories from GWM in the Middle East and around the world.</span><span style="display: var(--ar);">بيانات صحفية وفعاليات وقصص من GWM في الشرق الأوسط وحول العالم.</span></p>
+  </section>
+
+  <section data-name="Filters" aria-label="Filter news" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 8px var(--px, 28px);">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+      <sc-for list="{{ dropdowns }}" as="dd" hint-placeholder-count="2">
+        <div style="position: relative; display: flex; flex-direction: column; gap: 6px; z-index: {{ dd.z }}; min-width: 0;">
+          <span id="{{ dd.labelId }}" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ dd.en }}</span><span style="display: var(--ar);">{{ dd.ar }}</span></span>
+          <button type="button" onClick="{{ dd.toggle }}" aria-haspopup="listbox" aria-expanded="{{ dd.open }}" aria-labelledby="{{ dd.labelId }}" style="height: 48px; border-radius: 8px; background-color: transparent; box-shadow: {{ dd.ring }}; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; padding: 0 14px; color: var(--fg); text-align: start;">
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="display: var(--en);">{{ dd.valueEn }}</span><span style="display: var(--ar);">{{ dd.valueAr }}</span></span>
+            <span aria-hidden="true" style="width: 12px; height: 12px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: rotate({{ dd.rot }}deg); transition: transform .2s;"></span>
+          </button>
+          <sc-if value="{{ dd.open }}" hint-placeholder-val="{{ false }}">
+            <ul role="listbox" aria-labelledby="{{ dd.labelId }}" style="position: absolute; top: 76px; left: 0; right: 0; margin: 0; padding: 6px; list-style: none; max-height: 280px; overflow-y: auto; border-radius: 12px; background-color: var(--surface); box-shadow: 0 12px 32px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(var(--fg-rgb),0.12);">
+              <sc-for list="{{ dd.options }}" as="o" hint-placeholder-count="5">
+                <li role="option" aria-selected="{{ o.on }}">
+                  <button type="button" onClick="{{ o.pick }}" style="width: 100%; min-height: 44px; border-radius: 8px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; padding: 0 10px; background-color: {{ o.bg }}; color: var(--fg); text-align: start; font-weight: {{ o.weight }}; font-size: 14px; line-height: 20px;">
+                    <span><span style="display: var(--en);">{{ o.en }}</span><span style="display: var(--ar);">{{ o.ar }}</span></span>
+                    <span aria-hidden="true" style="display: {{ o.chk }}; width: 14px; height: 14px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
+                  </button>
+                </li>
+              </sc-for>
+            </ul>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <div aria-live="polite" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; min-height: 44px;">
+      <span style="font-weight: 600; font-size: 14px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ countEn }}</span><span style="display: var(--ar);">{{ countAr }}</span></span>
+      <sc-if value="{{ anyFilter }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ clearFilters }}" style="min-height: 44px; display: flex; flex-direction: row; gap: 6px; align-items: center; color: var(--fg);">
+          <span style="width: 12px; height: 12px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat;"></span>
+          <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Clear</span><span style="display: var(--ar);">مسح</span></span>
+        </button>
+      </sc-if>
+    </div>
+  </section>
+
+  <section class="gwm-dgrid gwm-dg-many" data-name="News list" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 8px var(--px, 28px) calc(32px * var(--sp, 1)) var(--px, 28px);">
+    <sc-for list="{{ items }}" as="n" hint-placeholder-count="4">
+      <button class="gwm-dcard" type="button" onClick="{{ n.open }}" style="position: relative; display: block; width: 100%; height: {{ n.h }}px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); color: rgb(255,255,255); text-align: start;">
+        <div style="position: absolute; inset: 0; background: {{ n.bg }}"></div>
+        <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,16,20,0.88) 0%, rgba(15,16,20,0.55) 25%, rgba(15,16,20,0) 50%);"></div>
+        <span aria-hidden="true" style="display: {{ n.playDisp }}; position: absolute; top: 14px; inset-inline-end: 14px; width: 36px; height: 36px; border-radius: 100px; background-color: rgba(8,8,8,0.7); justify-content: center; align-items: center;"><span style="width: 0; height: 0; margin-inline-start: 3px; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent rgb(255,255,255);"></span></span>
+        <span style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 6px; padding: 20px;">
+          <span class="gwm-news-title" style="display: block; min-width: 0; font-weight: 600; font-size: 15px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span></span>
+          <span style="display: flex; flex-direction: row; gap: 8px; align-items: center; font-weight: 600; font-size: 12px; line-height: 18px; color: rgba(255,255,255,0.6);">
+            <span><span style="display: var(--en);">{{ n.dEn }}</span><span style="display: var(--ar);">{{ n.dAr }}</span></span>
+            <span style="width: 2px; height: 2px; border-radius: 50%; background-color: rgba(255,255,255,0.6);"></span>
+            <span><span style="display: var(--en);">{{ n.cEn }}</span><span style="display: var(--ar);">{{ n.cAr }}</span></span>
+          </span>
+        </span>
+      </button>
+    </sc-for>
+    <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; padding: 32px 24px; border-radius: 16px; background-color: var(--surface);">
+        <span style="font-weight: 700; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">No news for these filters</span><span style="display: var(--ar);">لا توجد أخبار لهذه الخيارات</span></span>
+        <button type="button" onClick="{{ clearFilters }}" style="min-height: 44px; font-weight: 700; font-size: 12px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase; color: var(--fg); text-decoration: underline;"><span style="display: var(--en);">Show all news</span><span style="display: var(--ar);">عرض كل الأخبار</span></button>
+      </div>
+    </sc-if>
+  </section>
+  </sc-if>
+
+  <!-- Article view: headline → date & category → summary → hero image/video → body → related links/CTA → related news -->
+  <sc-if value="{{ articleView }}" hint-placeholder-val="{{ false }}">
+  <article data-name="Article" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 92px 0 32px 0;">
+    <div style="padding: 0 var(--px, 28px);">
+      <button type="button" onClick="{{ back }}" style="min-height: 44px; display: flex; flex-direction: row; gap: 8px; align-items: center; color: var(--fg);">
+        <span style="width: 12px; height: 12px; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(calc(-1 * var(--flip)));"></span>
+        <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">All news</span><span style="display: var(--ar);">كل الأخبار</span></span>
+      </button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px; padding: 0 var(--px, 28px);">
+      <h1 style="margin: 0; font-weight: 600; font-size: 32px; line-height: 38px; color: var(--fg);"><span style="display: var(--en);">{{ a.en }}</span><span style="display: var(--ar);">{{ a.ar }}</span></h1>
+      <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; align-items: center;">
+        <span style="padding: 3px 10px; border-radius: 100px; background-color: var(--accent-strong); font-weight: 700; font-size: 10px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: rgb(255,255,255);"><span style="display: var(--en);">{{ a.typeEn }}</span><span style="display: var(--ar);">{{ a.typeAr }}</span></span>
+        <span style="font-weight: 600; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ a.dEn }} · {{ a.cEn }}</span><span style="display: var(--ar);">{{ a.dAr }} · {{ a.cAr }}</span></span>
+      </div>
+      <p style="margin: 0; font-weight: 600; font-size: 17px; line-height: 26px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ a.sumEn }}</span><span style="display: var(--ar);">{{ a.sumAr }}</span></p>
+    </div>
+    <div style="position: relative; margin: 0 8px; height: 260px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20);">
+      <div style="position: absolute; inset: 0; background: {{ a.bg }}"></div>
+      <sc-if value="{{ a.video }}" hint-placeholder-val="{{ false }}">
+        <button type="button" aria-label="Play video" style="position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.2);">
+          <span style="width: 64px; height: 64px; border-radius: 100px; background-color: var(--accent-strong); display: flex; justify-content: center; align-items: center;"><span style="width: 0; height: 0; margin-inline-start: 5px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent rgb(255,255,255);"></span></span>
+        </button>
+      </sc-if>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px);">
+      <sc-for list="{{ a.body }}" as="p" hint-placeholder-count="3">
+        <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 26px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></p>
+      </sc-for>
+    </div>
+    <div data-name="Related links" style="display: flex; flex-direction: column; gap: 12px; padding: 8px var(--px, 28px) 0 var(--px, 28px);">
+      <a class="gwm-btn" href="{{ a.ctaHref }}" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--bg);">
+        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">{{ a.ctaEn }}</span><span style="display: var(--ar);">{{ a.ctaAr }}</span></span>
+        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+      </a>
+      <a class="gwm-btn-ghost" href="#media-kit" onClick="{{ back }}" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--fg);">
+        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
+        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Media kit</span><span style="display: var(--ar);">الحقيبة الإعلامية</span></span>
+      </a>
+    </div>
+    <div data-name="Related news" style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px;">
+      <h2 style="margin: 0; padding: 0 var(--px, 28px); font-weight: 600; font-size: 22px; line-height: 28px; color: var(--fg);"><span style="display: var(--en);">Related news</span><span style="display: var(--ar);">أخبار ذات صلة</span></h2>
+      <div class="gwm-hscroll gwm-carousel" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
+        <div style="display: flex; flex-direction: row; gap: 12px; padding: 0 var(--px, 28px); width: max-content;">
+          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+            <button type="button" onClick="{{ r.open }}" style="position: relative; width: 240px; height: 200px; flex-shrink: 0; scroll-snap-align: start; overflow: hidden; border-radius: 20px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); color: rgb(255,255,255); text-align: start;">
+              <div style="position: absolute; inset: 0; background: {{ r.bg }}"></div>
+              <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0.05) 30%, rgba(19,18,26,0.85) 62%, rgba(19,18,26,0.97) 100%);"></div>
+              <span style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 6px; padding: 16px;">
+                <span style="font-weight: 600; font-size: 16px; line-height: 20px;"><span style="display: var(--en);">{{ r.en }}</span><span style="display: var(--ar);">{{ r.ar }}</span></span>
+                <span style="font-weight: 600; font-size: 11px; line-height: 16px; color: rgba(255,255,255,0.6); text-transform: uppercase;"><span style="display: var(--en);">{{ r.dEn }}</span><span style="display: var(--ar);">{{ r.dAr }}</span></span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
+    </div>
+  </article>
+  </sc-if>
+
+  <!-- US-10.2 Media kit -->
+  <section id="media-kit" data-name="Media kit" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 20px; padding: 28px; scroll-margin-top: 80px;">
+    <div aria-hidden="true" style="position: absolute; inset-inline-end: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.14); filter: blur(60px); pointer-events: none;"></div>
+    <div style="position: relative; display: flex; flex-direction: column; gap: 12px;">
+      <span style="font-weight: 600; font-size: 12px; line-height: 18px; letter-spacing: calc(3px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">For media</span><span style="display: var(--ar);">للإعلام</span></span>
+      <h2 style="margin: 0; font-weight: 600; font-size: 28px; line-height: 35px; color: var(--fg);"><span style="display: var(--en);">Media kit</span><span style="display: var(--ar);">الحقيبة الإعلامية</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Logos, approved photography and fact sheets for editorial use.</span><span style="display: var(--ar);">الشعارات والصور المعتمدة والنشرات التعريفية للاستخدام التحريري.</span></p>
+    </div>
+    <ul style="position: relative; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;">
+      <sc-for list="{{ kit }}" as="k" hint-placeholder-count="4">
+        <li>
+          <a href="#" download style="display: flex; flex-direction: row; gap: 14px; align-items: center; padding: 12px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.04); color: var(--fg);">
+            <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.06); display: flex; justify-content: center; align-items: center;"><span style="width: 20px; height: 20px; background-color: var(--fg); mask: url(assets/icons/{{ k.icon }}.svg) center / contain no-repeat;"></span></span>
+            <span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-weight: 600; font-size: 14px; line-height: 21px;"><span style="display: var(--en);">{{ k.en }}</span><span style="display: var(--ar);">{{ k.ar }}</span></span>
+              <span style="font-weight: 400; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7);">{{ k.meta }}</span>
+            </span>
+            <span aria-hidden="true" style="width: 16px; height: 16px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
+          </a>
+        </li>
+      </sc-for>
+    </ul>
+    <a class="gwm-btn-ghost" href="#" download style="position: relative; height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--fg);">
+      <span style="width: 15px; height: 15px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
+      <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Download media kit</span><span style="display: var(--ar);">تنزيل الحقيبة الإعلامية</span></span>
+    </a>
+    <span style="position: relative; font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Media enquiries: press@gwm-me.example</span><span style="display: var(--ar);">الاستفسارات الإعلامية: press@gwm-me.example</span></span>
+  </section>
+
+  <div style="position: relative; z-index: 1;">
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
+  </div>
+  <div style="position: sticky; bottom: 0; z-index: 40;">
+    <dc-import name="GWM Quick Nav" hint-size="100%,70px"></dc-import>
+  </div>
+</div>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Main navigation menu" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 414px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Menu" theme="{{ theme }}" on-theme="{{ setTheme }}" on-close="{{ closeMenu }}" on-language="{{ toggleLang }}" hint-size="100%,100%"></dc-import>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ sitemapOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Sitemap" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 480px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Sitemap" on-close="{{ closeSitemap }}" hint-size="100%,876px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, year: 'all', country: 'all', type: 'all', openDd: null, article: null };
+  componentDidMount() {
+    let theme = this.props.theme, lang = this.props.lang;
+    try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
+    this.setState({ theme: theme || 'dark', lang: lang || 'en' });
+  }
+  componentDidUpdate(prev) {
+    if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
+    if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
+    const d = document.documentElement;
+    d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
+    d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+  }
+  renderVals() {
+    const { theme, lang } = this.state;
+    const { year = 'all', country: ctry = 'all', type = 'all', openDd = null, article = null } = this.state;
+    const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
+    const TYPES = { press: ['Press release', 'بيان صحفي'], event: ['Event', 'فعالية'], news: ['News', 'خبر'] };
+    const CTRY = { region: ['Middle East', 'الشرق الأوسط'], ae: ['UAE', 'الإمارات'], sa: ['Saudi Arabia', 'السعودية'], kw: ['Kuwait', 'الكويت'], qa: ['Qatar', 'قطر'], global: ['Global', 'عالمي'] };
+    const MON = [['Jan','يناير'],['Feb','فبراير'],['Mar','مارس'],['Apr','أبريل'],['May','مايو'],['Jun','يونيو'],['Jul','يوليو'],['Aug','أغسطس'],['Sep','سبتمبر'],['Oct','أكتوبر'],['Nov','نوفمبر'],['Dec','ديسمبر']];
+    const P = (en, ar) => ({ en, ar });
+    // Sample articles for the design — real content comes from the CMS.
+    const NEWS = [
+      { id: 1, type: 'press', c: 'region', y: 2026, m: 7, d: 1, f: '875531a9ba3e9921.png', pos: '50% 63% / 100% 130%', en: 'The New Hybrid Standard', ar: 'معيار هجين جديد',
+        sumEn: 'GWM brings its Hi4 intelligent hybrid to the Middle East across HAVAL and TANK.', sumAr: 'تقدم GWM نظام Hi4 الهجين الذكي إلى الشرق الأوسط عبر HAVAL وTANK.', cta: ['Explore Hi4', 'استكشف Hi4', 'Innovations.dc.html'] },
+      { id: 2, type: 'news', c: 'global', y: 2026, m: 6, d: 31, f: '6c6e218a0f134d63.jpg', en: 'Designed for Every Journey', ar: 'مصممة لكل رحلة',
+        sumEn: 'Inside the design studios shaping the next generation of GWM SUVs.', sumAr: 'داخل استوديوهات التصميم التي تشكّل الجيل القادم من سيارات GWM.', cta: ['Explore all models', 'استكشف جميع الطرازات', 'Brands.dc.html'] },
+      { id: 3, type: 'news', c: 'region', y: 2026, m: 6, d: 30, f: '6aee0d1a3a0f6ceb.png', en: 'Technology That Moves With You', ar: 'تقنية تتحرك معك',
+        sumEn: 'Coffee OS 3 arrives with Arabic voice control and new driver-assistance features.', sumAr: 'وصول Coffee OS 3 مع التحكم الصوتي بالعربية وميزات جديدة لمساعدة السائق.', cta: ['Explore Coffee OS', 'استكشف Coffee OS', 'Innovations.dc.html'] },
+      { id: 4, type: 'event', c: 'ae', y: 2025, m: 10, d: 14, f: '92f71767efcd6f04.jpg', video: true, en: 'GWM at the Dubai International Motor Show', ar: 'GWM في معرض دبي الدولي للسيارات',
+        sumEn: 'Regional premieres from HAVAL, TANK and WEY, plus a first look at the next TANK flagship.', sumAr: 'عروض إقليمية أولى من HAVAL وTANK وWEY، ونظرة أولى على طراز TANK الرائد القادم.', cta: ['Find a dealer', 'ابحث عن وكيل', 'Dealers.dc.html'] },
+      { id: 5, type: 'press', c: 'sa', y: 2025, m: 8, d: 5, f: 'fc5e71a0ad182f05.png', en: 'New Flagship Showroom Opens in Riyadh', ar: 'افتتاح صالة عرض رئيسية جديدة في الرياض',
+        sumEn: 'The new GWM showroom brings all six brands under one roof.', sumAr: 'تجمع صالة عرض GWM الجديدة العلامات الست تحت سقف واحد.', cta: ['Find a dealer', 'ابحث عن وكيل', 'Dealers.dc.html'] },
+      { id: 6, type: 'event', c: 'sa', y: 2026, m: 0, d: 18, f: 'bcc84221b2da4292.png', pos: '60% 70% / cover', video: true, en: 'TANK Finishes the Dakar Rally', ar: 'TANK تنهي رالي داكار',
+        sumEn: 'Two weeks across the Saudi desert with Hi4-T hybrid technology.', sumAr: 'أسبوعان عبر الصحراء السعودية بتقنية Hi4-T الهجينة.', cta: ['Motorsport & Lifestyle', 'رياضة السيارات', 'Motorsport.dc.html'] },
+      { id: 7, type: 'news', c: 'kw', y: 2025, m: 3, d: 22, f: 'd32dd88afa3a02ed.jpg', en: 'Owners’ Desert Drive in Kuwait', ar: 'رحلة صحراوية للملاك في الكويت',
+        sumEn: 'More than 100 GWM owners joined a guided off-road day.', sumAr: 'أكثر من 100 مالك لسيارات GWM شاركوا في يوم قيادة على الطرق الوعرة.', cta: ['Owners & Aftersales', 'الملاك وما بعد البيع', 'Owners-Aftersales.dc.html'] },
+      { id: 8, type: 'press', c: 'qa', y: 2024, m: 11, d: 2, f: '733a6947091b59ba.png', en: 'GWM Expands Its Network in Qatar', ar: 'GWM توسع شبكتها في قطر',
+        sumEn: 'A new service centre in Doha doubles workshop capacity.', sumAr: 'مركز خدمة جديد في الدوحة يضاعف سعة الورشة.', cta: ['Book a service', 'احجز صيانة', 'Dealers.dc.html'] },
+    ];
+    const BODY = (n) => [
+      P(`${n.sumEn} The announcement was made in ${CTRY[n.c][0]}, with GWM regional leadership and partners in attendance.`, `${n.sumAr} تم الإعلان في ${CTRY[n.c][1]} بحضور قيادة GWM الإقليمية والشركاء.`),
+      P('The programme reflects GWM’s commitment to bringing its latest technology to the region, tested for local heat, sand and long distances.', 'يعكس البرنامج التزام GWM بتقديم أحدث تقنياتها للمنطقة، مختبرة لحرارة المنطقة ورمالها ومسافاتها الطويلة.'),
+      P('Customers can find out more at their nearest authorised GWM dealer.', 'يمكن للعملاء معرفة المزيد لدى أقرب وكيل GWM معتمد.'),
+    ];
+    const fmt = (n) => ({ dEn: `${MON[n.m][0]} ${String(n.d).padStart(2, '0')}, ${n.y}`, dAr: `${n.d} ${MON[n.m][1]} ${n.y}` });
+    const card = (n) => ({ ...n, ...fmt(n), bg: img(n.f, n.pos), typeEn: TYPES[n.type][0], typeAr: TYPES[n.type][1], cEn: CTRY[n.c][0], cAr: CTRY[n.c][1],
+      playDisp: n.video ? 'flex' : 'none', open: () => { this.setState({ article: n.id, openDd: null }); try { window.scrollTo({ top: 0 }); } catch (e) {} } });
+
+    const shown = NEWS.filter(n => (type === 'all' || n.type === type) && (year === 'all' || String(n.y) === year) && (ctry === 'all' || n.c === ctry))
+      .sort((a, b) => (b.y - a.y) || (b.m - a.m) || (b.d - a.d)).map(card);
+    const A = NEWS.find(n => n.id === article);
+    const dd = (id, en, ar, opts, value, set, i) => {
+      const open = openDd === id; const cur = opts.find(o => o.v === value) || opts[0];
+      return { en, ar, labelId: `news-${id}`, open, z: open ? 20 : 3 - i, valueEn: cur.en, valueAr: cur.ar, rot: open ? -90 : 90,
+        ring: open ? 'inset 0 0 0 2px var(--accent)' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.15)',
+        toggle: () => this.setState({ openDd: open ? null : id }),
+        options: opts.map(o => { const on = o.v === value; return { ...o, on, chk: on ? 'block' : 'none', weight: on ? 700 : 400, bg: on ? 'rgba(var(--fg-rgb),0.06)' : 'transparent', pick: () => this.setState({ [set]: o.v, openDd: null }) }; }) };
+    };
+    const n = shown.length;
+    return {
+      listView: !A, articleView: !!A,
+      typeTabs: [['all', 'All', 'الكل'], ['press', 'Press releases', 'البيانات الصحفية'], ['event', 'Events', 'الفعاليات'], ['news', 'News', 'الأخبار']].map(([v, en, ar]) => ({ en, ar, on: type === v,
+        pick: () => this.setState({ type: v }), color: type === v ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.7)', line: type === v ? 'var(--accent)' : 'transparent' })),
+      dropdowns: [
+        dd('year', 'Year', 'السنة', [{ v: 'all', en: 'All years', ar: 'كل السنوات' }, ...['2026', '2025', '2024'].map(v => ({ v, en: v, ar: v }))], year, 'year', 0),
+        dd('country', 'Country', 'الدولة', [{ v: 'all', en: 'All countries', ar: 'كل الدول' }, ...Object.entries(CTRY).map(([v, [en, ar]]) => ({ v, en, ar }))], ctry, 'country', 1),
+      ],
+      items: shown.map((x, i) => ({ ...x, h: 220 })),
+      countEn: `${n} ${n === 1 ? 'article' : 'articles'}`, countAr: `${n} مقال`,
+      anyFilter: type !== 'all' || year !== 'all' || ctry !== 'all', noResults: n === 0,
+      clearFilters: () => this.setState({ type: 'all', year: 'all', country: 'all' }),
+      a: A ? { ...card(A), sumEn: A.sumEn, sumAr: A.sumAr, video: !!A.video, body: BODY(A), ctaEn: A.cta[0], ctaAr: A.cta[1], ctaHref: A.cta[2] } : { body: [] },
+      related: A ? NEWS.filter(x => x.id !== A.id).sort((p, q) => (q.type === A.type) - (p.type === A.type)).slice(0, 3).map(card) : [],
+      back: () => this.setState({ article: null }),
+      kit: [
+        { icon: 'ic-gear', en: 'Brand logos', ar: 'شعارات العلامات', meta: 'ZIP · SVG, PNG · 12 MB' },
+        { icon: 'ic-document', en: 'Press photography', ar: 'صور صحفية', meta: 'ZIP · JPG · 240 MB' },
+        { icon: 'ic-book', en: 'Company fact sheet', ar: 'النشرة التعريفية للشركة', meta: 'PDF · EN / AR · 2 MB' },
+        { icon: 'ic-shield', en: 'Brand usage guidelines', ar: 'إرشادات استخدام العلامة', meta: 'PDF · 6 MB' },
+      ],
+      theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
+      menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,
+      toggleLang: () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' })),
+      setTheme: (t) => this.setState({ theme: t }),
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      openSitemap: () => this.setState({ sitemapOpen: true }),
+      closeSitemap: () => this.setState({ sitemapOpen: false }),
+      blobs: [[100,180,330,152],[-71,800,330,152],[146,1500,330,154],[-89,2300,194,182],[211,3100,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,20,271,208],[370,660,271,208],[-230,1220,271,208],[370,1960,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
+    };
+  }
+}
+</script>
+</body>
+</html>

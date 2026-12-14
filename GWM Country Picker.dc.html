@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css"></helmet>
+<div role="group" aria-label="Country" data-name="Select your country" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-family: var(--font);">
+  <sc-for list="{{ items }}" as="c" hint-placeholder-count="10">
+    <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="position: relative; height: 80px; overflow: hidden; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; box-sizing: border-box; background-color: rgb(15,16,20); box-shadow: {{ c.ring }}; color: rgb(255,255,255); text-align: start; transition: box-shadow .2s;">
+      <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(var(--deg90), rgba(19,18,26,0.97) 0%, rgba(19,18,26,0.8) 50%, rgba(19,18,26,0.05) 100%);"></span>
+      <span aria-hidden="true" style="position: absolute; top: 4px; inset-inline-end: 8px; width: 96px; height: 72px; display: {{ c.fillDisplay }}; background-color: rgba(255,255,255,0.7); mask: {{ c.fill }}; -webkit-mask: {{ c.fill }}; transition: opacity .2s;"></span>
+      <span aria-hidden="true" style="position: absolute; top: 4px; inset-inline-end: 8px; width: 96px; height: 72px; background-color: {{ c.lineColor }}; mask: {{ c.line }}; -webkit-mask: {{ c.line }};"></span>
+      <span style="position: relative; display: flex; flex-direction: row; gap: 4px; align-items: center; font-weight: 600; font-size: 14px; line-height: 16px; color: {{ c.textColor }};"><span aria-hidden="true" style="width: 16px; height: 16px; background-color: currentColor; mask: url(assets/icons/pin.svg) center / contain no-repeat;"></span>{{ c.count }}</span>
+      <span style="position: relative; font-weight: 600; font-size: 16px; line-height: 18px; color: {{ c.textColor }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></span>
+    </button>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:358,&quot;height&quot;:432},&quot;countries&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{ id: string; en: string; ar: string; count: number }[]&quot;},&quot;selected&quot;:{&quot;editor&quot;:&quot;string&quot;,&quot;default&quot;:&quot;qa&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;onSelect&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id: string) =&gt; void&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const MAPS = ['ae', 'sa', 'kw', 'qa', 'bh', 'om', 'jo', 'iq', 'lb', 'sy'];
+    const list = this.props.countries || [
+      ['ae', 'UAE', 'الإمارات', 6], ['sa', 'Saudi Arabia', 'السعودية', 6], ['kw', 'Kuwait', 'الكويت', 2], ['qa', 'Qatar', 'قطر', 2], ['bh', 'Bahrain', 'البحرين', 1],
+      ['om', 'Oman', 'عُمان', 2], ['jo', 'Jordan', 'الأردن', 2], ['iq', 'Iraq', 'العراق', 2], ['lb', 'Lebanon', 'لبنان', 1], ['sy', 'Syria', 'سوريا', 1],
+    ].map(([id, en, ar, count]) => ({ id, en, ar, count }));
+    const sel = this.props.selected ?? 'qa';
+    const m = (f) => `url(assets/icons/countries/${f}.png) right center / contain no-repeat`;
+    return {
+      items: list.map(c => {
+        const on = c.id === sel, has = MAPS.includes(c.id);
+        return { en: c.en, ar: c.ar, count: c.count, on,
+          pick: () => this.props.onSelect && this.props.onSelect(c.id),
+          ring: on ? 'inset 0 0 0 1px rgb(255,255,255)' : 'inset 0 0 0 1px rgba(255,255,255,0.05)',
+          textColor: on ? 'rgb(255,255,255)' : 'rgba(255,255,255,0.7)',
+          fillDisplay: on && has ? 'block' : 'none',
+          fill: has ? m(c.id + '-fill') : 'none',
+          line: has ? m(c.id) : 'none',
+          lineColor: !has ? 'transparent' : on ? 'rgba(18,17,26,0.4)' : 'rgba(255,255,255,0.75)' };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

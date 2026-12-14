@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="./gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<script src="./carousel.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css"><title>GWM — Model page · HAVAL V7</title></helmet>
+<div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
+<div data-screen-label="Product" class="gwm-rsp gwm-product" data-reveal-mode="sections" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
+
+  <div class="gwm-watermark" aria-hidden="true"></div>
+
+  <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
+    <dc-import name="GWM Header" theme="{{ theme }}" on-theme="{{ setTheme }}" gradient="{{ true }}" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+  </div>
+
+  <section data-name="Hero" style="position: relative; z-index: 1; height: 836px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;">
+    <div data-reveal="zoom" class="gwm-phero-img" style="position: absolute; left: -333px; top: -90px; width: 1152px; height: 926px; background: url(assets/img/0ed176fa09a15437.png) 50% 0% / 100% 99.94% no-repeat;"></div>
+    <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28.89%, rgba(0,0,0,0) 57.29%, rgba(var(--bg-rgb),0.36) 63.88%, rgba(var(--bg-rgb),0.75) 82%, rgb(var(--bg-rgb)) 100%);"></div>
+    <div data-reveal-group="" class="gwm-phero-content" style="position: relative; display: flex; flex-direction: column; padding: 0 28px 36px 28px; box-sizing: border-box;">
+      <h1 style="margin: 0; padding: 8px 0 0 0; display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 40px; line-height: 40px; color: var(--fg);">
+        <span role="img" aria-label="HAVAL" style="display: block; width: 194px; height: 24px; margin: 6px 0; background-color: var(--fg); mask: url(assets/img/bd77a8b02e4c1f8e.png) center / 100% 100% no-repeat;"></span>
+        <span>V7</span>
+      </h1>
+      <p style="margin: 0; padding: 16px 0 0 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">A new perspective on every day.</span><span style="display: var(--ar);">منظور جديد لكل يوم.</span></p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 24px 0 0 0;">
+        <a href="Compare.dc.html" class="gwm-btn-ghost" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
+          <span style="width: 16px; height: 16px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/plus.svg) center / contain no-repeat;"></span>
+          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Compare</span><span style="display: var(--ar);">قارن</span></span>
+        </a>
+        <a href="#" class="gwm-btn-ghost" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
+          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Test Drive</span><span style="display: var(--ar);">تجربة قيادة</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div role="tablist" aria-label="Powertrain" data-name="Tablist - Powertrain" style="position: relative; z-index: 1; display: flex; flex-direction: row; flex-wrap: nowrap; gap: 8px; padding: 0 28px; box-sizing: border-box; overflow-x: auto; scrollbar-width: none;">
+    <sc-for list="{{ ptTabs }}" as="pt" hint-placeholder-count="3">
+      <button type="button" role="tab" aria-selected="{{ pt.on }}" onClick="{{ pt.pick }}" style="flex-shrink: 0; height: 40px; border-radius: 8px; padding: 0 12px; background-color: {{ pt.bg }}; color: {{ pt.color }}; font-family: var(--font); font-weight: 600; font-size: 13px; line-height: 20px; white-space: nowrap; transition: background-color .2s, color .2s;"><span style="display: var(--en);">{{ pt.en }}</span><span style="display: var(--ar);">{{ pt.ar }}</span></button>
+    </sc-for>
+  </div>
+
+  <section data-name="Section - Key specifications" style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 113px 113px; gap: 8px; padding: 32px 8px 8px 8px; box-sizing: border-box;">
+    <sc-for list="{{ specs }}" as="s" hint-placeholder-count="4">
+      <div style="height: 114px; border-radius: 8px; background-color: var(--surface); display: flex; flex-direction: column; padding: 28px 16px; justify-content: center; align-items: center; box-sizing: border-box;">
+        <div style="height: 32px; display: flex; flex-direction: row; gap: 2px; align-items: flex-end;">
+          <span class="gwm-kspec-v" style="font-weight: 400; font-size: 32px; white-space: nowrap; line-height: 32px; color: var(--fg);">{{ s.v }}</span>
+          <span class="gwm-kspec-u" style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px; color: var(--fg);">{{ s.u }}</span>
+        </div>
+        <span style="padding: 8px 0 0 0; font-weight: 400; font-size: 12px; white-space: nowrap; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.6); text-transform: uppercase;"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span>
+      </div>
+    </sc-for>
+  </section>
+
+  <section data-name="Specifications" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 32px; padding: 32px 0; box-sizing: border-box;">
+    
+    <div style="display: flex; flex-direction: column;">
+      <div style="border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column;">
+        <button onClick="{{ toggleDesign }}" aria-expanded="{{ designOpen }}" style="height: 60px; min-height: 44px; display: flex; flex-direction: row; padding: 18px 28px; justify-content: space-between; align-items: center; box-sizing: border-box; color: var(--fg); text-align: start;">
+          <span style="font-family: var(--font); font-weight: 600; font-size: 18px; line-height: 1;"><span style="display: var(--en);">Design</span><span style="display: var(--ar);">التصميم</span></span>
+          <span style="width: 24px; height: 24px; flex-shrink: 0; background-color: {{ designIconColor }}; mask: {{ designIcon }} center / contain no-repeat;"></span>
+        </button>
+        <sc-if value="{{ designOpen }}" hint-placeholder-val="{{ true }}">
+          <div class="gwm-design-grid" style="display: flex; flex-direction: column; gap: 40px; padding: 16px 0 64px 0; box-sizing: border-box;">
+            <sc-for list="{{ features }}" as="ft" hint-placeholder-count="3">
+              <article style="display: flex; flex-direction: column; gap: 24px;">
+                <div class="gwm-feature-img" style="position: relative; height: 260px; overflow: hidden;">
+                  <div style="position: absolute; left: {{ ft.x }}px; top: {{ ft.y }}px; width: {{ ft.w }}px; height: {{ ft.h }}px; background: url(assets/img/{{ ft.img }}) center / cover no-repeat;"></div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 28px; text-align: start;">
+                  <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.5; color: var(--fg);"><span style="display: var(--en);">{{ ft.en1 }}<span>{{ ft.en2 }}</span></span><span style="display: var(--ar);">{{ ft.ar1 }}<span>{{ ft.ar2 }}</span></span></h3>
+                  <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ ft.den }}</span><span style="display: var(--ar);">{{ ft.dar }}</span></p>
+                </div>
+              </article>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+      <!-- Feature accordions, then "Specifications" (trim level + technical data). Trim and powertrain choices filter the content. -->
+      <sc-for list="{{ specAcc }}" as="a" hint-placeholder-count="6">
+        <div style="border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column;">
+          <button type="button" onClick="{{ a.toggle }}" aria-expanded="{{ a.open }}" style="height: 60px; display: flex; flex-direction: row; padding: 0 28px; justify-content: space-between; align-items: center; box-sizing: border-box; color: var(--fg); text-align: start;">
+            <span style="font-family: var(--font); font-weight: 600; font-size: 18px; line-height: 1;"><span style="display: var(--en);">{{ a.en }}</span><span style="display: var(--ar);">{{ a.ar }}</span></span>
+            <span aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; background-color: {{ a.iconColor }}; mask: {{ a.icon }} center / contain no-repeat;"></span>
+          </button>
+          <sc-if value="{{ a.open }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column;">
+              <sc-if value="{{ a.hasTrim }}" hint-placeholder-val="{{ false }}">
+                <div data-name="Trim level" style="display: flex; flex-direction: column; gap: 12px; padding: 16px 28px 20px 28px; border-bottom: 1px solid rgba(var(--fg-rgb),0.08);">
+                  <span id="gwm-trim-label" style="font-weight: 600; font-size: 15px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Choose trim level</span><span style="display: var(--ar);">اختر الفئة</span></span>
+                  <div role="tablist" aria-labelledby="gwm-trim-label" class="gwm-seg" style="display: flex; flex-direction: row; gap: 4px;">
+                    <sc-for list="{{ trimChips }}" as="tc" hint-placeholder-count="2">
+                      <button type="button" role="tab" class="gwm-seg-opt" aria-selected="{{ tc.on }}" onClick="{{ tc.pick }}" style="height: 44px; border-radius: 8px; padding: 0 16px; background-color: {{ tc.bg }}; color: {{ tc.color }}; font-family: var(--font); font-weight: 600; font-size: 15px; line-height: 20px; white-space: nowrap; transition: background-color .2s, color .2s;"><span style="display: var(--en);">{{ tc.en }}</span><span style="display: var(--ar);">{{ tc.ar }}</span></button>
+                    </sc-for>
+                  </div>
+                  <span style="font-weight: 400; font-size: 13px; line-height: 20px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Showing {{ cfgEn }}</span><span style="display: var(--ar);">المعروض: {{ cfgAr }}</span></span>
+                </div>
+              </sc-if>
+              <div style="display: flex; flex-direction: column; padding: 0 28px 32px 28px;">
+                <sc-for list="{{ a.groups }}" as="g" hint-placeholder-count="2">
+                  <div style="display: flex; flex-direction: column;">
+                    <h3 style="margin: 0; padding: 16px 0 4px 0; font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase; color: var(--fg);"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3>
+                    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+                      <sc-for list="{{ g.rows }}" as="it" hint-placeholder-count="4">
+                        <li style="display: flex; flex-direction: row; align-items: flex-start; gap: 10px; padding: 11px 0; border-bottom: 1px solid rgba(var(--fg-rgb),0.06);">
+                          <span aria-hidden="true" style="width: 15px; height: 15px; margin-top: 3px; flex-shrink: 0; background-color: var(--accent-check, var(--accent)); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
+                          <span style="flex: 1 1 0; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span>
+                          <span style="display: {{ it.opt }}; flex-shrink: 0; padding: 2px 8px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Optional</span><span style="display: var(--ar);">اختياري</span></span>
+                        </li>
+                      </sc-for>
+                    </ul>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+      <p style="margin: 0; padding: 16px 28px 0 28px; font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Equipment may vary by market. Confirm final specifications with your local GWM dealer.</span><span style="display: var(--ar);">قد تختلف التجهيزات حسب السوق. يرجى تأكيد المواصفات النهائية مع وكيل GWM المحلي.</span></p>
+    </div>
+  </section>
+
+  <section data-name="Available colors" class="gwm-block" style="position: relative; z-index: 1; display: flex; flex-direction: column; padding: 40px 0 8px 0; margin: 24px 0; box-sizing: border-box;">
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <h2 style="margin: 0; padding: 0 28px; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Available colors</span><span style="display: var(--ar);">الألوان المتاحة</span></h2>
+      <div role="tablist" aria-label="Colour views" style="height: 35px; display: flex; flex-direction: row; gap: 24px; padding: 0 28px; align-items: flex-start;">
+        <sc-for list="{{ colourTabs }}" as="gt" hint-placeholder-count="2">
+          <button type="button" role="tab" onClick="{{ gt.select }}" aria-selected="{{ gt.on }}" style="min-width: {{ gt.w }}px; height: 35px; display: flex; flex-direction: column; gap: 12px; align-items: center; color: {{ gt.color }};">
+            <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">{{ gt.en }}</span><span style="display: var(--ar);">{{ gt.ar }}</span></span>
+            <span style="align-self: stretch; height: 2px; background-color: {{ gt.line }};"></span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    <div class="gwm-colour-stage" data-kind="{{ colourKind }}" style="position: relative; height: 260px; overflow: hidden;">
+      <div role="img" aria-label="{{ colourImgLabel }}" style="position: absolute; left: {{ colourImg.x }}px; top: {{ colourImg.y }}px; width: {{ colourImg.w }}px; height: {{ colourImg.h }}px; background: {{ colourImg.bg }}; transition: opacity .3s;"></div>
+      <div class="gwm-colour-fade" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--block-rgb)) 0%, rgba(var(--block-rgb),0) 14%, rgba(var(--block-rgb),0) 80%, rgb(var(--block-rgb)) 100%); pointer-events: none;"></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px; padding: 4px 28px 32px 28px;">
+      <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px;">
+        <span aria-live="polite" style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">{{ swatchName.en }}</span><span style="display: var(--ar);">{{ swatchName.ar }}</span></span>
+      </div>
+      <div class="gwm-ctrls" style="color: var(--fg); gap: 16px">
+        <div role="radiogroup" aria-label="Colour" style="display: flex; flex-direction: row; gap: 6px; align-items: center;">
+          <sc-for list="{{ swatches }}" as="sw" hint-placeholder-count="4">
+            <button type="button" role="radio" aria-checked="{{ sw.on }}" aria-label="{{ sw.en }}" title="{{ sw.en }}" onClick="{{ sw.pick }}" style="width: 40px; height: 40px; border-radius: 999px; display: flex; justify-content: center; align-items: center; flex-shrink: 0; box-shadow: {{ sw.ring }}; transition: box-shadow .2s;">
+              <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 999px; background-color: {{ sw.c }};"></span>
+            </button>
+          </sc-for>
+        </div>
+        <div class="gwm-ctrl-group">
+          <button type="button" class="gwm-ctrl" aria-label="Previous colour" onClick="{{ swatchPrev }}"><span class="gwm-arrow is-prev"></span></button>
+          <button type="button" class="gwm-ctrl" aria-label="Next colour" onClick="{{ swatchNext }}"><span class="gwm-arrow"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section data-name="Gallery" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 32px 0; box-sizing: border-box;">
+    <h2 style="margin: 0; padding: 0 28px; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Gallery</span><span style="display: var(--ar);">المعرض</span></h2>
+    
+    <div class="gwm-hscroll" onScroll="{{ onGalleryScroll }}" aria-label="Gallery — scroll to see more" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: 28px;">
+      <div style="display: flex; flex-direction: row; gap: 16px; padding: 0 28px; width: max-content; height: 260px;">
+        <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="2">
+          <article style="position: relative; width: 300px; height: 260px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); flex-shrink: 0; scroll-snap-align: start;">
+            <div style="position: absolute; left: {{ g.x }}px; top: 0; width: {{ g.w }}px; height: {{ g.h }}px; background: url(assets/img/{{ g.img }}) center / cover no-repeat;"></div>
+            <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0.05) 64.62%, rgba(19,18,26,0.8) 77.19%, rgba(19,18,26,0.97) 100%);"></div>
+            <p style="position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 20px; font-weight: 400; font-size: 14px; line-height: 21px; color: rgb(255,255,255);"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></p>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+    <div class="gwm-ctrls" style="padding: 0 28px; color: var(--fg);">
+      <div role="tablist" aria-label="Gallery slides" class="gwm-dots">
+        <sc-for list="{{ galleryDots }}" as="d" hint-placeholder-count="5">
+          <button type="button" role="tab" class="gwm-dot-btn" aria-selected="{{ d.on }}" aria-label="{{ d.label }}" onClick="{{ d.go }}"><span class="gwm-dot" style="width: {{ d.w }}px; background-color: {{ d.c }};"></span></button>
+        </sc-for>
+      </div>
+      <div class="gwm-ctrl-group">
+        <button type="button" class="gwm-ctrl" aria-label="Previous image" onClick="{{ galleryPrev }}"><span class="gwm-arrow is-prev"></span></button>
+        <button type="button" class="gwm-ctrl" aria-label="Next image" onClick="{{ galleryNext }}"><span class="gwm-arrow"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section data-name="Meet your V7" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 24px; padding: 28px; box-sizing: border-box;">
+    <h2 style="position: relative; margin: 0; font-weight: 600; font-size: 24px; white-space: nowrap; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Meet Your V7</span><span style="display: var(--ar);">تعرّف على V7</span></h2>
+    <div style="position: relative; display: flex; flex-direction: column; gap: 16px;">
+            <a href="#" class="gwm-btn-ghost" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.5); display: flex; flex-direction: row; gap: 8px; padding: 16px 0; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
+        <span style="font-weight: 700; font-size: 14px; text-align: center; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Download brochure</span><span style="display: var(--ar);">حمّل الكتيّب</span></span>
+        <span style="width: 16px; height: 16px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
+      </a>
+      <p style="margin: 0; font-weight: 400; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Powertrain and equipment may vary by trim and market. Confirm final specifications with your local GWM dealer.</span><span style="display: var(--ar);">قد يختلف نظام الدفع والتجهيزات حسب الفئة والسوق. يرجى تأكيد المواصفات النهائية مع وكيل GWM المحلي.</span></p>
+    </div>
+  </section>
+
+  <section data-name="Find a Dealer" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 32px 28px; box-sizing: border-box;">
+    <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end;">
+      <h2 style="margin: 0; width: 248px; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Find a Dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></h2>
+      
+    </div>
+    <nav class="gwm-hscroll" onScroll="{{ onCountryScroll }}" aria-label="Select your country" style="margin: 0 -28px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: 28px;">
+      <div style="display: flex; flex-direction: row; gap: 16px; padding: 0 28px; width: max-content; height: 240px;">
+        <sc-for list="{{ countries }}" as="c" hint-placeholder-count="10">
+          <a href="Dealers.dc.html" data-map="{{ c.map }}" style="position: relative; width: 200px; height: 240px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box; flex-shrink: 0; scroll-snap-align: start; color: rgb(255,255,255);">
+            <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0) 0%, rgba(19,18,26,0.4) 50%, rgba(19,18,26,0.97) 100%);"></div>
+            <div aria-hidden="true" style="position: absolute; left: 32px; top: 16px; width: 200px; height: 182px; background-color: rgba(255,255,255,0.75); mask: {{ c.shape }}; -webkit-mask: {{ c.shape }};"></div>
+            <span style="position: relative; align-self: flex-start; display: flex; align-items: center; gap: 4px; font-weight: 600; font-size: 16px; line-height: 24px; color: rgba(255,255,255,0.7);">
+              <span aria-hidden="true" style="width: 16px; height: 16px; background-color: currentColor; mask: url(assets/icons/pin.svg) center / contain no-repeat;"></span>
+              <span>{{ c.n }}</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">dealers</span>
+            </span>
+            <span style="position: relative; display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 16px;">
+              <span style="font-weight: 600; font-size: 22px; line-height: 22px; text-transform: uppercase; color: rgba(255,255,255,0.8);"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></span>
+              <span aria-hidden="true" style="width: 13px; height: 13px; margin-bottom: 4px; flex-shrink: 0; background-color: rgb(255,255,255); mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+            </span>
+          </a>
+        </sc-for>
+      </div>
+    </nav>
+    <div class="gwm-ctrls" style="color: var(--fg);">
+      <div role="tablist" aria-label="Country cards" class="gwm-dots">
+        <sc-for list="{{ countryDots }}" as="d" hint-placeholder-count="4">
+          <button type="button" role="tab" class="gwm-dot-btn" aria-selected="{{ d.on }}" aria-label="{{ d.label }}" onClick="{{ d.go }}"><span class="gwm-dot" style="width: {{ d.w }}px; background-color: {{ d.c }};"></span></button>
+        </sc-for>
+      </div>
+      <div class="gwm-ctrl-group">
+        <button type="button" class="gwm-ctrl" aria-label="Previous country" onClick="{{ countryPrev }}"><span class="gwm-arrow is-prev"></span></button>
+        <button type="button" class="gwm-ctrl" aria-label="Next country" onClick="{{ countryNext }}"><span class="gwm-arrow"></span></button>
+      </div>
+    </div>
+    
+  </section>
+
+  
+
+  <div style="position: relative; z-index: 1;">
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 64 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
+  </div>
+  <div style="position: sticky; bottom: 0; z-index: 40;">
+    <dc-import name="GWM Quick Nav" hint-size="100%,70px"></dc-import>
+  </div>
+</div>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Main navigation menu" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div class="gwm-dlg" style="max-width: 414px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Menu" theme="{{ theme }}" on-theme="{{ setTheme }}" on-close="{{ closeMenu }}" on-language="{{ toggleLang }}" hint-size="100%,100%"></dc-import>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ sitemapOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Sitemap" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div class="gwm-dlg" style="max-width: 480px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Sitemap" on-close="{{ closeSitemap }}" hint-size="100%,876px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, colourTab: 0, galleryIdx: 0, designOpen: false, specOpen: null, galleryTab: 0, countryIdx: 0 };
+  componentDidMount() {
+    let theme = this.props.theme, lang = this.props.lang;
+    try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
+    this.setState({ theme: theme || 'dark', lang: lang || 'en' });
+    // mouse drag-to-scroll for every horizontal carousel (.gwm-hscroll); touch and trackpads scroll natively
+    if (!this._dragOff) {
+      let st = null;
+      const down = (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; const el = e.target.closest && e.target.closest('.gwm-hscroll'); if (!el) return; st = { el, x: e.clientX, l: el.scrollLeft, moved: false }; };
+      const move = (e) => { if (!st) return; const dx = e.clientX - st.x; if (!st.moved && Math.abs(dx) > 5) { st.moved = true; st.el.classList.add('is-drag'); } if (st.moved) { st.el.scrollLeft = st.l - dx; e.preventDefault(); } };
+      const up = () => { if (!st) return; const { el, moved } = st; st = null; if (!moved) return; el.classList.remove('is-drag'); const block = (ev) => { ev.preventDefault(); ev.stopPropagation(); }; el.addEventListener('click', block, { capture: true, once: true }); setTimeout(() => el.removeEventListener('click', block, { capture: true }), 60); };
+      const noDrag = (e) => { if (e.target.closest && e.target.closest('.gwm-hscroll, #brand-panel')) e.preventDefault(); };
+      document.addEventListener('pointerdown', down); window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); document.addEventListener('dragstart', noDrag);
+      this._dragOff = () => { document.removeEventListener('pointerdown', down); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); document.removeEventListener('dragstart', noDrag); };
+    }
+  }
+  componentWillUnmount() { if (this._dragOff) this._dragOff(); }
+
+  componentDidUpdate(prev) {
+    if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
+    if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
+    const d = document.documentElement;
+    d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
+    d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+  }
+  specConfig(F) {
+    // Spec content for the configuration chosen at the top of the page: powertrain tab x trim card.
+    // Source: HAVAL V7 specification sheet (V7 Specs.xlsx, Middle East). Sheet columns: High / Top.
+    // S = standard, O = optional, - = not available. pt = powertrain the row applies to (ice | hev | phev | el = hev+phev | ih = ice+hev).
+    const ptI = this.state.ptIdx || 0, trI = this.state.trimIdx || 0;
+    const pt = ['ice', 'hev', 'phev'][ptI];
+    const col = ['h', 't'][trI];                 // trim chips: High / Top (sheet columns)
+    const awd = col === 't';                      // High = 2WD, Top = 4WD
+    const fits = (t) => !t || t === pt || (t === 'el' && pt !== 'ice') || (t === 'ih' && pt !== 'phev');
+    const D4 = /4WD|differential lock/, D2 = /2WD/;
+    const SPEC = [
+      { en: 'Performance', ar: 'الأداء', groups: [
+        { en: 'Powertrain', ar: 'نظام الدفع', rows: [
+          ['2.0T (4N20A) + 9DCT, 2WD', '2.0T (4N20A) + 9DCT، دفع ثنائي', 'S', '-', 'ice'],
+          ['2.0T (4N20A) + 9DCT, 4WD', '2.0T (4N20A) + 9DCT، دفع رباعي', 'S', 'S', 'ice'],
+          ['1.5T (4B15M) + DHT hybrid, 2WD', '1.5T (4B15M) + DHT هجين، دفع ثنائي', 'S', '-', 'hev'],
+          ['1.5T (4B15M) + DHT hybrid, 4WD', '1.5T (4B15M) + DHT هجين، دفع رباعي', '-', 'S', 'hev'],
+          ['1.5T (4B15M) + DHT plug-in hybrid, 2WD', '1.5T (4B15M) + DHT هجين قابل للشحن، دفع ثنائي', 'S', '-', 'phev'],
+          ['1.5T (4B15M) + DHT plug-in hybrid, 4WD', '1.5T (4B15M) + DHT هجين قابل للشحن، دفع رباعي', '-', 'S', 'phev'],
+          ['Emission standard: Euro 5 / Euro 6b', 'معيار الانبعاثات: يورو 5 / يورو 6b', 'S', 'S'],
+          ['Intelligent electronic 4WD', 'دفع رباعي إلكتروني ذكي', 'S', 'S', 'ice'],
+          ['Electric motor 4WD', 'دفع رباعي بمحرك كهربائي', '-', 'S', 'el'],
+          ['Electronic rear differential lock (4WD)', 'قفل تفاضلي خلفي إلكتروني (دفع رباعي)', '-', 'S'],
+          ['Smart start-stop', 'نظام التشغيل والإيقاف الذكي', 'S', 'S', 'ice'],
+          ['Stationary charging mode', 'الشحن أثناء التوقف', 'S', 'S', 'phev'],
+        ] },
+        { en: 'Chassis & steering', ar: 'الهيكل والتوجيه', rows: [
+          ['Front MacPherson independent suspension', 'تعليق أمامي مستقل ماكفرسون', 'S', 'S'],
+          ['Rear multi-link independent suspension', 'تعليق خلفي مستقل متعدد الوصلات', 'S', 'S'],
+          ['Electric power steering, speed-sensitive', 'توجيه كهربائي متغير حسب السرعة', 'S', 'S'],
+          ['Steering modes: Sport, Comfort, Light', 'أوضاع التوجيه: رياضي، مريح، خفيف', 'S', 'S'],
+          ['Column-mounted gear selector', 'ذراع ناقل الحركة على عمود التوجيه', 'S', 'S'],
+          ['Electronic parking brake with auto hold', 'فرامل يد إلكترونية مع تثبيت تلقائي', 'S', 'S'],
+          ['Braking Torque Control (BTC)', 'التحكم بعزم الكبح (BTC)', 'S', 'S'],
+          ['Ventilated front and rear disc brakes', 'فرامل قرصية مهواة أمامية وخلفية', 'S', 'S', 'phev'],
+          ['Ventilated front / solid rear disc brakes', 'فرامل قرصية أمامية مهواة / خلفية', 'S', 'S', 'ih'],
+        ] },
+        { en: 'Wheels & tyres', ar: 'العجلات والإطارات', rows: [
+          ['265/60 R18 tyres, 18" alloy wheels', 'إطارات 265/60 R18، جنوط 18 بوصة', 'S', '-'],
+          ['255/60 R19 tyres, 19" alloy wheels', 'إطارات 255/60 R19، جنوط 19 بوصة', 'O', 'S'],
+          ['19" alloy wheels, alternative design', 'جنوط 19 بوصة بتصميم بديل', 'O', 'O'],
+          ['Highway-terrain (HT) tyres', 'إطارات للطرق السريعة (HT)', 'S', 'S'],
+          ['Full-size spare wheel on tailgate', 'إطار احتياطي كامل الحجم على الباب الخلفي', 'S', 'S'],
+        ] },
+      ] },
+      { en: 'Exterior', ar: 'التصميم الخارجي', groups: [
+        { en: 'Body', ar: 'الهيكل', rows: [
+          ['Panoramic sunroof', 'فتحة سقف بانورامية', 'O', 'S'],
+          ['Roof rails', 'قضبان السقف', 'S', 'S'],
+          ['Fender trim', 'زخرفة الرفارف', '-', 'S'],
+          ['Gloss black window frame trim', 'إطار نوافذ أسود لامع', 'S', 'S'],
+          ['Shark-fin antenna', 'هوائي زعنفة القرش', 'S', 'S'],
+          ['Flat-blade front wipers, rain-sensing', 'مساحات أمامية مسطحة مع حساس مطر', 'S', 'S'],
+          ['Manual tailgate', 'باب خلفي يدوي', 'S', 'S'],
+          ['Remote engine start (key fob)', 'تشغيل المحرك عن بُعد (المفتاح)', 'S', 'S'],
+          ['Vehicle-to-load (V2L) power outlet', 'منفذ تزويد الطاقة الخارجي (V2L)', 'S', 'S', 'phev'],
+        ] },
+        { en: 'Lighting', ar: 'الإضاءة', rows: [
+          ['LED headlights with height adjustment', 'مصابيح LED أمامية مع ضبط الارتفاع', 'S', 'S'],
+          ['LED taillights and daytime running lights', 'مصابيح LED خلفية وأضواء نهارية', 'S', 'S'],
+          ['Automatic headlights, follow-me-home', 'مصابيح تلقائية مع خاصية الإضاءة عند المغادرة', 'S', 'S'],
+          ['Automatic high beam', 'تبديل تلقائي للضوء العالي', '-', 'S'],
+          ['Rear fog light', 'مصباح ضباب خلفي', 'S', 'S'],
+          ['Emergency brake signal', 'إشارة الكبح الطارئ', 'S', 'S'],
+        ] },
+        { en: 'Glass & mirrors', ar: 'الزجاج والمرايا', rows: [
+          ['Power-folding heated mirrors with turn signals', 'مرايا كهربائية قابلة للطي ومدفأة مع إشارات', 'S', 'S'],
+          ['Mirrors auto-fold when locked', 'طي المرايا تلقائياً عند القفل', 'S', 'S'],
+          ['Mirror memory with reverse tilt-down', 'ذاكرة المرايا مع الإمالة عند الرجوع', '-', 'S'],
+          ['Auto-dimming rear-view mirror', 'مرآة داخلية ذاتية التعتيم', '-', 'S'],
+          ['Manual anti-glare rear-view mirror', 'مرآة داخلية يدوية مضادة للتوهج', 'S', '-'],
+          ['One-touch windows with anti-pinch', 'نوافذ بلمسة واحدة مع منع الانحشار', 'S', 'S'],
+          ['Remote window closing', 'إغلاق النوافذ عن بُعد', 'S', 'S'],
+          ['Acoustic windscreen and front door glass', 'زجاج عازل للصوت للزجاج الأمامي والأبواب الأمامية', 'S', 'S'],
+          ['Heated rear window', 'زجاج خلفي مدفأ', 'S', 'S'],
+        ] },
+      ] },
+      { en: 'Interior', ar: 'المقصورة', groups: [
+        { en: 'Seats', ar: 'المقاعد', rows: [
+          ['Leatherette upholstery', 'تنجيد جلد صناعي', 'S', 'S'],
+          ['Driver seat 6-way power, 2-way lumbar', 'مقعد السائق كهربائي 6 اتجاهات، دعم قطني باتجاهين', 'S', '-'],
+          ['Driver seat 8-way power, 4-way lumbar', 'مقعد السائق كهربائي 8 اتجاهات، دعم قطني 4 اتجاهات', '-', 'S'],
+          ['Driver seat memory with easy entry', 'ذاكرة مقعد السائق مع سهولة الدخول', '-', 'S'],
+          ['Passenger seat 4-way manual', 'مقعد الراكب يدوي 4 اتجاهات', 'S', '-'],
+          ['Passenger seat 4-way power', 'مقعد الراكب كهربائي 4 اتجاهات', '-', 'S'],
+          ['Ventilated front seats', 'مقاعد أمامية مهواة', 'S', 'S'],
+          ['Heated front seats and steering wheel', 'مقاعد أمامية ومقود مدفأة', 'O', 'O'],
+          ['60/40 split-folding rear seats, 2-stage recline', 'مقاعد خلفية قابلة للطي 60/40 مع إمالة بمرحلتين', 'S', 'S'],
+          ['Rear armrest with cupholders', 'مسند ذراع خلفي مع حامل أكواب', 'S', 'S'],
+        ] },
+        { en: 'Cabin & comfort', ar: 'المقصورة والراحة', rows: [
+          ['Leather multifunction steering wheel, 4-way adjustable', 'مقود جلدي متعدد الوظائف قابل للضبط 4 اتجاهات', 'S', 'S'],
+          ['Paddle shifters', 'مبدلات سرعة خلف المقود', 'S', 'S', 'ice'],
+          ['50 W wireless phone charging', 'شحن لاسلكي للهاتف 50 واط', 'S', 'S'],
+          ['Cooled centre armrest box', 'صندوق مسند ذراع مبرد', 'S', 'S'],
+          ['220 V outlet (400 W)', 'مقبس 220 فولت (400 واط)', 'S', 'S', 'ih'],
+          ['220 V outlet (2.2 kW)', 'مقبس 220 فولت (2.2 كيلوواط)', 'S', 'S', 'phev'],
+          ['12 V outlets, front and cargo area', 'مقابس 12 فولت في الأمام والصندوق', 'S', 'S'],
+          ['Rear sunshades', 'ستائر شمسية خلفية', '-', 'S'],
+          ['Multi-colour rhythmic ambient lighting', 'إضاءة محيطية متعددة الألوان متفاعلة', '-', 'S'],
+          ['Camping lights', 'مصابيح التخييم', '-', 'S'],
+          ['Illuminated vanity mirrors', 'مرايا تجميل مضاءة', 'S', 'S'],
+          ['Cargo tie-down hooks', 'خطافات تثبيت الأمتعة', 'S', '-'],
+        ] },
+        { en: 'Climate', ar: 'التكييف', rows: [
+          ['Dual-zone automatic air conditioning', 'تكييف تلقائي ثنائي المناطق', 'S', 'S'],
+          ['Rear air vents', 'فتحات تكييف خلفية', 'S', 'S'],
+          ['High-temperature climate package', 'باقة المناخ الحار', 'S', 'S'],
+        ] },
+      ] },
+      { en: 'Technologies', ar: 'التقنيات', groups: [
+        { en: 'Displays & infotainment', ar: 'الشاشات والترفيه', rows: [
+          ['15.6" multi-touch infotainment screen', 'شاشة معلومات وترفيه لمسية 15.6 بوصة', 'S', 'S'],
+          ['12.3" digital instrument cluster', 'عدادات رقمية 12.3 بوصة', 'S', 'S'],
+          ['9" windscreen head-up display', 'شاشة عرض على الزجاج الأمامي 9 بوصة', '-', 'S'],
+          ['Wireless Apple CarPlay', 'Apple CarPlay لاسلكي', 'S', 'S'],
+          ['Android Auto (wired and wireless)', 'Android Auto (سلكي ولاسلكي)', 'S', 'S'],
+          ['Voice recognition', 'التعرف على الصوت', 'S', 'S'],
+          ['Arabic and English interface', 'واجهة باللغتين العربية والإنجليزية', 'S', 'S'],
+          ['Bluetooth hands-free calling', 'اتصال Bluetooth بدون استخدام اليدين', 'S', 'S'],
+          ['FM/AM radio', 'راديو FM/AM', 'S', 'S'],
+          ['DAB digital radio (KSA, UAE, Kuwait)', 'راديو رقمي DAB (السعودية، الإمارات، الكويت)', 'O', 'O'],
+          ['Transparent chassis view', 'عرض الهيكل الشفاف', 'S', 'S'],
+          ['Off-road information display (4WD)', 'شاشة معلومات الطرق الوعرة (دفع رباعي)', 'S', 'S'],
+          ['Surround environment display (IFC)', 'عرض البيئة المحيطة (IFC)', '-', 'S'],
+          ['E-Call emergency call (UAE)', 'نداء الطوارئ E-Call (الإمارات)', 'S', 'S'],
+        ] },
+        { en: 'Audio & connectivity', ar: 'الصوت والاتصال', rows: [
+          ['8 speakers', '8 سماعات', 'S', '-'],
+          ['10 premium speakers with amplifier', '10 سماعات فاخرة مع مضخم صوت', '-', 'S'],
+          ['Speed-dependent volume', 'ضبط الصوت حسب السرعة', 'S', 'S'],
+          ['Front USB-A + USB-C (27 W)', 'منافذ USB-A وUSB-C أمامية (27 واط)', 'S', 'S'],
+          ['Rear USB-A + USB-C (15 W)', 'منافذ USB-A وUSB-C خلفية (15 واط)', 'S', 'S'],
+        ] },
+        { en: 'Keys & security', ar: 'المفاتيح والأمان', rows: [
+          ['Smart key (×2), keyless entry front doors', 'مفتاح ذكي (×2)، دخول بدون مفتاح للأبواب الأمامية', 'S', 'S'],
+          ['Push-button start', 'تشغيل بضغطة زر', 'S', 'S'],
+          ['Engine immobiliser and anti-theft alarm', 'مانع تشغيل المحرك وإنذار ضد السرقة', 'S', 'S'],
+          ['Speed-sensing central locking, auto relock', 'قفل مركزي حسب السرعة مع إعادة القفل التلقائي', 'S', 'S'],
+          ['Automatic unlock on collision', 'فتح الأقفال تلقائياً عند الاصطدام', 'S', 'S'],
+          ['Door-ajar warning', 'تنبيه الباب المفتوح', 'S', 'S'],
+        ] },
+      ] },
+      { en: 'Safety', ar: 'السلامة', groups: [
+        { en: 'Passive safety', ar: 'السلامة السلبية', rows: [
+          ['Front, front-side and curtain airbags', 'وسائد هوائية أمامية وجانبية وستائرية', 'S', 'S'],
+          ['Pretensioner seat belts, front and rear outer', 'أحزمة أمان بشدّ مسبق أمامية وخلفية جانبية', 'S', 'S'],
+          ['Front seat-belt reminder', 'تنبيه حزام الأمان الأمامي', 'S', 'S'],
+          ['ISOFIX child seat anchors, child locks', 'نقاط تثبيت ISOFIX، أقفال أمان للأطفال', 'S', 'S'],
+          ['Event data recorder (EDR)', 'مسجل بيانات الحوادث (EDR)', 'S', 'S'],
+        ] },
+        { en: 'Active safety & off-road', ar: 'السلامة النشطة والطرق الوعرة', rows: [
+          ['Electronic stability programme (ESP)', 'برنامج الثبات الإلكتروني (ESP)', 'S', 'S', 'ice'],
+          ['Integrated brake control (IBC)', 'نظام التحكم المتكامل بالفرامل (IBC)', 'S', 'S', 'el'],
+          ['Traction control (TCS), rollover mitigation (RMI)', 'التحكم بالجر (TCS)، الحد من الانقلاب (RMI)', 'S', 'S'],
+          ['Hill descent control, hill start assist', 'التحكم بالنزول ومساعد الانطلاق على المنحدرات', 'S', 'S'],
+          ['Brake assist, brake override, cornering brake control', 'مساعد الكبح، أولوية الفرامل، التحكم بالكبح في المنعطفات', 'S', 'S'],
+          ['Tyre pressure monitoring (TPMS)', 'مراقبة ضغط الإطارات (TPMS)', 'S', 'S'],
+          ['Terrain modes 2WD: Standard, Sport, Eco, Snow, Auto', 'أوضاع التضاريس 2WD: قياسي، رياضي، اقتصادي، ثلج، تلقائي', 'S', '-', 'ice'],
+          ['Terrain modes 4WD: Standard, Sport, Eco, Snow, Mud, Sand, Grass/Bumpy, Auto', 'أوضاع التضاريس 4WD: قياسي، رياضي، اقتصادي، ثلج، طين، رمل، عشب/وعرة، تلقائي', 'S', 'S', 'ice'],
+          ['Terrain modes 2WD: Standard, Sport, Eco, Snow', 'أوضاع التضاريس 2WD: قياسي، رياضي، اقتصادي، ثلج', 'S', '-', 'el'],
+          ['Terrain modes 4WD: Standard, Sport, Eco, Snow, Sand, Mud, 4WD', 'أوضاع التضاريس 4WD: قياسي، رياضي، اقتصادي، ثلج، رمل، طين، دفع رباعي', '-', 'S', 'el'],
+          ['Off-road expert mode, light off-road cruise (4WD)', 'وضع خبير الطرق الوعرة، مثبت سرعة للطرق الوعرة (4WD)', 'S', 'S', 'ice'],
+          ['Driver fatigue monitoring', 'مراقبة إرهاق السائق', 'S', 'S'],
+          ['120 km/h speed warning', 'تنبيه السرعة 120 كم/س', 'S', 'S'],
+        ] },
+        { en: 'Driver assistance', ar: 'مساعدة السائق', rows: [
+          ['360° camera system', 'نظام كاميرا 360°', 'S', 'S'],
+          ['Front and rear parking sensors (4 + 4)', 'حساسات ركن أمامية وخلفية (4 + 4)', 'S', 'S'],
+          ['Automatic parking with 6 + 6 sensors, reverse trace', 'ركن تلقائي مع 6 + 6 حساسات وتتبع مسار الرجوع', '-', 'O'],
+          ['Cruise control', 'مثبت السرعة', 'S', '-'],
+          ['Adaptive cruise control, traffic jam assist', 'مثبت سرعة تكيفي، مساعد الازدحام', '-', 'S'],
+          ['Forward collision warning, AEB incl. junctions', 'تحذير الاصطدام الأمامي، كبح طوارئ تلقائي يشمل التقاطعات', '-', 'S'],
+          ['Pedestrian and cyclist protection', 'حماية المشاة وراكبي الدراجات', '-', 'S'],
+          ['Lane departure warning, lane keeping, lane centring', 'تحذير مغادرة المسار، البقاء والتمركز في المسار', '-', 'S'],
+          ['Emergency lane keeping (ELK)', 'البقاء الطارئ في المسار (ELK)', '-', 'S'],
+          ['Intelligent cruise assist, smart cornering, smart dodge', 'مساعد القيادة الذكي، المنعطفات الذكية، التفادي الذكي', '-', 'S'],
+          ['Blind spot detection, lane change assist', 'رصد النقطة العمياء، مساعد تغيير المسار', '-', 'S'],
+          ['Rear cross-traffic alert and braking', 'تنبيه وكبح حركة المرور الخلفية', '-', 'S'],
+          ['Rear collision warning, door opening warning', 'تحذير الاصطدام الخلفي، تنبيه فتح الباب', '-', 'S'],
+          ['Traffic sign recognition with speed alert', 'التعرف على إشارات المرور مع تنبيه السرعة', '-', 'S'],
+          ['Dashcam USB power port', 'منفذ USB لكاميرا القيادة', 'S', 'S'],
+        ] },
+        { en: 'Accessories', ar: 'الملحقات', rows: [
+          ['Warning triangle', 'مثلث تحذير', 'S', 'S'],
+          ['1 kg fire extinguisher, safety vest', 'طفاية حريق 1 كغ، سترة عاكسة', 'O', 'O'],
+        ] },
+      ] },
+    ];
+    const ENG = {
+      ice: { eng: '2.0T', gb: '9DCT', engEn: '2.0L turbo petrol (4N20A)', engAr: 'بنزين توربو 2.0 لتر (4N20A)', gbEn: '9-speed dual-clutch (9DCT)', gbAr: 'ثنائي القابض 9 سرعات (9DCT)' },
+      hev: { eng: '1.5T', gb: 'DHT', engEn: '1.5L turbo hybrid (4B15M)', engAr: 'هجين توربو 1.5 لتر (4B15M)', gbEn: awd ? 'Dedicated hybrid transmission (DHT-3)' : 'Dedicated hybrid transmission (DHT-1)', gbAr: awd ? 'ناقل حركة هجين مخصص (DHT-3)' : 'ناقل حركة هجين مخصص (DHT-1)' },
+      phev: { eng: '1.5T', gb: 'DHT', engEn: '1.5L turbo plug-in hybrid (4B15M)', engAr: 'هجين قابل للشحن توربو 1.5 لتر (4B15M)', gbEn: awd ? 'Dedicated hybrid transmission (DHT-3)' : 'Dedicated hybrid transmission (DHT-1)', gbAr: awd ? 'ناقل حركة هجين مخصص (DHT-3)' : 'ناقل حركة هجين مخصص (DHT-1)' },
+    }[pt];
+    const drive = awd ? '4WD' : '2WD';
+    const ptName = [F('ICE', 'ICE'), F('Hybrid (HEV)', 'هجين (HEV)'), F('Plug-in Hybrid (PHEV)', 'هجين قابل للشحن (PHEV)')][ptI];
+    const trimName = ['High', 'Top'][trI];
+    // Split rows: identical on every trim/powertrain -> universal accordions (shown before the trim chips);
+    // everything else -> trim-dependent accordions (shown after the trim chips), filtered to the chosen configuration.
+    const isUni = (r) => r[2] === r[3] && !r[4] && !D4.test(r[0]) && !D2.test(r[0]);
+    const NAMES = {
+      'Performance': 'الأداء', 'Exterior': 'التصميم الخارجي', 'Interior': 'المقصورة', 'Technologies': 'التقنيات', 'Safety': 'السلامة',
+      'Driver assistance': 'مساعدة السائق', 'Off-road & stability': 'الطرق الوعرة والثبات', 'Displays & audio': 'الشاشات والصوت',
+      'Active safety': 'السلامة النشطة', 'Cameras & sensors': 'الكاميرات والحساسات', 'Assistance systems': 'أنظمة المساعدة',
+    };
+    const route = (sec, g, r) => {
+      if (/^(2\.0T|1\.5T|Emission)/.test(r[0])) return null;          // shown in the Performance summary
+      if (sec.en === 'Technologies' || sec.en === 'Safety') {
+        if (isUni(r)) return ['u', sec.en, g.en === 'Active safety & off-road' ? 'Active safety' : g.en === 'Driver assistance' ? 'Cameras & sensors' : g.en];
+        if (/Off-road|Terrain|ESP|IBC/.test(r[0])) return ['v', 'Performance', 'Off-road & stability'];
+        if (sec.en === 'Technologies') return ['v', 'Interior', 'Displays & audio'];
+        return ['v', 'Driver assistance', 'Assistance systems'];
+      }
+      return ['v', sec.en, g.en];
+    };
+    const ORDER = { u: ['Technologies', 'Safety'], v: ['Performance', 'Exterior', 'Interior', 'Driver assistance'] };
+    const acc = { u: {}, v: {} };
+    SPEC.forEach(sec => sec.groups.forEach(g => g.rows.forEach(r => {
+      const to = route(sec, g, r); if (!to) return;
+      const [kind, a, grp] = to;
+      if (kind === 'v') {
+        const v = col === 'h' ? r[2] : r[3];
+        if (v === '-' || !fits(r[4])) return;
+        if (D4.test(r[0]) && !D2.test(r[0]) && !awd) return;
+        if (D2.test(r[0]) && awd) return;
+      }
+      const A = acc[kind][a] = acc[kind][a] || {};
+      const v = kind === 'u' ? r[2] : (col === 'h' ? r[2] : r[3]);
+      (A[grp] = A[grp] || []).push({ en: r[0], ar: r[1], opt: v === 'O' ? 'inline-block' : 'none' });
+    })));
+    const open = this.state.openAcc || {};
+    const build = (kind) => ORDER[kind].filter(a => acc[kind][a]).map(a => {
+      const key = kind + ':' + a, isOpen = !!open[key];
+      const summary = kind === 'v' && a === 'Performance' ? [
+        { kEn: 'Engine', kAr: 'المحرك', vEn: ENG.engEn, vAr: ENG.engAr },
+        { kEn: 'Transmission', kAr: 'ناقل الحركة', vEn: ENG.gbEn, vAr: ENG.gbAr },
+        { kEn: 'Drive', kAr: 'الدفع', vEn: awd ? 'Four-wheel drive (4WD)' : 'Two-wheel drive (2WD)', vAr: awd ? 'دفع رباعي (4WD)' : 'دفع ثنائي (2WD)' },
+        { kEn: 'Emission standard', kAr: 'معيار الانبعاثات', vEn: 'Euro 5 / Euro 6b', vAr: 'يورو 5 / يورو 6b' },
+      ] : [];
+      const specGroups = summary.map(x => ({ en: x.kEn, ar: x.kAr, rows: [{ en: x.vEn, ar: x.vAr, opt: 'none' }] }));
+      const isSpec = kind === 'v' && a === 'Performance';
+      return { en: isSpec ? 'Specifications' : a, ar: isSpec ? 'المواصفات' : NAMES[a], open: isOpen, hasTrim: isSpec, key: a,
+        toggle: () => this.setState(s => ({ openAcc: { ...(s.openAcc || {}), [key]: !isOpen } })),
+        icon: isOpen ? 'url(assets/icons/minus.svg)' : 'url(assets/icons/add.svg)',
+        iconColor: isOpen ? 'var(--accent)' : 'var(--icon-muted)',
+        groups: specGroups.concat(Object.entries(acc[kind][a]).map(([gEn, rows]) => ({ en: gEn, ar: NAMES[gEn] || (SPEC.flatMap(s => s.groups).find(x => x.en === gEn) || {}).ar || gEn, rows }))) };
+    });
+    return { eng: ENG.eng, gb: ENG.gb, drive,
+      cfgEn: `HAVAL V7 ${trimName} · ${ptName.en} · ${drive}`, cfgAr: `HAVAL V7 ${trimName} · ${ptName.ar} · ${drive}`,
+      universal: build('u'), variable: build('v'),
+      ordered: (() => { const u = build('u'), v = build('v'), by = (l, k) => l.find(x => x.key === k); return [by(v, 'Exterior'), by(v, 'Interior'), by(u, 'Technologies'), by(u, 'Safety'), by(v, 'Driver assistance'), by(v, 'Performance')].filter(Boolean); })(),
+      trimChips: [F('High', 'High'), F('Top', 'Top')].map((t, i) => ({ ...t, on: trI === i, pick: () => this.setState({ trimIdx: i }),
+        bg: trI === i ? 'var(--fg)' : 'transparent', color: trI === i ? 'var(--bg)' : 'var(--fg)' })) };
+  }
+  renderVals() {
+    const { theme, lang, designOpen, galleryTab, countryIdx } = this.state;
+    const F = (en, ar) => ({ en, ar });
+    const cfg = this.specConfig(F);
+    return {
+      theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
+      menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,
+      toggleLang: () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' })),
+      setTheme: (t) => this.setState({ theme: t }),
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      openSitemap: () => this.setState({ sitemapOpen: true }),
+      closeSitemap: () => this.setState({ sitemapOpen: false }),
+      blobs: [],   // single background pattern (glow + watermark) instead of blobs
+      specs: [
+        { v: cfg.eng.replace('T', ' '), u: 'T', en: 'Engine', ar: 'المحرك' },
+        { v: '228', u: 'HP', en: 'Max Power', ar: 'القوة القصوى' },
+        { v: cfg.drive, u: '', en: 'Drive', ar: 'الدفع' },
+        { v: '380', u: 'N·m', en: 'Max Torque', ar: 'عزم الدوران الأقصى' },
+      ].map((s, i) => ({ ...s, d: (i % 2) * 120 + Math.floor(i / 2) * 80 })),
+      designOpen,
+      toggleDesign: () => this.setState(s => ({ designOpen: !s.designOpen })),
+      designIcon: designOpen ? 'url(assets/icons/minus.svg)' : 'url(assets/icons/add.svg)',
+      designIconColor: designOpen ? 'var(--accent)' : 'var(--icon-muted)',
+      features: [
+        { img: 'd32dd88afa3a02ed.jpg', x: -19.639, y: -21.1, w: 454.278, h: 303, en1: 'Power Meets ', en2: 'Precision', ar1: 'القوة تلتقي ', ar2: 'بالدقة',
+          den: 'A powerful turbocharged engine, intelligent driving systems and advanced handling deliver confidence and control on every road.',
+          dar: 'محرك توربيني قوي وأنظمة قيادة ذكية وتحكم متقدم يمنحك الثقة والسيطرة على كل طريق.' },
+        { img: '9b544c59126d2e19.jpg', x: -25, y: -0.475, w: 464, h: 261, en1: 'Technology in ', en2: 'Every Detail', ar1: 'التقنية ', ar2: 'في كل تفصيل',
+          den: 'A modern digital cockpit, intuitive infotainment and premium comfort features transform every journey into a first-class experience.',
+          dar: 'قمرة قيادة رقمية حديثة ونظام معلومات وترفيه سهل الاستخدام وميزات راحة فاخرة تحوّل كل رحلة إلى تجربة من الدرجة الأولى.' },
+        { img: '11c340ed55c279ee.jpg', x: -168, y: -114.85, w: 686, h: 458, en1: 'Designed to ', en2: 'Stand Out', ar1: 'مصممة ', ar2: 'لتتميّز',
+          den: 'Bold proportions, a distinctive front grille and sculpted body lines give the HAVAL V7 a confident presence wherever the road takes you.',
+          dar: 'أبعاد جريئة وشبكة أمامية مميزة وخطوط هيكل منحوتة تمنح HAVAL V7 حضوراً واثقاً أينما أخذك الطريق.' },
+      ],
+      specAcc: cfg.ordered, trimChips: cfg.trimChips, cfgEn: cfg.cfgEn, cfgAr: cfg.cfgAr,
+      ptTabs: [F('ICE', 'ICE'), F('Hybrid (HEV)', 'هجين (HEV)'), F('Plug-in Hybrid (PHEV)', 'هجين قابل للشحن (PHEV)')].map((t, i) => ({ ...t,
+        on: (this.state.ptIdx || 0) === i, pick: () => this.setState({ ptIdx: i }),
+        bg: (this.state.ptIdx || 0) === i ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.05)',
+        color: (this.state.ptIdx || 0) === i ? 'var(--bg)' : 'var(--fg)' })),
+      ...(() => {
+        const ct = this.state.colourTab || 0, sel = this.state.swatch || [0, 0];
+        const ext = [['Graphite Grey', 'رمادي جرافيت', 'rgb(63,70,77)'], ['Pearl White', 'أبيض لؤلؤي', 'rgb(236,236,236)'], ['Crimson Red', 'أحمر قرمزي', 'rgb(128,22,34)'], ['Forest Green', 'أخضر غابي', 'rgb(7,53,43)']];
+        const int = [['Black', 'أسود', 'rgb(26,26,26)'], ['Black / Brown', 'أسود / بني', 'rgb(92,58,40)']];
+        const list = ct === 0 ? ext : int, cur = sel[ct] || 0;
+        return {
+          colourTabs: [F('Exterior', 'الخارجية'), F('Interior', 'الداخلية')].map((t, i) => ({ ...t, w: i === 0 ? 81 : 76, on: ct === i,
+            color: ct === i ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.6)', line: ct === i ? 'var(--fg)' : 'transparent',
+            select: () => this.setState({ colourTab: i }) })),
+          // Figma: one picture per colour
+          colourImg: ct === 0 ? { x: -54, y: -23, w: 546, h: 307, bg: `url(assets/img/${['feab62ceb569e42b.png', 'fig/colour-pearl.png', 'fig/colour-crimson.png', '07ad7ad72b70f63c.png'][cur]}) center / cover no-repeat` }
+                              : { x: 0, y: 0, w: 414, h: 260, bg: `url(assets/img/${['fig/colour-int-black.jpg', '9b544c59126d2e19.jpg'][cur]}) center / cover no-repeat` },
+          colourImgLabel: `HAVAL V7 ${ct === 0 ? 'exterior' : 'interior'}, ${list[cur][0]}`,
+          colourKind: ct === 0 ? 'ext' : 'int',
+          swatchName: { en: list[cur][0], ar: list[cur][1] },
+          swatches: list.map(([en, ar, c], i) => ({ en, ar, c, on: i === cur,
+            ring: i === cur ? 'inset 0 0 0 1.5px var(--fg)' : 'none',
+            pick: () => { const n = [...sel]; n[ct] = i; this.setState({ swatch: n }); } })),
+          swatchPos: `${cur + 1} / ${list.length}`,
+          swatchPrev: () => { const n = [...sel]; n[ct] = (cur - 1 + list.length) % list.length; this.setState({ swatch: n }); },
+          swatchNext: () => { const n = [...sel]; n[ct] = (cur + 1) % list.length; this.setState({ swatch: n }); },
+        };
+      })(),
+      gallery: [
+        { img: '5ae5e07345bac909.jpg', x: -82, w: 463, h: 260, en: 'A thoughtful, connected cabin', ar: 'مقصورة مدروسة ومتصلة' },
+        { img: 'acd20dee64020abd.jpg', x: -27, w: 393, h: 262, en: 'Details made for every day', ar: 'تفاصيل مصممة لكل يوم' },
+        { img: 'd32dd88afa3a02ed.jpg', x: -40, w: 390, h: 260, en: 'Built for every terrain', ar: 'مصممة لكل التضاريس' },
+        { img: '11c340ed55c279ee.jpg', x: -90, w: 480, h: 320, en: 'A confident stance', ar: 'حضور واثق' },
+        { img: '9b544c59126d2e19.jpg', x: -40, w: 462, h: 260, en: 'Comfort on every journey', ar: 'راحة في كل رحلة' },
+      ],
+      onGalleryScroll: (e) => { const el = e.currentTarget, max = el.scrollWidth - el.clientWidth; const i = max > 0 ? Math.round(Math.abs(el.scrollLeft) / max * 4) : 0; if (i !== (this.state.galleryIdx || 0)) this.setState({ galleryIdx: i }); },
+      ...(() => {
+        const gi = this.state.galleryIdx || 0;
+        const to = (i) => { const el = document.querySelector('[aria-label^="Gallery —"]'); if (!el) return; const max = el.scrollWidth - el.clientWidth; el.scrollTo({ left: (lang === 'ar' ? -1 : 1) * max * Math.min(4, Math.max(0, i)) / 4, behavior: 'smooth' }); };
+        return {
+          galleryDots: [0, 1, 2, 3, 4].map(i => ({ on: i === gi, label: `Image ${i + 1}`, w: i === gi ? 22 : 6, c: i === gi ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.35)', go: () => to(i) })),
+          galleryPrev: () => to(gi - 1), galleryNext: () => to(gi + 1),
+        };
+      })(),
+      countries: [
+        { map: 'ae', n: 6, en: 'UAE', ar: 'الإمارات' }, { map: 'sa', n: 14, en: 'Saudi Arabia', ar: 'السعودية' }, { map: 'kw', n: 3, en: 'Kuwait', ar: 'الكويت' },
+        { map: 'qa', n: 2, en: 'Qatar', ar: 'قطر' }, { map: 'bh', n: 1, en: 'Bahrain', ar: 'البحرين' }, { map: 'om', n: 2, en: 'Oman', ar: 'عُمان' },
+        { map: 'jo', n: 2, en: 'Jordan', ar: 'الأردن' }, { map: 'iq', n: 11, en: 'Iraq', ar: 'العراق' }, { map: 'lb', n: 2, en: 'Lebanon', ar: 'لبنان' }, { map: 'sy', n: 1, en: 'Syria', ar: 'سوريا' },
+      ].map(c => ({ ...c, shape: ['sa', 'ae', 'bh', 'om', 'iq', 'kw', 'qa', 'jo', 'lb', 'sy'].includes(c.map) ? `url(assets/icons/countries/${c.map}.png) left top / contain no-repeat` : 'none' })),
+      onCountryScroll: (e) => {
+        const el = e.currentTarget, max = el.scrollWidth - el.clientWidth;
+        const i = Math.round((max > 0 ? Math.abs(el.scrollLeft) / max : 0) * 3);
+        if (i !== countryIdx) this.setState({ countryIdx: i });
+      },
+      countryTabs: [0, 1, 2, 3].map(i => ({ w: i === countryIdx ? 22 : 6, c: i === countryIdx ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.35)' })),
+      // dealer carousel: arrows and dots are extra controls; the cards still scroll on their own
+      ...(() => {
+        const go = (i) => { const el = document.querySelector('[aria-label="Select your country"]'); if (!el) return; const max = el.scrollWidth - el.clientWidth; el.scrollTo({ left: (lang === 'ar' ? -1 : 1) * max * Math.max(0, Math.min(3, i)) / 3, behavior: 'smooth' }); };
+        return {
+          countryDots: [0, 1, 2, 3].map(i => ({ on: i === countryIdx, label: `Slide ${i + 1}`, w: i === countryIdx ? 22 : 6, c: i === countryIdx ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.35)', go: () => go(i) })),
+          countryPrev: () => go(countryIdx - 1),
+          countryNext: () => go(countryIdx + 1),
+        };
+      })(),
+    };
+  }
+}
+</script>
+</body>
+</html>

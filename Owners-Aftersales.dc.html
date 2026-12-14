@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="./gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<script src="./carousel.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css"><title>GWM — Owners</title></helmet>
+<div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
+<div class="gwm-rsp gwm-dsk gwm-owners" data-screen-label="Owners" data-owners-view="{{ view }}" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
+    <sc-for list="{{ blobs }}" as="b" hint-placeholder-count="0">
+      <div style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; border-radius: 50%; background-color: {{ b.c }}; filter: blur(60px);"></div>
+    </sc-for>
+  </div>
+
+  <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
+    <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+  </div>
+
+  <!-- HERO -->
+  <!-- Hero fills the first screen above the bottom bar (70px): photo on top, text below it, buttons 16px above the bar -->
+  <section class="gwm-phero" data-name="Hero" data-hub="" style="position: relative; z-index: 1; height: calc(100svh - 70px); min-height: 700px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;">
+    <div class="gwm-owners-hero-img" style="position: absolute; inset: 0; background: url(assets/img/d32dd88afa3a02ed.jpg) 40% 30% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
+    <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 48%, rgba(var(--bg-rgb),0.6) 66%, rgba(var(--bg-rgb),0.35) 88%, rgba(var(--bg-rgb),0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);"></div>
+    <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px); box-sizing: border-box;">
+      <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Owners</span><span style="display: var(--ar);">الملاك</span></h1>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">Service, warranty and genuine parts, all in one place.</span><span style="display: var(--ar);">الصيانة والضمان والقطع الأصلية في مكان واحد.</span></p>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 12px;">
+        <a class="gwm-btn" href="#booking" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
+          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Book a service</span><span style="display: var(--ar);">احجز موعد صيانة</span></span>
+          <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+        </a>
+        <a class="gwm-btn-ghost" href="#roadside" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 16px 0; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
+          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">24/7 Roadside assistance</span><span style="display: var(--ar);">المساعدة على الطريق 24/7</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBPAGE HEADER: shown when a topic is open (each quick link opens its own subpage) -->
+  <section data-name="Subpage header" data-subhead="" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; padding: calc(100px * var(--sp, 1)) var(--px, 28px) 8px var(--px, 28px); box-sizing: border-box;">
+    <a href="#" onClick="{{ goHub }}" style="align-self: flex-start; display: flex; flex-direction: row; gap: 8px; align-items: center; height: 36px; color: rgba(var(--fg-rgb),0.7); font-weight: 600; font-size: 14px; line-height: 20px;">
+      <span class="gwm-arrow is-prev" style="width: 13px; height: 13px;"></span><span><span style="display: var(--en);">Owners</span><span style="display: var(--ar);">الملاك</span></span>
+    </a>
+    <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">{{ subTitleEn }}</span><span style="display: var(--ar);">{{ subTitleAr }}</span></h1>
+    <p style="display: {{ subSubDisp }}; margin: -8px 0 0 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ subSubEn }}</span><span style="display: var(--ar);">{{ subSubAr }}</span></p>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <nav data-name="Quick links" data-hub="" aria-label="Owners topics" style="position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 24px var(--px, 28px) 32px var(--px, 28px); box-sizing: border-box;">
+    <sc-for list="{{ quick }}" as="q" hint-placeholder-count="8">
+      <a href="{{ q.href }}" onClick="{{ q.go }}" style="min-height: 104px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); display: flex; flex-direction: column; gap: 12px; padding: 16px; justify-content: space-between; box-sizing: border-box; color: var(--fg);">
+        <span aria-hidden="true" style="width: 30px; height: 30px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/{{ q.icon }}-light.svg) center / contain no-repeat;"></span>
+        <span style="display: flex; flex-direction: row; gap: 8px; justify-content: space-between; align-items: flex-end;">
+          <span style="font-weight: 600; font-size: 14px; line-height: 20px;"><span style="display: var(--en);">{{ q.en }}</span><span style="display: var(--ar);">{{ q.ar }}</span></span>
+          <span style="width: 12px; height: 12px; margin-bottom: 3px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+        </span>
+      </a>
+    </sc-for>
+  </nav>
+
+
+  <!-- GWM CARE -->
+  <section data-sub="care" id="care" data-name="GWM Care" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 32px 0; box-sizing: border-box; scroll-margin-top: 80px;">
+    <p style="margin: 0; padding: 0 var(--px, 28px); font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en)">Experience peace of mind throughout your ownership journey with GWM CARE. From professional maintenance and genuine spare parts to comprehensive warranty coverage and expert technical support, we are committed to keeping your GWM vehicle performing at its best.</span><span style="display: var(--ar)">راحة بال في كل كيلومتر تقطعه.</span></p>
+    <ul class="gwm-care-list" style="margin: 0; padding: 0 0 32px 0; list-style: none; display: flex; flex-direction: column; gap: 40px;">
+      <sc-for list="{{ careCards }}" as="cc" hint-placeholder-count="6">
+        <li style="display: flex; flex-direction: column; gap: 24px;">
+          <div class="gwm-feature-img" style="position: relative; height: 260px; overflow: hidden; border-radius: 20px;">
+            <div aria-hidden="true" style="position: absolute; inset: 0; background: {{ cc.bg }};"></div>
+            <span aria-hidden="true" style="position: absolute; top: 12px; inset-inline-start: 12px; width: 40px; height: 40px; border-radius: 12px; background-color: rgba(15,16,20,0.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: rgb(255,255,255); mask: url(assets/icons/{{ cc.icon }}-light.svg) center / contain no-repeat; -webkit-mask: url(assets/icons/{{ cc.icon }}-light.svg) center / contain no-repeat;"></span></span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px); text-align: start;">
+            <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.5; color: var(--fg);"><span style="display: var(--en);">{{ cc.en }}</span><span style="display: var(--ar);">{{ cc.ar }}</span></h3>
+            <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ cc.den }}</span><span style="display: var(--ar);">{{ cc.dar }}</span></p>
+          </div>
+        </li>
+      </sc-for>
+    </ul>
+  </section>
+
+  <!-- US-5.1 SERVICE BOOKING -->
+  <section data-sub="booking" id="booking" data-name="Service booking" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 24px; margin-top: 32px; padding: 40px 20px; box-sizing: border-box; scroll-margin-top: 80px;">
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 8px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Book a service</span><span style="display: var(--ar);">احجز موعد صيانة</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Factory-trained technicians and genuine parts at an authorised GWM dealer.</span><span style="display: var(--ar);">فنيون مدربون في المصنع وقطع أصلية لدى وكيل GWM معتمد.</span></p>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Choose your brand and country to book.</span><span style="display: var(--ar);">اختر العلامة والدولة للحجز.</span></p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 8px;">
+      <span id="book-brand-label" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">1 · Brand</span><span style="display: var(--ar);">1 · العلامة</span></span>
+      <div role="group" aria-labelledby="book-brand-label" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{ bookBrands }}" as="bb" hint-placeholder-count="6">
+          <button type="button" onClick="{{ bb.pick }}" aria-pressed="{{ bb.on }}" style="height: 36px; border-radius: 8px; padding: 0 14px; background-color: {{ bb.bg }}; box-shadow: {{ bb.ring }}; color: {{ bb.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;">{{ bb.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 8px;">
+      <span id="book-country-label" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">2 · Country</span><span style="display: var(--ar);">2 · الدولة</span></span>
+    </div>
+    <div style="padding: 0 8px;">
+      <dc-import name="GWM Country Picker" countries="{{ bookPicker }}" selected="{{ bookCountry }}" on-select="{{ pickBookCountry }}" hint-size="100%,432px"></dc-import>
+    </div>
+    <span style="padding: 0 8px; font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ bookNoteEn }}</span><span style="display: var(--ar);">{{ bookNoteAr }}</span></span>
+    <a href="#enquiry" style="display: flex; flex-direction: row; gap: 12px; align-items: center; padding: 16px; border-radius: 12px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.1); color: var(--fg);">
+      <span aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/ic-mail.svg) center / contain no-repeat;"></span>
+      <span style="flex: 1 1 0; font-weight: 400; font-size: 14px; line-height: 20px;"><span style="display: var(--en);">Complaints or enquiries: <strong>gwm@gwm.cn</strong></span><span style="display: var(--ar);">الشكاوى والاستفسارات: <strong>gwm@gwm.cn</strong></span></span>
+      <span aria-hidden="true" style="width: 12px; height: 12px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+    </a>
+  </section>
+
+  <!-- US-5.2 SERVICE SCHEDULE & PARTS MAINTENANCE -->
+  <section data-sub="schedule" id="schedule" data-name="Service schedule" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 64px 0 32px 0; box-sizing: border-box; scroll-margin-top: 80px; padding-top: 32px">
+    <div style="display: flex; flex-direction: column; gap: 20px; padding: 0 var(--px, 28px);">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg); display: none"><span style="display: var(--en);">Service schedule &amp; parts maintenance</span><span style="display: var(--ar);">جدول الصيانة وصيانة القطع</span></h2>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Service schedule</span><span style="display: var(--ar);">جدول الصيانة</span></span>
+        <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Regular servicing keeps your GWM safe, reliable and ready.</span><span style="display: var(--ar);">الصيانة المنتظمة تبقي سيارتك آمنة وموثوقة وجاهزة.</span></p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Parts &amp; maintenance</span><span style="display: var(--ar);">القطع والصيانة</span></span>
+        <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Genuine parts, made for your vehicle.</span><span style="display: var(--ar);">قطع أصلية مصممة لسيارتك.</span></p>
+      </div>
+    </div>
+    <div role="group" aria-label="Brand" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 0 var(--px, 28px);">
+      <sc-for list="{{ schedBrands }}" as="sb" hint-placeholder-count="6">
+        <button type="button" onClick="{{ sb.pick }}" aria-pressed="{{ sb.on }}" style="height: 36px; border-radius: 8px; padding: 0 14px; background-color: {{ sb.bg }}; box-shadow: {{ sb.ring }}; color: {{ sb.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;">{{ sb.label }}</button>
+      </sc-for>
+    </div>
+    <div class="gwm-hscroll gwm-carousel" aria-label="Models — scroll to see more" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
+      <div style="display: flex; flex-direction: row; gap: 28px; padding: 0 var(--px, 28px); width: max-content;">
+        <sc-for list="{{ schedModels }}" as="sm" hint-placeholder-count="4">
+          <article style="width: 300px; flex-shrink: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 20px; color: var(--fg);">
+            <div style="display: flex; flex-direction: column;">
+              <div role="img" aria-label="{{ sm.brand }} {{ sm.name }}" style="height: 160px; background: {{ sm.bg }};"></div>
+              <div aria-hidden="true" style="height: 1px; background: linear-gradient(90deg, rgba(var(--fg-rgb),0) 0%, rgba(var(--fg-rgb),0.22) 50%, rgba(var(--fg-rgb),0) 100%);"></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px;">{{ sm.name }}</h3>
+              <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);">{{ sm.brand }}</span>
+            </div>
+            <button type="button" onClick="{{ sm.pick }}" aria-pressed="{{ sm.on }}" class="{{ sm.btnClass }}" style="height: 52px; border-radius: 8px; background-color: {{ sm.btnBg }}; box-shadow: {{ sm.btnRing }}; display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: {{ sm.btnColor }};">
+              <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">{{ sm.ben }}</span><span style="display: var(--ar);">{{ sm.bar }}</span></span>
+              <span aria-hidden="true" style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: {{ sm.btnIcon }} center / contain no-repeat; -webkit-mask: {{ sm.btnIcon }} center / contain no-repeat; transform: {{ sm.btnFlip }};"></span>
+            </button>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+    <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
+    <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 var(--px, 28px);">
+      <h3 aria-live="polite" style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">{{ schedTitleEn }}</span><span style="display: var(--ar);">{{ schedTitleAr }}</span></h3>
+      <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Every 10,000 km or 12 months.</span><span style="display: var(--ar);">كل 10,000 كم أو 12 شهراً.</span></span>
+    </div>
+    <div role="tablist" aria-label="Service milestones" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 var(--px, 28px); padding: 4px; border-radius: 100px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+      <sc-for list="{{ milestones }}" as="m" hint-placeholder-count="4">
+        <button type="button" role="tab" aria-selected="{{ m.on }}" onClick="{{ m.pick }}" style="height: 44px; border-radius: 8px; background-color: {{ m.bg }}; color: {{ m.color }}; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: background-color .2s;">
+          <span style="font-weight: 600; font-size: 13px; line-height: 16px;">{{ m.km }}</span>
+          <span style="font-weight: 600; font-size: 10px; line-height: 13px; opacity: 0.8;"><span style="display: var(--en);">{{ m.en }}</span><span style="display: var(--ar);">{{ m.ar }}</span></span>
+        </button>
+      </sc-for>
+    </div>
+    <div role="tabpanel" style="margin: 0 var(--px, 28px); border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); display: flex; flex-direction: column; padding: 8px 20px; box-sizing: border-box;">
+      <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="6">
+        <div style="min-height: 52px; display: flex; flex-direction: row; gap: 12px; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(var(--fg-rgb),0.07);">
+          <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ t.en }}</span><span style="display: var(--ar);">{{ t.ar }}</span></span>
+          <span style="flex-shrink: 0; padding: 2px 10px; border-radius: 100px; background-color: {{ t.bg }}; box-shadow: {{ t.ring }}; font-weight: 700; font-size: 10px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: {{ t.color }};"><span style="display: var(--en);">{{ t.tagEn }}</span><span style="display: var(--ar);">{{ t.tagAr }}</span></span>
+        </div>
+      </sc-for>
+      <span style="padding: 12px 0 8px 0; font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ taskNoteEn }}</span><span style="display: var(--ar);">{{ taskNoteAr }}</span></span>
+    </div>
+  </section>
+
+  <!-- Parts replacement recommendations -->
+  <section data-sub="schedule" data-name="Replacement intervals" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
+    <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">When to replace parts</span><span style="display: var(--ar);">متى تستبدل القطع</span></h3>
+    <div role="table" aria-label="Recommended replacement intervals" style="display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+      <div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 10px 12px 6px 12px;">
+        <span role="columnheader" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Part</span><span style="display: var(--ar);">القطعة</span></span>
+        <span role="columnheader" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Replace every</span><span style="display: var(--ar);">الاستبدال كل</span></span>
+      </div>
+      <sc-for list="{{ parts }}" as="p" hint-placeholder-count="8">
+        <div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.04);">
+          <span role="rowheader" style="display: flex; flex-direction: row; gap: 10px; align-items: center; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--fg);"><span aria-hidden="true" style="width: 6px; height: 6px; flex-shrink: 0; border-radius: 100px; background-color: var(--accent);"></span><span><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span></span>
+          <span role="cell" style="justify-self: start; padding: 4px 10px; border-radius: 8px; background-color: rgba(var(--fg-rgb),0.06); font-weight: 600; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ p.ien }}</span><span style="display: var(--ar);">{{ p.iar }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+    <p style="margin: 0; font-weight: 400; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Hot, dusty conditions count as severe use: filters and fluids may need changing sooner. Your owner's manual has the exact schedule for your model.</span><span style="display: var(--ar);">تُعد الظروف الحارة والمغبرة استخداماً شاقاً، وقد تحتاج الفلاتر والسوائل إلى تغيير أبكر. يتضمن دليل المالك الجدول الدقيق لطرازك.</span></p>
+  </section>
+
+  <!-- Routine inspections + genuine parts selection -->
+  <section data-sub="schedule" data-name="Routine inspection" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 0 var(--px, 28px) calc(32px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
+    <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Multi-point inspection</span><span style="display: var(--ar);">فحص متعدد النقاط</span></h3>
+    <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+      <sc-for list="{{ inspections }}" as="i" hint-placeholder-count="8">
+        <li style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); box-sizing: border-box;">
+          <span style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
+            <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 14px; height: 14px; background-color: var(--accent); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span></span>
+            <span style="font-weight: 700; font-size: 11px; line-height: 16px; color: rgba(var(--fg-rgb),0.7);">{{ i.num }}</span>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ i.en }}</span><span style="display: var(--ar);">{{ i.ar }}</span></span>
+            <span style="display: none;"><span style="display: var(--en);">{{ i.den }}</span><span style="display: var(--ar);">{{ i.dar }}</span></span>
+          </span>
+        </li>
+      </sc-for>
+    </ul>
+    <a href="#parts" style="display: flex; flex-direction: row; gap: 14px; align-items: center; padding: 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); color: var(--fg);">
+      <span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 4px;">
+        <span style="font-weight: 600; font-size: 16px; line-height: 22px;"><span style="display: var(--en);">Choosing genuine parts</span><span style="display: var(--ar);">اختيار القطع الأصلية</span></span>
+        <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Match to your VIN, buy from authorised dealers.</span><span style="display: var(--ar);">طابقها مع رقم الهيكل واشترِ من الوكلاء المعتمدين.</span></span>
+      </span>
+      <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+    </a>
+  </section>
+
+  <!-- US-5.3 WARRANTY -->
+  <section data-sub="warranty" id="warranty" data-name="Warranty" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 32px 0; box-sizing: border-box;">
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Warranty</span><span style="display: var(--ar);">الضمان</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Comprehensive cover, backed by authorised GWM dealers.</span><span style="display: var(--ar);">تغطية شاملة بدعم من وكلاء GWM المعتمدين.</span></p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 var(--px, 28px);">
+      <sc-for list="{{ warrantyStats }}" as="w" hint-placeholder-count="4">
+        <div style="min-height: 114px; border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; padding: 24px 12px; justify-content: center; align-items: center; box-sizing: border-box; text-align: center;">
+          <div style="display: flex; flex-direction: row; gap: 4px; align-items: flex-end;">
+            <span style="font-weight: 300; font-size: 40px; white-space: nowrap; line-height: 40px; color: var(--fg);">{{ w.v }}</span>
+            <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ w.uen }}</span><span style="display: var(--ar);">{{ w.uar }}</span></span>
+          </div>
+          <span style="padding-top: 8px; font-weight: 600; font-size: 10px; line-height: 15px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ w.en }}</span><span style="display: var(--ar);">{{ w.ar }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+    <div data-name="Warranty by model" style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 var(--px, 28px);">
+        <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Warranty by model</span><span style="display: var(--ar);">الضمان حسب الطراز</span></h3>
+        <span style="font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Whichever comes first. Terms vary by market.*</span><span style="display: var(--ar);">أيهما أسبق. تختلف الشروط حسب السوق.*</span></span>
+      </div>
+      <div role="group" aria-label="Filter by brand" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 4px var(--px, 28px);">
+        <sc-for list="{{ warrBrands }}" as="wb" hint-placeholder-count="7">
+          <button type="button" onClick="{{ wb.pick }}" aria-pressed="{{ wb.on }}" style="height: 36px; border-radius: 8px; padding: 0 14px; background-color: {{ wb.bg }}; box-shadow: {{ wb.ring }}; color: {{ wb.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;"><span style="display: var(--en);">{{ wb.en }}</span><span style="display: var(--ar);">{{ wb.ar }}</span></button>
+        </sc-for>
+      </div>
+      <div class="gwm-hscroll gwm-carousel" aria-label="Warranty by model — scroll to see more" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
+        <ul style="margin: 0; padding: 0 var(--px, 28px); list-style: none; display: flex; flex-direction: row; gap: 28px; width: max-content;">
+          <sc-for list="{{ modelWarranty }}" as="mw" hint-placeholder-count="4">
+            <li style="width: 300px; flex-shrink: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 20px; color: var(--fg);">
+              <div style="display: flex; flex-direction: column;">
+                <div role="img" aria-label="{{ mw.name }}" style="height: 160px; background: {{ mw.bg }};"></div>
+                <div aria-hidden="true" style="height: 1px; background: linear-gradient(90deg, rgba(var(--fg-rgb),0) 0%, rgba(var(--fg-rgb),0.22) 50%, rgba(var(--fg-rgb),0) 100%);"></div>
+              </div>
+              <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px;">{{ mw.name }}</h3>
+              <dl style="margin: 0; display: flex; flex-direction: column;">
+                <sc-for list="{{ mw.lines }}" as="wl" hint-placeholder-count="3">
+                  <div style="min-height: 48px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid rgba(var(--fg-rgb),0.08); visibility: {{ wl.vis }};">
+                    <dt style="font-weight: 400; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ wl.en }}</span><span style="display: var(--ar);">{{ wl.ar }}</span></dt>
+                    <dd style="margin: 0; font-weight: 600; font-size: 14px; line-height: 20px; text-align: end; white-space: nowrap;"><span style="display: var(--en);">{{ wl.ven }}</span><span style="display: var(--ar);">{{ wl.var }}</span></dd>
+                  </div>
+                </sc-for>
+              </dl>
+            </li>
+          </sc-for>
+        </ul>
+      </div>
+      <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
+    </div>
+    <div data-name="Keep your warranty valid" style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Keep your warranty valid</span><span style="display: var(--ar);">حافظ على صلاحية ضمانك</span></h3>
+        
+      </div>
+      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+        <sc-for list="{{ keepValid }}" as="kv" hint-placeholder-count="4">
+          <li style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+            <span style="width: 28px; height: 28px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; font-weight: 600; font-size: 13px; color: var(--fg);">{{ kv.n }}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-weight: 600; font-size: 14px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ kv.en }}</span><span style="display: var(--ar);">{{ kv.ar }}</span></span>
+              <span style="display: none;"><span style="display: var(--en);">{{ kv.den }}</span><span style="display: var(--ar);">{{ kv.dar }}</span></span>
+            </span>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+    <div style="display: flex; flex-direction: column; border-top: 1px solid var(--line-strong);">
+      <sc-for list="{{ warrantyAcc }}" as="a" hint-placeholder-count="3">
+        <div style="border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column;">
+          <button type="button" onClick="{{ a.toggle }}" aria-expanded="{{ a.open }}" style="height: 60px; display: flex; flex-direction: row; padding: 18px var(--px, 28px); justify-content: space-between; align-items: center; box-sizing: border-box; color: var(--fg); text-align: start;">
+            <span style="font-family: var(--font); font-weight: 600; font-size: 18px; line-height: 1;"><span style="display: var(--en);">{{ a.en }}</span><span style="display: var(--ar);">{{ a.ar }}</span></span>
+            <span aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; background-color: {{ a.iconColor }}; mask: {{ a.icon }} center / contain no-repeat;"></span>
+          </button>
+          <sc-if value="{{ a.open }}" hint-placeholder-val="{{ false }}">
+            <ul class="gwm-dgrid gwm-dg-many" style="margin: 0; padding: 0 20px 24px 20px; list-style: none; display: flex; flex-direction: column; gap: 8px;">
+              <sc-for list="{{ a.items }}" as="it" hint-placeholder-count="4">
+                <li class="gwm-dcard" style="display: flex; flex-direction: row; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+                  <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 100px; display: flex; justify-content: center; align-items: center; background-color: {{ it.badgeBg }}; box-shadow: {{ it.badgeRing }}; font-weight: 600; font-size: 13px; color: var(--fg);">
+                    <span style="display: {{ it.showIcon }}; width: 14px; height: 14px; background-color: {{ it.iconColor }}; mask: {{ it.icon }} center / contain no-repeat;"></span>
+                    <span style="display: {{ it.showNum }};">{{ it.n }}</span>
+                  </span>
+                  <span style="display: flex; flex-direction: column; gap: 2px; padding-top: 5px;">
+                    <span style="font-weight: 600; font-size: 15px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span>
+                    <span style="display: {{ it.descDisp }}; font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ it.den }}</span><span style="display: var(--ar);">{{ it.dar }}</span></span>
+                  </span>
+                </li>
+              </sc-for>
+            </ul>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- US-5.3 ROADSIDE ASSISTANCE -->
+  <section data-sub="warranty" id="roadside" data-name="Roadside assistance" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
+    <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Roadside assistance</span><span style="display: var(--ar);">المساعدة على الطريق</span></h2>
+    <div data-name="Roadside card" class="gwm-block" style="position: relative; margin: 0 calc(-1 * var(--px, 28px)); display: flex; flex-direction: column; gap: 20px; padding: 40px var(--bpx, 28px); box-sizing: border-box; color: var(--fg);">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-weight: 600; font-size: 20px; line-height: 26px;"><span style="display: var(--en);">24/7 Roadside Assistance</span><span style="display: var(--ar);">المساعدة على الطريق 24/7</span></span>
+        <span style="font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Help across the region, day or night.</span><span style="display: var(--ar);">مساعدة في أنحاء المنطقة، ليلاً أو نهاراً.</span></span>
+      </div>
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{ roadsideChips }}" as="rc" hint-placeholder-count="3">
+          <li style="display: flex; flex-direction: row; gap: 6px; align-items: center; height: 36px; padding: 0 14px; box-sizing: border-box; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); font-weight: 600; font-size: 12px; line-height: 18px;"><span aria-hidden="true" style="width: 16px; height: 16px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/{{ rc.icon }}-light.svg) center / contain no-repeat;"></span><span><span style="display: var(--en);">{{ rc.en }}</span><span style="display: var(--ar);">{{ rc.ar }}</span></span></li>
+        </sc-for>
+      </ul>
+      <a class="gwm-btn" href="#" target="_blank" rel="noopener" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
+        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Roadside assistance</span><span style="display: var(--ar);">المساعدة على الطريق</span></span>
+        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+      </a>
+      <span style="font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Opens your local GWM dealer website.</span><span style="display: var(--ar);">يفتح موقع وكيل GWM المحلي.</span></span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">What to do in case of</span><span style="display: var(--ar);">ماذا تفعل في حالة</span></span>
+      <div role="tablist" aria-label="Emergency type" style="display: flex; flex-direction: row; gap: 24px;">
+        <sc-for list="{{ emergTabs }}" as="e" hint-placeholder-count="3">
+          <button type="button" role="tab" aria-selected="{{ e.on }}" onClick="{{ e.pick }}" style="height: 35px; display: flex; flex-direction: column; gap: 12px; align-items: center; color: {{ e.color }};">
+            <span style="font-family: var(--font); font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">{{ e.en }}</span><span style="display: var(--ar);">{{ e.ar }}</span></span>
+            <span style="align-self: stretch; height: 2px; background-color: {{ e.line }};"></span>
+          </button>
+        </sc-for>
+      </div>
+      <ol role="tabpanel" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px;">
+        <sc-for list="{{ emergSteps }}" as="s" hint-placeholder-count="4">
+          <li style="display: flex; flex-direction: row; gap: 14px; align-items: flex-start;">
+            <span style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; font-weight: 600; font-size: 13px; color: var(--fg);">{{ s.n }}</span>
+            <span style="padding-top: 3px; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </section>
+
+  <!-- US-5.4 GENUINE PARTS & ACCESSORIES -->
+  <section data-sub="parts" id="parts" data-name="Genuine parts &amp; accessories" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 64px 0 32px 0; box-sizing: border-box;">
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Genuine parts &amp; accessories</span><span style="display: var(--ar);">قطع الغيار والإكسسوارات الأصلية</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Perfect fit, lasting quality and protected value.</span><span style="display: var(--ar);">ملاءمة مثالية وجودة تدوم وقيمة محفوظة.</span></p>
+    </div>
+    <div class="gwm-hscroll gwm-carousel" aria-label="Parts and accessories categories — scroll to see more" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
+      <div style="display: flex; flex-direction: row; gap: 16px; padding: 0 var(--px, 28px); width: max-content;">
+        <sc-for list="{{ partCats }}" as="pc" hint-placeholder-count="4">
+          <article style="position: relative; width: 230px; height: 280px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); flex-shrink: 0; scroll-snap-align: start; color: rgb(255,255,255);">
+            <div style="position: absolute; inset: 0; background: {{ pc.bg }}"></div>
+            <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0.05) 34%, rgba(19,18,26,0.8) 58%, rgba(19,18,26,0.97) 100%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 6px; padding: 20px; box-sizing: border-box;">
+              <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px;"><span style="display: var(--en);">{{ pc.en }}</span><span style="display: var(--ar);">{{ pc.ar }}</span></h3>
+              <p style="margin: 0; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ pc.den }}</span><span style="display: var(--ar);">{{ pc.dar }}</span></p>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+    <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
+
+    <div data-name="Compatibility" style="display: flex; flex-direction: column; gap: 16px; margin: 0 var(--px, 28px); padding: 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Check compatibility</span><span style="display: var(--ar);">تحقق من التوافق</span></h3>
+        <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Select your model to see which accessories fit.</span><span style="display: var(--ar);">اختر طرازك لمعرفة الإكسسوارات المناسبة.</span></span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+        <sc-for list="{{ fitDropdowns }}" as="dd" hint-placeholder-count="2">
+          <div style="position: relative; display: flex; flex-direction: column; gap: 6px; z-index: {{ dd.z }}; min-width: 0;">
+            <span id="{{ dd.labelId }}" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ dd.en }}</span><span style="display: var(--ar);">{{ dd.ar }}</span></span>
+            <button type="button" onClick="{{ dd.toggle }}" aria-haspopup="listbox" aria-expanded="{{ dd.open }}" aria-labelledby="{{ dd.labelId }}" style="height: 48px; border-radius: 12px; background-color: var(--bg); box-shadow: {{ dd.ring }}; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; padding: 0 14px; box-sizing: border-box; color: var(--fg); text-align: start;">
+              <span style="font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ dd.value }}</span>
+              <span aria-hidden="true" style="width: 12px; height: 12px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: rotate({{ dd.rot }}deg); transition: transform .2s;"></span>
+            </button>
+            <sc-if value="{{ dd.open }}" hint-placeholder-val="{{ false }}">
+              <ul role="listbox" aria-labelledby="{{ dd.labelId }}" style="position: absolute; top: 76px; left: 0; right: 0; margin: 0; padding: 6px; list-style: none; max-height: 260px; overflow-y: auto; border-radius: 12px; background-color: var(--surface); box-shadow: 0 12px 32px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(var(--fg-rgb),0.12);">
+                <sc-for list="{{ dd.options }}" as="o" hint-placeholder-count="5">
+                  <li role="option" aria-selected="{{ o.on }}">
+                    <button type="button" onClick="{{ o.pick }}" style="width: 100%; min-height: 44px; border-radius: 8px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; padding: 0 10px; box-sizing: border-box; background-color: {{ o.bg }}; color: var(--fg); text-align: start; font-weight: {{ o.weight }}; font-size: 14px; line-height: 20px;">
+                      <span>{{ o.label }}</span>
+                      <span aria-hidden="true" style="display: {{ o.chk }}; width: 14px; height: 14px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
+                    </button>
+                  </li>
+                </sc-for>
+              </ul>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <ul aria-live="polite" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+        <sc-for list="{{ fitList }}" as="f" hint-placeholder-count="5">
+          <li style="min-height: 48px; display: flex; flex-direction: row; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid rgba(var(--fg-rgb),0.07);">
+            <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></span>
+            <span style="flex-shrink: 0; display: flex; flex-direction: row; gap: 6px; align-items: center; font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: {{ f.color }};">
+              <span style="display: {{ f.showChk }}; width: 14px; height: 14px; background-color: var(--accent-check); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
+              <span><span style="display: var(--en);">{{ f.sen }}</span><span style="display: var(--ar);">{{ f.sar }}</span></span>
+            </span>
+          </li>
+        </sc-for>
+      </ul>
+    </div>
+
+    <div data-name="Genuine vs aftermarket" style="display: flex; flex-direction: column; gap: 16px; padding: 16px var(--px, 28px) 0 var(--px, 28px);">
+      <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Genuine vs aftermarket</span><span style="display: var(--ar);">الأصلية مقابل التجارية</span></h3>
+      <div role="table" aria-label="Genuine vs aftermarket parts" style="display: flex; flex-direction: column;">
+        <div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding-bottom: 10px;">
+          <span role="columnheader"></span>
+          <span role="columnheader" style="text-align: center; font-weight: 600; font-size: 13px; line-height: 18px; color: var(--fg);"><span style="display: var(--en);">GWM Genuine</span><span style="display: var(--ar);">GWM الأصلية</span></span>
+          <span role="columnheader" style="text-align: center; font-weight: 700; font-size: 13px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Aftermarket</span><span style="display: var(--ar);">تجارية</span></span>
+        </div>
+        <sc-for list="{{ versus }}" as="vs" hint-placeholder-count="5">
+          <div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 10px 0; border-top: 1px solid rgba(var(--fg-rgb),0.07); align-items: center;">
+            <span role="rowheader" style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ vs.en }}</span><span style="display: var(--ar);">{{ vs.ar }}</span></span>
+            <span role="cell" aria-label="Yes" style="min-height: 40px; border-radius: 12px; background-color: var(--surface); display: flex; justify-content: center; align-items: center;"><span style="width: 18px; height: 18px; background-color: var(--accent-check); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span></span>
+            <span role="cell" style="min-height: 40px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); display: flex; justify-content: center; align-items: center; padding: 4px; text-align: center; font-weight: 600; font-size: 11px; line-height: 15px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ vs.aen }}</span><span style="display: var(--ar);">{{ vs.aar }}</span></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div data-name="Parts warranty &amp; purchase" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px var(--px, 28px) 0 var(--px, 28px);">
+      <div style="border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; gap: 8px; padding: 20px 16px; box-sizing: border-box;">
+        <span style="font-weight: 300; font-size: 36px; line-height: 40px; color: var(--fg);"><span style="display: var(--en);">12 mo</span><span style="display: var(--ar);">12 شهراً</span></span>
+        <span style="font-weight: 400; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Parts warranty when dealer-fitted</span><span style="display: var(--ar);">ضمان القطع عند التركيب لدى الوكيل</span></span>
+      </div>
+      <div style="border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; gap: 8px; padding: 20px 16px; box-sizing: border-box;">
+        <span style="font-weight: 300; font-size: 36px; line-height: 40px; color: var(--fg);"><span style="display: var(--en);">Fitted</span><span style="display: var(--ar);">التركيب</span></span>
+        <span style="font-weight: 400; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">By GWM-trained technicians</span><span style="display: var(--ar);">بواسطة فنيين مدربين من GWM</span></span>
+      </div>
+    </div>
+    <a class="gwm-btn-ghost" href="Dealers.dc.html" style="margin: 0 var(--px, 28px); height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 16px 0; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
+      <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/pin.svg) center / contain no-repeat;"></span>
+      <span style="font-weight: 700; font-size: 14px; text-align: center; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Find an authorised dealer</span><span style="display: var(--ar);">ابحث عن وكيل معتمد</span></span>
+    </a>
+  </section>
+
+  <!-- US-5.5 RECALLS -->
+  <!-- Hidden for now (kept for future use): remove the display: none to bring it back -->
+  <section data-sub="recalls" id="recalls" data-name="Recall information" hidden="" style="display: none; position: relative; z-index: 1; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Recall information</span><span style="display: var(--ar);">معلومات الاستدعاء</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Check your VIN for open recalls. Recall repairs are always free.</span><span style="display: var(--ar);">تحقق من رقم الهيكل لمعرفة الاستدعاءات المفتوحة. إصلاحات الاستدعاء مجانية دائماً.</span></p>
+    </div>
+    <form onSubmit="{{ checkVin }}" style="display: flex; flex-direction: column; gap: 10px;">
+      <label for="vin" style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Vehicle identification number (VIN)</span><span style="display: var(--ar);">رقم هيكل المركبة (VIN)</span></label>
+      <input id="vin" name="vin" type="text" inputmode="text" autocomplete="off" maxlength="17" placeholder="LGWEF6A5XNH000000" value="{{ vin }}" onChange="{{ onVin }}" aria-describedby="vin-hint" aria-invalid="{{ vinInvalid }}" dir="ltr" style="height: 52px; border-radius: 16px; border: 0; outline-offset: 2px; background-color: var(--surface); box-shadow: {{ vinRing }}; padding: 0 18px; font-family: var(--font); font-weight: 600; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg);">
+      <span id="vin-hint" style="font-weight: 400; font-size: 12px; line-height: 18px; color: {{ vinHintColor }};"><span style="display: var(--en);">{{ vinHintEn }}</span><span style="display: var(--ar);">{{ vinHintAr }}</span></span>
+      <button class="gwm-btn" type="submit" style="margin-top: 6px; height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--bg);">
+        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/search.svg) center / contain no-repeat;"></span>
+        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Check recalls</span><span style="display: var(--ar);">تحقق من الاستدعاءات</span></span>
+      </button>
+    </form>
+    <sc-if value="{{ vinChecked }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="display: flex; flex-direction: row; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.08);">
+        <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 16px; height: 16px; background-color: var(--accent-check); mask: url(assets/icons/check.svg) center / contain no-repeat;"></span></span>
+        <span style="display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-weight: 700; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">No open recalls</span><span style="display: var(--ar);">لا توجد استدعاءات مفتوحة</span></span>
+          <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">VIN {{ vinShown }} has no outstanding recalls or service campaigns.</span><span style="display: var(--ar);">لا توجد حملات استدعاء أو خدمة معلّقة للرقم {{ vinShown }}.</span></span>
+        </span>
+      </div>
+    </sc-if>
+    <p style="margin: 0; font-weight: 400; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Find your VIN on the registration card or at the base of the windscreen.</span><span style="display: var(--ar);">تجد رقم الهيكل في استمارة المركبة أو أسفل الزجاج الأمامي.</span></p>
+  </section>
+
+  <!-- US-5.6 OWNER'S MANUALS -->
+  <!-- Hidden for now (kept for future use): remove the display: none to bring it back -->
+  <section data-sub="manuals" id="manuals" data-name="Owner's manuals" hidden="" style="display: none; position: relative; z-index: 1; flex-direction: column; gap: 20px; padding: 32px 0; box-sizing: border-box">
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Owner's manuals</span><span style="display: var(--ar);">أدلة المالك</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Download the manual for your model in English or Arabic.</span><span style="display: var(--ar);">حمّل دليل طرازك باللغة الإنجليزية أو العربية.</span></p>
+    </div>
+    <div role="group" aria-label="Brand" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 0 var(--px, 28px);">
+      <sc-for list="{{ manualBrands }}" as="mb" hint-placeholder-count="7">
+        <button type="button" onClick="{{ mb.pick }}" aria-pressed="{{ mb.on }}" style="height: 36px; border-radius: 8px; padding: 0 14px; background-color: {{ mb.bg }}; box-shadow: {{ mb.ring }}; color: {{ mb.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;"><span style="display: var(--en);">{{ mb.en }}</span><span style="display: var(--ar);">{{ mb.ar }}</span></button>
+      </sc-for>
+    </div>
+    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid var(--line-strong);">
+      <sc-for list="{{ manuals }}" as="mn" hint-placeholder-count="6">
+        <li style="min-height: 64px; display: flex; flex-direction: row; gap: 12px; justify-content: space-between; align-items: center; padding: 8px var(--px, 28px); box-sizing: border-box; border-bottom: 1px solid var(--line-strong);">
+          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+            <span style="font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;">{{ mn.brand }}</span>
+            <span style="font-weight: 600; font-size: 18px; line-height: 22px; color: var(--fg);">{{ mn.name }}</span>
+          </span>
+          <span style="display: flex; flex-direction: row; gap: 8px; flex-shrink: 0;">
+            <a href="#" aria-label="{{ mn.enLabel }}" style="height: 40px; min-width: 56px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; flex-direction: row; gap: 6px; padding: 0 12px; justify-content: center; align-items: center; color: var(--fg);">
+              <span style="width: 14px; height: 14px; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
+              <span style="font-weight: 700; font-size: 12px; line-height: 18px;">EN</span>
+            </a>
+            <a href="#" aria-label="{{ mn.arLabel }}" style="height: 40px; min-width: 56px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; flex-direction: row; gap: 6px; padding: 0 12px; justify-content: center; align-items: center; color: var(--fg);">
+              <span style="width: 14px; height: 14px; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
+              <span style="font-weight: 700; font-size: 12px; line-height: 18px;">AR</span>
+            </a>
+          </span>
+        </li>
+      </sc-for>
+    </ul>
+  </section>
+
+  <!-- SERVICE BOOKING & ENQUIRY FORM -->
+  <section data-sub="enquiry" id="enquiry" data-name="Service enquiry" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 24px; margin-top: 32px; padding: 40px 20px; box-sizing: border-box; scroll-margin-top: 80px;">
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 8px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Service booking &amp; enquiry</span><span style="display: var(--ar);">حجز الخدمة والاستفسارات</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">For service complaints or enquiries, please write to </span><span style="display: var(--ar);">للشكاوى أو الاستفسارات المتعلقة بالخدمة، يرجى مراسلتنا على </span><a href="mailto:gwm@gwm.cn" style="color: var(--fg); font-weight: 700; text-decoration: underline;">gwm@gwm.cn</a><span style="display: var(--en);"> or submit your request through the form below.</span><span style="display: var(--ar);"> أو إرسال طلبك عبر النموذج أدناه.</span></p>
+    </div>
+    <sc-if value="{{ enqSent }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="display: flex; flex-direction: row; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 16px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.08);">
+        <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 16px; height: 16px; background-color: var(--accent-check); mask: url(assets/icons/check.svg) center / contain no-repeat;"></span></span>
+        <span style="display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-weight: 700; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Request sent</span><span style="display: var(--ar);">تم إرسال الطلب</span></span>
+          <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Thank you. Our team will contact you shortly.</span><span style="display: var(--ar);">شكراً لك. سيتواصل معك فريقنا قريباً.</span></span>
+        </span>
+      </div>
+    </sc-if>
+    <form onSubmit="{{ sendEnq }}" style="display: flex; flex-direction: column; gap: 12px; padding: 0 8px;">
+      <sc-for list="{{ enqSelectsTop }}" as="f" hint-placeholder-count="1">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <label for="{{ f.id }}" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label>
+          <span style="position: relative; display: block;">
+            <select id="{{ f.id }}" name="{{ f.id }}" required="{{ f.req }}" style="width: 100%; height: 48px; border-radius: 12px; border: 0; appearance: none; -webkit-appearance: none; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 0 40px 0 14px; font-family: var(--font); font-weight: 600; font-size: 14px; color: var(--fg);">
+              <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+            </select>
+            <span aria-hidden="true" style="position: absolute; top: 18px; inset-inline-end: 16px; width: 12px; height: 12px; background-color: var(--fg); mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: rotate(90deg); pointer-events: none;"></span>
+          </span>
+        </div>
+      </sc-for>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+        <sc-for list="{{ enqNames }}" as="f" hint-placeholder-count="2">
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <label for="{{ f.id }}" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label>
+            <input id="{{ f.id }}" name="{{ f.id }}" type="text" required="" autocomplete="{{ f.ac }}" style="width: 100%; height: 48px; border-radius: 12px; border: 0; box-sizing: border-box; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 0 14px; font-family: var(--font); font-weight: 600; font-size: 14px; color: var(--fg);">
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="enq-email" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Email address *</span><span style="display: var(--ar);">البريد الإلكتروني *</span></label>
+        <input id="enq-email" name="email" type="email" required="" autocomplete="email" dir="ltr" style="height: 48px; border-radius: 12px; border: 0; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 0 14px; font-family: var(--font); font-weight: 600; font-size: 14px; color: var(--fg);">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="enq-mobile" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Mobile number *</span><span style="display: var(--ar);">رقم الجوال *</span></label>
+        <span dir="ltr" style="display: flex; flex-direction: row; gap: 8px;">
+          <span style="height: 48px; min-width: 64px; border-radius: 12px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); display: flex; justify-content: center; align-items: center; font-weight: 600; font-size: 14px; color: var(--fg);">{{ enqDial }}</span>
+          <input id="enq-mobile" name="mobile" type="tel" required="" autocomplete="tel-national" style="flex: 1 1 0; min-width: 0; height: 48px; border-radius: 12px; border: 0; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 0 14px; font-family: var(--font); font-weight: 600; font-size: 14px; color: var(--fg);">
+        </span>
+      </div>
+      <sc-for list="{{ enqSelects }}" as="f" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <label for="{{ f.id }}" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label>
+          <span style="position: relative; display: block;">
+            <select id="{{ f.id }}" name="{{ f.id }}" required="{{ f.req }}" onChange="{{ f.change }}" style="width: 100%; height: 48px; border-radius: 12px; border: 0; appearance: none; -webkit-appearance: none; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 0 40px 0 14px; font-family: var(--font); font-weight: 600; font-size: 14px; color: var(--fg);">
+              <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+            </select>
+            <span aria-hidden="true" style="position: absolute; top: 18px; inset-inline-end: 16px; width: 12px; height: 12px; background-color: var(--fg); mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: rotate(90deg); pointer-events: none;"></span>
+          </span>
+        </div>
+      </sc-for>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="enq-vin" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">VIN (vehicle identification number) *</span><span style="display: var(--ar);">رقم هيكل المركبة (VIN) *</span></label>
+        <input id="enq-vin" name="vin" type="text" required="" minlength="17" maxlength="17" placeholder="17 CHARACTERS" aria-describedby="enq-vin-hint" dir="ltr" autocomplete="off" style="height: 48px; border-radius: 12px; border: 0; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 0 14px; font-family: var(--font); font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg);">
+        <span id="enq-vin-hint" style="font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Found on your registration card or at the bottom of the windscreen.</span><span style="display: var(--ar);">تجده في استمارة المركبة أو أسفل الزجاج الأمامي.</span></span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="enq-msg" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Message *</span><span style="display: var(--ar);">الرسالة *</span></label>
+        <textarea id="enq-msg" name="message" required="" rows="5" style="border-radius: 12px; border: 0; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 12px 14px; font-family: var(--font); font-weight: 400; font-size: 14px; line-height: 21px; color: var(--fg); resize: vertical;"></textarea>
+      </div>
+      <span style="font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">* Required field</span><span style="display: var(--ar);">* حقل مطلوب</span></span>
+      <button class="gwm-btn" type="submit" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
+        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Submit request</span><span style="display: var(--ar);">إرسال الطلب</span></span>
+        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+      </button>
+    </form>
+  </section>
+  <p style="position: relative; z-index: 1; margin: 0; padding: 24px var(--px, 28px) 0 var(--px, 28px); font-weight: 400; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7); display: none"><span style="display: var(--en);">Terms vary by model and country. See your warranty booklet or dealer.</span><span style="display: var(--ar);">تختلف الشروط حسب الطراز والدولة. راجع كتيّب الضمان أو الوكيل.</span></p>
+
+  <div style="position: relative; z-index: 1;">
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,415px"></dc-import>
+  </div>
+  <div style="position: sticky; bottom: 0; z-index: 40;">
+    <dc-import name="GWM Quick Nav" hint-size="100%,70px"></dc-import>
+  </div>
+</div>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Main navigation menu" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 414px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Menu" theme="{{ theme }}" on-theme="{{ setTheme }}" on-close="{{ closeMenu }}" on-language="{{ toggleLang }}" hint-size="100%,100%"></dc-import>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ sitemapOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Sitemap" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 480px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Sitemap" on-close="{{ closeSitemap }}" hint-size="100%,876px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, mIdx: 0, eIdx: 0, fit: 'V7', fitBrand: 'haval', openDd: null, manualBrand: 'all', warrBrand: 'all',
+    wOpen: { cover: false, notcover: false, claim: false }, vin: '', vinChecked: false, vinError: false,
+    view: 'hub', bookBrand: 'haval', bookCountry: '', schedBrand: 'haval', schedModel: 'H6', enqCountry: 'ae', enqSent: false };
+  componentDidMount() {
+    let theme = this.props.theme, lang = this.props.lang;
+    try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
+    this.setState({ theme: theme || 'dark', lang: lang || 'en' });
+    // Subpages: each quick-link topic opens on its own; in-page links (#booking, #roadside…) switch to the right topic
+    const h = (location.hash || '').slice(1); if (this._subOf(h)) this.setState({ view: this._subOf(h) });
+    this._onLink = (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href').slice(1); const v = this._subOf(id);
+      if (!v) return; e.preventDefault(); this.openSub(v, id); };
+    document.addEventListener('click', this._onLink, true);
+  }
+  componentWillUnmount() { document.removeEventListener('click', this._onLink, true); }
+  _subOf(id) { return { care: 'care', booking: 'booking', schedule: 'schedule', warranty: 'warranty', roadside: 'warranty', parts: 'parts', enquiry: 'enquiry' }[id] || null; }
+  openSub(v, id) {
+    this.setState({ view: v }, () => { const el = id && id !== v ? document.getElementById(id) : null; if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0 }); });
+    try { history.replaceState(null, '', '#' + v); } catch (e) {}
+  }
+  componentDidUpdate(prev) {
+    if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
+    if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
+    const d = document.documentElement;
+    d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
+    d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+  }
+  renderVals() {
+    const { warrBrand } = this.state;
+    const { theme, lang, mIdx, eIdx, fit, fitBrand, openDd, manualBrand, wOpen, vin, vinChecked, vinError, bookBrand, schedBrand, schedModel, enqCountry, enqSent } = this.state;
+    const F = (en, ar, extra) => ({ en, ar, ...(extra || {}) });
+    const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
+    const chip = (on) => ({ bg: on ? 'var(--fg)' : 'transparent', ring: on ? 'none' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.25)', color: on ? 'var(--bg)' : 'var(--fg)' });
+
+    // ---- Quick links
+    const quick = [
+      F('GWM Care', 'GWM Care', { href: '#care', icon: 'ic-heart' }), F('Service booking', 'حجز الصيانة', { href: '#booking', icon: 'ic-calendar' }),
+      F('Service schedule & parts', 'جدول الصيانة والقطع', { href: '#schedule', icon: 'ic-wrench' }), F('Warranty & roadside', 'الضمان والمساعدة على الطريق', { href: '#warranty', icon: 'ic-shield' }),
+      F('Genuine parts & accessories', 'القطع والإكسسوارات الأصلية', { href: '#parts', icon: 'ic-gear' }), /* hidden for now: F('Recall information', 'معلومات الاستدعاء', { href: '#recalls', icon: 'ic-alert' }), */
+      /* hidden for now: F("Owner's manuals", 'أدلة المالك', { href: '#manuals', icon: 'ic-book' }), */ F('Contact us', 'اتصل بنا', { href: '#enquiry', icon: 'ic-headset' }),
+    ];
+
+    // ---- Client content: GWMME After-Sales – Website Content (Marketing). Imagery: project placeholders, not the deck's mock-ups.
+    const MODELS = [
+      ['haval', 'HAVAL', 'Jolion', 'own/jolion.png'], ['haval', 'HAVAL', 'Jolion Max', 'own/jolion-max.png'], ['haval', 'HAVAL', 'H6', 'own/h6.png'], ['haval', 'HAVAL', 'H6 GT', 'own/h6gt.png'],
+      ['haval', 'HAVAL', 'H7', 'own/h7.png'], ['haval', 'HAVAL', 'H9', 'own/h9.png'], ['haval', 'HAVAL', 'V7', 'own/v7.png'], ['haval', 'HAVAL', 'Dargo', null],
+      ['tank', 'TANK', 'Tank 300', 'own/tank300.png'], ['tank', 'TANK', 'Tank 500', 'own/tank500.png'], ['tank', 'TANK', 'Tank 700', 'own/tank700.png'],
+      ['wey', 'WEY', 'V9X', 'own/v9x.png'], ['ora', 'ORA', 'Ora 5', 'own/ora5.png'], ['poer', 'POER', 'Poer', 'own/poer.png'],
+      ['wingle', 'WINGLE', 'Wingle 5', 'own/wingle5.png'], ['wingle', 'WINGLE', 'Wingle 7', 'own/wingle7.png'],
+    ];
+    const carBg = (f) => !f ? 'url(assets/icons/nav-compare.svg) center / 40% no-repeat' : img(f, /\.jpg$/.test(f) ? 'center / cover' : 'center / contain');
+    const BRANDS = [['haval', 'HAVAL'], ['tank', 'TANK'], ['wey', 'WEY'], ['ora', 'ORA'], ['poer', 'POER'], ['wingle', 'WINGLE']];
+
+    const careCards = [
+      F('Expert service', 'خدمة متخصصة', { icon: 'ic-wrench', bg: img('9b544c59126d2e19.jpg'), den: 'Professional maintenance by GWM-trained technicians using advanced equipment.', dar: 'صيانة احترافية على يد فنيين مدربين من GWM باستخدام معدات متطورة.' }),
+      F('Warranty protection', 'حماية الضمان', { icon: 'ic-shield', bg: img('efd5cf54caf0db8d.jpg'), den: 'Peace of mind with a 6 years / 200,000 km vehicle warranty.*', dar: 'راحة بال مع ضمان للمركبة لمدة 6 سنوات / 200,000 كم.*' }),
+      F('Genuine parts', 'قطع أصلية', { icon: 'ic-gear', bg: img('acd20dee64020abd.jpg'), den: 'Original GWM parts for quality, durability and optimal performance.', dar: 'قطع GWM الأصلية للجودة والمتانة والأداء الأمثل.' }),
+      F('Roadside assistance', 'المساعدة على الطريق', { icon: 'ic-truck', bg: img('74bc4a455d8261d0.png', 'center 60% / cover'), den: 'Reliable roadside support to get you back on the road with confidence.', dar: 'دعم موثوق على الطريق لتعود إلى القيادة بثقة.' }),
+      F('Service packages', 'باقات الخدمة', { icon: 'ic-clipboard', bg: img('865ca152c952159a.jpg', 'center 65% / cover'), den: 'Convenient maintenance solutions designed to simplify ownership and manage service costs.', dar: 'حلول صيانة مريحة مصممة لتبسيط الملكية وإدارة تكاليف الخدمة.' }),
+      F('Customer support', 'دعم العملاء', { icon: 'ic-headset', bg: img('360f502390386123.jpg', 'center 70% / cover'), den: 'Dedicated assistance through our authorised network.', dar: 'مساعدة مخصصة عبر شبكتنا المعتمدة.' }),
+    ];
+
+    const bookBrands = BRANDS.map(([id, label]) => ({ label, on: bookBrand === id, pick: () => this.setState({ bookBrand: id }), ...chip(bookBrand === id) }));
+    const bookBrandLabel = (BRANDS.find(b => b[0] === bookBrand) || BRANDS[0])[1];
+    const COUNTRIES = [['ae', 'United Arab Emirates', 'الإمارات العربية المتحدة', '+971'], ['sa', 'Saudi Arabia', 'السعودية', '+966'], ['kw', 'Kuwait', 'الكويت', '+965'], ['bh', 'Bahrain', 'البحرين', '+973'], ['om', 'Oman', 'عُمان', '+968'],
+      ['qa', 'Qatar', 'قطر', '+974'], ['lb', 'Lebanon', 'لبنان', '+961'], ['iq', 'Iraq', 'العراق', '+964'], ['jo', 'Jordan', 'الأردن', '+962'], ['sy', 'Syria', 'سوريا', '+963']];
+    const bookCountries = COUNTRIES.map(([id, en, ar]) => ({ id, en, ar, label: `Book a ${bookBrandLabel} service in ${en} — opens the local GWM dealer website` }));
+
+    const schedBrands = BRANDS.map(([id, label]) => ({ label, on: schedBrand === id, pick: () => { const first = MODELS.find(m => m[0] === id); this.setState({ schedBrand: id, schedModel: first ? first[2] : null, mIdx: 0 }); }, ...chip(schedBrand === id) }));
+    const schedModels = MODELS.filter(m => m[0] === schedBrand).map(([, brand, name, f]) => { const on = name === schedModel; return { brand, name, bg: carBg(f), on,
+      btnClass: on ? 'gwm-btn' : 'gwm-btn-ghost', btnBg: on ? 'var(--fg)' : 'transparent', btnRing: on ? 'none' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.35)', btnColor: on ? 'var(--bg)' : 'var(--fg)',
+      btnIcon: on ? 'url(assets/icons/check-sm.svg)' : 'url(assets/icons/arrow.svg)', btnFlip: on ? 'none' : 'scaleX(var(--flip))',
+      ben: on ? 'Schedule shown' : 'View schedule', bar: on ? 'الجدول معروض' : 'عرض الجدول', pick: () => this.setState({ schedModel: name, mIdx: 0 }) }; });
+    const curModel = MODELS.find(m => m[2] === schedModel) || MODELS[2];
+
+    const W = (en, ar, ven, vAr) => ({ en, ar, ven, var: vAr });
+    const VW = (y, km) => W('Vehicle warranty', 'ضمان المركبة', `${y} years / ${km} km`, `${y} سنوات / ${km} كم`);
+    const PW = W('Powertrain warranty', 'ضمان نظام الدفع', '10 years / 1,000,000 km', '10 سنوات / 1,000,000 كم');
+    const BW = W('Battery warranty', 'ضمان البطارية', '8 years / 150,000 km', '8 سنوات / 150,000 كم');
+    const WARR = [['Tank 500', [VW(6, '200,000'), PW]], ['Tank 300', [VW(6, '200,000'), PW]], ['Tank 700', [VW(6, '200,000'), BW, PW]], ['V9X', [VW(6, '200,000'), BW, PW]],
+      ['H6', [VW(6, '200,000')]], ['H7', [VW(6, '200,000')]], ['H9', [VW(6, '200,000')]], ['Jolion', [VW(6, '200,000')]], ['Dargo', [VW(6, '200,000')]], ['V7', [VW(6, '200,000')]],
+      ['Poer', [VW(6, '200,000')]], ['Ora 5', [VW(6, '200,000')]], ['Wingle 7', [VW(3, '100,000')]]];
+    const warrAll = WARR.map(([n, lines]) => ({ n, lines, m: MODELS.find(x => x[2] === n) }));
+    const warrBrands = [['all', 'All', 'الكل'], ...BRANDS.filter(([id]) => warrAll.some(w => w.m[0] === id)).map(([id, b]) => [id, b, b])].map(([id, en, ar]) => ({ en, ar, on: warrBrand === id, pick: () => this.setState({ warrBrand: id }), ...chip(warrBrand === id) }));
+    const modelWarranty = WARR.filter(([n]) => { const m = MODELS.find(x => x[2] === n); return warrBrand === 'all' || m[0] === warrBrand; }).map(([n, lines]) => { const m = MODELS.find(x => x[2] === n); return { name: `${m[1]} ${n.replace(/^(Tank|Ora|Poer|Wingle) ?/, '')}`.trim().replace('TANK ', 'TANK ').replace(/ $/, ''), bg: carBg(m[3]), lines: [...lines.map(l => ({ ...l, vis: 'visible' })), ...Array(Math.max(0, 3 - lines.length)).fill({ en: '', ar: '', ven: '', var: '', vis: 'hidden' })] }; });
+    const keepValid = [
+      F('Service on time', 'الصيانة في موعدها', { den: 'Follow the service schedule for your model, by kilometres or months.', dar: 'اتبع جدول الصيانة لطرازك، حسب الكيلومترات أو الأشهر.' }),
+      F('Use an authorised centre', 'مركز خدمة معتمد', { den: 'Service and repairs at a GWM authorised service centre.', dar: 'الصيانة والإصلاح في مركز خدمة GWM معتمد.' }),
+      F('Genuine parts only', 'قطع أصلية فقط', { den: 'GWM genuine parts and approved fluids keep cover intact.', dar: 'قطع GWM الأصلية والسوائل المعتمدة تحافظ على التغطية.' }),
+      F('Keep your records', 'احتفظ بسجلاتك', { den: 'Keep your service record and invoices with the vehicle.', dar: 'احتفظ بسجل الصيانة والفواتير مع المركبة.' }),
+    ].map((k, i) => ({ ...k, n: i + 1 }));
+    const roadsideChips = [F('Towing to nearest GWM centre', 'السحب إلى أقرب مركز GWM', { icon: 'ic-truck' }), F('Battery jump start', 'تشغيل البطارية', { icon: 'ic-battery' }), F('Flat tyre change', 'تغيير الإطار المثقوب', { icon: 'ic-wrench' })];
+
+    const opt = (arr) => arr.map(([v, label]) => ({ v, label }));
+    const enqSelectsTop = [{ id: 'enq-title', en: 'Title *', ar: 'اللقب *', req: true, options: opt([['', 'Select'], ['mr', 'Mr'], ['mrs', 'Mrs'], ['ms', 'Ms'], ['dr', 'Dr']]) }];
+    const enqNames = [{ id: 'enq-first', en: 'First name *', ar: 'الاسم الأول *', ac: 'given-name' }, { id: 'enq-last', en: 'Last name *', ar: 'اسم العائلة *', ac: 'family-name' }];
+    const enqSelects = [
+      { id: 'enq-country', en: 'Country', ar: 'الدولة', req: false, options: opt(COUNTRIES.map(c => [c[0], lang === 'ar' ? c[2] : c[1]])), change: (e) => this.setState({ enqCountry: e.target.value }) },
+      { id: 'enq-type', en: 'Request type *', ar: 'نوع الطلب *', req: true, options: opt(lang === 'ar' ? [['complaint', 'شكوى خدمة'], ['service', 'استفسار خدمة'], ['parts', 'استفسار قطع غيار'], ['other', 'أخرى']] : [['complaint', 'Service Complaint'], ['service', 'Service Enquiry'], ['parts', 'Parts Enquiry'], ['other', 'Others']]), change: () => {} },
+      { id: 'enq-model', en: 'Vehicle model *', ar: 'طراز المركبة *', req: true, options: opt([['', lang === 'ar' ? 'اختر الطراز' : 'Select model'], ...MODELS.map(m => [m[2], `${m[1]} ${m[2]}`])]), change: () => {} },
+    ];
+    const enqDial = (COUNTRIES.find(c => c[0] === enqCountry) || COUNTRIES[0])[3];
+
+    // ---- US-5.1
+    // ---- US-5.2 milestones (indicative schedule, to be confirmed per model)
+    const R = (en, ar) => ({ en, ar, kind: 'R' }), I = (en, ar) => ({ en, ar, kind: 'I' });
+    const base = [R('Engine oil & oil filter', 'زيت المحرك وفلتر الزيت'), R('Cabin air filter', 'فلتر هواء المقصورة'), I('Brakes, pads & discs', 'المكابح والفحمات والأقراص'), I('Tyres: pressure, wear & rotation', 'الإطارات: الضغط والتآكل والتدوير'), I('Fluids & leaks', 'السوائل والتسريبات'), I('Diagnostic system scan', 'فحص النظام التشخيصي')];
+    const MS = [
+      { km: '10K', en: '12 mo', ar: '12 شهراً', tasks: base },
+      { km: '20K', en: '24 mo', ar: '24 شهراً', tasks: [...base, R('Engine air filter', 'فلتر هواء المحرك'), I('Drive belt', 'سير الملحقات')] },
+      { km: '40K', en: '48 mo', ar: '48 شهراً', tasks: [...base, R('Engine air filter', 'فلتر هواء المحرك'), R('Spark plugs', 'شمعات الإشعال'), R('Brake fluid', 'سائل المكابح'), I('Suspension & steering', 'التعليق والتوجيه')] },
+      { km: '80K', en: '96 mo', ar: '96 شهراً', tasks: [...base, R('Engine air filter', 'فلتر هواء المحرك'), R('Spark plugs', 'شمعات الإشعال'), R('Brake fluid', 'سائل المكابح'), R('Coolant', 'سائل التبريد'), R('Drive belt', 'سير الملحقات')] },
+    ];
+    const milestones = MS.map((m, i) => ({ ...m, on: i === mIdx, pick: () => this.setState({ mIdx: i }),
+      bg: i === mIdx ? 'var(--fg)' : 'transparent', color: i === mIdx ? 'var(--bg)' : 'var(--fg)' }));
+    const tasks = MS[mIdx].tasks.map(t => t.kind === 'R'
+      ? { ...t, tagEn: 'Replace', tagAr: 'استبدال', bg: 'var(--accent-strong)', ring: 'none', color: 'rgb(255,255,255)' }
+      : { ...t, tagEn: 'Inspect', tagAr: 'فحص', bg: 'transparent', ring: 'inset 0 0 0 1px rgba(var(--fg-rgb),0.3)', color: 'var(--fg)' });
+    const kmFull = ['10,000', '20,000', '40,000', '80,000'][mIdx];
+    const taskNoteEn = `${kmFull} km service · about ${[1.5, 2, 3, 3.5][mIdx]} hours at the dealer`;
+    const taskNoteAr = `صيانة ${kmFull} كم · نحو ${[1.5, 2, 3, 3.5][mIdx]} ساعة لدى الوكيل`;
+
+    const parts = [
+      F('Engine oil & filter', 'زيت المحرك والفلتر', { ien: '10,000 km / 12 months', iar: '10,000 كم / 12 شهراً' }),
+      F('Cabin air filter', 'فلتر هواء المقصورة', { ien: '10,000 km / 12 months', iar: '10,000 كم / 12 شهراً' }),
+      F('Engine air filter', 'فلتر هواء المحرك', { ien: '20,000 km', iar: '20,000 كم' }),
+      F('Spark plugs', 'شمعات الإشعال', { ien: '40,000 km', iar: '40,000 كم' }),
+      F('Brake fluid', 'سائل المكابح', { ien: '40,000 km / 2 years', iar: '40,000 كم / سنتان' }),
+      F('Drive belt', 'سير الملحقات', { ien: 'Inspect 20,000 km, replace 80,000 km', iar: 'فحص 20,000 كم، استبدال 80,000 كم' }),
+      F('Coolant', 'سائل التبريد', { ien: '80,000 km / 4 years', iar: '80,000 كم / 4 سنوات' }),
+      F('Wiper blades', 'شفرات المساحات', { ien: '12 months', iar: '12 شهراً' }),
+      F('12 V battery', 'بطارية 12 فولت', { ien: 'Test every service', iar: 'فحص في كل صيانة' }),
+    ];
+    const inspections = [
+      F('Brakes', 'المكابح'), F('Steering & suspension', 'التوجيه والتعليق'), F('Tyres & wheels', 'الإطارات والعجلات'), F('Lights & signals', 'الأضواء والإشارات'),
+      F('Battery & charging', 'البطارية والشحن'), F('Fluid levels', 'مستويات السوائل'), F('Underbody & exhaust', 'أسفل الهيكل والعادم'), F('Hybrid system', 'النظام الهجين'),
+    ];
+
+    // ---- US-5.3 Warranty (example terms — confirm per market)
+    const warrantyStats = [
+      { v: '6', uen: 'years', uar: 'سنوات', en: 'Vehicle warranty', ar: 'ضمان المركبة' },
+      { v: '200K', uen: 'km', uar: 'كم', en: 'Whichever first', ar: 'أيهما أسبق' },
+      { v: '10', uen: 'years', uar: 'سنوات', en: 'Powertrain (selected)', ar: 'نظام الدفع (طرازات محددة)' },
+      { v: '24/7', uen: '', uar: '', en: 'Roadside help', ar: 'مساعدة على الطريق' },
+    ];
+    const yes = { icon: 'url(assets/icons/check-sm.svg)', iconColor: 'var(--accent)', showIcon: 'block', showNum: 'none', badgeBg: 'rgba(var(--fg-rgb),0.14)', badgeRing: 'none' };
+    // short explanations under each "What's covered" line
+    const COVER_DESC = [
+      ['Internal parts, seals and gaskets', 'الأجزاء الداخلية والمانعات والحشوات'],
+      ['Battery cells, electric motor and inverter', 'خلايا البطارية والمحرك الكهربائي والعاكس'],
+      ['Factory-fitted parts, excluding wear items', 'القطع المركّبة في المصنع باستثناء القطع المستهلكة'],
+      ['Control units, wiring, screens and cameras', 'وحدات التحكم والأسلاك والشاشات والكاميرات'],
+      ['Rust that perforates the body from the inside out', 'الصدأ الذي يخترق الهيكل من الداخل إلى الخارج'],
+    ];
+    const no = { icon: 'url(assets/icons/close.svg)', iconColor: 'rgba(var(--fg-rgb),0.7)', showIcon: 'block', showNum: 'none', badgeBg: 'transparent', badgeRing: 'inset 0 0 0 1px rgba(var(--fg-rgb),0.25)' };
+    const num = { showIcon: 'none', showNum: 'inline', badgeBg: 'transparent', badgeRing: 'inset 0 0 0 1px rgba(var(--fg-rgb),0.25)', icon: 'none', iconColor: 'transparent' };
+    const ACC = [
+      { id: 'cover', en: "What's covered", ar: 'ما تشمله التغطية', items: [
+        F('Engine and transmission', 'المحرك وناقل الحركة', yes), F('Hybrid and EV system, including high-voltage battery', 'النظام الهجين والكهربائي بما فيه بطارية الجهد العالي', yes),
+        F('Steering, suspension and brake components', 'مكونات التوجيه والتعليق والمكابح', yes), F('Electrical systems, infotainment and sensors', 'الأنظمة الكهربائية والترفيه والحساسات', yes),
+        F('Body corrosion perforation', 'التآكل المثقِب للهيكل', yes) ] },
+      { id: 'notcover', en: "What's not covered", ar: 'ما لا تشمله التغطية', items: [
+        F('Wear items: tyres, brake pads, wiper blades, bulbs', 'القطع المستهلكة: الإطارات والفحمات والمساحات والمصابيح', no), F('Routine maintenance, oils and filters', 'الصيانة الدورية والزيوت والفلاتر', no),
+        F('Damage from accidents, misuse or modifications', 'الأضرار الناتجة عن الحوادث أو سوء الاستخدام أو التعديلات', no), F('Repairs with non-genuine parts', 'الإصلاحات بقطع غير أصلية', no) ] },
+      { id: 'claim', en: 'How to request a warranty repair', ar: 'كيفية طلب إصلاح بالضمان', items: [
+        F('Contact any authorised GWM dealer and describe the issue.', 'تواصل مع أي وكيل GWM معتمد وصِف المشكلة.', num), F('Bring your vehicle with the warranty booklet and service record.', 'أحضر مركبتك مع كتيّب الضمان وسجل الصيانة.', num),
+        F('The dealer inspects the vehicle and confirms warranty eligibility.', 'يفحص الوكيل المركبة ويؤكد أهلية الضمان.', num), F('The repair is done with genuine parts at no cost to you.', 'يتم الإصلاح بقطع أصلية دون أي تكلفة عليك.', num) ] },
+    ];
+    const warrantyAcc = ACC.map(a => ({ ...a, open: !!wOpen[a.id],
+      items: a.items.map((it, i) => { const d = a.id === 'cover' ? COVER_DESC[i] : null;
+        return { ...it, n: i + 1, den: d ? d[0] : '', dar: d ? d[1] : '', descDisp: d ? 'block' : 'none' }; }),
+      toggle: () => this.setState(s => ({ wOpen: { ...s.wOpen, [a.id]: !s.wOpen[a.id] } })),
+      icon: wOpen[a.id] ? 'url(assets/icons/minus.svg)' : 'url(assets/icons/add.svg)', iconColor: wOpen[a.id] ? 'var(--accent)' : 'var(--icon-muted)' }));
+
+    const EM = [
+      { en: 'Breakdown', ar: 'العطل', steps: [F('Move safely off the road and switch on the hazard lights.', 'ابتعد بأمان عن الطريق وشغّل أضواء التحذير.'), F('Place the warning triangle behind the vehicle.', 'ضع مثلث التحذير خلف المركبة.'), F('Call GWM Roadside Assistance with your VIN and location.', 'اتصل بالمساعدة على الطريق من GWM مع رقم الهيكل وموقعك.'), F('Wait in a safe place until help arrives.', 'انتظر في مكان آمن حتى وصول المساعدة.')] },
+      { en: 'Accident', ar: 'الحادث', steps: [F('Check for injuries and call 997 / 999 if anyone is hurt.', 'تحقق من الإصابات واتصل بـ 997 / 999 عند وجود مصابين.'), F('Make the scene safe: hazard lights and warning triangle.', 'أمّن المكان: أضواء التحذير ومثلث التحذير.'), F('Report the accident to the police (Najm in KSA).', 'أبلغ الشرطة عن الحادث (نجم في السعودية).'), F('Call GWM Roadside Assistance for towing to an authorised body shop.', 'اتصل بالمساعدة على الطريق من GWM للسحب إلى ورشة معتمدة.')] },
+      { en: 'Other', ar: 'أخرى', steps: [F('Flat tyre, flat battery, lockout or out of fuel/charge.', 'إطار مثقوب، بطارية فارغة، نسيان المفتاح، أو نفاد الوقود/الشحن.'), F('Call GWM Roadside Assistance, 24/7.', 'اتصل بالمساعدة على الطريق من GWM على مدار الساعة.'), F('A technician comes to you or arranges transport to the nearest dealer.', 'يأتيك فني أو يرتّب نقل المركبة إلى أقرب وكيل.')] },
+    ];
+    const emergTabs = EM.map((e, i) => ({ en: e.en, ar: e.ar, on: i === eIdx, pick: () => this.setState({ eIdx: i }),
+      color: i === eIdx ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.7)', line: i === eIdx ? 'var(--accent)' : 'transparent' }));
+    const emergSteps = EM[eIdx].steps.map((s, i) => ({ ...s, n: i + 1 }));
+
+    // ---- US-5.4
+    const partCats = [
+      F('Maintenance parts', 'قطع الصيانة', { den: 'Filters, oils, pads and batteries.', dar: 'فلاتر وزيوت وفحمات وبطاريات.', bg: img('d32dd88afa3a02ed.jpg') }),
+      F('Exterior accessories', 'إكسسوارات خارجية', { den: 'Roof racks, side steps, tow bars and mud flaps.', dar: 'حوامل سقف ودرجات جانبية وقضبان سحب وواقيات طين.', bg: img('11c340ed55c279ee.jpg') }),
+      F('Interior accessories', 'إكسسوارات داخلية', { den: 'All-weather mats, cargo liners and organisers.', dar: 'دواسات لكل الأجواء وبطانات صندوق ومنظمات.', bg: img('9b544c59126d2e19.jpg') }),
+      F('Off-road gear', 'معدات الطرق الوعرة', { den: 'Recovery points, skid plates and auxiliary lights.', dar: 'نقاط سحب وواقيات سفلية وأضواء إضافية.', bg: img('733a6947091b59ba.png') }),
+    ];
+    // sample fitment data
+    const ACCS = [['Roof crossbars', 'قضبان السقف العرضية'], ['All-weather floor mats', 'دواسات لكل الأجواء'], ['Tow bar kit', 'طقم قضيب السحب'], ['Side steps', 'درجات جانبية'], ['Bed liner', 'بطانة صندوق البيك أب']];
+    const FIT = { 'V7': [1,1,1,1,0], 'H6': [1,1,1,0,0], 'Jolion': [1,1,0,0,0], 'Tank 300': [1,1,1,1,0], 'Tank 500': [1,1,1,1,0], 'Ora 5': [0,1,0,0,0], 'Poer': [0,1,1,1,1], 'Wingle 7': [0,1,1,1,1] };
+    // Brand → model selects (sample fitment by vehicle type)
+    const FIT_BRANDS = [['haval', 'HAVAL', ['Jolion', 'Jolion Max', 'H6', 'H6 GT', 'H7', 'H9', 'V7']], ['tank', 'TANK', ['Tank 300', 'Tank 500', 'Tank 700', 'Tank 700 Hi4T']], ['wey', 'WEY', ['V9X']], ['ora', 'ORA', ['Ora 5']], ['poer', 'POER', ['Poer 2.0T', 'Poer 2.4T']], ['wingle', 'WINGLE', ['Wingle 5', 'Wingle 7']]];
+    const TYPE_FIT = { suv: [1,1,1,0,0], offroad: [1,1,1,1,0], pickup: [0,1,1,1,1], ev: [0,1,0,0,0] };
+    const typeOf = (m) => /Tank|H9|V7/.test(m) ? 'offroad' : /Poer|Wingle/.test(m) ? 'pickup' : /Ora/.test(m) ? 'ev' : 'suv';
+    FIT_BRANDS.forEach(([, , ms]) => ms.forEach(m => { if (!FIT[m]) FIT[m] = TYPE_FIT[typeOf(m)]; }));
+    const curBrand = FIT_BRANDS.find(b => b[0] === fitBrand) || FIT_BRANDS[0];
+    const dd = (id, en, ar, opts, value, set, i) => {
+      const open = openDd === id;
+      const cur = opts.find(o => o.v === value) || opts[0];
+      return { en, ar, labelId: `fit-${id}`, open, z: open ? 20 : 3 - i, value: cur.label, rot: open ? -90 : 90,
+        ring: open ? 'inset 0 0 0 2px var(--accent)' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.15)',
+        toggle: () => this.setState({ openDd: open ? null : id }),
+        options: opts.map(o => { const on = o.v === value; return { label: o.label, on, chk: on ? 'block' : 'none', weight: on ? 700 : 400, bg: on ? 'rgba(var(--fg-rgb),0.06)' : 'transparent', pick: () => { set(o.v); this.setState({ openDd: null }); } }; }) };
+    };
+    const fitDropdowns = [
+      dd('brand', 'Brand', 'العلامة', FIT_BRANDS.map(([v, label]) => ({ v, label })), fitBrand, (v) => { const b = FIT_BRANDS.find(x => x[0] === v); this.setState({ fitBrand: v, fit: b[2][0] }); }, 0),
+      dd('model', 'Model', 'الطراز', curBrand[2].map(m => ({ v: m, label: m })), fit, (v) => this.setState({ fit: v }), 1),
+    ];
+    const fitList = ACCS.map(([en, ar], i) => FIT[fit][i]
+      ? { en, ar, sen: 'Fits', sar: 'متوافق', color: 'var(--fg)', showChk: 'block' }
+      : { en, ar, sen: 'Not for this model', sar: 'غير متوافق', color: 'rgba(var(--fg-rgb),0.7)', showChk: 'none' });
+    const versus = [
+      F('Exact fit for your model', 'ملاءمة دقيقة لطرازك', { aen: 'Varies', aar: 'متفاوت' }),
+      F('Tested to GWM quality standards', 'مختبرة وفق معايير جودة GWM', { aen: 'Not tested', aar: 'غير مختبرة' }),
+      F('Keeps your vehicle warranty valid', 'تحافظ على صلاحية ضمان المركبة', { aen: 'May affect', aar: 'قد تؤثر' }),
+      F('Own parts warranty', 'ضمان خاص بالقطع', { aen: 'Varies', aar: 'متفاوت' }),
+      F('Fitted by GWM-trained technicians', 'تركيب بواسطة فنيين مدربين من GWM', { aen: 'No', aar: 'لا' }),
+    ];
+
+    // ---- US-5.6
+    const MANUALS = [['haval', 'HAVAL', ['Jolion', 'Jolion Max', 'H6', 'H6 GT', 'H7', 'H9', 'V7']], ['tank', 'TANK', ['Tank 300', 'Tank 500', 'Tank 700', 'Tank 700 Hi4T']], ['wey', 'WEY', ['V9X']], ['ora', 'ORA', ['Ora 5']], ['poer', 'POER', ['Poer 2.0T', 'Poer 2.4T']], ['wingle', 'WINGLE', ['Wingle 5', 'Wingle 7']]];
+    const manualBrands = [['all', 'All', 'الكل'], ...MANUALS.map(([id, b]) => [id, b, b])].map(([id, en, ar]) => ({ en, ar, on: manualBrand === id, pick: () => this.setState({ manualBrand: id }), ...chip(manualBrand === id) }));
+    const manuals = MANUALS.filter(([id]) => manualBrand === 'all' || manualBrand === id)
+      .flatMap(([, brand, models]) => models.map(name => ({ brand, name, enLabel: `Download ${brand} ${name} manual, English PDF`, arLabel: `Download ${brand} ${name} manual, Arabic PDF` })));
+
+    // ---- US-5.5 VIN
+    const clean = vin.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, '');
+    const vinHintEn = vinError ? 'Enter all 17 characters. VINs never use the letters I, O or Q.' : `${clean.length}/17 characters`;
+    const vinHintAr = vinError ? 'أدخل 17 خانة كاملة. لا يحتوي رقم الهيكل على الأحرف I أو O أو Q.' : `${clean.length}/17 خانة`;
+
+    return {
+      theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
+      menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,
+      toggleLang: () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' })),
+      setTheme: (t) => this.setState({ theme: t }),
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      openSitemap: () => this.setState({ sitemapOpen: true }),
+      closeSitemap: () => this.setState({ sitemapOpen: false }),
+      blobs: [[100,700,330,152],[-71,1300,330,152],[146,2100,330,154],[-89,2900,194,182],[211,3700,287,103],[-28,4500,287,103],[120,5400,287,103],[-60,6300,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,20,271,208],[370,900,271,208],[-230,1900,271,208],[370,2900,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
+      view: this.state.view,
+      goHub: (e) => { if (e) e.preventDefault(); this.setState({ view: 'hub' }, () => window.scrollTo({ top: 0 })); try { history.replaceState(null, '', location.pathname); } catch (err) {} },
+      ...(() => { const T = { care: ['GWM Care', 'GWM Care'], booking: ['Service booking', 'حجز الصيانة'], schedule: ['Service schedule & parts', 'جدول الصيانة والقطع'], warranty: ['Warranty & roadside', 'الضمان والمساعدة على الطريق'], parts: ['Genuine parts & accessories', 'القطع والإكسسوارات الأصلية'], enquiry: ['Contact us', 'اتصل بنا'] }[this.state.view] || ['', '']; const S = { care: ['Your journey. Our commitment.', 'رحلتك. التزامنا.'] }[this.state.view]; return { subTitleEn: T[0], subTitleAr: T[1], subSubEn: S ? S[0] : '', subSubAr: S ? S[1] : '', subSubDisp: S ? 'block' : 'none' }; })(),
+      quick: quick.map(q => ({ ...q, go: (e) => { e.preventDefault(); e.stopPropagation(); this.openSub(this._subOf(q.href.slice(1)), null); } })), careCards, bookBrands, bookCountries, milestones, tasks, taskNoteEn, taskNoteAr, parts,
+      bookPicker: (() => { const N = { ae: 6, sa: 14, kw: 5, qa: 2, bh: 1, om: 9, jo: 2, lb: 2, iq: 11, sy: 5 }; return COUNTRIES.map(([id, en, ar]) => ({ id, en: id === 'ae' ? 'UAE' : en, ar: id === 'ae' ? 'الإمارات' : ar, count: N[id] || 0 })); })(),
+      bookCountry: this.state.bookCountry, pickBookCountry: (id) => this.setState({ bookCountry: id }),
+      bookNoteEn: (() => { const c = COUNTRIES.find(x => x[0] === this.state.bookCountry); return c ? `${bookBrandLabel} · ${c[1]} selected. Opens your local dealer website.` : `${bookBrandLabel} selected. Choose your country to open your local dealer website.`; })(),
+      bookNoteAr: (() => { const c = COUNTRIES.find(x => x[0] === this.state.bookCountry); return c ? `تم اختيار ${bookBrandLabel} · ${c[2]}. يفتح موقع الوكيل المحلي.` : `تم اختيار ${bookBrandLabel}. اختر دولتك لفتح موقع الوكيل المحلي.`; })(),
+      schedBrands, schedModels, schedTitleEn: `Service schedule: ${curModel[1]} ${curModel[2]}`, schedTitleAr: `جدول الصيانة: ${curModel[1]} ${curModel[2]}`,
+      modelWarranty, warrBrands, keepValid, roadsideChips, enqSelectsTop, enqNames, enqSelects, enqDial, enqSent,
+      sendEnq: (e) => { e.preventDefault(); this.setState({ enqSent: true }); try { e.target.reset(); } catch (err) {} },
+      inspections: inspections.map((x, i) => ({ ...x, num: String(i + 1).padStart(2, '0'), den: [
+        ['Pads, discs and fluid', 'الفحمات والأقراص والسائل'], ['Joints, shocks and alignment', 'المفاصل والمساعدات والمزانية'], ['Tread, pressure and damage', 'النقشة والضغط والأضرار'], ['Every exterior lamp', 'جميع الأضواء الخارجية'],
+        ['Health test and terminals', 'فحص الحالة والأقطاب'], ['Oil, coolant, brake and washer', 'الزيت والتبريد والمكابح والغسيل'], ['Leaks, mounts and heat shields', 'التسربات والمساند والدروع الحرارية'], ['HV battery and cooling', 'بطارية الجهد العالي والتبريد'],
+      ][i][0], dar: [
+        'الفحمات والأقراص والسائل', 'المفاصل والمساعدات والمزانية', 'النقشة والضغط والأضرار', 'جميع الأضواء الخارجية',
+        'فحص الحالة والأقطاب', 'الزيت والتبريد والمكابح والغسيل', 'التسربات والمساند والدروع الحرارية', 'بطارية الجهد العالي والتبريد',
+      ][i] })),
+      warrantyStats, warrantyAcc, emergTabs, emergSteps,
+      partCats, fitDropdowns, fitList, versus,
+      manualBrands, manuals,
+      vin, vinShown: clean, vinChecked, vinInvalid: vinError,
+      vinRing: vinError ? 'inset 0 0 0 2px var(--accent)' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.15)',
+      vinHintColor: vinError ? 'var(--accent)' : 'rgba(var(--fg-rgb),0.7)', vinHintEn, vinHintAr,
+      onVin: (e) => this.setState({ vin: e.target.value, vinChecked: false, vinError: false }),
+      checkVin: (e) => { e.preventDefault(); const ok = clean.length === 17; this.setState({ vinChecked: ok, vinError: !ok }); },
+    };
+  }
+}
+</script>
+</body>
+</html>

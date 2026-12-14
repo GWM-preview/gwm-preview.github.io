@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css"></helmet>
+<div data-name="Main navigation menu" style="position: relative; overflow: hidden; width: 100%; min-height: 100svh; box-sizing: border-box; background-color: var(--bg); display: flex; flex-direction: column; font-family: var(--font); color: var(--fg);">
+  <div data-name="Header" style="position: relative; z-index: 1; height: 68px; display: flex; flex-direction: column; justify-content: center; align-self: stretch; opacity: 1">
+    <div style="flex: 1; align-self: stretch; background-color: transparent; backdrop-filter: blur(16px); display: flex; flex-direction: row; padding: 12px 28px; justify-content: space-between; align-items: center; box-sizing: border-box; opacity: 1; background-image: none">
+      <div style="width: 122px; height: 26px; margin: 1px 0; background-color: rgb(255,255,255); mask: url(assets/icons/gwm-logo.svg) left center / contain no-repeat; flex-shrink: 0;"></div>
+      <div style="width: 112px; height: 32px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-shrink: 0;">
+        <button aria-label="Switch language" onClick="{{ onLanguage }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/language.svg) center / contain no-repeat"></span></button>
+        <button aria-label="Search" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/search.svg) center / contain no-repeat"></span></button>
+        <button aria-label="Close navigation menu" onClick="{{ onClose }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 24px; height: 24px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat"></span></button>
+      </div>
+    </div>
+  </div>
+  <nav data-name="Nav - Primary navigation" style="position: relative; z-index: 1; display: flex; flex-direction: column; padding: 16px 28px; box-sizing: border-box; align-self: stretch;">
+    <sc-for list="{{ items }}" as="it" hint-placeholder-count="7">
+      <div data-name="HorizontalBorder" style="border-bottom: 1px solid rgba(var(--fg-rgb),0.06); display: flex; flex-direction: column; align-self: stretch;">
+        <sc-if value="{{ it.link }}" hint-placeholder-val="{{ true }}">
+          <a href="{{ it.href }}" class="gwm-link" style="height: 52px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; color: var(--fg);">
+            <span style="font-weight: 600; font-size: 18px; white-space: nowrap; line-height: 1;"><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span>
+          </a>
+        </sc-if>
+        <sc-if value="{{ it.group }}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{ it.toggle }}" aria-expanded="{{ it.open }}" class="gwm-link" style="height: 52px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; color: var(--fg); text-align: start;">
+            <span style="font-weight: 600; font-size: 17px; white-space: nowrap; line-height: 1;"><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span>
+            <span class="gwm-chev" aria-hidden="true" style="transform: rotate({{ it.rot }}deg);"></span>
+          </button>
+          <sc-if value="{{ it.open }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; padding: 0 0 12px 0; padding-inline-start: 16px;">
+              <sc-for list="{{ it.sub }}" as="sb" hint-placeholder-count="5">
+                <a href="{{ sb.href }}" class="gwm-link" style="height: 40px; display: flex; align-items: center; font-weight: 400; font-size: 15px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ sb.en }}</span><span style="display: var(--ar);">{{ sb.ar }}</span></a>
+              </sc-for>
+            </div>
+          </sc-if>
+        </sc-if>
+      </div>
+  </sc-for></nav>
+  <div data-name="Theme switch" style="position: relative; z-index: 1; display: flex; flex-direction: row; gap: 8px; padding: 24px 28px; align-items: flex-start; box-sizing: border-box; align-self: stretch;">
+    <button onClick="{{ setDark }}" aria-pressed="{{ isDark }}" style="height: 53px; border-radius: 100px; box-shadow: {{ darkRing }}; display: flex; flex-direction: row; gap: 8px; padding: 16px; justify-content: center; align-items: center; box-sizing: border-box; flex: 1 1 0; color: var(--fg);">
+      <span style="width: 20px; height: 20px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/bedtime.svg) center / 15.375px 15.361px no-repeat;"></span>
+      <span style="font-family: var(--font); font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">Dark</span><span style="display: var(--ar);">داكن</span></span>
+    </button>
+    <button onClick="{{ setLight }}" aria-pressed="{{ isLight }}" style="height: 53px; border-radius: 100px; box-shadow: {{ lightRing }}; display: flex; flex-direction: row; gap: 8px; padding: 16px; justify-content: center; align-items: center; box-sizing: border-box; flex: 1 1 0; color: var(--fg);">
+      <span style="width: 20px; height: 20px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/clear_day.svg) center / 17.468px 17.468px no-repeat;"></span>
+      <span style="font-family: var(--font); font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">Light</span><span style="display: var(--ar);">فاتح</span></span>
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:836},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;onTheme&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(t: 'dark' | 'light') =&gt; void&quot;},&quot;onClose&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;},&quot;onLanguage&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
+class Component extends DCLogic {
+  state = { open: null };
+  items() {
+    const L = (en, ar, href) => ({ link: true, group: false, en, ar, href });
+    const S = (en, ar, href) => ({ en, ar, href });
+    const G = (id, en, ar, sub) => {
+      const open = this.state.open === id;
+      return { link: false, group: true, en, ar, sub, open, rot: open ? 180 : 0, toggle: () => this.setState({ open: open ? null : id }) };
+    };
+    // Figma (Prototype Mobile Updated › Main navigation menu): one flat list, no dropdowns.
+    // Home, Brands and Compare live in the bottom quick nav.
+    return [
+      L('Discover GWM', 'اكتشف GWM', 'About.dc.html'),
+      L('Technology & Innovation', 'التقنية والابتكار', 'Innovations.dc.html'),
+      L('Motorsport', 'رياضة السيارات', 'Motorsport.dc.html'),
+      L('News', 'الأخبار', 'News.dc.html'),
+      L('Fleet Business', 'الأساطيل والأعمال', 'Fleet-Business.dc.html'),
+      L('Owners', 'الملاك', 'Owners-Aftersales.dc.html'),
+      L('Find a Dealer', 'ابحث عن وكيل', 'Dealers.dc.html'),
+      L('Contact Us', 'اتصل بنا', 'Contact.dc.html'),
+    ];
+  }
+  renderVals() {
+    const theme = this.props.theme ?? 'dark';
+    const ring = 'inset 0 0 0 1px rgba(var(--fg-rgb),0.5)';
+    const set = (t) => () => this.props.onTheme && this.props.onTheme(t);
+    return {
+      isDark: theme === 'dark', isLight: theme === 'light',
+      darkRing: theme === 'dark' ? ring : 'none',
+      lightRing: theme === 'light' ? ring : 'none',
+      setDark: set('dark'), setLight: set('light'),
+      items: this.items(),
+    };
+  }
+}
+</script>
+</body>
+</html>

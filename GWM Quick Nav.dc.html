@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css"></helmet>
+<div data-name="Bottom navigation" class="gwm-qnav" style="width: 100%; padding: 0 8px 8px 8px; box-sizing: border-box; font-family: var(--font);">
+  <nav data-name="Nav - Quick actions → List" aria-label="Quick actions" style="height: 76px; border-radius: 20px; background-color: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.06), 0 8px 24px rgba(0,0,0,0.25); display: flex; flex-direction: row; align-items: center; box-sizing: border-box;">
+    <a href="Home.dc.html" aria-current="{{ homeCurrent }}" class="gwm-link" style="flex: 1 1 0; min-width: 0; align-self: stretch; display: flex; padding: 8px; box-sizing: border-box; color: {{ homeColor }};">
+      <span style="flex: 1 1 0; border-radius: 16px; background-color: {{ homeBg }}; display: flex; flex-direction: column; gap: 8px; justify-content: center; align-items: center; transition: background-color .25s;">
+        <span aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/nav-home.svg) center / contain no-repeat;"></span>
+        <span style="font-weight: 600; font-size: 12px; white-space: nowrap; line-height: 16px; letter-spacing: calc(0.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Home</span><span style="display: var(--ar);">الرئيسية</span></span>
+      </span>
+    </a>
+    <a href="Brands.dc.html" aria-current="{{ brandsCurrent }}" class="gwm-link" style="flex: 1 1 0; min-width: 0; align-self: stretch; display: flex; padding: 8px; box-sizing: border-box; color: {{ brandsColor }};">
+      <span style="flex: 1 1 0; border-radius: 16px; background-color: {{ brandsBg }}; display: flex; flex-direction: column; gap: 8px; justify-content: center; align-items: center; transition: background-color .25s;">
+        <span aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/nav-brands.svg) center / contain no-repeat;"></span>
+        <span style="font-weight: 600; font-size: 12px; white-space: nowrap; line-height: 16px; letter-spacing: calc(0.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Brands</span><span style="display: var(--ar);">العلامات</span></span>
+      </span>
+    </a>
+    <a href="Compare.dc.html" aria-current="{{ compareCurrent }}" class="gwm-link" style="flex: 1 1 0; min-width: 0; align-self: stretch; display: flex; padding: 8px; box-sizing: border-box; color: {{ compareColor }};">
+      <span style="flex: 1 1 0; border-radius: 16px; background-color: {{ compareBg }}; display: flex; flex-direction: column; gap: 8px; justify-content: center; align-items: center; transition: background-color .25s;">
+        <span aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; background-color: {{ compareIcon }}; mask: url(assets/icons/nav-compare.svg) center / contain no-repeat;"></span>
+        <span style="font-weight: 600; font-size: 12px; white-space: nowrap; line-height: 16px; letter-spacing: calc(0.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Compare</span><span style="display: var(--ar);">قارن</span></span>
+      </span>
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:84},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;none&quot;,&quot;home&quot;,&quot;brands&quot;,&quot;compare&quot;],&quot;default&quot;:&quot;none&quot;,&quot;tsType&quot;:&quot;'none' | 'home' | 'brands' | 'compare'&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active;
+    const st = (on) => ({ cur: on ? 'page' : undefined, bg: on ? 'rgba(var(--fg-rgb),0.05)' : 'transparent', color: on ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.7)' });
+    const h = st(a === 'home'), b = st(a === 'brands'), c = st(a === 'compare');
+    return {
+      homeCurrent: h.cur, homeBg: h.bg, homeColor: h.color,
+      brandsCurrent: b.cur, brandsBg: b.bg, brandsColor: b.color,
+      compareCurrent: c.cur, compareBg: c.bg, compareColor: c.color,
+      compareIcon: a === 'compare' ? 'currentColor' : 'var(--icon-compare)',
+    };
+  }
+}
+</script>
+</body>
+</html>

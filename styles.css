@@ -1,0 +1,1004 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+@import './components/fig-tokens.css';
+@import './components/fig-typography.css';
+
+/* GWM mobile — theme + language foundation.
+   Values marked (figma) are copied from the Design page; light theme is derived. */
+:root, [data-theme="dark"] {
+  --bg: rgb(8,8,8);              /* figma */
+  --bg-rgb: 8,8,8;
+  --header-bg: rgb(0,0,0);       /* figma */
+  --surface: rgb(15,16,20);      /* figma — cards, stat tiles */
+  --surface-2: rgb(13,13,13);    /* figma — country tiles */
+  --surface-3: rgb(17,17,17);    /* figma — feature image wells */
+  --fg: rgb(255,255,255);
+  --fg-rgb: 255,255,255;
+  --scrim-rgb: 19,18,26;         /* figma — gradient scrims on themed surfaces */
+  --line-strong: rgb(91,91,91);  /* figma */
+  --icon-muted: rgb(119,119,119);/* figma */
+  --icon-compare: rgb(159,159,160);
+  --nav-bg: rgba(15,16,20,0.6);  /* figma: floating bottom bar */
+  --blob: rgb(57,55,70);         /* figma */
+  --ring-gap: rgb(0,0,0);
+  /* Design review (Dec 2026): red UI accents retired — restrained neutral palette */
+  --accent: rgb(236,236,240);    /* active states, icons, focus */
+  --accent-strong: rgb(52,54,62);/* filled badges / pins (white text) */
+  --accent-check: rgb(236,236,240);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: rgb(246,246,247);
+  --bg-rgb: 246,246,247;
+  --header-bg: rgb(255,255,255);
+  --surface: rgb(255,255,255);
+  --surface-2: rgb(255,255,255);
+  --surface-3: rgb(234,234,236);
+  --fg: rgb(15,16,20);
+  --fg-rgb: 15,16,20;
+  --scrim-rgb: 255,255,255;
+  --line-strong: rgb(220,220,224);
+  --icon-muted: rgb(119,119,119);
+  --icon-compare: rgb(110,110,114);
+  --nav-bg: rgba(255,255,255,0.75);
+  --blob: rgb(221,220,230);      /* light counterpart of the dark-theme glow (57,55,70): same cool grey-violet hue, kept soft */
+  --ring-gap: rgb(255,255,255);
+  --accent: rgb(15,16,20);
+  --accent-strong: rgb(42,44,52);
+  --accent-check: rgb(15,16,20);
+  color-scheme: light;
+}
+/* Language: --en / --ar toggle bilingual text spans; --ls zeroes Latin tracking for Arabic; --flip mirrors directional icons. */
+:root, [data-lang="en"] {
+  --font: Montserrat, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --en: inline; --ar: none; --ls: 0; --flip: 1; --deg90: 90deg;
+}
+[data-lang="ar"] {
+  --font: Cairo, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --en: none; --ar: inline; --ls: 0; --flip: -1; --deg90: 270deg;
+}
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button, input, select, textarea { font-family: var(--font); }
+
+/* ------------------------------------------------------------------
+   Light theme: photo / car cards.
+   In dark mode every card is a near-black tile (rgb 15,16,20) with a dark
+   scrim (rgba 19,18,26 …) over the photo and white text. In light mode
+   the same cards become white tiles with a white scrim and dark text, so
+   cut-out cars sit on white and photos fade into white.
+   (Both colour spellings are listed: "rgb(15,16,20)" as authored and
+   "rgb(15, 16, 20)" as the browser serialises it.)
+   ------------------------------------------------------------------ */
+
+/* 1 — card tiles */
+[data-theme="light"] :is([style*="rgb(15,16,20)"], [style*="rgb(15, 16, 20)"]) {
+  background-color: var(--surface) !important;
+  box-shadow: none !important;
+  color: var(--fg) !important;
+}
+/* cards built from a photo + scrim (no tile colour) also switch to dark text */
+[data-theme="light"] :is(:has(> [style*="rgba(19,18,26"]), :has(> [style*="rgba(19, 18, 26"])) {
+  color: var(--fg) !important;
+}
+
+/* 2 — the scrim over photos: dark fade → white fade */
+[data-theme="light"] :is([style*="rgba(19,18,26"], [style*="rgba(19, 18, 26"], [style*="rgba(15,16,20,0)"], [style*="rgba(15, 16, 20, 0)"]) {
+  background: linear-gradient(180deg, rgba(255,255,255,0) 32%, rgba(255,255,255,0.78) 58%, rgba(255,255,255,0.97) 100%) !important;
+  border-color: transparent !important;
+}
+
+/* 3 — text and outlines inside cards (red CTA buttons keep white text) */
+[data-theme="light"] :is([style*="rgb(15,16,20)"], [style*="rgb(15, 16, 20)"], :has(> [style*="rgba(19,18,26"]), :has(> [style*="rgba(19, 18, 26"]))
+  :is([style*="color: rgb(255,255,255)"], [style*="color: rgb(255, 255, 255)"]):not([style*="accent"]):not([style*="rgba(8,8,8"]):not([style*="rgba(8, 8, 8"]) {
+  color: var(--fg) !important;
+}
+[data-theme="light"] :is([style*="rgb(15,16,20)"], [style*="rgb(15, 16, 20)"], :has(> [style*="rgba(19,18,26"]), :has(> [style*="rgba(19, 18, 26"]))
+  :is([style*="color: rgba(255,255,255"], [style*="color: rgba(255, 255, 255"]) {
+  color: rgba(var(--fg-rgb),0.7) !important;
+}
+[data-theme="light"] :is([style*="rgb(15,16,20)"], [style*="rgb(15, 16, 20)"], :has(> [style*="rgba(19,18,26"]), :has(> [style*="rgba(19, 18, 26"]))
+  :is([style*="inset 0 0 0 1px rgba(255,255,255"], [style*="inset 0px 0px 0px 1px rgba(255, 255, 255"], [style*="rgba(255, 255, 255, 0.3) 0px 0px 0px 1px inset"]) {
+  box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25) !important;
+}
+/* white brand logos (masks) inside cards */
+[data-theme="light"] :is([style*="rgb(15,16,20)"], [style*="rgb(15, 16, 20)"], :has(> [style*="rgba(19,18,26"]), :has(> [style*="rgba(19, 18, 26"]))
+  :is([style*="background-color: rgb(255,255,255)"], [style*="background-color: rgb(255, 255, 255)"])[style*="mask"] {
+  background-color: var(--fg) !important;
+}
+
+/* ------------------------------------------------------------------
+   Design update (Figma: Home page 2 / Model page) — shared tokens
+   ------------------------------------------------------------------ */
+:root { --radius-btn: 8px; --radius-card: 16px; --radius-panel: 20px; --glow-red: rgba(128,128,140,0.10); /* neutral (red glow retired) */ }
+
+/* Buttons: white-outline (ghost) and white-filled (primary); red only on hover */
+.gwm-btn, .gwm-btn-ghost { transition: background-color .3s ease, color .3s ease, box-shadow .3s ease; }
+.gwm-btn:hover, .gwm-btn:focus-visible { background-color: var(--fg) !important; color: var(--bg) !important; }
+.gwm-btn-ghost:hover, .gwm-btn-ghost:focus-visible { box-shadow: inset 0 0 0 1px var(--fg) !important; background-color: rgba(var(--fg-rgb),0.06) !important; color: var(--fg) !important; }
+.gwm-link { transition: color .25s ease; }
+.gwm-link:hover { color: inherit; opacity: .7; }
+
+/* Scroll reveal. The GWM Header (on every page) tags blocks with data-reveal and
+   sets data-in="1…8" as they enter the viewport; the number staggers the delay,
+   so on load the hero picture comes first, then the copy, then the button. */
+html.gwm-reveal-on [data-reveal] { opacity: 0; transform: translate3d(0, 32px, 0); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
+html.gwm-reveal-on [data-reveal="fade"] { transform: none; }
+html.gwm-reveal-on [data-reveal="zoom"] { transform: scale(1.06); transition: opacity 1.2s ease-out, transform 2.4s cubic-bezier(.16,1,.3,1); }
+html.gwm-reveal-on [data-reveal][data-in] { opacity: 1; transform: none; }
+html.gwm-reveal-on [data-in="2"] { transition-delay: .15s; }
+html.gwm-reveal-on [data-in="3"] { transition-delay: .3s; }
+html.gwm-reveal-on [data-in="4"] { transition-delay: .45s; }
+html.gwm-reveal-on [data-in="5"] { transition-delay: .6s; }
+html.gwm-reveal-on [data-in="6"] { transition-delay: .75s; }
+html.gwm-reveal-on [data-in="7"] { transition-delay: .9s; }
+html.gwm-reveal-on [data-in="8"] { transition-delay: 1.05s; }
+/* Section mode (data-reveal-mode="sections"): blocks of a section appear one by one through opacity with a slight rise. */
+html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv]:not([data-reveal="zoom"]) { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .9s cubic-bezier(.25,.1,.25,1), transform 1.1s cubic-bezier(.16,1,.3,1); }
+html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-reveal="zoom"]) { opacity: 1; transform: none; }
+
+/* Accent script (Figma): one phrase per heading in Meddon + red, e.g. "Never settle. Always go with more." */
+.gwm-script { font-family: var(--font); font-weight: 400; color: inherit; letter-spacing: 0; }   /* second decorative font retired: accent phrase = Montserrat Regular */
+[data-lang="ar"] .gwm-script { font-family: var(--font); font-weight: 600; }
+
+/* ------------------------------------------------------------------
+   Design review (Dec 2026)
+   ------------------------------------------------------------------ */
+
+/* Persistent GWM watermark: stays in view behind page content while scrolling.
+   Place as the first child of the page column; sections above it need z-index ≥ 1. */
+.gwm-watermark { position: sticky; top: 0; z-index: 0; height: 100vh; margin-bottom: -100vh; display: flex; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
+.gwm-watermark::before { display: none; content: ""; width: 92%; aspect-ratio: 138 / 29; background-color: rgba(var(--fg-rgb),0.035); -webkit-mask: url(assets/icons/gwm-logo.svg) center / contain no-repeat; mask: url(assets/icons/gwm-logo.svg) center / contain no-repeat; }
+
+/* Unified carousel controls — same dots, arrows and pause on every carousel */
+.gwm-ctrls { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; height: 36px; }
+.gwm-dots { display: flex; flex-direction: row; align-items: center; gap: 2px; height: 24px; }
+.gwm-dot-btn { height: 24px; padding: 0 3px; display: flex; align-items: center; }
+.gwm-dot { display: block; height: 6px; border-radius: 999px; transition: width .3s ease, background-color .3s ease; }
+.gwm-ctrl-group { display: flex; flex-direction: row; gap: 8px; }
+.gwm-ctrl, .gwm-arrow-btn { width: 36px; height: 36px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.28); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: inherit; transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.gwm-ctrl:hover, .gwm-ctrl:focus-visible, a:hover .gwm-arrow-btn, a:focus-visible .gwm-arrow-btn { background-color: var(--fg); color: var(--bg); box-shadow: none; }
+.gwm-ctrl:disabled { opacity: .35; cursor: default; background: none; color: inherit; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.28); }
+.gwm-arrow { display: block; width: 12px; height: 12px; background-color: currentColor; -webkit-mask: url(assets/icons/arrow.svg) center / contain no-repeat; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip)); }
+.gwm-arrow.is-prev { transform: scaleX(calc(var(--flip) * -1)); }
+/* photo cards: white controls on imagery */
+.gwm-on-photo .gwm-arrow-btn { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4); }
+@media (prefers-reduced-motion: reduce) { .gwm-dot, .gwm-hero-slide { transition: none !important; } }
+
+/* ================================================================
+   Responsive (Figma desktop prototype → this canvas)
+   Mobile ≤767 keeps the 414 layout · Tablet 768–1023 · Desktop ≥1024 (content 1200 max)
+   Shared header / footer / bottom nav adapt via container queries, so pages that are
+   still mobile-only (centred 414 column) keep the mobile chrome.
+   ================================================================ */
+:root { --cw: min(1200px, calc(100vw - 80px)); --gut: max(40px, calc((100vw - 1200px) / 2)); }
+
+/* chevron used by dropdowns */
+.gwm-chev { width: 10px; height: 10px; flex-shrink: 0; display: inline-block; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform-origin: 50% 50%; rotate: 45deg; margin-top: -4px; transition: transform .25s ease; }
+
+/* ---- Header: desktop nav ---- */
+.gwm-hdr { container: gwmhdr / inline-size; }
+.gwm-dnav { display: none; }
+@container gwmhdr (min-width: 1024px) {
+  .gwm-hdr-bar { padding-inline: max(40px, calc((100% - 1200px) / 2)) !important; }
+  .gwm-burger { display: none !important; }
+  .gwm-dnav { display: flex; flex: 1 1 auto; justify-content: center; align-items: center; gap: 4px; height: 44px; }
+  .gwm-dnav-item { position: relative; height: 100%; display: flex; align-items: center; }
+  .gwm-dnav-link { height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-family: var(--font); font-weight: 600; font-size: 14px; line-height: 1; white-space: nowrap; color: rgba(var(--fg-rgb),0.8); box-shadow: inset 0 -2px 0 0 transparent; transition: color .2s, box-shadow .25s; }
+  .gwm-dnav-link:hover, .gwm-dnav-item:focus-within > .gwm-dnav-link, .gwm-dnav-link[aria-current="page"] { color: var(--fg); box-shadow: inset 0 -2px 0 0 var(--fg); opacity: 1; }
+  .gwm-dnav-item:hover .gwm-chev, .gwm-dnav-item:focus-within .gwm-chev { transform: rotate(180deg); }
+  .gwm-dd { position: absolute; top: calc(100% + 12px); inset-inline-start: 0; min-width: 240px; padding: 8px; border-radius: 12px; background-color: var(--header-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.08), 0 16px 40px rgba(0,0,0,0.35); display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s ease, transform .25s ease, visibility 0s linear .25s; z-index: 5; }
+  .gwm-dd::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+  .gwm-dnav-item:hover .gwm-dd, .gwm-dnav-item:focus-within .gwm-dd { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .gwm-dd-link { height: 40px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px; font-family: var(--font); font-size: 14px; white-space: nowrap; color: rgba(var(--fg-rgb),0.8); transition: background-color .2s, color .2s; }
+  .gwm-dd-link:hover, .gwm-dd-link:focus-visible { background-color: rgba(var(--fg-rgb),0.06); color: var(--fg); }
+}
+@container gwmhdr (max-width: 1023px) { .gwm-hdr-theme { display: none !important; } }
+
+/* ---- Bottom quick nav: hidden on desktop ---- */
+.gwm-qnav { container: gwmqn / inline-size; }
+@container gwmqn (min-width: 1024px) { .gwm-qnav > nav { display: none !important; } }
+
+/* ---- Footer ---- */
+.gwm-ftr { container: gwmftr / inline-size; }
+.gwm-fcols { display: none; }
+@container gwmftr (min-width: 768px) {
+  .gwm-ftr-nav { padding-inline: max(40px, calc((100% - 1200px) / 2)) !important; display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .gwm-ftr-nav > [data-name="HorizontalBorder"] { grid-column: 1 / -1; }
+  .gwm-ftr-sm { padding-inline: max(40px, calc((100% - 1200px) / 2)) !important; padding-bottom: 40px !important; }
+  .gwm-ftr-sm > button { align-self: flex-start !important; padding: 0 28px !important; height: 44px !important; }
+}
+@container gwmftr (min-width: 1024px) {
+  .gwm-ftr-nav { grid-template-columns: 1.2fr 1fr 1fr 1fr; padding-top: 64px !important; row-gap: 40px; }
+  .gwm-fcols { display: contents; }
+  .gwm-ftr-nav > [data-name="HorizontalBorder"] { grid-column: 1; grid-row: 1; border-bottom: 0 !important; padding: 0 !important; }
+  .gwm-ftr-nav > div:last-child { grid-column: 1 / -1; border-top: 1px solid var(--line-strong); flex-direction: row !important; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 32px; }
+  .gwm-ftr-nav > div:last-child > [data-name="List"] { flex: 1 1 auto; justify-content: center; gap: 0 24px !important; }
+}
+
+/* ---- Card hover (photo cards zoom softly) ---- */
+.gwm-on-photo > div:first-child { transition: transform .9s cubic-bezier(.16,1,.3,1); }
+.gwm-on-photo:hover > div:first-child, .gwm-on-photo:focus-visible > div:first-child { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .gwm-on-photo > div:first-child { transition: none; } }
+
+/* ================= Pages with .gwm-rsp (Home, Brands, Product) ================= */
+@media (min-width: 768px) {
+  .gwm-rsp { max-width: none !important; }
+  .gwm-dlg { max-width: 560px !important; }
+
+  /* Home */
+  .gwm-home [data-name="Section - GWM featured vehicles"] { height: min(86vh, 820px) !important; min-height: 600px; }
+  .gwm-home .gwm-hero-slide { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; background: var(--bgd) !important; background-size: cover !important; background-position: center !important; }
+  .gwm-home [data-name="Section - GWM featured vehicles"] > [data-name="Gradient"] { background: linear-gradient(90deg, rgba(var(--bg-rgb),0.7) 0%, rgba(var(--bg-rgb),0.15) 45%, rgba(var(--bg-rgb),0) 70%), linear-gradient(180deg, rgba(var(--bg-rgb),0) 55%, rgba(var(--bg-rgb),0.6) 80%, rgb(var(--bg-rgb)) 100%) !important; }
+  .gwm-home [data-name="Section - GWM featured vehicles"] > .gwm-hero-content { padding: 0 var(--gut) 48px !important; }
+  .gwm-home [data-name="Section - GWM featured vehicles"] h1 { font-size: 56px !important; line-height: 62px !important; }
+  .gwm-home [data-name="Section - GWM featured vehicles"] a.gwm-btn-ghost { align-self: flex-start !important; height: 44px !important; padding: 10px 22px !important; }
+  .gwm-home #brands > h2, .gwm-home [data-name="Technology"] > h2 { padding-inline: var(--gut) !important; font-size: 32px !important; }
+  .gwm-home #brands [role="tablist"] > div { padding-inline: var(--gut) !important; }
+  .gwm-home #brand-panel { padding-inline: var(--gut) !important; }
+  .gwm-home .gwm-bmedia { background: var(--bgd) !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+  .gwm-home #brand-panel > a { height: 420px !important; }
+  .gwm-home [data-name="Featured models"] > div:first-child { scroll-padding-inline: var(--gut) !important; }
+  .gwm-home [data-name="Featured models"] > div:first-child > div { padding-inline: var(--gut) !important; }
+  .gwm-home [data-name="Featured models"] > .gwm-ctrls, .gwm-home [data-name="Featured models"] .gwm-ctrls { padding-inline: var(--gut) !important; }
+  .gwm-home [data-name="About GWM"] { margin-inline: var(--gut); height: 420px !important; background-color: var(--surface); }
+  .gwm-home [data-name="About GWM"] > div:first-child { left: auto !important; right: 0 !important; top: 0 !important; width: 68% !important; height: 100% !important; -webkit-mask: linear-gradient(90deg, transparent 0%, #000 45%) !important; mask: linear-gradient(90deg, transparent 0%, #000 45%) !important; }
+  [dir="rtl"] .gwm-home [data-name="About GWM"] > div:first-child { right: auto !important; left: 0 !important; -webkit-mask: linear-gradient(270deg, transparent 0%, #000 45%) !important; mask: linear-gradient(270deg, transparent 0%, #000 45%) !important; }
+  .gwm-home [data-name="About GWM"] > div:last-child { max-width: 440px; padding: 48px !important; }
+  .gwm-home [data-name="About GWM"] a.gwm-btn-ghost { align-self: flex-start; padding-inline: 28px !important; }
+  .gwm-home [data-name="Technology"] > div > div:first-child { scroll-padding-inline: var(--gut) !important; }
+  .gwm-home [data-name="Technology"] > div > div:first-child > div { padding-inline: var(--gut) !important; }
+  .gwm-home [data-name="Technology"] > div > .gwm-ctrls { padding-inline: var(--gut) !important; }
+  .gwm-home [data-name="Technology"] a.gwm-on-photo { width: 320px !important; height: 380px !important; }
+  .gwm-home [data-name="Technology"] a.gwm-on-photo > div:first-child > div:first-child { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; background-size: cover !important; }
+  .gwm-home [data-name="Stats"] { margin-inline: var(--gut) !important; height: 120px !important; }
+  .gwm-home [data-name="Stats"] > div > span:first-child { font-size: 32px !important; line-height: 32px !important; }
+  .gwm-home [data-name="Technology"] > a.gwm-btn-ghost { margin-inline: var(--gut) !important; align-self: flex-start; padding-inline: 28px !important; }
+  .gwm-home [data-name="Latest from GWM"] { padding-inline: var(--gut) !important; }
+  .gwm-home [data-name="Latest from GWM"] h2 { font-size: 32px !important; }
+  .gwm-home [data-name="Latest from GWM"] > div:last-child { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gwm-home [data-name="Latest from GWM"] a.gwm-on-photo { height: 300px !important; }
+  .gwm-home [data-name="Latest from GWM"] a.gwm-on-photo > div:first-child > div { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; background-size: cover !important; }
+
+  /* Brands */
+  .gwm-brands [data-name="Intro"], .gwm-brands [data-name="Filters"], .gwm-brands [data-name="Results bar"] { padding-inline: var(--gut) !important; }
+  .gwm-brands [data-name="Intro"] h1 { font-size: 56px !important; line-height: 56px !important; }
+  .gwm-brands [data-name="Catalogue"] section > div { padding-inline: var(--gut) !important; }
+  .gwm-brands [data-name="Catalogue"] [style*="grid-template-columns: repeat(2"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 40px 24px !important; }
+  .gwm-brands [data-name="Catalogue"] [style*="grid-template-columns: minmax(0, 1fr)"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 48px 32px !important; }
+  .gwm-brands [data-name="Empty state"] { margin-inline: var(--gut) !important; }
+
+  /* Product */
+  .gwm-product [data-name="Hero"] { height: min(90vh, 860px) !important; min-height: 620px; }
+  .gwm-product [data-name="Hero"] > div:first-child { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; background-size: cover !important; background-position: center 30% !important; }
+  .gwm-product [data-name="Hero"] > div:last-child { padding: 0 var(--gut) 48px !important; max-width: calc(560px + 2 * var(--gut)); }
+  .gwm-product [data-name="Hero"] h1 { font-size: 64px !important; line-height: 64px !important; }
+  .gwm-product [data-name="Hero"] > div:last-child > div:last-child { max-width: 440px; }
+  .gwm-product [data-name="Tablist - Powertrain"] { padding-inline: var(--gut) !important; }
+  .gwm-product [data-name="Section - Key specifications"] { padding: 32px var(--gut) 8px !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-template-rows: 130px !important; gap: 16px !important; }
+  .gwm-product [data-name="Section - Key specifications"] > div { height: 130px !important; }
+  .gwm-product [data-name="Specifications"] button[aria-expanded] { padding-inline: var(--gut) !important; }
+  .gwm-product [data-name="Specifications"] [data-name="Trim level"] { padding-inline: var(--gut) !important; }
+  .gwm-product [data-name="Specifications"] div[style*="padding: 0 28px 32px 28px"] { padding-inline: var(--gut) !important; }
+  .gwm-product [data-name="Specifications"] ul { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .gwm-product [data-name="Specifications"] > div > p, .gwm-product [data-name="Specifications"] > p { padding-inline: var(--gut) !important; }
+  .gwm-product [data-name="Specifications"] div[style*="gap: 40px; padding: 16px 0 64px 0"] { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px !important; padding-inline: var(--gut) !important; }
+  .gwm-product [data-name="Specifications"] article > div:first-child { height: 300px !important; }
+  .gwm-product [data-name="Specifications"] article > div:first-child > div { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; }
+  .gwm-product [data-name="Specifications"] article > div:last-child { padding-inline: 0 !important; text-align: start !important; }
+  .gwm-product [data-name="Available colors"] h2, .gwm-product [data-name="Available colors"] [role="tablist"], .gwm-product [data-name="Available colors"] > div:last-child { padding-inline: var(--gut) !important; }
+  .gwm-product [data-name="Available colors"] > div:nth-child(2) { height: 440px !important; }
+  .gwm-product [data-name="Gallery"] > h2, .gwm-product [data-name="Gallery"] > .gwm-ctrls { padding-inline: var(--gut) !important; }
+  .gwm-product [data-name="Gallery"] > div[aria-label^="Gallery"] { scroll-padding-inline: var(--gut) !important; -webkit-mask: linear-gradient(90deg, transparent 0, #000 calc(var(--gut) - 8px), #000 calc(100% - var(--gut) + 8px), transparent 100%); mask: linear-gradient(90deg, transparent 0, #000 calc(var(--gut) - 8px), #000 calc(100% - var(--gut) + 8px), transparent 100%); }
+  .gwm-product [data-name="Gallery"] > div[aria-label^="Gallery"] > div { padding-inline: var(--gut) !important; height: 400px !important; }
+  .gwm-product [data-name="Gallery"] article { width: 560px !important; height: 400px !important; }
+  .gwm-product [data-name="Gallery"] article > div:first-child { left: 0 !important; width: 100% !important; height: 100% !important; }
+  .gwm-product [data-name="Meet your V7"] { margin-inline: var(--gut); padding: 48px !important; display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 64px; align-items: start; }
+  .gwm-product [data-name="Find a Dealer"] { padding-inline: var(--gut) !important; }
+  .gwm-product [data-name="Find a Dealer"] > nav { margin-inline: calc(-1 * var(--gut)) !important; scroll-padding-inline: var(--gut) !important; }
+  .gwm-product [data-name="Find a Dealer"] > nav > div { padding-inline: var(--gut) !important; }
+  .gwm-product [data-name="Find a Dealer"] h2 { width: auto !important; }
+}
+
+@media (min-width: 1024px) {
+  /* Home */
+  .gwm-home [data-name="Section - GWM featured vehicles"] h1 { font-size: 72px !important; line-height: 76px !important; }
+  .gwm-home [data-name="Section - GWM featured vehicles"] [aria-live] { max-width: 640px; }
+  .gwm-home #brand-panel > a { height: 480px !important; }
+  .gwm-home [data-name="Featured models"] article { width: calc((var(--cw) - 56px) / 3) !important; }
+  .gwm-home [data-name="Featured models"] article > div:first-child > div:first-child { width: 358px; max-width: 100%; margin-inline: auto; }
+  .gwm-home [data-name="Technology"] a.gwm-on-photo { width: calc((var(--cw) - 48px) / 4) !important; height: 400px !important; }
+  .gwm-home [data-name="Latest from GWM"] > div:last-child { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px !important; }
+  .gwm-home [data-name="Latest from GWM"] a.gwm-on-photo { height: 360px !important; }
+
+  /* Brands: Filters button top-right of the title row; results count takes its place */
+  .gwm-brands [data-name="Filters"] { position: absolute !important; top: 116px; inset-inline-end: var(--gut); padding: 0 !important; z-index: 3; }
+  .gwm-brands [data-name="Filters"] > button { width: 220px; }
+  .gwm-brands [data-name="Catalogue"] [style*="grid-template-columns: repeat(2"] { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .gwm-brands [data-name="Catalogue"] [style*="grid-template-columns: minmax(0, 1fr)"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+
+  /* Product */
+  .gwm-product [data-name="Specifications"] div[style*="gap: 40px; padding: 16px 0 64px 0"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gwm-product [data-name="Specifications"] ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gwm-product [data-name="Find a Dealer"] > nav a { width: 260px !important; }
+
+  /* Sitemap overlay as a wide panel */
+  .gwm-dlg:has([data-name="SITEMAP"]) { max-width: 1200px !important; }
+  .gwm-dlg [data-name="SITEMAP"] { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; align-content: start; padding: 40px !important; }
+  .gwm-dlg [data-name="SITEMAP"] > div:nth-child(2) { grid-column: 1 / -1; }
+  .gwm-dlg [data-name="SITEMAP"] > [data-name="List"] { border-bottom: 0 !important; padding: 24px 0 !important; }
+}
+
+/* ---- Background depth: soft dark-grey glow (≈20% of the earlier blobs), large and smooth.
+   Fixed behind every page (all widths, both themes); content and cards sit above it. ---- */
+:root, [data-theme="dark"] { --glow-rgb: 77,75,98; --glow-a: 0.45; --wm-a: 0.06; }
+[data-theme="light"] { --glow-rgb: 199,197,214; --glow-a: 0.32; --wm-a: 0.07; }
+[data-screen-label] { isolation: isolate; }
+[data-screen-label]::before {
+  /* Figma page background: one soft radial glow in the centre (no other blobs) */
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 91% 57% at 54% 50%, rgba(var(--glow-rgb), var(--glow-a)) 0%, rgba(var(--glow-rgb), calc(var(--glow-a) / 3)) 54%, rgba(var(--glow-rgb), 0) 100%);
+}
+[data-screen-label]::after {
+  /* Figma watermark (Prototype Mobile Refined 2 › Home Page / Desktop › Home): GWM emblem image,
+     mobile 414×896 frame: 386.8 × 262.5, centred, rotated −12.98°, 15% opacity */
+  content: ""; position: fixed; left: calc(50% + 0.36vw); top: 50%; z-index: -1; pointer-events: none;
+  width: 93.43vw; aspect-ratio: 554 / 376; translate: -50% -50%; rotate: -12.98deg;
+  background: url(assets/img/fig/bg-emblem.png) center / 100% 100% no-repeat; opacity: 0.15;
+}
+@media (min-width: 1024px) {
+  /* desktop 1440×900 frame: 1013.9 × 688.2, centred, rotated −6.02°, 10% opacity */
+  [data-screen-label]::after { left: 50%; width: 70.41vw; rotate: -6.02deg; opacity: 0.10; }
+}
+
+
+/* ================================================================
+   Client feedback round 2 (Dec 2026) — mirrors Figma "Prototype Mobile/Desktop Updated"
+   ================================================================ */
+/* Section blocks: dark-grey panel with a clear edge, radius 40 (no gradients) */
+:root, [data-theme="dark"] { --block: rgb(24,25,27); --block-rgb: 24,25,27; }
+[data-theme="light"] { --block: rgb(232,233,236); --block-rgb: 232,233,236; }   /* light theme: soft grey panel on the off-white page */
+.gwm-block { background-color: var(--block); border-radius: 40px; overflow: hidden; }
+[data-theme="light"] .gwm-block [data-name="Stats"] { background-color: rgb(255,255,255) !important; }
+
+/* Brand tabs: underline = logo width on one baseline; hover brightens, slightly enlarges and shows a faint line */
+.gwm-btabs { overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 28px; }
+.gwm-btabs::-webkit-scrollbar { display: none; }
+.gwm-btabs-row { display: flex; flex-direction: row; padding: 0 28px; width: max-content; }
+.gwm-btab { height: 34px; padding: 4px 16px 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.gwm-btab:first-child { padding-inline-start: 0; }
+.gwm-btab-logo { display: block; margin-top: 2px; background-color: rgba(var(--fg-rgb),0.7); -webkit-mask-repeat: no-repeat; transition: background-color .25s ease, transform .25s ease; }
+.gwm-btab-line { display: block; height: 2px; border-radius: 2px; background-color: transparent; transition: background-color .25s ease; }
+.gwm-btab:hover .gwm-btab-logo, .gwm-btab:focus-visible .gwm-btab-logo { background-color: var(--fg); transform: scale(1.06); }
+.gwm-btab:hover .gwm-btab-line, .gwm-btab:focus-visible .gwm-btab-line { background-color: rgba(var(--fg-rgb),0.3); }
+.gwm-btab[aria-selected="true"] .gwm-btab-logo { background-color: var(--fg); transform: none; }
+.gwm-btab[aria-selected="true"] .gwm-btab-line { background-color: var(--fg); }
+
+/* Brand panel: pictures on one strip that slides sideways when the brand changes */
+.gwm-bstrip { position: absolute; inset: 0; display: flex; flex-direction: row; transition: transform .8s cubic-bezier(.65,0,.35,1); will-change: transform; }
+
+/* Hero scroll cue: "Scroll" + chevron that drifts up and down */
+.gwm-scroll-cue { position: absolute; left: 50%; bottom: 32px; z-index: 2; translate: -50% 0; height: 36px; padding: 0 6px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; color: rgba(var(--fg-rgb),0.85); }
+.gwm-scroll-cue-label { font-family: var(--font); font-weight: 500; font-size: 11px; line-height: 14px; letter-spacing: calc(0.4px * var(--ls)); text-transform: uppercase; white-space: nowrap; }
+.gwm-scroll-cue-chev { width: 9px; height: 9px; border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor; rotate: 45deg; animation: gwm-cue 1.4s ease-in-out infinite; }
+@keyframes gwm-cue { 0%, 100% { transform: translate(0, 0); opacity: 1; } 50% { transform: translate(5px, 5px); opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .gwm-scroll-cue-chev { animation: none; } .gwm-bstrip { transition: none; } }
+
+/* Back to top: fixed round button, above the mobile quick nav */
+.gwm-totop { position: fixed; inset-inline-end: 16px; bottom: 100px; z-index: 45; width: 44px; height: 44px; border-radius: 999px; background-color: rgba(20,20,22,0.72); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: rgb(255,255,255); display: flex; align-items: center; justify-content: center; animation: gwm-fadein .3s ease; transition: background-color .2s; }
+.gwm-totop:hover, .gwm-totop:focus-visible { background-color: rgba(20,20,22,0.9); }
+.gwm-totop-chev { width: 10px; height: 10px; margin-top: 4px; border-left: 1.75px solid currentColor; border-top: 1.75px solid currentColor; rotate: 45deg; }
+@keyframes gwm-fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Header: compare as an icon next to search (desktop only; mobile uses the quick nav) */
+.gwm-hdr-compare { display: none !important; }
+@container gwmhdr (min-width: 1024px) { .gwm-hdr-compare { display: flex !important; } }
+
+/* Brands page — card layout B: name top-left, picture, then powertrain select + Explore across the card */
+.gwm-card-actions { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+.gwm-pt-select { position: relative; display: inline-flex; align-items: center; }
+.gwm-pt-select select { appearance: none; -webkit-appearance: none; height: var(--h, 40px); padding: 0 34px 0 14px; border-radius: 8px; border: 0; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.3); background: transparent; color: var(--fg); font-family: var(--font); font-weight: 600; font-size: 13px; cursor: pointer; transition: box-shadow .2s; }
+[dir="rtl"] .gwm-pt-select select { padding: 0 14px 0 34px; }
+.gwm-pt-select select:hover, .gwm-pt-select select:focus-visible { box-shadow: inset 0 0 0 1px var(--fg); }
+.gwm-pt-select select option { color: rgb(15,16,20); background: rgb(255,255,255); }
+.gwm-pt-select::after { content: ""; position: absolute; inset-inline-end: 14px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border-right: 1.5px solid var(--fg); border-bottom: 1.5px solid var(--fg); rotate: 45deg; pointer-events: none; }
+
+@media (min-width: 768px) {
+  /* Home: gap between the hero and About GWM so two pictures don't run together */
+  .gwm-home [data-name="About GWM"] { margin-top: 68px; }
+  .gwm-home .gwm-btabs { scroll-padding-inline: var(--gut); }
+  .gwm-home .gwm-btabs-row { padding-inline: var(--gut) !important; }
+  .gwm-home [data-name="Technology"] { padding-top: 64px !important; padding-bottom: 64px !important; }
+  .gwm-home [data-name="Latest from GWM"] .gwm-news-title { font-size: 18px !important; }
+  .gwm-scroll-cue { bottom: 48px; }
+  .gwm-totop { inset-inline-end: 32px; bottom: 32px; width: 48px; height: 48px; }
+}
+
+
+/* ================================================================
+   Figma parity pass (Dec 2026, round 3)
+   ================================================================ */
+/* Typography: Montserrat only, sentence case, no extra tracking, no bold (700+ → SemiBold) */
+[style*="text-transform: uppercase"] { text-transform: none !important; }
+[style*="font-weight: 700"], [style*="font-weight: 800"], [style*="font-weight: 900"] { font-weight: 600 !important; }
+/* Left alignment for headings and copy (no centred text blocks) */
+:is(h1, h2, h3, h4, p)[style*="text-align: center"], div[style*="text-align: center"]:has(> h1, > h2, > h3, > p) { text-align: start !important; }
+/* No outlines on cards (buttons keep theirs) */
+:is(a, div, article, section)[style*="border-radius: 16px"][style*="box-shadow: inset 0 0 0 1px"],
+:is(a, div, article, section)[style*="border-radius: 20px"][style*="box-shadow: inset 0 0 0 1px"],
+:is(a, div, article)[style*="border-radius: 8px"][style*="box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05)"] { box-shadow: none !important; }
+/* Decorative blurred blobs are retired on every page: one background pattern only */
+[style*="border-radius: 50%"][style*="filter: blur("] { display: none !important; }
+
+/* Brand tabs: scrollable by touch, mouse drag and wheel */
+.gwm-btabs { cursor: grab; overscroll-behavior-x: contain; }
+.gwm-btabs.is-drag { cursor: grabbing; user-select: none; }
+
+/* Model page: Design feature pictures fade into the page (Figma mask gradient) */
+.gwm-feature-img { -webkit-mask: linear-gradient(180deg, #000 0%, #000 40%, rgba(0,0,0,0.6) 70%, rgba(0,0,0,0) 100%); mask: linear-gradient(180deg, #000 0%, #000 40%, rgba(0,0,0,0.6) 70%, rgba(0,0,0,0) 100%); }
+/* Available colors: exterior car at its natural size; interior picture inside the side margins with a clear edge */
+.gwm-colour-stage[data-kind="int"] > [role="img"] { left: 28px !important; right: 28px !important; width: auto !important; top: 0 !important; height: 100% !important; border-radius: 16px; background-size: cover !important; }
+.gwm-colour-stage[data-kind="int"] > .gwm-colour-fade { display: none; }
+/* Car cut-outs from Figma (same scale for every model) */
+.gwm-car { position: relative; width: 100%; aspect-ratio: 352 / 126; }
+.gwm-car > span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; background-repeat: no-repeat; }
+@media (min-width: 768px) {
+  .gwm-product [data-name="Available colors"] > div:nth-child(2) { height: 400px !important; }
+  .gwm-product [data-name="Available colors"] > div:nth-child(2) > [role="img"] { left: 50% !important; translate: -50% 0; scale: 1.25 !important; transform-origin: 50% 20%; }
+  .gwm-product .gwm-colour-stage[data-kind="int"] > [role="img"] { left: var(--gut) !important; right: var(--gut) !important; translate: none; scale: 1 !important; }
+  .gwm-product .gwm-feature-img { border-radius: 16px; }
+}
+
+/* ===== Figma parity v3: radius scale, typography, card shades ===== */
+/* Radius scale — mobile: buttons 8 · cards 16 · full-width panels 20. Desktop: buttons 8 · cards 20 · full-width panels 32. */
+:root { --r-btn: 8px; --r-card: 16px; --r-panel: 20px; }
+@media (min-width: 768px) { :root { --r-card: 20px; --r-panel: 32px; } }
+.gwm-block { border-radius: var(--r-panel) !important; }
+.gwm-home [data-name="About GWM"], .gwm-product [data-name="Meet your V7"] { border-radius: var(--r-panel) !important; }
+.gwm-home #brand-panel > a, .gwm-home [data-name="Technology"] a.gwm-on-photo, .gwm-home [data-name="Latest from GWM"] a.gwm-on-photo,
+.gwm-home [data-name="Stats"], .gwm-product [data-name="Gallery"] article, .gwm-product [data-name="Find a Dealer"] > nav a { border-radius: var(--r-card) !important; }
+.gwm-stat-desc, .gwm-stat-label .gwm-d { display: none !important; }
+
+@media (min-width: 768px) {
+  /* Home · About GWM — Figma desktop (node 1177:1029): full width 1440 × 600, radius 30, photo cropped, dark gradient rising from the bottom, text block 480 wide, vertically centred */
+  .gwm-home [data-name="About GWM"] { margin-inline: 0 !important; height: 600px !important; border-radius: 30px !important; background-color: rgb(var(--bg-rgb)) !important; justify-content: center !important; }
+  .gwm-home [data-name="About GWM"] > div:first-child { left: 0 !important; right: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; background-size: 137% auto !important; background-position: 0% 31% !important; -webkit-mask: none !important; mask: none !important; }
+  [dir="rtl"] .gwm-home [data-name="About GWM"] > div:first-child { background-position: 100% 31% !important; -webkit-mask: none !important; mask: none !important; }
+  .gwm-home [data-name="About GWM"]::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(0deg, rgba(var(--bg-rgb),0.95) 0%, rgba(var(--bg-rgb),0) 75%); }
+  .gwm-home [data-name="About GWM"] > div:last-child { z-index: 1; max-width: calc(480px + var(--gut)); gap: 28px !important; padding: 0 0 0 var(--gut) !important; }
+  [dir="rtl"] .gwm-home [data-name="About GWM"] > div:last-child { padding: 0 var(--gut) 0 0 !important; }
+  .gwm-home [data-name="About GWM"] h2 { line-height: 1.2 !important; }
+  .gwm-home [data-name="About GWM"] a.gwm-btn-ghost { height: 48px !important; padding-inline: 28px !important; }
+  .gwm-home [data-name="About GWM"] h2 { font-size: 32px !important; }
+
+  /* Home · Technology cards 286 × 341, title 22, text 15 */
+  .gwm-home [data-name="Technology"] a.gwm-on-photo { width: 286px !important; height: 341px !important; }
+  .gwm-home [data-name="Technology"] a.gwm-on-photo h3 { font-size: 22px !important; line-height: 22px !important; }
+  .gwm-home [data-name="Technology"] a.gwm-on-photo p { font-size: 15px !important; line-height: 23px !important; }
+
+  /* Home · Stats: plain columns, left aligned, 56 Light (Figma desktop) */
+  .gwm-home [data-name="Stats"] { height: auto !important; padding: 0 !important; background: none !important; justify-content: flex-start !important; align-items: stretch !important; overflow: visible !important; }
+  .gwm-home [data-name="Stats"] > div { height: auto !important; padding: 36px 40px 0 !important; align-items: flex-start !important; gap: 10px !important; border-inline-end: 1px solid rgba(var(--fg-rgb),0.07) !important; }
+  .gwm-home [data-name="Stats"] > div:first-child { padding-inline-start: 0 !important; }
+  .gwm-home [data-name="Stats"] > div:last-child { border-inline-end: 0 !important; }
+  .gwm-home [data-name="Stats"] > div > span:first-child { font-size: 56px !important; line-height: 60px !important; font-weight: 300 !important; }
+  .gwm-home [data-name="Stats"] .gwm-stat-label { font-size: 12px !important; font-weight: 600 !important; color: rgba(var(--fg-rgb),0.7) !important; text-transform: none !important; }
+  .gwm-home [data-name="Stats"] .gwm-stat-label .gwm-m { display: none !important; }
+  .gwm-home [data-name="Stats"] .gwm-stat-label .gwm-d { display: var(--en) !important; }
+  .gwm-home [data-name="Stats"] .gwm-stat-desc { display: block !important; max-width: 333px; font-size: 14px; line-height: 22px; color: rgba(var(--fg-rgb),0.5); white-space: normal; }
+  .gwm-home [data-name="Technology"] > a.gwm-btn-ghost { align-self: flex-start !important; }
+
+  /* Product · section headings (Figma: mobile 24 → desktop 32) */
+  .gwm-product h2 { font-size: 32px !important; line-height: 38px !important; }
+}
+@media (min-width: 1024px) {
+  .gwm-home [data-name="Section - GWM featured vehicles"] h1 { font-size: 64px !important; line-height: 70px !important; }
+  .gwm-home #brand-panel > a { height: 460px !important; }
+  .gwm-home [data-name="Technology"] a.gwm-on-photo { width: 286px !important; height: 341px !important; }
+  .gwm-home [data-name="Latest from GWM"] a.gwm-on-photo { height: 234px !important; }
+  .gwm-product [data-name="Hero"] h1 { font-size: 72px !important; line-height: 72px !important; }
+}
+
+/* ===== Compare · desktop adaptation (mobile unchanged) ===== */
+@media (min-width: 768px) {
+  .gwm-compare [data-name="Intro"] { padding: 128px var(--gut) 32px !important; }
+  .gwm-compare [data-name="Intro"] h1 { font-size: 56px !important; line-height: 56px !important; }
+  .gwm-compare [data-name="Intro"] p { max-width: 640px; }
+  .gwm-compare [data-name="Compare slots"] { padding: 0 var(--gut) 16px !important; }
+  .gwm-compare [data-name="Compare slots"] > div { gap: 16px !important; }
+  .gwm-compare .gwm-cmp-slot { height: 200px !important; }
+  .gwm-compare div.gwm-cmp-slot { padding: 16px !important; }
+  .gwm-compare .gwm-cmp-slot-img { height: 110px !important; }
+  .gwm-compare .gwm-cmp-slot-img > div { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; }
+  .gwm-compare .gwm-cmp-slot-name { font-size: 16px !important; line-height: 20px !important; }
+  .gwm-compare [data-name="Compare controls"] { padding: 24px var(--gut) 8px !important; flex-direction: row !important; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  .gwm-compare [data-name="Compare controls"] > button { gap: 16px; justify-content: flex-start !important; }
+  .gwm-compare [data-name="Comparison table"] > div > button { padding-inline: var(--gut) !important; height: 68px !important; }
+  .gwm-compare [data-name="Comparison table"] > div > button > span:first-child > span:first-child { font-size: 20px !important; }
+  .gwm-compare [data-name="Comparison table"] [role="row"] { padding: 14px var(--gut) !important; }
+  .gwm-compare [data-name="Comparison table"] [role="rowheader"] { padding: 0 !important; }
+  .gwm-compare [data-name="Comparison table"] [role="row"] > div { gap: 16px !important; }
+  .gwm-compare [data-name="Comparison table"] [role="cell"] { min-height: 52px !important; padding: 10px 12px !important; }
+  .gwm-compare [data-name="Comparison table"] [role="cell"] span { font-size: 14px !important; line-height: 21px !important; }
+  .gwm-compare [data-name="Comparison table"] p { padding-inline: var(--gut) !important; }
+  .gwm-compare [data-name="Next step"] { margin: 0 var(--gut); padding: 48px !important; flex-direction: row !important; justify-content: space-between; align-items: center; gap: 48px !important; }
+  .gwm-compare [data-name="Next step"] h2 { font-size: 32px !important; line-height: 38px !important; }
+  .gwm-compare [data-name="Next step"] > div:last-child { flex-direction: row !important; flex-shrink: 0; }
+  .gwm-compare [data-name="Next step"] > div:last-child > a { padding-inline: 28px !important; }
+  .gwm-cmp-overlay { justify-content: center !important; padding: 40px; box-sizing: border-box; }
+  .gwm-cmp-picker { max-width: 560px !important; border-radius: 16px !important; padding: 24px 32px 32px !important; }
+  .gwm-cmp-picker > span[aria-hidden="true"]:first-child { display: none !important; }
+}
+@media (min-width: 1024px) {
+  /* Table: row label in its own column, three car columns aligned with the slots above */
+  .gwm-compare { --cmp-label: 260px; }
+  .gwm-compare [data-name="Compare slots"] { padding-inline-start: calc(var(--gut) + var(--cmp-label) + 16px) !important; }
+  .gwm-compare [data-name="Comparison table"] [role="row"] { flex-direction: row !important; align-items: center; gap: 16px !important; }
+  .gwm-compare [data-name="Comparison table"] [role="rowheader"] { flex: 0 0 var(--cmp-label); }
+  .gwm-compare [data-name="Comparison table"] [role="row"] > div { flex: 1 1 0; min-width: 0; }
+  .gwm-compare [data-name="Comparison table"] [role="row"]:hover { background-color: rgba(var(--fg-rgb),0.03); }
+}
+
+/* Home · Explore brand card + tabs: larger on desktop */
+@media (min-width: 768px) {
+  .gwm-home .gwm-bpanel-foot { padding: 40px 48px !important; }
+  .gwm-home .gwm-bpanel-logo { zoom: 1.6; margin-bottom: 2px !important; }
+  .gwm-home .gwm-bpanel-foot .gwm-arrow-btn { zoom: 1.25; }
+  .gwm-home .gwm-btab { zoom: 1.45; padding-inline: 10px; }
+  .gwm-home .gwm-btab:first-child { padding-inline-start: 0; }
+}
+
+/* Home · Hero: soft hand-off to the next section (photo fades out instead of ending on a hard edge) */
+.gwm-home .gwm-hero-slide { -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%); }
+.gwm-home [data-name="Section - GWM featured vehicles"] > [data-name="Gradient"] { background: linear-gradient(180deg, rgba(var(--bg-rgb),0) 48%, rgba(var(--bg-rgb),0.6) 66%, rgba(var(--bg-rgb),0.35) 88%, rgba(var(--bg-rgb),0) 100%) !important; }
+@media (min-width: 768px) {
+  /* Hero fills exactly one screen: nothing of About GWM shows until you scroll */
+  .gwm-home [data-name="Section - GWM featured vehicles"] { height: 100vh !important; height: 100svh !important; min-height: 600px; max-height: none !important; }
+  .gwm-home .gwm-hero-slide { -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
+  .gwm-home [data-name="Section - GWM featured vehicles"] > [data-name="Gradient"] { background: linear-gradient(90deg, rgba(var(--bg-rgb),0.7) 0%, rgba(var(--bg-rgb),0.15) 45%, rgba(var(--bg-rgb),0) 70%), linear-gradient(180deg, rgba(var(--bg-rgb),0) 55%, rgba(var(--bg-rgb),0.45) 82%, rgba(var(--bg-rgb),0) 100%) !important; }
+}
+
+/* Horizontal carousels: scroll sideways only (page keeps vertical scroll), swipe / drag / arrows */
+.gwm-hscroll { overflow-x: auto !important; overflow-y: hidden !important; overscroll-behavior-x: contain; touch-action: pan-x pan-y; cursor: grab; -webkit-overflow-scrolling: touch; }
+.gwm-hscroll.is-drag { cursor: grabbing; scroll-snap-type: none !important; scroll-behavior: auto !important; user-select: none; }
+.gwm-hscroll a, .gwm-hscroll img, #brand-panel a { -webkit-user-drag: none; user-select: none; }
+#brand-panel { cursor: grab; }
+
+/* Footer: on desktop the Sitemap button sits under Follow GWM; mobile keeps it at the bottom */
+.gwm-ftr .gwm-ftr-sitemap { display: none !important; }
+@container gwmftr (min-width: 768px) {
+  .gwm-ftr .gwm-ftr-sitemap { display: flex !important; align-self: flex-start !important; margin-top: 8px; padding: 0 28px !important; height: 44px !important; }
+  .gwm-ftr .gwm-ftr-sm { display: none !important; }
+}
+
+/* ===== Desktop spacing scale =====
+   One rule for every page: mobile spacing × 1.25 on tablets (768–1023 px) and × 1.5 on desktop (≥ 1024 px),
+   rounded to the 4/8 px grid in practice (e.g. 32 → 40 → 48, 64 → 80 → 96). Mobile is unchanged. */
+@media (min-width: 768px) { :root { --sp: 1.25; } }
+@media (min-width: 1024px) { :root { --sp: 1.5; } }
+@media (min-width: 768px) {
+  /* Home */
+  .gwm-home [data-name="Section - Explore GWM vehicle brands"] { gap: calc(32px * var(--sp)) !important; padding-top: calc(88px * var(--sp)) !important; padding-bottom: calc(32px * var(--sp)) !important; }
+  .gwm-home [data-name="Featured models"] { gap: calc(32px * var(--sp)) !important; padding-top: calc(32px * var(--sp)) !important; padding-bottom: calc(64px * var(--sp)) !important; }
+  .gwm-home [data-name="Technology"] { gap: calc(32px * var(--sp)) !important; padding-top: calc(48px * var(--sp)) !important; padding-bottom: calc(48px * var(--sp)) !important; margin-top: calc(24px * var(--sp)) !important; }
+  .gwm-home [data-name="Technology"] .gwm-hscroll > div { gap: calc(16px * var(--sp)) !important; }
+  .gwm-home [data-name="Latest from GWM"] { gap: calc(32px * var(--sp)) !important; padding-top: calc(48px * var(--sp)) !important; padding-bottom: calc(64px * var(--sp)) !important; }
+  .gwm-home [data-name="Latest from GWM"] > div:last-child { gap: calc(20px * var(--sp)) !important; }
+
+  /* Home · hero: title + button centred in the free space, pagination and arrows stay at the bottom */
+  .gwm-home [data-name="Section - GWM featured vehicles"] > .gwm-hero-content { justify-content: flex-end !important; gap: 0 !important; padding-top: 228px !important; padding-bottom: calc(32px * var(--sp)) !important; }
+  .gwm-home [data-name="Section - GWM featured vehicles"] > .gwm-hero-content > [aria-live] { margin-block: auto; gap: calc(24px * var(--sp)) !important; }
+
+  /* Brands */
+  .gwm-brands [data-name="Intro"] { gap: calc(12px * var(--sp)) !important; padding-top: calc(68px + 40px * var(--sp)) !important; padding-bottom: calc(24px * var(--sp)) !important; }
+  .gwm-brands [data-name="Filters"] { padding-bottom: calc(16px * var(--sp)) !important; }
+
+  /* Product */
+  .gwm-product [data-name="Section - Key specifications"] { padding-top: calc(32px * var(--sp)) !important; }
+  .gwm-product [data-name="Specifications"] { gap: calc(32px * var(--sp)) !important; padding-top: calc(32px * var(--sp)) !important; padding-bottom: calc(32px * var(--sp)) !important; }
+  .gwm-product [data-name="Available colors"] { padding-top: calc(40px * var(--sp)) !important; padding-bottom: calc(8px * var(--sp)) !important; margin-block: calc(16px * var(--sp)); }
+  .gwm-product [data-name="Gallery"] { gap: calc(24px * var(--sp)) !important; padding-top: calc(32px * var(--sp)) !important; padding-bottom: calc(32px * var(--sp)) !important; }
+  .gwm-product [data-name="Gallery"] .gwm-hscroll > div { gap: calc(16px * var(--sp)) !important; }
+  .gwm-product [data-name="Meet your V7"] { padding: calc(32px * var(--sp)) !important; margin-block: calc(32px * var(--sp)); }
+  .gwm-product [data-name="Find a Dealer"] { gap: calc(24px * var(--sp)) !important; padding-top: calc(32px * var(--sp)) !important; padding-bottom: calc(48px * var(--sp)) !important; }
+  .gwm-product [data-name="Find a Dealer"] .gwm-hscroll > div { gap: calc(16px * var(--sp)) !important; }
+
+  /* Compare */
+  .gwm-compare [data-name="Intro"] { gap: calc(12px * var(--sp)) !important; padding-top: calc(68px + 40px * var(--sp)) !important; padding-bottom: calc(24px * var(--sp)) !important; }
+  .gwm-compare [data-name="Comparison table"] { padding-top: calc(16px * var(--sp)) !important; padding-bottom: calc(64px * var(--sp)) !important; }
+  .gwm-compare [data-name="Next step"] { padding: calc(32px * var(--sp)) !important; margin-bottom: calc(32px * var(--sp)); }
+}
+
+/* Brands catalogue on desktop: wider gaps between cards; grid view 3 → 4 columns, list view 2 columns */
+@media (min-width: 768px) {
+  .gwm-brands .gwm-cat-grid[data-view="grid"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 48px 40px !important; }
+  .gwm-brands .gwm-cat-grid[data-view="list"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 56px 64px !important; }
+}
+@media (min-width: 1024px) {
+  .gwm-brands .gwm-cat-grid[data-view="grid"] { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 56px 48px !important; }
+  .gwm-brands .gwm-cat-grid[data-view="list"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 64px 80px !important; }
+}
+
+/* Brands catalogue: clear separation between brand groups (mobile 72 px; desktop 2–3× the card gap) */
+.gwm-brands .gwm-catalogue > section { gap: 24px !important; }
+@media (min-width: 768px) {
+  .gwm-brands .gwm-catalogue { gap: 120px !important; }
+  .gwm-brands .gwm-catalogue > section { gap: 32px !important; }
+}
+@media (min-width: 1024px) {
+  .gwm-brands .gwm-catalogue { gap: 144px !important; }
+  .gwm-brands .gwm-catalogue > section { gap: 40px !important; }
+}
+
+/* Brands (desktop): Filters button vertically centred on the "Brands" heading row */
+@media (min-width: 1024px) {
+  .gwm-brands [data-name="Filters"] { top: calc(68px + 40px * var(--sp) + 4px) !important; }
+}
+
+/* ===== Icons: Material Symbols (Outlined, weight 400) everywhere =====
+   Every UI icon is a Material Symbols SVG in assets/icons, drawn as a mask in the current text colour.
+   Brand marks (GWM, WEY, ORA, social networks, WhatsApp, Messenger) stay as official logos. */
+.gwm-ico { display: inline-block; flex-shrink: 0; width: 18px; height: 18px; background-color: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.gwm-arrow { width: 16px !important; height: 16px !important; }
+.gwm-chev { width: 18px !important; height: 18px !important; border: 0 !important; rotate: none !important; margin-top: 0 !important; background-color: currentColor; -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; }
+.gwm-scroll-cue-chev { width: 18px !important; height: 18px !important; border: 0 !important; rotate: none !important; background-color: currentColor; -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; animation-name: gwm-cue-y !important; }
+@keyframes gwm-cue-y { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(5px); opacity: .55; } }
+.gwm-totop-chev { width: 22px !important; height: 22px !important; margin-top: 0 !important; border: 0 !important; rotate: none !important; background-color: currentColor; -webkit-mask: url(assets/icons/chevron-up.svg) center / contain no-repeat; mask: url(assets/icons/chevron-up.svg) center / contain no-repeat; }
+.gwm-pt-select::after { width: 18px !important; height: 18px !important; margin-top: -9px !important; border: 0 !important; rotate: none !important; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; }
+
+/* Brands · Filters on desktop: a sidebar sliding in from the right over a dimmed page (mobile keeps the full screen) */
+.gwm-filters-scrim { display: none; }
+@media (min-width: 768px) {
+  .gwm-filters-overlay { background-color: rgba(0,0,0,0.55) !important; overflow: hidden !important; animation: gwm-fadein-plain .25s ease; }
+  .gwm-filters-scrim { display: block; position: absolute; inset: 0; width: 100%; height: 100%; cursor: default; background: transparent; border: 0; }
+  .gwm-filters-panel { position: absolute !important; top: 0; bottom: 0; inset-inline-end: 0; width: 440px; max-width: 100vw !important; min-height: 0 !important; height: 100%; margin: 0 !important; overflow-y: auto !important; padding: 40px !important; background-color: var(--bg); box-shadow: -24px 0 48px rgba(0,0,0,0.35); animation: gwm-slide-in-end .3s cubic-bezier(.2,.8,.2,1); }
+  [dir="rtl"] .gwm-filters-panel { box-shadow: 24px 0 48px rgba(0,0,0,0.35); animation-name: gwm-slide-in-start; }
+}
+@keyframes gwm-fadein-plain { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gwm-slide-in-end { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes gwm-slide-in-start { from { transform: translateX(-100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gwm-filters-overlay, .gwm-filters-panel { animation: none !important; } }
+
+/* Home · Explore brand card: 40 px shorter on desktop */
+@media (min-width: 768px) { .gwm-home #brand-panel > a { height: 380px !important; } }
+@media (min-width: 1024px) { .gwm-home #brand-panel > a { height: 420px !important; } }
+
+/* Home · hero headline: Medium on desktop */
+@media (min-width: 768px) { .gwm-home [data-name="Section - GWM featured vehicles"] h1 { font-weight: 500 !important; } }
+
+/* Large page headlines (64 px and up on desktop): Medium instead of SemiBold, on every page */
+@media (min-width: 768px) {
+  .gwm-home [data-name="Section - GWM featured vehicles"] h1,
+  .gwm-product [data-name="Hero"] h1 { font-weight: 500 !important; }
+}
+
+/* Home · Stats (15M+ / 170+ / 25K+): no background panel on desktop, in both themes */
+@media (min-width: 768px) {
+  [data-theme] .gwm-home [data-name="Stats"], [data-theme="light"] .gwm-home .gwm-block [data-name="Stats"] { background: none !important; background-color: transparent !important; border-radius: 0 !important; }
+}
+
+/* ===== Hero pattern: every hero fills exactly one screen (mobile and desktop);
+   on desktop the text and buttons sit in the same place as on the Home hero ===== */
+.gwm-home [data-name="Section - GWM featured vehicles"], .gwm-product [data-name="Hero"] { height: 100vh !important; height: 100svh !important; min-height: 600px !important; max-height: none !important; }
+@media (max-width: 767px) {
+  /* mobile: photos stretch with the screen height instead of a fixed 762/836 px frame */
+  .gwm-home .gwm-hero-slide { top: 0 !important; height: 100% !important; background-size: cover !important; }
+  .gwm-product .gwm-phero-img { top: -90px !important; height: calc(100% + 90px) !important; background-size: cover !important; background-position: 50% 0% !important; }
+}
+@media (min-width: 768px) {
+  .gwm-product [data-name="Hero"] { justify-content: flex-start !important; }
+  .gwm-product [data-name="Hero"] > div.gwm-phero-content { flex: 1 1 auto; max-width: none !important; padding: 228px var(--gut) calc(32px * var(--sp) + 36px) !important; }
+  .gwm-product [data-name="Hero"] > div.gwm-phero-content > * { max-width: 640px; }
+  .gwm-product [data-name="Hero"] > div.gwm-phero-content > h1 { margin-top: auto !important; }
+  .gwm-product [data-name="Hero"] > div.gwm-phero-content > div:last-child { margin-bottom: auto !important; }
+}
+
+/* Model page hero: soft hand-off to the next section, same as the Home hero (photo fades out, no hard edge) */
+.gwm-product .gwm-phero-img { -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%); }
+.gwm-product [data-name="Hero"] > [data-name="Gradient"] { background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 48%, rgba(var(--bg-rgb),0.6) 66%, rgba(var(--bg-rgb),0.35) 88%, rgba(var(--bg-rgb),0) 100%) !important; }
+@media (min-width: 768px) {
+  .gwm-product .gwm-phero-img { -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
+  .gwm-product [data-name="Hero"] > [data-name="Gradient"] { background: linear-gradient(90deg, rgba(var(--bg-rgb),0.7) 0%, rgba(var(--bg-rgb),0.15) 45%, rgba(var(--bg-rgb),0) 70%), linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 25%, rgba(var(--bg-rgb),0) 55%, rgba(var(--bg-rgb),0.45) 82%, rgba(var(--bg-rgb),0) 100%) !important; }
+}
+
+/* Model page · key specs: larger numbers (same style as the Technology stats), card layout unchanged */
+.gwm-product [data-name="Section - Key specifications"] > div { padding-block: 12px !important; }
+.gwm-product [data-name="Section - Key specifications"] > div > div:first-child { height: auto !important; gap: 4px !important; align-items: baseline !important; }
+.gwm-product .gwm-kspec-v { font-size: 44px !important; line-height: 48px !important; font-weight: 300 !important; }
+.gwm-product .gwm-kspec-u { font-size: 16px !important; }
+@media (min-width: 768px) {
+  .gwm-product .gwm-kspec-v { font-size: 56px !important; line-height: 60px !important; }
+  .gwm-product .gwm-kspec-u { font-size: 18px !important; }
+}
+
+/* Hero bottom edge: the shade layer itself also fades out at the bottom, so no edge is left anywhere along the bottom (left side included) */
+.gwm-home [data-name="Section - GWM featured vehicles"] > [data-name="Gradient"],
+.gwm-product [data-name="Hero"] > [data-name="Gradient"] { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+
+/* Model page · Design cards: 3 columns on desktop (2 on tablet), as before */
+@media (min-width: 768px) {
+  .gwm-product .gwm-design-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 40px 24px !important; padding-inline: var(--gut) !important; }
+}
+@media (min-width: 1024px) {
+  .gwm-product .gwm-design-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 48px 32px !important; }
+}
+
+/* Model page · Available colors: bigger car on desktop, section height unchanged */
+@media (min-width: 768px) {
+  .gwm-product [data-name="Available colors"] > div:nth-child(2):not([data-kind="int"]) > [role="img"] { scale: 1.9 !important; transform-origin: 50% 45%; }
+}
+@media (min-width: 1024px) {
+  .gwm-product [data-name="Available colors"] > div:nth-child(2):not([data-kind="int"]) > [role="img"] { scale: 2.08 !important; }
+}
+
+/* Headings: the second part of a heading uses the same style as the first part (no separate accent style) */
+.gwm-script { font: inherit !important; color: inherit !important; letter-spacing: inherit !important; }
+
+/* Model page · Design card images: rounded 20 on mobile */
+@media (max-width: 767px) { .gwm-product .gwm-feature-img { border-radius: 20px; } }
+
+/* Model page · colour swatches: larger on desktop */
+@media (min-width: 768px) {
+  .gwm-product [data-name="Available colors"] [role="radiogroup"] { gap: 12px !important; }
+  .gwm-product [data-name="Available colors"] [role="radio"] { width: 56px !important; height: 56px !important; }
+  .gwm-product [data-name="Available colors"] [role="radio"] > span { width: 42px !important; height: 42px !important; }
+  .gwm-product [data-name="Available colors"] [aria-live="polite"] { font-size: 18px !important; line-height: 26px !important; }
+}
+
+/* Model page · Available colors, Interior tab on desktop: photo spans the whole section width with a small even margin (no small centred box) */
+@media (min-width: 768px) {
+  .gwm-product [data-name="Available colors"] > div.gwm-colour-stage[data-kind="int"] > [role="img"] { left: var(--gut) !important; right: var(--gut) !important; width: auto !important; translate: none !important; scale: 1 !important; border-radius: var(--r-card) !important; }
+}
+
+/* Model page · Available colors: no fade over the top of the car (bottom fade kept) */
+.gwm-product .gwm-colour-fade { background: linear-gradient(180deg, rgba(var(--block-rgb),0) 0%, rgba(var(--block-rgb),0) 80%, rgb(var(--block-rgb)) 100%) !important; }
+
+/* Model page · Interior photo: breathing room above (tabs) and below (colour picker) */
+.gwm-product [data-name="Available colors"] > div.gwm-colour-stage[data-kind="int"] > [role="img"] { top: 16px !important; bottom: 16px !important; height: auto !important; }
+@media (min-width: 768px) {
+  .gwm-product [data-name="Available colors"] > div.gwm-colour-stage[data-kind="int"] > [role="img"] { top: 32px !important; bottom: 32px !important; }
+}
+
+/* Model page · Available colors (desktop): bottom space below the colour picker matches the top space above the heading */
+@media (min-width: 1024px) {
+  .gwm-product [data-name="Available colors"] { padding-bottom: calc(40px * var(--sp)) !important; }
+  .gwm-product [data-name="Available colors"] > div:last-child { padding-bottom: 0 !important; }
+}
+
+/* Model page · colour swatches: thin outline that adapts to the theme, so dark colours show on dark backgrounds and light colours on light */
+.gwm-product [data-name="Available colors"] [role="radio"] > span { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 35%, transparent), 0 0 0 1px color-mix(in srgb, var(--fg) 12%, transparent); }
+
+/* Model page · colour swatches: half the space between them */
+.gwm-product [data-name="Available colors"] [role="radiogroup"] { gap: 3px !important; }
+@media (min-width: 768px) { .gwm-product [data-name="Available colors"] [role="radiogroup"] { gap: 6px !important; } }
+
+/* Model page · Gallery caption (desktop): 16px text, more inner padding */
+@media (min-width: 1024px) {
+  .gwm-product [data-name="Gallery"] article > p { font-size: 16px !important; line-height: 24px !important; padding: 32px !important; }
+}
+
+/* Model page · Find a Dealer: country shape sits on the right, partly beyond the card edge (clipped by the card) */
+.gwm-product [data-name="Find a Dealer"] > nav a > div:nth-child(2) { left: auto !important; right: -45% !important; top: 8% !important; width: 110% !important; height: 84% !important; -webkit-mask-position: left center !important; mask-position: left center !important; }
+
+/* Find a Dealer · UAE card: shape 30% smaller, only 25% of it beyond the right edge */
+.gwm-product [data-name="Find a Dealer"] > nav a[data-map="ae"] > div:nth-child(2) { width: 185px !important; height: auto !important; aspect-ratio: 285 / 225; right: -28px !important; top: 50% !important; translate: 0 -50%; -webkit-mask-size: 100% 100% !important; mask-size: 100% 100% !important; }
+@media (min-width: 1024px) {
+  .gwm-product [data-name="Find a Dealer"] > nav a[data-map="ae"] > div:nth-child(2) { width: 215px !important; right: -32px !important; }
+}
+
+/* Owners · subpages: the hub shows the hero + topic cards; each topic opens on its own */
+[data-owners-view="hub"] [data-sub], [data-owners-view="hub"] [data-subhead] { display: none !important; }
+[data-owners-view]:not([data-owners-view="hub"]) [data-hub] { display: none !important; }
+[data-owners-view="care"] [data-sub]:not([data-sub="care"]),
+[data-owners-view="booking"] [data-sub]:not([data-sub="booking"]),
+[data-owners-view="schedule"] [data-sub]:not([data-sub="schedule"]),
+[data-owners-view="warranty"] [data-sub]:not([data-sub="warranty"]),
+[data-owners-view="parts"] [data-sub]:not([data-sub="parts"]),
+[data-owners-view="enquiry"] [data-sub]:not([data-sub="enquiry"]) { display: none !important; }
+
+
+/* Sticky in-page tab bars: no fill in place; frosted, semi-transparent like the header once stuck */
+.gwm-subnav { background-color: transparent; border-bottom: 1px solid transparent; transition: background-color .25s ease, border-color .25s ease, -webkit-backdrop-filter .25s ease, backdrop-filter .25s ease; }
+.gwm-subnav[data-stuck="1"] { background-color: rgba(var(--bg-rgb),0.72); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom-color: rgba(var(--fg-rgb),0.08); }
+
+/* ================================================================
+   Desktop adaptation of the remaining pages (.gwm-dsk) — mobile unchanged.
+   Same rules as Home / Model: content on the 1200 px grid (side margin = --gut),
+   spacing × 1.25 / × 1.5 (--sp), headings 56–64 / 32 / 22, heroes fill the screen,
+   stacked cards become 2–3 column grids, full-width panels sit on the grid with 48 px inside.
+   ================================================================ */
+@media (min-width: 768px) {
+  .gwm-dsk { --px: var(--gut); --bpx: 48px; }
+  .gwm-dsk h1 { font-size: 56px !important; line-height: 60px !important; font-weight: 500 !important; }
+  .gwm-dsk h2:is([style*="font-size: 22px"], [style*="font-size: 24px"], [style*="font-size: 28px"]) { font-size: 32px !important; line-height: 38px !important; }
+  .gwm-dsk h2[style*="font-size: 20px"] { font-size: 24px !important; line-height: 30px !important; }
+  .gwm-dsk h3[style*="font-size: 20px"], .gwm-dsk h3[style*="font-size: 22px"] { font-size: 22px !important; line-height: 28px !important; }
+  .gwm-dsk section > p, .gwm-dsk section > div > p, .gwm-dsk section > header > p { max-width: 720px; }
+  .gwm-dsk form { max-width: 800px; }
+
+  /* Photo heroes: one full screen, text block at the Home / Model position */
+  .gwm-dsk .gwm-phero { height: 100vh !important; height: 100svh !important; min-height: 640px !important; }
+  .gwm-dsk .gwm-phero > div:first-child { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; background-size: cover !important; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%) !important; mask-image: linear-gradient(180deg, #000 62%, transparent 100%) !important; }
+  .gwm-dsk .gwm-phero > [data-name="Gradient"] { background: linear-gradient(90deg, rgba(var(--bg-rgb),0.7) 0%, rgba(var(--bg-rgb),0.15) 45%, rgba(var(--bg-rgb),0) 70%), linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 25%, rgba(var(--bg-rgb),0) 55%, rgba(var(--bg-rgb),0.45) 82%, rgba(var(--bg-rgb),0) 100%) !important; }
+  [dir="rtl"] .gwm-dsk .gwm-phero > [data-name="Gradient"] { background: linear-gradient(270deg, rgba(var(--bg-rgb),0.7) 0%, rgba(var(--bg-rgb),0.15) 45%, rgba(var(--bg-rgb),0) 70%), linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 25%, rgba(var(--bg-rgb),0) 55%, rgba(var(--bg-rgb),0.45) 82%, rgba(var(--bg-rgb),0) 100%) !important; }
+  .gwm-dsk .gwm-phero-c { gap: 24px !important; padding-bottom: calc(32px * var(--sp) + 36px) !important; }
+  .gwm-dsk .gwm-phero-c > * { max-width: 640px; }
+  .gwm-dsk .gwm-phero-c > p { font-size: 18px !important; line-height: 28px !important; }
+  .gwm-dsk .gwm-phero-c a.gwm-btn-ghost, .gwm-dsk .gwm-phero-c a.gwm-btn { align-self: flex-start; padding-inline: 28px !important; }
+  .gwm-dsk .gwm-phero-c > div:has(> a) { flex-direction: row !important; flex-wrap: wrap; }
+
+  /* Stacked cards → grid */
+  .gwm-dsk .gwm-dgrid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(16px * var(--sp)) !important; align-items: stretch; }
+  .gwm-dsk .gwm-dgrid[hidden] { display: none !important; }
+  .gwm-dsk .gwm-dgrid > :not(.gwm-dcard) { grid-column: 1 / -1; }
+  .gwm-dsk .gwm-dgrid > .gwm-dcard { margin: 0 !important; width: auto !important; }
+  .gwm-dsk section.gwm-dgrid:not([style*="var(--px"]), .gwm-dsk .gwm-dgrid:has(> .gwm-dcard[style*="var(--px"]) { padding-inline: var(--gut) !important; }
+  /* Mobile 2-column card grids at page level → 3 columns */
+  .gwm-dsk [style*="padding: 0 var(--px"] > [style*="display: grid"][style*="grid-template-columns: repeat(2"],
+  .gwm-dsk section[style*="var(--px"] > [style*="display: grid"][style*="grid-template-columns: repeat(2"],
+  .gwm-dsk section[style*="var(--px"] > [style*="display: grid"][style*="grid-template-columns: 1fr 1fr"] { gap: calc(12px * var(--sp)) !important; }
+
+  /* Full-width panels and edge-to-edge cards sit on the page grid */
+  .gwm-dsk > .gwm-block:not([style*="margin: 0 var(--px"]), .gwm-dsk > section[style*="border-radius"]:not([style*="var(--px"]):not(.gwm-dgrid) { margin-inline: var(--gut) !important; }
+  .gwm-dsk .gwm-block, .gwm-dsk > section[style*="border-radius"] { border-radius: var(--r-panel) !important; }
+  .gwm-dsk :not(.gwm-dcard):not(li) > .gwm-feature-img:not([style*="var(--px"]) { margin-inline: var(--gut) !important; height: calc(260px * var(--sp) + 80px) !important; }
+  .gwm-dsk .gwm-block .gwm-feature-img, .gwm-dsk > section[style*="border-radius"] .gwm-feature-img { margin-inline: 0 !important; }
+
+  .gwm-dsk section:not([style*="var(--px"]) > .gwm-block:not([style*="var(--px"]) { margin-inline: var(--gut) !important; }
+
+  .gwm-dsk .gwm-block[style*="margin: 0 calc(-1 *"] { margin-inline: 0 !important; }
+
+  /* Design cards (picture + text below, Model page style): 2 → 3 columns */
+  .gwm-dsk ul:has(> li > .gwm-feature-img) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px !important; padding-inline: var(--gut) !important; }
+  .gwm-dsk.gwm-dsk ul > li > .gwm-feature-img { margin: 0 !important; height: 280px !important; }
+  .gwm-dsk ul > li:has(> .gwm-feature-img) > div { padding-inline: 0 !important; }
+  .gwm-dsk .gwm-dcard > [style*="var(--px"] { padding-inline: 0 !important; margin-inline: 0 !important; }
+
+  /* Buttons at section level: content width, left aligned (as on Home) */
+  .gwm-dsk :is(section, .gwm-block) > a:is(.gwm-btn, .gwm-btn-ghost),
+  .gwm-dsk :is(section, .gwm-block) > div:not(.gwm-dcard) > a:is(.gwm-btn, .gwm-btn-ghost) { align-self: flex-start !important; width: auto !important; padding-inline: 28px !important; }
+
+  /* Carousels: snap to the page grid */
+  .gwm-dsk .gwm-hscroll { scroll-padding-inline: var(--gut) !important; }
+
+  /* Discover GWM */
+  .gwm-about [data-name="Brand positioning, mission, vision"] article { padding-top: 300px !important; }
+  .gwm-about [data-name="Brand positioning, mission, vision"] article > div:first-child { height: 360px !important; }
+  .gwm-about [data-name="Brand positioning, mission, vision"] article > div:nth-child(2) { height: 362px !important; }
+  .gwm-about [data-name="Brand mindset"] { height: 520px !important; padding-bottom: 48px !important; }
+  .gwm-about [data-name="Brand mindset"] > div[aria-hidden]:nth-child(-n+2) { left: 0 !important; top: 0 !important; width: 100% !important; height: 75% !important; }
+  .gwm-about [data-name="Brand mindset"] > div:last-child { max-width: 640px; margin-inline: auto; }
+
+  /* Technology & Innovation: larger video cards, wider feature cards */
+  .gwm-innov article[id] > div:first-child[style*="height: 220px"] { height: calc(220px * var(--sp) + 120px) !important; }
+  .gwm-innov article[id] > button[style*="height: 180px"] { height: 280px !important; max-width: 560px; }
+  .gwm-innov [data-name="Feature cards"] .gwm-hscroll > div > div { width: 286px !important; }
+  .gwm-innov [data-name="Feature cards"] .gwm-hscroll > div > div > div:first-child { height: 160px !important; }
+  .gwm-innov [data-name="Power details"] > article { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 48px; padding-inline: var(--gut); }
+  .gwm-dsk.gwm-innov [data-name="Power details"] > article > .gwm-feature-img { margin: 0 !important; height: 340px !important; }
+  .gwm-innov [data-name="Power details"] > article > div:last-child { padding: 0 !important; }
+
+  /* Dealers: bigger map, dealer cards in a grid */
+  .gwm-dealers [data-name="Map"] { padding-inline: var(--gut) !important; }
+  .gwm-dealers [data-name="Map"] > div:first-child { zoom: 1.4; }
+  .gwm-dealers [data-name="Map"] > p { margin-inline: 0 !important; max-width: 720px; }
+  .gwm-dealers [data-name="Dealers list"] { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .gwm-dealers [data-name="Dealers list"] > :not(article) { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .gwm-dsk h1 { font-size: 64px !important; line-height: 70px !important; }
+  /* Legal pages: contents as a sticky side column next to the text */
+  .gwm-legal { display: grid !important; grid-template-columns: var(--gut) 280px 64px minmax(0, 1fr) var(--gut); }
+  .gwm-legal > * { grid-column: 1 / -1; }
+  .gwm-legal > nav.gwm-toc { grid-column: 2; grid-row: 4; align-self: start; position: sticky !important; top: 96px; margin: 16px 0 0 0 !important; }
+  .gwm-legal > nav.gwm-toc + div { grid-column: 4; grid-row: 4; padding-inline: 0 !important; }
+  .gwm-legal > nav[aria-label="Legal documents"] > div { max-width: 400px; }
+  .gwm-dsk .gwm-dgrid:is(.gwm-dg-3, .gwm-dg-5, .gwm-dg-6, .gwm-dg-many) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gwm-about .gwm-dgrid[data-name="Brand positioning, mission, vision"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gwm-dsk .gwm-dgrid:has(> .gwm-dcard:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gwm-dsk section[style*="var(--px"] > [style*="display: grid"][style*="grid-template-columns: repeat(2"]:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .gwm-dsk [style*="padding: 0 var(--px"] > [style*="display: grid"][style*="grid-template-columns: repeat(2"],
+  .gwm-dsk section[style*="var(--px"] > [style*="display: grid"][style*="grid-template-columns: repeat(2"],
+  .gwm-dsk section[style*="var(--px"] > [style*="display: grid"][style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .gwm-dealers [data-name="Map"] > div:first-child { zoom: 1.6; }
+  .gwm-dsk ul:has(> li > .gwm-feature-img) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px !important; }
+  .gwm-dsk ul:has(> li > .gwm-feature-img):has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gwm-dsk.gwm-dsk ul:has(> li:nth-child(4):last-child) > li > .gwm-feature-img { height: 360px !important; }
+  .gwm-dealers [data-name="Dealers list"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ================================================================
+   Usability & accessibility pass (user-testing round, Dec 2026) — all pages, mobile and desktop.
+   Touch targets ≥ 44 px (Apple HIG 44 pt · Material 48 dp · WCAG 2.5.8), text ≥ 12 px,
+   secondary text at ≥ 70 % opacity for contrast, visible keyboard focus, carousel counter + peek.
+   ================================================================ */
+
+/* Model page · Specifications: trim switch as a clear segmented control */
+.gwm-seg { align-self: flex-start; padding: 4px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.06); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.3); }
+.gwm-seg-opt { min-width: 104px; cursor: pointer; }
+.gwm-seg-opt[aria-selected="false"]:hover { background-color: rgba(var(--fg-rgb),0.1) !important; }
+.gwm-seg-opt[aria-selected="true"] { box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+
+/* Carousel controls: larger arrows and dots, "1 of N" counter next to the dots */
+.gwm-ctrls { height: 48px !important; }
+.gwm-ctrl { width: 44px !important; height: 44px !important; }
+.gwm-ctrl .gwm-arrow { width: 18px !important; height: 18px !important; }
+.gwm-dot-btn { height: 44px !important; padding: 0 4px !important; }
+.gwm-dot { height: 8px !important; }
+.gwm-dots { height: 44px !important; flex-shrink: 0; }
+.gwm-count { margin-inline-start: 12px; margin-inline-end: auto; font-family: var(--font); font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; color: rgba(var(--fg-rgb),0.85); font-variant-numeric: tabular-nums; }
+
+/* Carousels: show more of the next card on mobile (about 60 px) so it reads as scrollable */
+@media (max-width: 767px) {
+  .gwm-home [data-name="Featured models"] article { width: min(358px, calc(100vw - 116px)) !important; }
+  .gwm-home [data-name="Featured models"] article .gwm-car { zoom: 0.92; }
+  .gwm-product [data-name="Gallery"] article { width: min(300px, calc(100vw - 108px)) !important; }
+  .gwm-hscroll > div > :is(article, li)[style*="width: 300px"], .gwm-hscroll > ul > li[style*="width: 300px"] { width: min(300px, calc(100vw - 120px)) !important; }
+}
+@media (min-width: 1024px) {
+  .gwm-home [data-name="Featured models"] article { width: calc((var(--cw) - 56px) / 3.25) !important; }
+}
+
+/* Touch targets */
+.gwm-hdr-actions { height: 44px !important; gap: 0 !important; }
+.gwm-hdr-actions > :is(a, button) { width: 44px !important; height: 44px !important; }
+.gwm-btab { height: 44px !important; }
+.gwm-scroll-cue { height: 44px !important; }
+.gwm-link[style*="mask:"] { width: 44px !important; height: 44px !important; -webkit-mask-size: 24px 24px !important; mask-size: 24px 24px !important; }
+.gwm-ftr .gwm-link:not([style*="mask:"]) { display: inline-flex; align-items: center; min-height: 44px; }
+:is(a, button)[style*="height: 32px"]:not(.gwm-hdr-actions > *), :is(a, button)[style*="height: 34px"], :is(a, button)[style*="height: 35px"],
+:is(a, button)[style*="height: 36px"], :is(a, button)[style*="height: 40px"], [role="tab"][style*="height: 40px"] { height: 44px !important; min-height: 44px; }
+.gwm-pt-select select { height: 44px !important; }
+:is(a, button, [role="tab"])[style*="min-height: 36px"], :is(a, button)[style*="min-height: 40px"] { min-height: 44px !important; }
+/* Small icon buttons keep their look; the tappable area grows to 44 × 44 */
+button[style*="width: 28px"][style*="height: 28px"], button[style*="width: 32px"][style*="height: 32px"] { position: relative; }
+button[style*="width: 28px"][style*="height: 28px"]::after, button[style*="width: 32px"][style*="height: 32px"]::after { content: ""; position: absolute; inset: -8px; }
+/* Small text links in lists ("All", "7 models") get a full-height tap area */
+a[style*="font-size: 13px"]:not([style*="height"]):not(p a), a[style*="font-size: 14px"]:not([style*="height"]):not(p a):not(.gwm-dnav-link):not(.gwm-dd-link) { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Readable text: nothing below 12 px; secondary text at 70 % or more */
+[style*="font-size: 9px"], [style*="font-size: 10px"], [style*="font-size: 11px"] { font-size: 12px !important; }
+[style*="line-height: 15px"], [style*="line-height: 14px"], [style*="line-height: 13px"] { line-height: 16px !important; }
+:is([style^="color: rgba(var(--fg-rgb),0.4)"], [style*="; color: rgba(var(--fg-rgb),0.4)"],
+    [style^="color: rgba(var(--fg-rgb),0.45)"], [style*="; color: rgba(var(--fg-rgb),0.45)"],
+    [style^="color: rgba(var(--fg-rgb),0.5)"], [style*="; color: rgba(var(--fg-rgb),0.5)"],
+    [style^="color: rgba(var(--fg-rgb),0.55)"], [style*="; color: rgba(var(--fg-rgb),0.55)"],
+    [style^="color: rgba(var(--fg-rgb),0.6)"], [style*="; color: rgba(var(--fg-rgb),0.6)"]) { color: rgba(var(--fg-rgb),0.72) !important; }
+.gwm-stat-label { font-size: 12px !important; }
+
+/* Form fields: 16 px text (no zoom on iOS) and 48 px height */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select:not(.gwm-pt-select select), textarea { font-size: 16px !important; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select { min-height: 48px; }
+input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; }
+
+/* Keyboard focus: always visible */
+:is(a, button, [role="tab"], [role="radio"], select, input, textarea, summary):focus-visible { outline: 2px solid var(--fg) !important; outline-offset: 3px; border-radius: 8px; }
+.gwm-dot-btn { padding: 0 6px !important; }
+.gwm-scroll-cue-label { font-size: 12px !important; }
+a.gwm-link:not([style*="mask:"]), a[style*="font-size: 12px"]:not([style*="height"]):not(p a):not(label a) { display: inline-flex; align-items: center; min-height: 44px; }
+[data-name="Map"] button, button[aria-label^="Remove "] { position: relative; }
+[data-name="Map"] button::after, button[aria-label^="Remove "]::after { content: ""; position: absolute; inset: -8px; }
+a[style*="height: 22px"], a[style*="height: 24px"]:not([style*="mask"]) { height: 44px !important; }
+/* Long carousels on mobile: the counter replaces the dots so the arrows always fit */
+@media (max-width: 767px) {
+  .gwm-dots:has(> .gwm-dot-btn:nth-child(7)) { display: none !important; }
+  .gwm-dots:has(> .gwm-dot-btn:nth-child(7)) + .gwm-count { margin-inline-start: 0; }
+}
+/* Quick nav: keep the active highlight filling the whole tab (exempt from the text-link tap-area rule) */
+.gwm-qnav a.gwm-link { display: flex !important; align-items: stretch !important; min-height: 0; }
+/* Footer · social icons on one row (mobile and desktop): 24 px icons in 44 px tap areas that share the row width */
+.gwm-ftr div:has(> .gwm-link[style*="mask:"]) { flex-wrap: nowrap !important; gap: 0 !important; height: 44px !important; align-items: center !important; justify-content: space-between !important; margin-inline: -10px; }
+.gwm-ftr div > .gwm-link[style*="mask:"] { flex: 1 1 0; max-width: 44px !important; min-width: 28px; width: auto !important; }
+@container gwmftr (min-width: 768px) { .gwm-ftr div:has(> .gwm-link[style*="mask:"]) { justify-content: flex-start !important; } }
+/* Footer · desktop link columns: compact rhythm (mouse targets), mobile keeps 44 px tap rows */
+@container gwmftr (min-width: 768px) {
+  .gwm-ftr .gwm-fcols a.gwm-link { min-height: 0 !important; padding-block: 4px; }
+  .gwm-ftr .gwm-fcols > div { gap: 8px !important; }
+}
+/* Owners · Book a service: country cards in 3 / 5 columns on desktop instead of 2 wide ones */
+@media (min-width: 768px) { .gwm-owners [data-name="Service booking"] [data-name="Select your country"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; } }
+@media (min-width: 1024px) { .gwm-owners [data-name="Service booking"] [data-name="Select your country"] { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } }
+/* Owners hub · quick links: 3 columns on wide screens */
+@media (min-width: 1024px) { .gwm-owners [data-name="Quick links"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; } }
