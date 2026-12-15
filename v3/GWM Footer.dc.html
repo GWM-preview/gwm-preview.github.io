@@ -17,32 +17,26 @@
           <sc-for list="{{ c.links }}" as="l" hint-placeholder-count="4">
             <a href="{{ l.href }}" class="gwm-link" style="font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ l.en }}</span><span style="display: var(--ar);">{{ l.ar }}</span></a>
           </sc-for>
+          <sc-if value="{{ c.sm }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ c.sm }}" class="gwm-ftr-sitemap gwm-ftr-sitemap-col"><span><span style="display: var(--en);">Sitemap</span><span style="display: var(--ar);">خريطة الموقع</span></span></button>
+          </sc-if>
         </div>
       </sc-for>
     </div>
     <div data-name="HorizontalBorder" style="border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column; gap: 16px; padding: 0 0 32px 0; box-sizing: border-box; align-self: stretch;">
-      <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.5); text-transform: uppercase;"><span style="display: var(--en);">Follow GWM</span><span style="display: var(--ar);">تابع GWM</span></span>
+      <div class="gwm-ftr-brand"><div role="img" aria-label="GWM" style="width: 140px; height: 30px; margin: 1px 0; flex-shrink: 0; background-color: rgb(255,255,255); mask: url(assets/icons/gwm-logo.svg) left center / contain no-repeat;"></div></div>
       <div style="height: 55px; display: flex; flex-direction: row; gap: 8px 16px; align-items: flex-start; flex-wrap: wrap; align-self: stretch">
         <a href="#" class="gwm-link" aria-label="X" style="width: 24px; height: 24px; background-color: var(--fg); mask: url(assets/icons/social-xtwitter.svg) center / contain no-repeat;"></a>
         <a href="#" class="gwm-link" aria-label="YouTube" style="width: 24px; height: 24px; background-color: var(--fg); mask: url(assets/icons/social-youtube.svg) center / contain no-repeat;"></a>
         <a href="#" class="gwm-link" aria-label="Facebook" style="width: 24px; height: 24px; background-color: var(--fg); mask: url(assets/icons/social-facebook.svg) center / contain no-repeat;"></a>
-        <a href="#" class="gwm-link" aria-label="Tumblr" style="width: 24px; height: 24px; background-color: var(--fg); mask: url(assets/icons/social-tumblr.svg) center / contain no-repeat;"></a>
         <a href="#" class="gwm-link" aria-label="Instagram" style="width: 24px; height: 24px; background-color: var(--fg); mask: url(assets/icons/social-instagram.svg) center / contain no-repeat;"></a>
-        <a href="#" class="gwm-link" aria-label="LinkedIn" style="width: 24px; height: 24px; background-color: var(--fg); mask: url(assets/icons/social-linkedin.svg) center / contain no-repeat;"></a>
-        <a href="#" class="gwm-link" aria-label="Snapchat" style="width: 24px; height: 24px; background-color: var(--fg); mask: url(assets/icons/social-snapchat.svg) center / contain no-repeat;"></a>
-        <a href="#" class="gwm-link" aria-label="Threads" style="width: 24px; height: 24px; background-color: var(--fg); mask: url(assets/icons/social-threads.svg) center / contain no-repeat;"></a>
       </div>
       <button onClick="{{ onSitemap }}" data-name="Link - Sitemap (desktop)" class="gwm-btn-ghost gwm-ftr-sitemap" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 16px 0; justify-content: center; align-items: center; box-sizing: border-box; align-self: stretch; color: var(--fg);">
-      <span style="font-family: var(--font); font-weight: 700; font-size: 14px; text-align: center; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">SITEMAP</span><span style="display: var(--ar);">خريطة الموقع</span></span>
+      <span style="font-family: var(--font); font-weight: 700; font-size: 14px; text-align: center; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Sitemap</span><span style="display: var(--ar);">خريطة الموقع</span></span>
       <span style="width: 13px; height: 13px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
     </button>
     </div>
     <div style="display: flex; flex-direction: column; gap: 12px; padding: 32px 0; box-sizing: border-box; align-self: stretch;">
-      <div style="height: 32px; display: flex; flex-direction: row; gap: 10px; align-items: center; align-self: stretch;">
-        <div role="img" aria-label="GWM" style="width: 140px; height: 30px; margin: 1px 0; flex-shrink: 0; background-color: rgb(255,255,255); mask: url(assets/icons/gwm-logo.svg) left center / contain no-repeat;"></div>
-        <div data-name="Horizontal Divider" style="width: 16px; height: 2px; background-color: var(--accent); flex-shrink: 0;"></div>
-        <span style="font-weight: 400; font-size: 12px; white-space: nowrap; line-height: 18px; letter-spacing: calc(0.5px * var(--ls)); color: rgba(var(--fg-rgb),0.5); text-transform: uppercase;"><span style="display: var(--en);">Go With More</span><span style="display: var(--ar);">انطلق نحو المزيد</span></span>
-      </div>
       <div data-name="List" style="display: flex; flex-direction: row; gap: 0 16px; align-items: flex-start; flex-wrap: wrap; align-self: stretch;">
         <sc-for list="{{ legal }}" as="l" hint-placeholder-count="4">
           <a href="{{ l.href }}" class="gwm-link" style="height: 37px; min-height: 36px; display: flex; align-items: center; padding: 9.25px 0 9.75px 0; box-sizing: border-box; font-weight: 400; font-size: 12px; white-space: nowrap; line-height: 18px; color: rgba(var(--fg-rgb),0.5);"><span style="display: var(--en);">{{ l.en }}</span><span style="display: var(--ar);">{{ l.ar }}</span></a>
@@ -69,7 +63,7 @@ class Component extends DCLogic {
       topPad: this.props.topPad ?? 32,
       cols: [
         { en: 'Models', ar: 'الطرازات', links: [['All brands', 'جميع العلامات', 'Brands.dc.html'], ['Compare models', 'قارن الطرازات', 'Compare.dc.html'], ['Find a Dealer', 'ابحث عن وكيل', 'Dealers.dc.html'], ['Fleet Business', 'الأساطيل والأعمال', 'Fleet-Business.dc.html']].map(([en, ar, href]) => ({ en, ar, href })) },
-        { en: 'Discover GWM', ar: 'اكتشف GWM', links: [['About GWM', 'عن GWM', 'About.dc.html'], ['Technology & Innovation', 'التقنية والابتكار', 'Innovations.dc.html'], ['Motorsport & Lifestyle', 'رياضة السيارات', 'Motorsport.dc.html'], ['News', 'الأخبار', 'News.dc.html'], ['Careers', 'الوظائف', 'Careers.dc.html']].map(([en, ar, href]) => ({ en, ar, href })) },
+        { en: 'Discover GWM', ar: 'اكتشف GWM', sm: this.props.onSitemap || (() => {}), links: [['About GWM', 'عن GWM', 'About.dc.html'], ['Technology & Innovation', 'التقنية والابتكار', 'Innovations.dc.html'], ['Motorsport & Lifestyle', 'رياضة السيارات', 'Motorsport.dc.html'], ['News', 'الأخبار', 'News.dc.html'], ['Careers', 'الوظائف', 'Careers.dc.html']].map(([en, ar, href]) => ({ en, ar, href })) },
         { en: 'Owners', ar: 'الملاك', links: [['Service & Aftersales', 'الخدمة وما بعد البيع', 'Owners-Aftersales.dc.html'], ['Warranty', 'الضمان', 'Owners-Aftersales.dc.html'], ['Contact Us', 'اتصل بنا', 'Contact.dc.html']].map(([en, ar, href]) => ({ en, ar, href })) },
       ],
       legal: [

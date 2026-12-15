@@ -59,23 +59,30 @@
     setTimeout(go, 3000); // never wait for the picture longer than this
   }
 
-  /* ---------- 2. New slide: the headline rises again line by line ---------- */
+  /* ---------- 2. New slide: the tag, headline and button leave, then the new ones rise in.
+     The hero block is looked up again on every check: the page re-renders it after load, so a watcher
+     tied to the first copy would never fire. ---------- */
   function watchSlides() {
-    var live = $('.gwm-hero-content [aria-live]');
-    if (!live) return setTimeout(watchSlides, 200);
-    var last = live.textContent;
-    new MutationObserver(function () {
-      if (live.textContent === last) return;
-      last = live.textContent;
+    var last = null;
+    setInterval(function () {
+      var live = $('.gwm-hero-content [aria-live]');
+      if (!live) return;
+      var h1 = $('.gwm-hero-h1', live), txt = h1 ? h1.textContent : '';
+      if (last === null) { last = txt; return; }
+      if (txt === last) return;
+      last = txt;
       if (reduce || d.classList.contains('pm-intro')) return;
       $$('.gwm-hl-in', live).forEach(function (ln) {
         var i = Array.prototype.indexOf.call(ln.parentNode.parentNode.children, ln.parentNode);
-        ln.animate([{ translate: '0 110%' }, { translate: '0 0' }], { duration: 1200, delay: 380 + i * 110, easing: EXPO, fill: 'backwards' });
+        ln.animate([{ translate: '0 115%', filter: 'blur(6px)' }, { translate: '0 0', filter: 'blur(0)' }],
+          { duration: 1300, delay: 120 + i * 120, easing: EXPO, fill: 'backwards' });
       });
-      var tag = $('.gwm-hero-tag', live), btn = $('a', live);
-      if (tag) tag.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 900, delay: 250, easing: EXPO, fill: 'backwards' });
-      if (btn) btn.animate([{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }], { duration: 900, delay: 750, easing: EXPO, fill: 'backwards' });
-    }).observe(live, { subtree: true, childList: true, characterData: true });
+      var tag = $('.gwm-hero-tag', live), btn = $('a.gwm-btn-glass', live) || $('a', live);
+      if (tag) tag.animate([{ opacity: 0, translate: '0 14px', letterSpacing: '.5em' }, { opacity: 1, translate: '0 0', letterSpacing: '.28em' }],
+        { duration: 1100, delay: 40, easing: EXPO, fill: 'backwards' });
+      if (btn) btn.animate([{ opacity: 0, translate: '0 22px', scale: .94, filter: 'blur(4px)' }, { opacity: 1, translate: '0 0', scale: 1, filter: 'blur(0)' }],
+        { duration: 1000, delay: 480, easing: EXPO, fill: 'backwards' });
+    }, 120);
   }
 
   /* ---------- 3, 4. Scroll: glass header that steps aside while reading down.

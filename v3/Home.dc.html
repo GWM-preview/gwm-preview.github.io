@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 <script src="./carousel.js"></script>
-<link rel="stylesheet" href="premium.css?v=27">
-<script src="./premium.js?v=28"></script>
+<link rel="stylesheet" href="premium.css?v=35">
+<script src="./premium.js?v=29"></script>
 </head>
 <body>
 <x-dc>
@@ -126,7 +126,7 @@
           <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,16,20,0.88) 0%, rgba(15,16,20,0.45) 25%, rgba(15,16,20,0) 50%); height: 100%"></div>
           <div class="gwm-bpanel-foot" style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: row; padding: 24px; justify-content: space-between; align-items: flex-end; gap: 12px; box-sizing: border-box;">
             <div role="img" class="gwm-bpanel-logo" aria-label="{{ brand.name }}" style="width: {{ brand.lw }}px; height: 20px; margin-bottom: 4px; background-color: rgb(255,255,255); mask: {{ brand.mask }};"></div>
-            <span class="gwm-arrow-btn" aria-hidden="true"><span class="gwm-arrow"></span></span>
+            <span class="pm-bcta" aria-hidden="true"><span class="pm-bcta-t"><span style="display: var(--en);">Explore {{ brand.name }}</span><span style="display: var(--ar);">اكتشف {{ brand.name }}</span></span><span class="gwm-arrow-btn"><span class="gwm-arrow"></span></span></span>
           </div>
         </a>
       </div>
@@ -363,7 +363,7 @@ class Component extends DCLogic {
     const models = M[B[brandIdx].name] || [];
     // hero slides (assets already in the project); copy is placeholder pending client content
     const H = [
-      { tag: 'GWM TANK', en: 'Conquer\nEvery Terrain', ar: 'تغلّب\nعلى كل التضاريس', href: 'Product.dc.html', alt: 'GWM TANK 300 off-road', x: '-328px', y: '0', w: '769px', h: '762px', bg: img('fig/hero-m-1.jpg', 'center / cover'), bgd: img('fig/hero-d-1.jpg', 'center / cover') },
+      { tag: 'GWM TANK', en: 'Conquer\nEvery Terrain', ar: 'تغلّب\nعلى كل التضاريس', href: 'Product.dc.html', alt: 'GWM TANK 300 off-road', x: '-328px', y: '0', w: '769px', h: '762px', bg: img('fig/hero-1-tank.webp', '58% center / cover'), bgd: img('fig/hero-1-tank.webp', 'center / cover') },
       { tag: 'HAVAL V7', en: 'Designed for\nEvery Journey', ar: 'مصممة\nلكل رحلة', href: 'Product.dc.html', alt: 'GWM SUV at dusk', x: '-230px', y: '-63px', w: '874px', h: '825px', bg: img('fig/hero-m-2.jpg', 'center / cover'), bgd: img('fig/hero-d-2.jpg', 'center / cover') },
       { tag: 'GWM POER', en: 'Built for Work\nand Adventure', ar: 'صُممت للعمل\nوالمغامرة', href: 'Brands.dc.html', alt: 'GWM TANK 700 at sunset', x: '-270px', y: '0', w: '684px', h: '762px', bg: img('fig/hero-m-3.jpg', 'center / cover'), bgd: img('fig/hero-d-3.jpg', 'center / cover') },
     ];
