@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="./gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css"><style>
+.gwm-input { width: 100%; border: 0; border-radius: 8px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 14px 16px; font-family: var(--font); font-size: 15px; line-height: 20px; color: var(--fg); box-sizing: border-box; transition: box-shadow .2s; }
+.gwm-input:hover { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); }
+.gwm-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+select.gwm-input { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 17px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-inline-end: 40px; }
+[dir="rtl"] select.gwm-input { background-position: 17px 50%, 22px 50%; }
+.gwm-toc a:hover { color: var(--fg) !important; }
+</style><title>GWM — Careers</title></helmet>
+<div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
+<div class="gwm-rsp gwm-dsk gwm-careers" data-screen-label="Careers" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
+    <sc-for list="{{ blobs }}" as="b" hint-placeholder-count="0">
+      <div style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; border-radius: 50%; background-color: {{ b.c }}; filter: blur(60px);"></div>
+    </sc-for>
+  </div>
+
+  <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
+    <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+  </div>
+
+  <!-- Job openings below are sample content for the design. Real vacancies to come from GWM HR. -->
+  <section class="gwm-phero" data-name="Hero" style="position: relative; z-index: 1; height: 640px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;">
+    <div style="position: absolute; left: -25px; top: 0; width: 640px; height: 480px; background: url(assets/img/9b544c59126d2e19.jpg) center / cover no-repeat;"></div>
+    <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 25%, rgba(var(--bg-rgb),0.25) 48%, rgba(var(--bg-rgb),0.9) 68%, rgb(var(--bg-rgb)) 78%);"></div>
+    <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px);">
+      <span style="font-weight: 600; font-size: 12px; line-height: 18px; letter-spacing: calc(3px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Careers</span><span style="display: var(--ar);">الوظائف</span></span>
+      <h1 style="margin: 0; font-weight: 600; font-size: 44px; line-height: 46px; letter-spacing: calc(-0.8px * var(--ls)); color: var(--fg);"><span style="display: var(--en);">Drive what comes next</span><span style="display: var(--ar);">قُد ما هو قادم</span></h1>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Join GWM in the Middle East and help bring smart, capable vehicles to drivers across the region.</span><span style="display: var(--ar);">انضم إلى GWM في الشرق الأوسط وساهم في تقديم مركبات ذكية وقادرة للسائقين في أنحاء المنطقة.</span></p>
+      <a href="#open-roles" class="gwm-btn-ghost" style="margin-top: 8px; height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);"><span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">See open roles</span><span style="display: var(--ar);">الوظائف المتاحة</span></span><span aria-hidden="true" style="width: 13px; height: 13px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span></a>
+    </div>
+  </section>
+
+  <section class="gwm-dgrid gwm-dg-3" data-name="Why GWM" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; padding: calc(32px * var(--sp, 1)) var(--px, 28px);">
+    <h2 style="margin: 0; font-weight: 600; font-size: 28px; line-height: 35px; color: var(--fg); margin-bottom: 8px;"><span style="display: var(--en);">Why work at GWM</span><span style="display: var(--ar);">لماذا تعمل في GWM</span></h2>
+      <article class="gwm-dcard" style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+        <span aria-hidden="true" style="width: 28px; height: 28px; background-color: var(--accent); mask: url(assets/icons/ic-gear.svg) center / contain no-repeat;"></span>
+        <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Build in-house</span><span style="display: var(--ar);">نبني بأنفسنا</span></h3>
+        <p style="margin: 0; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">From engines to software, GWM develops its core technology itself. You work close to the product.</span><span style="display: var(--ar);">من المحركات إلى البرمجيات، تطوّر GWM تقنياتها الأساسية بنفسها. وأنت تعمل قريباً من المنتج.</span></p>
+      </article>
+      <article class="gwm-dcard" style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+        <span aria-hidden="true" style="width: 28px; height: 28px; background-color: var(--accent); mask: url(assets/icons/ic-heart.svg) center / contain no-repeat;"></span>
+        <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Grow with the region</span><span style="display: var(--ar);">انمُ مع المنطقة</span></h3>
+        <p style="margin: 0; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">We are building GWM in the Middle East now. There is room to take ownership and grow quickly.</span><span style="display: var(--ar);">نحن نبني حضور GWM في الشرق الأوسط الآن، وهناك مجال لتحمّل المسؤولية والنمو بسرعة.</span></p>
+      </article>
+      <article class="gwm-dcard" style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+        <span aria-hidden="true" style="width: 28px; height: 28px; background-color: var(--accent); mask: url(assets/icons/ic-shield.svg) center / contain no-repeat;"></span>
+        <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Global team, local roots</span><span style="display: var(--ar);">فريق عالمي بجذور محلية</span></h3>
+        <p style="margin: 0; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Work with colleagues across the region and with GWM teams worldwide.</span><span style="display: var(--ar);">اعمل مع زملاء من أنحاء المنطقة ومع فرق GWM حول العالم.</span></p>
+      </article>
+  </section>
+
+  <section id="open-roles" data-name="Open roles" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px); scroll-margin-top: 80px;">
+    <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 28px; line-height: 35px; color: var(--fg);"><span style="display: var(--en);">Open roles</span><span style="display: var(--ar);">الوظائف المتاحة</span></h2>
+      <span style="font-weight: 600; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.5); text-transform: uppercase; letter-spacing: calc(1px * var(--ls));"><span style="display: var(--en);">{{ countEn }}</span><span style="display: var(--ar);">{{ countAr }}</span></span>
+    </div>
+    <div role="group" aria-label="Filter by team" style="margin: 0 calc(-1 * var(--px, 28px)); overflow-x: auto; scrollbar-width: none;">
+      <div style="display: flex; flex-direction: row; gap: 8px; padding: 0 var(--px, 28px); width: max-content;">
+        <sc-for list="{{ depts }}" as="o" hint-placeholder-count="5">
+          <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height: 40px; border-radius: 8px; padding: 0 16px; background-color: {{ o.bg }}; color: {{ o.color }}; font-weight: 600; font-size: 13px; line-height: 20px; white-space: nowrap; transition: background-color .2s, color .2s;"><span style="display: var(--en);">{{ o.en }}</span><span style="display: var(--ar);">{{ o.ar }}</span></button>
+        </sc-for>
+      </div>
+    </div>
+    <div class="gwm-dgrid gwm-dg-many" style="display: flex; flex-direction: column; gap: 12px;">
+      <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="5">
+        <article class="gwm-dcard" style="border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); display: flex; flex-direction: column;">
+          <button type="button" onClick="{{ j.toggle }}" aria-expanded="{{ j.open }}" style="display: flex; flex-direction: row; gap: 12px; align-items: flex-start; padding: 20px; text-align: start; color: var(--fg);">
+            <span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 8px;">
+              <span style="font-weight: 600; font-size: 17px; line-height: 23px;"><span style="display: var(--en);">{{ j.en }}</span><span style="display: var(--ar);">{{ j.ar }}</span></span>
+              <span style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px 12px; font-weight: 600; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.55); text-transform: uppercase; letter-spacing: calc(0.5px * var(--ls));">
+                <span><span style="display: var(--en);">{{ j.deptEn }}</span><span style="display: var(--ar);">{{ j.deptAr }}</span></span>
+                <span style="display: flex; align-items: center; gap: 4px;"><span aria-hidden="true" style="width: 12px; height: 12px; background-color: currentColor; mask: url(assets/icons/pin.svg) center / contain no-repeat;"></span><span style="display: var(--en);">{{ j.locEn }}</span><span style="display: var(--ar);">{{ j.locAr }}</span></span>
+                <span><span style="display: var(--en);">{{ j.typeEn }}</span><span style="display: var(--ar);">{{ j.typeAr }}</span></span>
+              </span>
+            </span>
+            <span aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; background-color: {{ j.iconColor }}; mask: {{ j.icon }} center / contain no-repeat;"></span>
+          </button>
+          <sc-if value="{{ j.open }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 16px; padding: 0 20px 20px 20px;">
+              <p style="margin: 0; font-weight: 400; font-size: 14px; line-height: 22px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">{{ j.den }}</span><span style="display: var(--ar);">{{ j.dar }}</span></p>
+              <a href="#apply" onClick="{{ j.apply }}" class="gwm-btn" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg); height: 48px;"><span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Apply for this role</span><span style="display: var(--ar);">قدّم على هذه الوظيفة</span></span><span aria-hidden="true" style="width: 13px; height: 13px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span></a>
+            </div>
+          </sc-if>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="apply" data-name="Apply" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px); scroll-margin-top: 80px;">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 28px; line-height: 35px; color: var(--fg);"><span style="display: var(--en);">Apply</span><span style="display: var(--ar);">قدّم طلبك</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Don't see the right role? Send your CV anyway and we'll keep it on file.</span><span style="display: var(--ar);">لم تجد الوظيفة المناسبة؟ أرسل سيرتك الذاتية وسنحتفظ بها.</span></p>
+    </div>
+    <sc-if value="{{ formView }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ submit }}" style="display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="cr-role" style="font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Role</span><span style="display: var(--ar);">الوظيفة</span></label>
+            <select id="cr-role" class="gwm-input" value="{{ roleSel }}" onChange="{{ pickRole }}">
+              <sc-for list="{{ roleOpts }}" as="r" hint-placeholder-count="6">
+                <option value="{{ r.id }}">{{ r.label }}</option>
+              </sc-for>
+            </select>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="cr-name" style="font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Full name</span><span style="display: var(--ar);">الاسم الكامل</span></label>
+            <input id="cr-name" class="gwm-input" type="text" autocomplete="name" dir="auto" required>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="cr-email" style="font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Email</span><span style="display: var(--ar);">البريد الإلكتروني</span></label>
+            <input id="cr-email" class="gwm-input" type="email" autocomplete="email" dir="ltr" required>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="cr-phone" style="font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Mobile number</span><span style="display: var(--ar);">رقم الجوال</span></label>
+            <input id="cr-phone" class="gwm-input" type="tel" autocomplete="tel" dir="ltr" required>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="cr-link" style="font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">LinkedIn profile (optional)</span><span style="display: var(--ar);">ملف LinkedIn (اختياري)</span></label>
+            <input id="cr-link" class="gwm-input" type="url" autocomplete="url" dir="ltr">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="cr-cv" style="font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">CV (PDF or Word, up to 5 MB)</span><span style="display: var(--ar);">السيرة الذاتية (PDF أو Word، حتى 5 ميغابايت)</span></label>
+            <input id="cr-cv" class="gwm-input" type="file" accept=".pdf,.doc,.docx" required style="padding: 12px 16px; font-size: 13px;">
+          </div>
+          <label style="display: flex; flex-direction: row; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.8); cursor: pointer;">
+            <input type="checkbox" required style="width: 18px; height: 18px; margin: 1px 0 0 0; flex-shrink: 0; accent-color: var(--accent);">
+            <span><span style="display: var(--en);">I agree that GWM may store my application and contact me about suitable roles, as described in the</span><span style="display: var(--ar);">أوافق على أن تحتفظ GWM بطلبي وتتواصل معي بخصوص الوظائف المناسبة، وفق</span> <a href="Privacy-Policy.dc.html" style="text-decoration: underline;"><span style="display: var(--en);">Privacy Policy</span><span style="display: var(--ar);">سياسة الخصوصية</span></a></span>
+          </label>
+          <button class="gwm-btn" type="submit" style="margin-top: 4px; height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);"><span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Submit application</span><span style="display: var(--ar);">إرسال الطلب</span></span><span aria-hidden="true" style="width: 13px; height: 13px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span></button>
+      </form>
+    </sc-if>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding: 32px 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+        <span style="width: 56px; height: 56px; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 24px; height: 24px; background-color: var(--accent-check, var(--accent)); mask: url(assets/icons/check.svg) center / contain no-repeat;"></span></span>
+        <span style="font-weight: 600; font-size: 22px; line-height: 28px; color: var(--fg);"><span style="display: var(--en);">Application received</span><span style="display: var(--ar);">تم استلام طلبك</span></span>
+        <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Thank you. Our recruitment team will be in touch if your profile matches a role.</span><span style="display: var(--ar);">شكراً لك. سيتواصل معك فريق التوظيف إذا كان ملفك مناسباً لإحدى الوظائف.</span></span>
+        <button type="button" onClick="{{ reset }}" style="margin-top: 4px; min-height: 44px; font-weight: 700; font-size: 12px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase; color: var(--fg); text-decoration: underline;"><span style="display: var(--en);">Send another application</span><span style="display: var(--ar);">إرسال طلب آخر</span></button>
+      </div>
+    </sc-if>
+  </section>
+
+  <div style="position: relative; z-index: 1;">
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
+  </div>
+  <div style="position: sticky; bottom: 0; z-index: 40;">
+    <dc-import name="GWM Quick Nav" hint-size="100%,70px"></dc-import>
+  </div>
+</div>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Main navigation menu" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 414px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Menu" theme="{{ theme }}" on-theme="{{ setTheme }}" on-close="{{ closeMenu }}" on-language="{{ toggleLang }}" hint-size="100%,100%"></dc-import>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ sitemapOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Sitemap" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 480px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Sitemap" on-close="{{ closeSitemap }}" hint-size="100%,876px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, dept: 'all', openJob: null, role: 'open', sent: false };
+  componentDidMount() {
+    let theme = this.props.theme, lang = this.props.lang;
+    try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
+    this.setState({ theme: theme || 'dark', lang: lang || 'en' });
+  }
+  componentDidUpdate(prev) {
+    if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
+    if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
+    const d = document.documentElement;
+    d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
+    d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+  }
+  renderVals() {
+    const { theme, lang } = this.state;
+    return {
+      theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
+      menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,
+      toggleLang: () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' })),
+      setTheme: (t) => this.setState({ theme: t }),
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      openSitemap: () => this.setState({ sitemapOpen: true }),
+      closeSitemap: () => this.setState({ sitemapOpen: false }),
+      blobs: [[100, 280, 330, 152, 0], [-71, 900, 330, 152, 1], [146, 1600, 330, 154, 0], [-89, 2300, 194, 182, 0], [207, 3000, 365, 131, 1]].map(([x, y, w, h, r]) => ({ x, y, w, h, c: r ? 'var(--glow-red)' : 'var(--blob)' })),
+      ...(() => { const chipsOf = (list, cur, key) => list.map(([id, en, ar]) => ({ id, en, ar, on: cur === id,
+      bg: cur === id ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.05)', color: cur === id ? 'var(--bg)' : 'var(--fg)',
+      pick: () => this.setState({ [key]: id }) }));
+        const D = [['all', 'All', 'الكل'], ['sales', 'Sales & Marketing', 'المبيعات والتسويق'], ['aftersales', 'Aftersales', 'خدمات ما بعد البيع'], ['product', 'Product', 'المنتج'], ['digital', 'Digital', 'الرقمية']];
+        // sample vacancies for the design
+        const J = [
+          { id: 'mkt', dept: 'sales', en: 'Brand Marketing Manager', ar: 'مدير تسويق العلامة التجارية', locEn: 'Dubai, UAE', locAr: 'دبي، الإمارات',
+            den: 'Lead campaigns for HAVAL and TANK across the region, working with agencies and dealer partners.', dar: 'قيادة حملات HAVAL وTANK في المنطقة بالتعاون مع الوكالات وشركاء الوكلاء.' },
+          { id: 'dealer', dept: 'sales', en: 'Dealer Development Manager', ar: 'مدير تطوير الوكلاء', locEn: 'Riyadh, Saudi Arabia', locAr: 'الرياض، السعودية',
+            den: 'Support dealer partners with sales performance, showroom standards and network growth.', dar: 'دعم شركاء الوكلاء في أداء المبيعات ومعايير صالات العرض وتوسيع الشبكة.' },
+          { id: 'tech', dept: 'aftersales', en: 'Regional Technical Trainer', ar: 'مدرب فني إقليمي', locEn: 'Dubai, UAE', locAr: 'دبي، الإمارات',
+            den: 'Train dealer technicians on GWM hybrid and electric systems, including Hi4 and plug-in hybrid models.', dar: 'تدريب فنيي الوكلاء على أنظمة GWM الهجينة والكهربائية، ومنها Hi4 والطرازات الهجينة القابلة للشحن.' },
+          { id: 'parts', dept: 'aftersales', en: 'Parts Planning Specialist', ar: 'أخصائي تخطيط قطع الغيار', locEn: 'Jeddah, Saudi Arabia', locAr: 'جدة، السعودية',
+            den: 'Forecast and plan genuine parts supply so dealers have the right parts at the right time.', dar: 'التنبؤ بإمداد قطع الغيار الأصلية وتخطيطه لتتوفر للوكلاء القطع المناسبة في الوقت المناسب.' },
+          { id: 'pm', dept: 'product', en: 'Product Planning Manager', ar: 'مدير تخطيط المنتجات', locEn: 'Dubai, UAE', locAr: 'دبي، الإمارات',
+            den: 'Shape the model line-up, trims and equipment for Middle East customers.', dar: 'تحديد تشكيلة الطرازات والفئات والتجهيزات لعملاء الشرق الأوسط.' },
+          { id: 'web', dept: 'digital', en: 'Digital Experience Lead', ar: 'قائد التجربة الرقمية', locEn: 'Dubai, UAE', locAr: 'دبي، الإمارات',
+            den: 'Own the regional website and digital journeys, from model discovery to dealer enquiry.', dar: 'الإشراف على الموقع الإقليمي والرحلات الرقمية، من اكتشاف الطرازات إلى استفسارات الوكلاء.' },
+        ];
+        const dept = this.state.dept || 'all', open = this.state.openJob;
+        const list = J.filter(j => dept === 'all' || j.dept === dept);
+        const deptName = (id) => D.find(d => d[0] === id);
+        return {
+          depts: chipsOf(D, dept, 'dept'),
+          countEn: `${list.length} ${list.length === 1 ? 'role' : 'roles'}`, countAr: `${list.length} وظائف`,
+          jobs: list.map(j => ({ ...j, deptEn: deptName(j.dept)[1], deptAr: deptName(j.dept)[2], typeEn: 'Full-time', typeAr: 'دوام كامل',
+            open: open === j.id,
+            icon: open === j.id ? 'url(assets/icons/minus.svg)' : 'url(assets/icons/add.svg)',
+            iconColor: open === j.id ? 'var(--accent)' : 'var(--icon-muted)',
+            toggle: () => this.setState({ openJob: open === j.id ? null : j.id }),
+            apply: () => this.setState({ role: j.id }) })),
+          roleOpts: [{ id: 'open', label: lang === 'ar' ? 'طلب عام' : 'Open application' }].concat(J.map(j => ({ id: j.id, label: lang === 'ar' ? j.ar : j.en }))),
+          roleSel: this.state.role || 'open',
+          pickRole: (e) => this.setState({ role: e.target.value }),
+        }; })(),
+      formView: !this.state.sent, sent: this.state.sent,
+      submit: (e) => { try { e.preventDefault(); } catch (x) {} this.setState({ sent: true }); },
+      reset: () => this.setState({ sent: false, role: 'open' }),
+    };
+  }
+}
+</script>
+</body>
+</html>

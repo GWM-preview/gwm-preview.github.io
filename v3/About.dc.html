@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="./gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<script src="./carousel.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css"><title>GWM — Discover GWM</title></helmet>
+<div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
+<div class="gwm-rsp gwm-dsk gwm-about" data-screen-label="Discover GWM" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
+    <sc-for list="{{ blobs }}" as="b" hint-placeholder-count="0">
+      <div style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; border-radius: 50%; background-color: {{ b.c }}; filter: blur(60px);"></div>
+    </sc-for>
+  </div>
+
+  <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
+    <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+  </div>
+
+  <!-- 7.1 INTRO -->
+  <section class="gwm-phero" data-name="Intro" style="position: relative; z-index: 1; height: calc(100svh - 70px); min-height: 700px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;">
+    <div style="position: absolute; inset: 0; background: url(assets/img/92f71767efcd6f04.jpg) 55% 30% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
+    <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 44%, rgba(var(--bg-rgb),0.7) 62%, rgba(var(--bg-rgb),0.45) 88%, rgba(var(--bg-rgb),0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);"></div>
+    <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px);">
+      <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Discover GWM</span><span style="display: var(--ar);">اكتشف GWM</span></h1>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">A global intelligent technology company spanning the entire automotive value chain, from design and R&amp;D to manufacturing, sales and aftersales.</span><span style="display: var(--ar);">شركة تقنية ذكية عالمية تغطي سلسلة القيمة الكاملة للسيارات، من التصميم والبحث والتطوير إلى التصنيع والمبيعات وخدمات ما بعد البيع.</span></p>
+      <div data-name="Key figures" style="margin-top: 8px; height: 87px; border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); display: flex; flex-direction: row; overflow: hidden;">
+        <sc-for list="{{ figures }}" as="f" hint-placeholder-count="3">
+          <div style="flex: 1 1 0; background-color: var(--surface); border-inline-end: {{ f.border }}; display: flex; flex-direction: column; gap: 6px; justify-content: center; align-items: center;">
+            <span style="font-weight: 300; font-size: 28px; line-height: 28px; color: var(--fg);">{{ f.v }}</span>
+            <span style="font-weight: 700; font-size: 10px; line-height: 15px; letter-spacing: calc(0.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- About GWM: who we are + brand portfolio -->
+  <section data-name="Brand portfolio" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 32px 0;">
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">About GWM</span><span style="display: var(--ar);">عن GWM</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Six brands covering SUVs, pickups, new energy vehicles, motorcycles, heavy-duty trucks and premium off-road vehicles.</span><span style="display: var(--ar);">ست علامات تغطي سيارات SUV والبيك أب ومركبات الطاقة الجديدة والدراجات النارية والشاحنات الثقيلة ومركبات الطرق الوعرة الفاخرة.</span></p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 var(--px, 28px);">
+      <sc-for list="{{ values }}" as="v" hint-placeholder-count="6">
+        <div style="position: relative; overflow: hidden; min-height: 112px; border-radius: 16px; background-color: rgb(15,16,20); display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 16px; box-sizing: border-box; color: rgb(255,255,255);">
+          <div aria-hidden="true" style="position: absolute; left: {{ v.gx }}px; top: {{ v.gy }}px; width: 231px; height: 108px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.2); filter: blur(60px); pointer-events: none;"></div>
+          <span aria-hidden="true" style="position: relative; width: 16px; height: 2px; background-color: var(--accent);"></span>
+          <span style="position: relative; font-weight: 600; font-size: 18px; line-height: 22px; letter-spacing: calc(1px * var(--ls));">{{ v.name }}</span>
+          <span style="position: relative; font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ v.den }}</span><span style="display: var(--ar);">{{ v.dar }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- 7.3 Sustainability & New Energy -->
+  <section data-name="Sustainability &amp; New Energy" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 32px 0;">
+    <div class="gwm-feature-img" style="position: relative; height: 260px; overflow: hidden; border-radius: 20px; background-color: rgb(17,17,17);">
+      <div role="img" aria-label="GWM new-energy vehicle" style="position: absolute; inset: 0; background: url(assets/img/875531a9ba3e9921.png) center / cover no-repeat;"></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px); text-align: center;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Intelligent, sustainable<br>mobility</span><span style="display: var(--ar);">تنقل ذكي<br>ومستدام</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Driven by a vision of intelligent and sustainable mobility, GWM develops hybrid, battery-electric and hydrogen technologies in parallel, inside an integrated energy ecosystem that connects solar power, batteries, hydrogen and vehicle propulsion.</span><span style="display: var(--ar);">انطلاقاً من رؤية للتنقل الذكي والمستدام، تطوّر GWM تقنيات الهجين والكهربائي بالكامل والهيدروجين بالتوازي، ضمن منظومة طاقة متكاملة تربط الطاقة الشمسية والبطاريات والهيدروجين وأنظمة دفع المركبات.</span></p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 var(--px, 28px);">
+      <sc-for list="{{ energy }}" as="e" hint-placeholder-count="3">
+        <div style="min-height: 113px; border-radius: 16px; background-color: rgb(15,16,20); display: flex; flex-direction: column; gap: 8px; padding: 16px 12px; box-sizing: border-box; color: rgb(255,255,255);">
+          <span style="font-weight: 600; font-size: 18px; line-height: 22px; letter-spacing: -0.18px; color: var(--accent);">{{ e.k }}</span>
+          <span style="font-weight: 400; font-size: 12px; line-height: 17px; color: rgba(255,255,255,0.75);"><span style="display: var(--en);">{{ e.en }}</span><span style="display: var(--ar);">{{ e.ar }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; margin: 0 var(--px, 28px); padding: 20px 16px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+      <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Integrated energy ecosystem</span><span style="display: var(--ar);">منظومة الطاقة المتكاملة</span></span>
+      <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{ ecosystem }}" as="it" hint-placeholder-count="6">
+          <span style="display: flex; flex-direction: row; gap: 6px; align-items: center; padding: 7px 12px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.2); font-weight: 600; font-size: 13px; line-height: 18px; color: var(--fg);"><span aria-hidden="true" style="width: 14px; height: 14px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/{{ it.icon }}.svg) center / contain no-repeat;"></span><span><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span></span>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- Positioning / Mission / Vision -->
+  <section class="gwm-dgrid gwm-dg-many" data-name="Brand positioning, mission, vision" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; padding: 32px 0;">
+    <sc-for list="{{ statements }}" as="s" hint-placeholder-count="4">
+      <!-- Height follows the text: photo in a fixed top band, then a smooth fade into the solid fill behind the text -->
+      <article class="gwm-dcard" style="position: relative; overflow: hidden; border-radius: 20px; background-color: rgb(19,18,26); color: rgb(255,255,255); display: flex; flex-direction: column; padding: 190px 28px 28px 28px; box-sizing: border-box; text-align: center;">
+        <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 250px; background: {{ s.bg }};"></div>
+        <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 252px; background: linear-gradient(180deg, rgba(19,18,26,0.05) 30%, rgba(19,18,26,0.75) 70%, rgb(19,18,26) 100%);"></div>
+        <div aria-hidden="true" style="position: absolute; left: -108px; bottom: -110px; width: 330px; height: 154px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.2); filter: blur(80px);"></div>
+        <div style="position: relative; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+          <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(255,255,255,0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span>
+          <h3 style="margin: 0; font-weight: 600; font-size: 22px; line-height: 1.2;"><span style="display: var(--en);">{{ s.ten }}</span><span style="display: var(--ar);">{{ s.tar }}</span></h3>
+          <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 23px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ s.den }}</span><span style="display: var(--ar);">{{ s.dar }}</span></p>
+        </div>
+      </article>
+    </sc-for>
+  </section>
+
+
+  <!-- Mindset -->
+  <section data-name="Brand mindset" style="position: relative; z-index: 1; overflow: hidden; height: 450px; border-radius: 20px; background-color: rgb(15,16,20); color: rgb(255,255,255); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--bpx, 28px) 24px var(--bpx, 28px); box-sizing: border-box; text-align: center;">
+    <div aria-hidden="true" style="position: absolute; left: -120px; top: -58px; width: 654px; height: 316px; background: url(assets/img/360f502390386123.jpg) center / cover no-repeat;"></div>
+    <div aria-hidden="true" style="position: absolute; left: -120px; top: -58px; width: 654px; height: 316px; background: linear-gradient(180deg, rgba(19,18,26,0.05) 30%, rgba(19,18,26,0.97) 100%);"></div>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(185deg, rgba(19,18,26,0.05) 36%, rgba(19,18,26,0.8) 64%, rgba(19,18,26,0.97) 93%);"></div>
+    <div aria-hidden="true" style="position: absolute; left: -108px; top: 427px; width: 330px; height: 154px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.2); filter: blur(80px);"></div>
+    <div style="position: relative; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+      <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(255,255,255,0.7); text-transform: uppercase;"><span style="display: var(--en);">Brand mindset</span><span style="display: var(--ar);">فكر العلامة</span></span>
+      <h2 style="margin: 0; font-weight: 600; font-size: 22px; line-height: 1.2;"><span style="display: var(--en);">Technology. Offroad.<br><span class="gwm-script">Passion.</span></span><span style="display: var(--ar);">التقنية. الطرق الوعرة.<br><span class="gwm-script">الشغف.</span></span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 23px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">GWM roots technology in serving life: everyday ease through Coffee intelligence, offroad freedom with Hi4, and fearless exploration with designs that fuse function, emotion and authentic self-expression.</span><span style="display: var(--ar);">تجعل GWM التقنية في خدمة الحياة: سهولة يومية مع ذكاء Coffee، وحرية على الطرق الوعرة مع Hi4، واستكشاف بلا حدود بتصاميم تجمع الوظيفة والعاطفة والتعبير الحقيقي عن الذات.</span></p>
+    </div>
+  </section>
+
+  <!-- Global R&D -->
+  <section data-name="Global R&amp;D" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(64px * var(--sp, 1)) var(--px, 28px) calc(32px * var(--sp, 1)) var(--px, 28px);">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Global R&amp;D</span><span style="display: var(--ar);">البحث والتطوير العالمي</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">A global R&amp;D ecosystem with its China headquarters at the core, extending across Europe, Asia and North America, advancing electrification, intelligent driving, smart cockpits and connected platforms.</span><span style="display: var(--ar);">منظومة بحث وتطوير عالمية مقرها الرئيسي في الصين، وتمتد عبر أوروبا وآسيا وأمريكا الشمالية، لتطوير الكهربة والقيادة الذكية والمقصورات الذكية والمنصات المتصلة.</span></p>
+    </div>
+    <div style="display: flex; flex-direction: row; gap: 16px; align-items: center; padding: 16px 20px; border-radius: 12px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); color: rgb(255,255,255);">
+      <span style="font-weight: 600; font-size: 32px; line-height: 32px; color: var(--accent);">25,000+</span>
+      <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">R&amp;D and design professionals worldwide</span><span style="display: var(--ar);">متخصص في البحث والتطوير والتصميم حول العالم</span></span>
+    </div>
+    <ul style="margin: 0; padding: 8px; list-style: none; display: flex; flex-direction: column; gap: 4px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+      <sc-for list="{{ rnd }}" as="r" hint-placeholder-count="7">
+        <li style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; background-color: rgb(15,16,20);">
+          <span style="display: flex; flex-direction: row; gap: 10px; align-items: center;">
+            <span style="width: 32px; flex-shrink: 0; font-weight: 600; font-size: 13px; line-height: 18px; color: var(--accent);">{{ r.code }}</span>
+            <span style="font-weight: 600; font-size: 14px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ r.en }}</span><span style="display: var(--ar);">{{ r.ar }}</span></span>
+          </span>
+          <span style="font-weight: 400; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7); text-align: end;"><span style="display: var(--en);">{{ r.fen }}</span><span style="display: var(--ar);">{{ r.far }}</span></span>
+        </li>
+      </sc-for>
+    </ul>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Focus areas</span><span style="display: var(--ar);">مجالات التركيز</span></span>
+      <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{ rndFocus }}" as="it" hint-placeholder-count="4">
+          <span style="padding: 7px 12px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.2); font-weight: 600; font-size: 13px; line-height: 18px; color: var(--fg);"><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Global manufacturing system -->
+  <section data-name="Global manufacturing system" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px);">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Global manufacturing system</span><span style="display: var(--ar);">منظومة التصنيع العالمية</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">10 full-process vehicle production bases across China, supported by an expanding global manufacturing network for localised production closer to regional demand.</span><span style="display: var(--ar);">10 قواعد إنتاج متكاملة في الصين، مدعومة بشبكة تصنيع عالمية متنامية لإنتاج محلي أقرب إلى الطلب الإقليمي.</span></p>
+    </div>
+    <div class="gwm-hscroll gwm-carousel" aria-label="Production bases — scroll to see more" style="margin: 0 calc(-1 * var(--px, 28px)); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
+      <div style="display: flex; flex-direction: row; gap: 16px; padding: 0 var(--px, 28px); width: max-content;">
+        <sc-for list="{{ plantPhotos }}" as="ph" hint-placeholder-count="6">
+          <article style="position: relative; width: 260px; height: 200px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); flex-shrink: 0; scroll-snap-align: start; color: rgb(255,255,255);">
+            <div aria-hidden="true" style="position: absolute; inset: 0; background: url(assets/img/discover/{{ ph.f }}) center / cover no-repeat;"></div>
+            <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,16,20,0.88) 0%, rgba(15,16,20,0.5) 28%, rgba(15,16,20,0) 55%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 2px; padding: 16px;">
+              <span style="font-weight: 600; font-size: 16px; line-height: 22px;">{{ ph.en }}</span>
+              <span style="font-weight: 400; font-size: 13px; line-height: 18px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ ph.ten }}</span><span style="display: var(--ar);">{{ ph.tar }}</span></span>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+    <div class="gwm-ctrls gwm-auto-ctrls" style="color: var(--fg);"></div>
+    <sc-for list="{{ plants }}" as="pl" hint-placeholder-count="2">
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+        <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ pl.en }}</span><span style="display: var(--ar);">{{ pl.ar }}</span></span>
+        <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
+          <sc-for list="{{ pl.items }}" as="it" hint-placeholder-count="4">
+            <span style="padding: 7px 12px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.2); font-weight: 600; font-size: 13px; line-height: 18px; color: var(--fg);"><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <!-- Forest Ecosystem -->
+  <section data-name="Forest Ecosystem" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px);">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Forest Ecosystem</span><span style="display: var(--ar);">منظومة الغابة</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">A holistic innovation framework that connects every part of the automotive value chain. As the only Chinese automaker with a complete industry chain layout, GWM invests across technologies to keep innovating, like a thriving forest.</span><span style="display: var(--ar);">إطار ابتكار شامل يربط كل أجزاء سلسلة القيمة في صناعة السيارات. وبصفتها شركة السيارات الصينية الوحيدة التي تمتلك سلسلة صناعية متكاملة، تستثمر GWM عبر قطاعات تقنية متعددة لتواصل الابتكار، كغابة مزدهرة.</span></p>
+    </div>
+    <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+      <sc-for list="{{ forest }}" as="fo" hint-placeholder-count="4">
+        <li style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+          <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: var(--accent); mask: url(assets/icons/{{ fo.icon }}.svg) center / contain no-repeat; -webkit-mask: url(assets/icons/{{ fo.icon }}.svg) center / contain no-repeat;"></span></span>
+          <span style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-weight: 600; font-size: 15px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ fo.en }}</span><span style="display: var(--ar);">{{ fo.ar }}</span></span>
+            <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ fo.den }}</span><span style="display: var(--ar);">{{ fo.dar }}</span></span>
+          </span>
+        </li>
+      </sc-for>
+    </ul>
+  </section>
+
+  <!-- Overseas footprint -->
+  <section data-name="Global sales network" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 32px 0;">
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Global sales network</span><span style="display: var(--ar);">شبكة المبيعات العالمية</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Exporting since 1998, GWM now sells in more than 170 countries and regions through over 1,000 dealerships and outlets.</span><span style="display: var(--ar);">تصدّر GWM سياراتها منذ عام 1998، وتبيع اليوم في أكثر من 170 دولة ومنطقة عبر أكثر من 1,000 وكالة ومنفذ بيع.</span></p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 var(--px, 28px);">
+      <sc-for list="{{ salesStats }}" as="ss" hint-placeholder-count="3">
+        <div style="min-height: 96px; border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 14px 8px; text-align: center;">
+          <span style="font-weight: 300; font-size: 26px; line-height: 28px; color: var(--fg);">{{ ss.v }}</span>
+          <span style="font-weight: 400; font-size: 11px; line-height: 15px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ ss.en }}</span><span style="display: var(--ar);">{{ ss.ar }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+    <div class="gwm-hscroll gwm-carousel" aria-label="Regions — scroll to see more" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
+      <div style="display: flex; flex-direction: row; gap: 12px; padding: 0 var(--px, 28px); width: max-content;">
+        <sc-for list="{{ regions }}" as="g" hint-placeholder-count="6">
+          <article style="position: relative; width: 200px; height: 240px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); flex-shrink: 0; scroll-snap-align: start; color: rgb(255,255,255); display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 20px; box-sizing: border-box;">
+            <div style="position: absolute; inset: 0; background: {{ g.bg }}"></div>
+            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0) 0%, rgba(19,18,26,0.5) 54.74%, rgba(19,18,26,0.92) 100%);"></div>
+            <span style="position: relative; font-weight: 600; font-size: 22px; line-height: 24px;"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></span>
+            <span style="position: relative; font-weight: 600; font-size: 12px; line-height: 18px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ g.den }}</span><span style="display: var(--ar);">{{ g.dar }}</span></span>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+    <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
+    <div class="gwm-dgrid gwm-dg-many" style="display: flex; flex-direction: column; gap: 8px; padding: 0 var(--px, 28px);">
+      <sc-for list="{{ salesNet }}" as="pl" hint-placeholder-count="2">
+        <div class="gwm-dcard" style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+          <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ pl.en }}</span><span style="display: var(--ar);">{{ pl.ar }}</span></span>
+          <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ pl.den }}</span><span style="display: var(--ar);">{{ pl.dar }}</span></span>
+          <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{ pl.items }}" as="it" hint-placeholder-count="4">
+              <span style="padding: 7px 12px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.2); font-weight: 600; font-size: 13px; line-height: 18px; color: var(--fg);"><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Regional Parts Distribution Center -->
+  <section data-name="Regional Parts Distribution Center" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px);">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Regional Parts Distribution Center</span><span style="display: var(--ar);">مركز توزيع قطع الغيار الإقليمي</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Located in the UAE, the backbone of our aftersales network across the Middle East and Africa, delivering fast, reliable access to genuine parts for customers and dealers.</span><span style="display: var(--ar);">يقع في الإمارات، وهو العمود الفقري لشبكة ما بعد البيع في الشرق الأوسط وأفريقيا، ويوفر وصولاً سريعاً وموثوقاً إلى القطع الأصلية للعملاء والوكلاء.</span></p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+      <sc-for list="{{ partsStats }}" as="ps" hint-placeholder-count="3">
+        <div style="min-height: 104px; border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 14px 8px; text-align: center;">
+          <span style="font-weight: 300; font-size: 26px; line-height: 28px; color: var(--fg);">{{ ps.v }}</span>
+          <span style="font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ ps.en }}</span><span style="display: var(--ar);">{{ ps.ar }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Country selector -->
+  <!-- Hidden for now (not part of Discover GWM in the 2027 content; kept for reuse) -->
+  <section hidden="" data-name="GWM in your market" style="display: none; position: relative; z-index: 1; flex-direction: column; gap: 16px; padding: calc(32px * var(--sp, 1)) var(--px, 28px)">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">GWM in your market</span><span style="display: var(--ar);">GWM في سوقك</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Select your country to see GWM in your market.</span><span style="display: var(--ar);">اختر دولتك لتتعرف على GWM في سوقك.</span></p>
+    </div>
+    <dc-import name="GWM Country Picker" countries="{{ pickerCountries }}" selected="{{ country }}" on-select="{{ pickCountry }}" hint-size="100%,432px"></dc-import>
+    <div aria-live="polite" style="display: flex; flex-direction: row; gap: 16px; align-items: center; min-height: 74px; padding: 16px 20px; border-radius: 12px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); box-sizing: border-box; color: rgb(255,255,255);">
+      <span style="font-weight: 600; font-size: 32px; line-height: 32px; color: var(--accent);">{{ sel.n }}</span>
+      <span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-weight: 600; font-size: 15px; line-height: 21px;"><span style="display: var(--en);">{{ sel.ten }}</span><span style="display: var(--ar);">{{ sel.tar }}</span></span>
+        <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ sel.den }}</span><span style="display: var(--ar);">{{ sel.dar }}</span></span>
+      </span>
+    </div>
+  </section>
+
+  <!-- Development landmarks -->
+  <section data-name="Development landmarks" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: calc(32px * var(--sp, 1)) var(--px, 28px);">
+    <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Development landmarks</span><span style="display: var(--ar);">محطات التطور</span></h2>
+    <div role="tablist" aria-label="Landmarks" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 100px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+      <sc-for list="{{ lmTabs }}" as="lt" hint-placeholder-count="2">
+        <button type="button" role="tab" aria-selected="{{ lt.on }}" onClick="{{ lt.pick }}" style="height: 40px; border-radius: 100px; background-color: {{ lt.bg }}; color: {{ lt.color }}; font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; transition: background-color .2s;"><span style="display: var(--en);">{{ lt.en }}</span><span style="display: var(--ar);">{{ lt.ar }}</span></button>
+      </sc-for>
+    </div>
+    <ol role="tabpanel" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+      <sc-for list="{{ landmarks }}" as="l" hint-placeholder-count="8">
+        <li style="position: relative; display: flex; flex-direction: row; gap: 16px; padding-bottom: 22px;">
+          <span aria-hidden="true" style="position: absolute; top: 14px; bottom: 0; inset-inline-start: 6px; width: 2px; background-color: rgba(var(--fg-rgb),0.12); display: {{ l.line }};"></span>
+          <span aria-hidden="true" style="position: relative; width: 14px; height: 14px; margin-top: 3px; flex-shrink: 0; border-radius: 100px; background-color: var(--bg); box-shadow: inset 0 0 0 3px var(--accent);"></span>
+          <span style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-weight: 600; font-size: 18px; line-height: 20px; color: var(--fg);">{{ l.y }}</span>
+            <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">{{ l.en }}</span><span style="display: var(--ar);">{{ l.ar }}</span></span>
+          </span>
+        </li>
+      </sc-for>
+    </ol>
+  </section>
+
+  <!-- 7.2 Innovations & Technologies -->
+  <!-- Hidden for now (not part of Discover GWM in the 2027 content; kept for reuse) -->
+  <section hidden="" id="technologies" data-name="Innovations &amp; Technologies" style="display: none; position: relative; z-index: 1; flex-direction: column; gap: 20px; padding: 32px 0">
+    <div style="height: 35px; display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end; padding: 0 var(--px, 28px); gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Technology &amp; Innovation</span><span style="display: var(--ar);">التقنية والابتكار</span></h2>
+    </div>
+    <div class="gwm-hscroll gwm-carousel" aria-label="GWM technologies — scroll to see more" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
+      <div style="display: flex; flex-direction: row; gap: 16px; padding: 0 var(--px, 28px); width: max-content;">
+        <sc-for list="{{ techs }}" as="t" hint-placeholder-count="8">
+          <article style="position: relative; width: 230px; height: 310px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); flex-shrink: 0; scroll-snap-align: start; color: rgb(255,255,255);">
+            <div style="position: absolute; inset: 0; background: {{ t.bg }}"></div>
+            <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(19,18,26,0.05) 66.77%, rgba(19,18,26,0.8) 100%), linear-gradient(180deg, rgba(19,18,26,0.05) 34.84%, rgba(19,18,26,0.8) 48.08%, rgba(19,18,26,0.97) 72.10%);"></div>
+            <div style="position: absolute; left: 0; right: 0; top: 133px; height: 177px; display: flex; flex-direction: column; gap: 4px; padding: 20px; box-sizing: border-box;">
+              <h3 style="margin: 0; font-weight: 600; font-size: 22px; line-height: 22px; letter-spacing: calc(-0.55px * var(--ls));">{{ t.name }}</h3>
+              <p style="margin: 0; height: 63px; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(255,255,255,0.5);"><span style="display: var(--en);">{{ t.en }}</span><span style="display: var(--ar);">{{ t.ar }}</span></p>
+              <a href="Innovations.dc.html" style="height: 44px; min-height: 44px; display: flex; flex-direction: row; gap: 8px; padding: 12.5px 0 13.5px 0; align-items: center; box-sizing: border-box; color: rgb(255,255,255); align-self: flex-start;">
+                <span style="font-weight: 700; font-size: 12px; white-space: nowrap; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Learn More</span><span style="display: var(--ar);">اعرف المزيد</span></span>
+                <span style="width: 11px; height: 11px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+              </a>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+    <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
+    <a class="gwm-btn-ghost" href="Innovations.dc.html" style="margin: 0 var(--px, 28px); height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--fg);">
+      <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">All technologies</span><span style="display: var(--ar);">جميع التقنيات</span></span>
+      <span style="width: 13px; height: 13px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+    </a>
+  </section>
+
+
+  <!-- 7.4 Safety & Quality -->
+  <!-- Hidden for now (not part of Discover GWM in the 2027 content; kept for reuse) -->
+  <section hidden="" data-name="Safety &amp; Quality" style="display: none; position: relative; z-index: 1; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px)">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Safety &amp; Quality</span><span style="display: var(--ar);">السلامة والجودة</span></h2>
+      <p style="margin: 0; font-weight: 700; font-size: 17px; line-height: 24px; color: var(--fg);"><span style="display: var(--en);">Safety at the core</span><span style="display: var(--ar);">السلامة في الصميم</span></p>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Quality and safety are the foundation of every GWM. Through continuous investment in research, engineering and testing, GWM works to improve protection before, during and after a collision, for drivers, passengers and all road users.</span><span style="display: var(--ar);">الجودة والسلامة أساس كل سيارة GWM. ومن خلال الاستثمار المستمر في البحث والهندسة والاختبار، تعمل GWM على تعزيز الحماية قبل التصادم وأثناءه وبعده، للسائقين والركاب وجميع مستخدمي الطريق.</span></p>
+    </div>
+    <div data-name="Video" style="position: relative; height: 220px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20);">
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: url(assets/img/efd5cf54caf0db8d.jpg) center 60% / cover no-repeat;"></div>
+      <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0) 40%, rgba(19,18,26,0.8) 100%);"></div>
+      <button type="button" aria-label="Play the GWM safety and quality video" style="position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; justify-content: center; align-items: center; color: rgb(255,255,255);">
+        <span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 100px; background-color: rgba(255,255,255,0.14); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center;"><span style="width: 32px; height: 32px; background-color: rgb(255,255,255); mask: url(assets/icons/ic-play.svg) center / contain no-repeat;"></span></span>
+        <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Watch: Safety &amp; Quality</span><span style="display: var(--ar);">شاهد: السلامة والجودة</span></span>
+      </button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+      <sc-for list="{{ safetyStats }}" as="st" hint-placeholder-count="4">
+        <div style="min-height: 100px; border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 16px; box-sizing: border-box;">
+          <span style="font-weight: 600; font-size: 24px; line-height: 26px; color: var(--fg);">{{ st.v }}</span>
+          <span style="font-weight: 400; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ st.en }}</span><span style="display: var(--ar);">{{ st.ar }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+    <ul class="gwm-dgrid gwm-dg-many" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;">
+      <sc-for list="{{ safety }}" as="s" hint-placeholder-count="3">
+        <li class="gwm-dcard" style="display: flex; flex-direction: row; gap: 12px; align-items: center; padding: 16px; border-radius: 18px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+          <span aria-hidden="true" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background-color: rgba(var(--fg-rgb),0.14); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: var(--accent); mask: url(assets/icons/{{ s.icon }}.svg) center / contain no-repeat;"></span></span>
+          <span style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-weight: 700; font-size: 15px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span>
+            <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ s.den }}</span><span style="display: var(--ar);">{{ s.dar }}</span></span>
+          </span>
+        </li>
+      </sc-for>
+    </ul>
+  </section>
+
+  <!-- 7.5 Motorsport & Lifestyle -->
+  <!-- Hidden for now (not part of Discover GWM in the 2027 content; kept for reuse) -->
+  <section hidden="" data-name="Motorsport &amp; Lifestyle" style="display: none; position: relative; z-index: 1; height: 420px; margin: 32px 0; overflow: hidden; border-radius: 20px; background-color: rgb(15,16,20); color: rgb(255,255,255); flex-direction: column; justify-content: flex-end">
+    <div style="position: absolute; inset: 0; background: url(assets/img/bcc84221b2da4292.png) 60% 70% / cover no-repeat;"></div>
+    <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0.05) 30%, rgba(19,18,26,0.8) 60%, rgba(19,18,26,0.97) 100%);"></div>
+    <div style="position: relative; display: flex; flex-direction: column; gap: 12px; padding: 28px;">
+      <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(255,255,255,0.7); text-transform: uppercase;"><span style="display: var(--en);">Auto shows · Taklimakan Rally · Dakar Rally</span><span style="display: var(--ar);">معارض السيارات · رالي تاكلاماكان · رالي داكار</span></span>
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px;"><span style="display: var(--en);">Motorsport</span><span style="display: var(--ar);">رياضة السيارات</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 15px; line-height: 23px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">From desert rallies to weekend dune runs, GWM is built for the adventure.</span><span style="display: var(--ar);">من سباقات الصحراء إلى رحلات الكثبان في عطلة نهاية الأسبوع، GWM مصممة للمغامرة.</span></p>
+      <a class="gwm-btn" href="Motorsport.dc.html" style="margin-top: 8px; height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--bg);">
+        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Explore Motorsport</span><span style="display: var(--ar);">استكشف رياضة السيارات</span></span>
+        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 7.6 GWM in the Middle East -->
+  <section data-name="GWM in the Middle East" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 32px 0 64px 0;">
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">GWM in the Middle East</span><span style="display: var(--ar);">GWM في الشرق الأوسط</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">More than 90 sales outlets across 10 countries and 93 service workshops, backed by our regional parts centre in the UAE. In 2026 GWM opened its largest overseas showroom in Dubai.</span><span style="display: var(--ar);">أكثر من 90 منفذ بيع في 10 دول و93 ورشة خدمة، يدعمها مركز قطع الغيار الإقليمي في الإمارات. وفي عام 2026 افتتحت GWM أكبر صالة عرض خارجية لها في دبي.</span></p>
+    </div>
+
+    <div class="gwm-dgrid gwm-dg-many" data-name="Regional milestones" hidden="" style="display: none; display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
+      <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Regional milestones</span><span style="display: var(--ar);">المحطات الإقليمية</span></span>
+      <sc-for list="{{ meMilestones }}" as="m" hint-placeholder-count="4">
+        <div class="gwm-dcard" style="display: flex; flex-direction: row; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+          <span style="flex-shrink: 0; min-width: 48px; font-weight: 600; font-size: 16px; line-height: 22px; color: var(--accent);">{{ m.y }}</span>
+          <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ m.en }}</span><span style="display: var(--ar);">{{ m.ar }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div data-name="Network" style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+        <sc-for list="{{ meNetwork }}" as="n" hint-placeholder-count="4">
+          <div style="min-height: 104px; border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 14px 8px; text-align: center;">
+            <span style="font-weight: 300; font-size: 32px; line-height: 32px; color: var(--fg);">{{ n.v }}</span>
+            <span style="font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span></span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px;">
+        <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Service workshops by country</span><span style="display: var(--ar);">ورش الخدمة حسب الدولة</span></span>
+        <dl style="margin: 0; display: flex; flex-direction: column;">
+          <sc-for list="{{ meWorkshops }}" as="w" hint-placeholder-count="7">
+            <div style="min-height: 44px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(var(--fg-rgb),0.08);">
+              <dt style="font-weight: 400; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ w.en }}</span><span style="display: var(--ar);">{{ w.ar }}</span></dt>
+              <dd style="margin: 0; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--fg);">{{ w.n }}</dd>
+            </div>
+          </sc-for>
+        </dl>
+      </div>
+      <a class="gwm-btn-ghost" href="Dealers.dc.html" style="margin: 12px 0 0 0; height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--fg);">
+        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/pin.svg) center / contain no-repeat;"></span>
+        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Find a dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></span>
+      </a>
+    </div>
+
+    <div data-name="CSR" hidden="" style="display: none; flex-direction: column; gap: 12px">
+      <span style="padding: 0 var(--px, 28px); font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Corporate social responsibility</span><span style="display: var(--ar);">المسؤولية الاجتماعية</span></span>
+      <div class="gwm-hscroll gwm-carousel" aria-label="CSR initiatives — scroll to see more" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
+        <div style="display: flex; flex-direction: row; gap: 12px; padding: 0 var(--px, 28px); width: max-content;">
+          <sc-for list="{{ csr }}" as="c" hint-placeholder-count="3">
+            <article style="position: relative; width: 260px; height: 280px; overflow: hidden; border-radius: 24px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); flex-shrink: 0; scroll-snap-align: start; color: rgb(255,255,255);">
+              <div style="position: absolute; inset: 0; background: {{ c.bg }}"></div>
+              <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0.05) 30%, rgba(19,18,26,0.8) 58%, rgba(19,18,26,0.97) 100%);"></div>
+              <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 6px; padding: 20px;">
+                <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 24px;"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></h3>
+                <p style="margin: 0; font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ c.den }}</span><span style="display: var(--ar);">{{ c.dar }}</span></p>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </div>
+      <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
+    </div>
+  </section>
+
+  <div style="position: relative; z-index: 1;">
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
+  </div>
+  <div style="position: sticky; bottom: 0; z-index: 40;">
+    <dc-import name="GWM Quick Nav" hint-size="100%,70px"></dc-import>
+  </div>
+</div>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Main navigation menu" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 414px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Menu" theme="{{ theme }}" on-theme="{{ setTheme }}" on-close="{{ closeMenu }}" on-language="{{ toggleLang }}" hint-size="100%,100%"></dc-import>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ sitemapOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Sitemap" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 480px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Sitemap" on-close="{{ closeSitemap }}" hint-size="100%,876px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, country: 'ae', lmTab: 0 };
+  componentDidMount() {
+    let theme = this.props.theme, lang = this.props.lang;
+    try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
+    this.setState({ theme: theme || 'dark', lang: lang || 'en' });
+  }
+  componentDidUpdate(prev) {
+    if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
+    if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
+    const d = document.documentElement;
+    d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
+    d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+  }
+  renderVals() {
+    const { theme, lang, country, lmTab } = this.state;
+    const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
+    const F = (en, ar, x) => ({ en, ar, ...(x || {}) });
+
+    // Content below is draft copy for the design — facts and figures to be confirmed by GWM ME.
+    const COUNTRIES = [
+      ['ae', 'UAE', 'الإمارات', 6, 'Dubai, Abu Dhabi, Sharjah', 'دبي، أبوظبي، الشارقة'], ['sa', 'Saudi Arabia', 'السعودية', 14, 'Riyadh, Jeddah, Makkah, Dammam, Al Khobar, Al Hassa, Abha', 'الرياض، جدة، مكة المكرمة، الدمام، الخبر، الأحساء، أبها'],
+      ['kw', 'Kuwait', 'الكويت', 3, 'Kuwait City, Shuwaikh Industrial, Ahmadi', 'مدينة الكويت، الشويخ الصناعية، الأحمدي'], ['qa', 'Qatar', 'قطر', 2, 'Doha', 'الدوحة'], ['bh', 'Bahrain', 'البحرين', 1, 'Manama', 'المنامة'],
+      ['om', 'Oman', 'عُمان', 2, 'Muscat', 'مسقط'], ['jo', 'Jordan', 'الأردن', 2, 'Amman', 'عمّان'], ['lb', 'Lebanon', 'لبنان', 2, 'Jal El Dib, Tripoli', 'جل الديب، طرابلس'],
+      ['iq', 'Iraq', 'العراق', 11, 'Baghdad, Erbil, Basra, Sulaymaniyah, Duhok, Karbala, Najaf', 'بغداد، أربيل، البصرة، السليمانية، دهوك، كربلاء، النجف'], ['sy', 'Syria', 'سوريا', 1, 'Damascus', 'دمشق'],
+    ];
+    const cur = COUNTRIES.find(c => c[0] === country) || COUNTRIES[0];
+
+    return {
+      theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
+      menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,
+      toggleLang: () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' })),
+      setTheme: (t) => this.setState({ theme: t }),
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      openSitemap: () => this.setState({ sitemapOpen: true }),
+      closeSitemap: () => this.setState({ sitemapOpen: false }),
+      blobs: [[100,880,330,152],[-71,1500,330,152],[146,2300,330,154],[-89,3200,194,182],[211,4100,287,103],[-28,5000,287,103],[160,5900,287,103],[-60,6800,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,700,271,208],[370,2700,271,208],[-230,4600,271,208],[370,6300,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
+
+      figures: [
+        { v: '1990', en: 'Founded', ar: 'التأسيس', border: '1px solid rgba(var(--fg-rgb),0.07)' },
+        { v: '170+', en: 'Countries', ar: 'دولة ومنطقة', border: '1px solid rgba(var(--fg-rgb),0.07)' },
+        { v: '1.4M+', en: 'Overseas sales', ar: 'مبيعات خارجية', border: '0' },
+      ],
+      statements: [
+        F('Brand positioning', 'تموضع العلامة', { bg: img('11c340ed55c279ee.jpg'), ten: 'All Scenarios, All Powertrains, All Users', tar: 'كل السيناريوهات، كل أنظمة الدفع، كل المستخدمين', den: 'While the industry chases a unified solution, we choose to respect every desire.', dar: 'بينما تسعى الصناعة إلى حل موحّد، نختار أن نحترم كل رغبة.', gx: 2, gy: -54 }),
+        F('Brand mission', 'رسالة العلامة', { bg: img('d32dd88afa3a02ed.jpg'), ten: 'Tech to Enjoy Every Journey', tar: 'تقنية للاستمتاع بكل رحلة', den: 'The true value of technology lies in taking on the complexity, so users can enjoy the simplicity.', dar: 'تكمن القيمة الحقيقية للتقنية في تحمّل التعقيد، ليستمتع المستخدمون بالبساطة.', gx: 2, gy: 167 }),
+        F('Brand vision', 'رؤية العلامة', { bg: img('9b544c59126d2e19.jpg'), ten: 'Tech with More Love, World with More Life.', tar: 'تقنية بحب أكبر، وعالم بحياة أكثر.', den: 'By creating “technology with love”, we bridge the gap between people and technology.', dar: 'من خلال ابتكار «تقنية بحب» نقرّب المسافة بين الإنسان والتقنية.', gx: 313, gy: 96 }),
+        F('Brand values', 'قيم العلامة', { bg: img('733a6947091b59ba.png'), ten: 'True Spirit, True Passion, True Integration', tar: 'روح حقيقية، شغف حقيقي، تكامل حقيقي', den: 'While automotive trends may change, our commitment remains the same: a pure love for automobiles.', dar: 'قد تتغير توجهات صناعة السيارات، لكن التزامنا يبقى كما هو: حب صادق للسيارات.', gx: 120, gy: -40 }),
+      ],
+      values: [
+        { name: 'HAVAL', den: 'SUVs for every family and every road.', dar: 'سيارات SUV لكل عائلة وكل طريق.', gx: -108, gy: 37 },
+        { name: 'WEY', den: 'Premium intelligent new energy.', dar: 'طاقة جديدة ذكية وفاخرة.', gx: 122, gy: -60 },
+        { name: 'TANK', den: 'Premium off-road vehicles.', dar: 'مركبات فاخرة للطرق الوعرة.', gx: 2, gy: 50 },
+        { name: 'ORA', den: 'Battery-electric cars.', dar: 'سيارات كهربائية بالكامل.', gx: 72, gy: 47 },
+        { name: 'POER', den: 'Pickups for work and adventure.', dar: 'بيك أب للعمل والمغامرة.', gx: -60, gy: -40 },
+        { name: 'SOUO', den: 'Motorcycles, led by a flat-eight engine.', dar: 'دراجات نارية بمحرك ثماني الأسطوانات متقابل أفقياً.', gx: 90, gy: 60 },
+      ],
+      rnd: [
+        F('Beijing–Tianjin–Hebei', 'بكين–تيانجين–خبي', { code: 'CN', fen: 'Dual-core innovation hub', far: 'محور ابتكار مزدوج' }),
+        F('Yangtze River Delta', 'دلتا نهر اليانغتسي', { code: 'CN', fen: 'Dual-core innovation hub', far: 'محور ابتكار مزدوج' }),
+        F('China headquarters', 'المقر الرئيسي في الصين', { code: 'CN', fen: 'Core of the global network', far: 'محور الشبكة العالمية' }),
+        F('Europe', 'أوروبا', { code: 'EU', fen: 'Regional R&D', far: 'بحث وتطوير إقليمي' }),
+        F('Asia', 'آسيا', { code: 'AS', fen: 'Regional R&D', far: 'بحث وتطوير إقليمي' }),
+        F('North America', 'أمريكا الشمالية', { code: 'NA', fen: 'Regional R&D', far: 'بحث وتطوير إقليمي' }),
+      ],
+      rndFocus: [F('Electrification', 'الكهربة'), F('Intelligent driving', 'القيادة الذكية'), F('Smart cockpit', 'المقصورة الذكية'), F('Connected vehicle platforms', 'منصات المركبات المتصلة'), F('Core components', 'المكونات الأساسية')],
+      salesStats: [
+        { v: '170+', en: 'Countries & regions', ar: 'دولة ومنطقة' },
+        { v: '1,000+', en: 'Dealerships & outlets', ar: 'وكالة ومنفذ بيع' },
+        { v: '1.4M+', en: 'Overseas sales', ar: 'مبيعات خارجية' },
+      ],
+      regions: [
+        F('Middle East', 'الشرق الأوسط', { bg: img('d28f0cc1381807f8.png'), den: 'Regional office UAE · Parts centre', dar: 'مكتب إقليمي في الإمارات · مركز قطع غيار' }),
+        F('Eurasia', 'أوراسيا', { bg: img('fc5e71a0ad182f05.png'), den: 'Full-process production', dar: 'إنتاج متكامل' }),
+        F('Asia-Pacific', 'آسيا والمحيط الهادئ', { bg: img('6c6e218a0f134d63.jpg'), den: 'Thailand, Australia', dar: 'تايلاند وأستراليا' }),
+        F('Europe', 'أوروبا', { bg: img('11c340ed55c279ee.jpg'), den: 'European HQ in Munich', dar: 'المقر الأوروبي في ميونخ' }),
+        F('Latin America', 'أمريكا اللاتينية', { bg: img('d32dd88afa3a02ed.jpg'), den: 'Brazil, Chile, Ecuador', dar: 'البرازيل وتشيلي والإكوادور' }),
+        F('Africa', 'أفريقيا', { bg: img('733a6947091b59ba.png'), den: 'South Africa', dar: 'جنوب أفريقيا' }),
+      ],
+      salesNet: [
+        F('Parts distribution centres', 'مراكز توزيع قطع الغيار', { den: 'Efficient aftersales support and better parts availability.', dar: 'دعم أكفأ لما بعد البيع وتوافر أفضل لقطع الغيار.', items: [F('Australia', 'أستراليا'), F('South Africa', 'جنوب أفريقيا'), F('Middle East', 'الشرق الأوسط')] }),
+        F('Headquarters & regional offices', 'المقرات والمكاتب الإقليمية', { den: 'Closer engagement with customers and partners worldwide.', dar: 'تواصل أوثق مع العملاء والشركاء حول العالم.', items: [F('Munich (European HQ)', 'ميونخ (المقر الأوروبي)'), F('Eurasia', 'أوراسيا'), F('Australia', 'أستراليا'), F('South Africa', 'جنوب أفريقيا'), F('UAE', 'الإمارات'), F('Chile', 'تشيلي')] }),
+      ],
+      plants: [
+        F('Full-process production', 'إنتاج متكامل', { items: [F('China · 10 bases', 'الصين · 10 قواعد'), F('Eurasia', 'أوراسيا'), F('Thailand', 'تايلاند'), F('Brazil', 'البرازيل')] }),
+        F('KD assembly', 'تجميع KD', { items: [F('Ecuador', 'الإكوادور'), F('Pakistan', 'باكستان')] }),
+      ],
+      pickerCountries: COUNTRIES.map(([id, en, ar, count]) => ({ id, en, ar, count })),
+      country, pickCountry: (id) => this.setState({ country: id }),
+      sel: { n: cur[3], ten: `GWM in ${cur[1]}: ${cur[3]} ${cur[3] === 1 ? 'location' : 'locations'}`, tar: `GWM في ${cur[2]}: ${cur[3]} موقع`, den: cur[4], dar: cur[5] },
+      lmTabs: [F('Global', 'عالمياً'), F('Middle East', 'الشرق الأوسط')].map((t, i) => ({ ...t, on: i === lmTab, pick: () => this.setState({ lmTab: i }), bg: i === lmTab ? 'var(--fg)' : 'transparent', color: i === lmTab ? 'var(--bg)' : 'var(--fg)' })),
+      landmarks: (lmTab === 0 ? [
+        F('Great Wall Motor (GWM) is established.', 'تأسيس جريت وول موتور (GWM).', { y: '1990' }),
+        F('Launch of the Deer pickup, laying the foundation for GWM’s pickup leadership.', 'إطلاق بيك أب ديير، أساس ريادة GWM في فئة البيك أب.', { y: '1996' }),
+        F('First Chinese automaker to export vehicles overseas.', 'أول شركة سيارات صينية تصدّر سياراتها إلى الخارج.', { y: '1998' }),
+        F('Begins developing overseas KD assembly operations.', 'بدء تطوير عمليات التجميع KD في الخارج.', { y: '2005' }),
+        F('HAVAL enters Italy, setting a record for Chinese vehicle exports to the EU.', 'دخول HAVAL إلى إيطاليا، محققة رقماً قياسياً لصادرات السيارات الصينية إلى الاتحاد الأوروبي.', { y: '2006' }),
+        F('Continued global market expansion.', 'مواصلة التوسع في الأسواق العالمية.', { y: '2012' }),
+        F('Overseas subsidiaries established in Australia, Eurasia and South Africa.', 'تأسيس شركات تابعة في أستراليا وأوراسيا وجنوب أفريقيا.', { y: '2013–2014' }),
+        F('Launch of the WEY premium brand.', 'إطلاق علامة WEY الفاخرة.', { y: '2016' }),
+        F('Global brand expansion accelerates.', 'تسارع التوسع العالمي للعلامة.', { y: '2017' }),
+        F('International operations strengthened.', 'تعزيز العمليات الدولية.', { y: '2018' }),
+        F('HAVAL global cumulative sales exceed 5 million units.', 'تجاوز المبيعات التراكمية العالمية لـ HAVAL خمسة ملايين وحدة.', { y: '2019' }),
+        F('GWM Thailand plant acquired, expanding the global production footprint.', 'الاستحواذ على مصنع GWM في تايلاند وتوسيع الانتشار الإنتاجي العالمي.', { y: '2020' }),
+        F('Launch of TANK 300; TANK becomes GWM’s fifth vehicle brand.', 'إطلاق TANK 300 لتصبح TANK العلامة الخامسة لـ GWM.', { y: '2021' }),
+        F('ONE GWM global strategy announced; Brazil operations expanded.', 'إعلان استراتيجية ONE GWM العالمية وتوسيع العمليات في البرازيل.', { y: '2022' }),
+        F('Hi4 technology introduced.', 'تقديم تقنية Hi4.', { y: '2023' }),
+        F('GWM SOUO motorcycle launched with the world’s only horizontally opposed 8-cylinder engine.', 'إطلاق دراجة GWM SOUO بالمحرك الوحيد في العالم بثماني أسطوانات متقابلة أفقياً.', { y: '2024' }),
+        F('New global brand value system introduced: Tech to Enjoy Every Journey.', 'تقديم منظومة القيم الجديدة للعلامة عالمياً: تقنية للاستمتاع بكل رحلة.', { y: '2025' }),
+        F('GWM ONE S (Guiyuan) platform launched in China.', 'إطلاق منصة GWM ONE S (Guiyuan) في الصين.', { y: '2026' }),
+      ] : [
+        F('GWM exports to the Middle East for the first time, the first Chinese automaker to enter the region.', 'أول تصدير لـ GWM إلى الشرق الأوسط، لتكون أول شركة سيارات صينية تدخل المنطقة.', { y: '1998' }),
+        F('Takes part in the Middle East Motor Show.', 'المشاركة في معرض الشرق الأوسط للسيارات.', { y: '2005' }),
+        F('Wins the regional 4x4 Rally Racing championship.', 'الفوز ببطولة سباقات الرالي 4x4 في المنطقة.', { y: '2012' }),
+        F('HAVAL brand launched in the UAE and GCC markets.', 'إطلاق علامة HAVAL في الإمارات وأسواق الخليج.', { y: '2016' }),
+        F('First GWM showroom opens in Jeddah, Saudi Arabia.', 'افتتاح أول صالة عرض لـ GWM في جدة، السعودية.', { y: '2017' }),
+        F('HAVAL launched in Saudi Arabia and other regional markets; HAVAL H6 launched in the UAE; GWM POER launched at the Jeddah Motor Show.', 'إطلاق HAVAL في السعودية وأسواق إقليمية أخرى، وإطلاق HAVAL H6 في الإمارات، وإطلاق GWM POER في معرض جدة للسيارات.', { y: '2018' }),
+        F('TANK 300 launched in Saudi Arabia as its first overseas market, helping the brand reach 100,000 overseas sales.', 'إطلاق TANK 300 في السعودية كأول سوق خارجي، ما ساهم في وصول العلامة إلى 100,000 مبيعة خارجية.', { y: '2019–2020' }),
+        F('TANK 300 launched in the UAE; GWM Parts Center opens in the UAE for the Middle East & Africa.', 'إطلاق TANK 300 في الإمارات، وافتتاح مركز قطع غيار GWM في الإمارات لخدمة الشرق الأوسط وأفريقيا.', { y: '2022' }),
+        F('TANK 500 launched in the UAE and other key Middle East markets.', 'إطلاق TANK 500 في الإمارات وأسواق رئيسية أخرى في الشرق الأوسط.', { y: '2023' }),
+        F('All-new HAVAL H9 launched: Designed for Families, Built for Adventures.', 'إطلاق HAVAL H9 الجديدة كلياً: مصممة للعائلات، مبنية للمغامرات.', { y: '2024' }),
+        F('GWM’s largest overseas showroom opens in the UAE; Hi4-T regional launch in Liwa; WEY regional launch in Qatar.', 'افتتاح أكبر صالة عرض خارجية لـ GWM في الإمارات، والإطلاق الإقليمي لتقنية Hi4-T في ليوا، وإطلاق علامة WEY إقليمياً في قطر.', { y: '2026' }),
+      ]).map((l, i, a) => ({ ...l, line: i === a.length - 1 ? 'none' : 'block' })),
+      techs: [
+        { name: 'Hi4', bg: img('28af50b8ba203c57.png', '50% 383.190% / 148% 100%'), en: 'Intelligent hybrid 4WD: the performance of 4WD with the efficiency of 2WD.', ar: 'دفع رباعي هجين ذكي: أداء الدفع الرباعي بكفاءة الدفع الثنائي.' },
+        { name: 'Hi4-T', bg: img('d32dd88afa3a02ed.jpg'), en: 'TANK hybrid 4WD: exceptional power with outstanding efficiency.', ar: 'دفع رباعي هجين من TANK: قوة استثنائية بكفاءة عالية.' },
+        { name: 'Tank Platform', bg: img('bcc84221b2da4292.png', '60% 70% / cover'), en: 'Powerful, highly reliable, intelligent off-road platform.', ar: 'منصة قوية وموثوقة وذكية للطرق الوعرة.' },
+        { name: 'Coffee AI', bg: img('9b544c59126d2e19.jpg'), en: 'GWM’s intelligent technology brand, including Coffee OS.', ar: 'علامة GWM للتقنيات الذكية، بما فيها Coffee OS.' },
+        { name: 'GWM ONE', bg: img('11c340ed55c279ee.jpg'), en: 'One vehicle, multiple powertrains: PHEV, HEV, BEV, hydrogen, ICE.', ar: 'مركبة واحدة وأنظمة دفع متعددة: PHEV وHEV وBEV والهيدروجين والاحتراق.' },
+        { name: 'V8', bg: img('733a6947091b59ba.png'), en: '4.0L twin-turbo V8 built for performance and adventure.', ar: 'محرك V8 سعة 4.0 لتر مزدوج التوربو للأداء والمغامرة.' },
+      ],
+      energy: [
+        F('Hybrid and plug-in hybrid with Hi4', 'هجين وهجين قابل للشحن مع Hi4', { k: 'HEV · PHEV' }),
+        F('Battery-electric vehicles', 'مركبات كهربائية بالكامل', { k: 'BEV' }),
+        F('Hydrogen-powered technology', 'تقنيات تعمل بالهيدروجين', { k: 'H₂' }),
+      ],
+      ecosystem: [
+        // ordered in pairs so the chips sit in 3 rows on mobile
+        F('Distributed storage', 'تخزين موزّع', { icon: 'ic-battery' }), F('Hydrogen', 'الهيدروجين', { icon: 'ic-leaf' }),
+        F('Central storage', 'تخزين مركزي', { icon: 'ic-layers' }), F('Batteries', 'البطاريات', { icon: 'ic-bolt' }),
+        F('Solar power', 'الطاقة الشمسية', { icon: 'clear_day' }), F('Vehicle power', 'دفع المركبات', { icon: 'ic-engine' }),
+      ],
+      safetyStats: [
+        { v: '28,000+', en: 'R&D professionals worldwide', ar: 'متخصص بحث وتطوير حول العالم' },
+        { v: '€1.3bn+', en: 'R&D investment per year', ar: 'استثمار سنوي في البحث والتطوير' },
+        { v: '€67M+', en: 'Invested in the Safety Laboratory', ar: 'استثمار في مختبر السلامة' },
+        { v: '57,000 m²', en: 'Safety Laboratory area', ar: 'مساحة مختبر السلامة' },
+      ],
+      safety: [
+        F('Next-generation Safety Laboratory', 'مختبر السلامة من الجيل الجديد', { icon: 'ic-shield', den: 'One of Asia’s largest independently developed vehicle safety testing facilities.', dar: 'من أكبر منشآت اختبار سلامة المركبات المطوّرة ذاتياً في آسيا.' }),
+        F('Real-world collision scenarios', 'سيناريوهات تصادم واقعية', { icon: 'ic-alert', den: 'From conventional crash tests to advanced rollover simulations.', dar: 'من اختبارات التصادم التقليدية إلى محاكاة الانقلاب المتقدمة.' }),
+        F('Protection before, during and after', 'حماية قبل التصادم وأثناءه وبعده', { icon: 'ic-wrench', den: 'Intelligent safety technologies for everyone on the road.', dar: 'تقنيات سلامة ذكية لكل من على الطريق.' }),
+      ],
+      meMilestones: [
+        F('First Chinese automaker to enter the Middle East.', 'أول شركة سيارات صينية تدخل الشرق الأوسط.', { y: '1998' }),
+        F('First GWM showroom opens in Jeddah, Saudi Arabia.', 'افتتاح أول صالة عرض لـ GWM في جدة.', { y: '2017' }),
+        F('GWM Parts Center opens in the UAE for the Middle East & Africa.', 'افتتاح مركز قطع غيار GWM في الإمارات للشرق الأوسط وأفريقيا.', { y: '2022' }),
+        F('GWM’s largest overseas showroom opens in the UAE.', 'افتتاح أكبر صالة عرض خارجية لـ GWM في الإمارات.', { y: '2026' }),
+      ],
+      meNetwork: [
+        { v: '10', en: 'Countries', ar: 'دول' }, { v: '90+', en: 'Sales network', ar: 'شبكة المبيعات' }, { v: '93', en: 'Service network', ar: 'شبكة الخدمة' },
+      ],
+      meWorkshops: [['Saudi Arabia', 'السعودية', 70], ['UAE', 'الإمارات', 6], ['Iraq', 'العراق', 6], ['Oman', 'عُمان', 5], ['Qatar', 'قطر', 3], ['Kuwait', 'الكويت', 2], ['Bahrain', 'البحرين', 1]].map(([en, ar, n]) => ({ en, ar, n })),
+      plantPhotos: [
+        { f: 'plant-baoding.jpg', en: 'Baoding', ten: 'Production base, China', tar: 'قاعدة إنتاج، الصين' },
+        { f: 'plant-xushui.jpg', en: 'Xushui', ten: 'Production base, China', tar: 'قاعدة إنتاج، الصين' },
+        { f: 'plant-tianjin.jpg', en: 'Tianjin', ten: 'Production base, China', tar: 'قاعدة إنتاج، الصين' },
+        { f: 'plant-eurasia.jpg', en: 'Eurasia', ten: 'Full-process factory', tar: 'مصنع متكامل' },
+        { f: 'plant-rayong.jpg', en: 'Rayong, Thailand', ten: 'New energy factory', tar: 'مصنع الطاقة الجديدة' },
+        { f: 'plant-iracemapolis.jpg', en: 'Iracemápolis, Brazil', ten: 'Full-process plant', tar: 'مصنع متكامل' },
+      ],
+      forest: [
+        F('Low carbonization', 'خفض الكربون', { icon: 'ic-leaf', den: 'Batteries, fuel cells and clean energy.', dar: 'البطاريات وخلايا الوقود والطاقة النظيفة.' }),
+        F('Intelligent deployment', 'الانتشار الذكي', { icon: 'ic-cpu', den: 'Smart driving, cockpit, chassis and electronic architecture.', dar: 'القيادة الذكية والمقصورة والهيكل والبنية الإلكترونية.' }),
+        F('Autonomous & connectivity', 'القيادة الذاتية والاتصال', { icon: 'ic-route', den: 'Partners in autonomous driving and connected mobility.', dar: 'شركاء في القيادة الذاتية والتنقل المتصل.' }),
+        F('Low-carbon powertrains', 'أنظمة دفع منخفضة الكربون', { icon: 'ic-bolt', den: 'Pure electric, hybrid, hydrogen and high-efficiency fuel.', dar: 'كهربائي بالكامل وهجين وهيدروجين ووقود عالي الكفاءة.' }),
+      ],
+      partsStats: [
+        { v: '28', en: 'Markets served', ar: 'سوقاً نخدمها' },
+        { v: '15K+', en: 'Genuine parts', ar: 'قطعة أصلية' },
+        { v: '95%', en: 'Parts availability', ar: 'توافر القطع' },
+      ],
+      csr: [
+        F('Road-safety education', 'التوعية بالسلامة المرورية', { bg: img('6c6e218a0f134d63.jpg'), den: 'Safe-driving programmes with schools and young drivers.', dar: 'برامج القيادة الآمنة مع المدارس والسائقين الشباب.' }),
+        F('Desert & environment', 'الصحراء والبيئة', { bg: img('d32dd88afa3a02ed.jpg'), den: 'Clean-up drives and responsible off-roading with the TANK community.', dar: 'حملات تنظيف وقيادة مسؤولة على الطرق الوعرة مع مجتمع TANK.' }),
+        F('Skills & careers', 'المهارات والوظائف', { bg: img('acd20dee64020abd.jpg'), den: 'Technician training and local hiring across our dealer network.', dar: 'تدريب الفنيين والتوظيف المحلي عبر شبكة الوكلاء.' }),
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

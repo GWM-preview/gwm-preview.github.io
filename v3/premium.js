@@ -1,0 +1,256 @@
+/* Premium motion layer (prototype v3). Pairs with premium.css.
+   Runs in <head>: sets the html classes at once so the intro starts from a black screen.
+   It only animates elements the page already has. It never changes what React renders,
+   except the text of the stat numbers while they count (restored exactly at the end). */
+(function () {
+  var d = document.documentElement;
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var finePointer = false;
+  try { finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
+  d.classList.add('pm');
+  if (!reduce) d.classList.add('pm-motion', 'pm-intro');
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var EXPO = 'cubic-bezier(.16,1,.3,1)';
+
+  /* ---------- 1. Intro: the GWM logo lights up and fades (first page of the visit only),
+     then, once the first hero picture is loaded, the picture opens and the headline rises ---------- */
+  var withLogo = false;
+  // the logo screen plays on every load of the home page (prototype)
+  withLogo = !reduce;
+  if (withLogo) d.classList.add('pm-logo');
+  function showLogo(done) {
+    if (!withLogo) return done();
+    var el = document.createElement('div');
+    el.className = 'pm-logo-screen';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<span class="pm-logo-mark"></span>';
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-on'); }); });
+    setTimeout(function () { el.classList.add('is-out'); }, 1700);   // shown for ~1.1 s after fading in
+    setTimeout(function () { d.classList.remove('pm-logo'); done(); }, 2400);
+    setTimeout(function () { el.remove(); }, 3200);
+  }
+  function startIntro() {
+    var started = false, logoDone = false, picReady = false;
+    var play = function () {
+      if (started || !logoDone || !picReady) return; started = true;
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        d.classList.add('pm-go');
+        setTimeout(function () { d.classList.remove('pm-intro', 'pm-go'); }, 4600);
+      }); });
+    };
+    var go = function () { picReady = true; play(); };
+    showLogo(function () { logoDone = true; play(); });
+    var wait = function () {
+      if (window.scrollY > 80) return go(); // reopened mid-page: the hero is off screen
+      var slide = $('.gwm-hero-slide'), h1 = $('.gwm-hero-content h1');
+      if (!slide || !h1) return setTimeout(wait, 50);
+      var src = (getComputedStyle(slide).backgroundImage.match(/url\("?([^")]+)"?\)/) || [])[1];
+      if (!src) return go();
+      var img = new Image();
+      img.onload = img.onerror = go;
+      img.src = src;
+      if (img.complete) go();
+    };
+    wait();
+    setTimeout(go, 3000); // never wait for the picture longer than this
+  }
+
+  /* ---------- 2. New slide: the headline rises again line by line ---------- */
+  function watchSlides() {
+    var live = $('.gwm-hero-content [aria-live]');
+    if (!live) return setTimeout(watchSlides, 200);
+    var last = live.textContent;
+    new MutationObserver(function () {
+      if (live.textContent === last) return;
+      last = live.textContent;
+      if (reduce || d.classList.contains('pm-intro')) return;
+      $$('.gwm-hl-in', live).forEach(function (ln) {
+        var i = Array.prototype.indexOf.call(ln.parentNode.parentNode.children, ln.parentNode);
+        ln.animate([{ translate: '0 110%' }, { translate: '0 0' }], { duration: 1200, delay: 380 + i * 110, easing: EXPO, fill: 'backwards' });
+      });
+      var tag = $('.gwm-hero-tag', live), btn = $('a', live);
+      if (tag) tag.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 900, delay: 250, easing: EXPO, fill: 'backwards' });
+      if (btn) btn.animate([{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }], { duration: 900, delay: 750, easing: EXPO, fill: 'backwards' });
+    }).observe(live, { subtree: true, childList: true, characterData: true });
+  }
+
+  /* ---------- 3, 4. Scroll: glass header that steps aside while reading down.
+     (The hero sinking and the big pictures growing are CSS scroll timelines in premium.css.) ---------- */
+  function watchScroll() {
+    // Hysteresis: the header hides only after ~80 px of steady scrolling down and returns after ~40 px up,
+    // so trackpad wobble and momentum bounces can't toggle it back and forth (that read as blinking).
+    var lastY = window.scrollY, turnY = lastY, dir = 0, ticking = false;
+    var set = function (name, on) { if (d.hasAttribute(name) !== on) { if (on) d.setAttribute(name, ''); else d.removeAttribute(name); } };
+    var update = function () {
+      ticking = false;
+      var y = window.scrollY, vh = window.innerHeight, dy = y - lastY;
+      set('data-pm-scrolled', y > 24);
+      var atEnd = y + vh >= document.documentElement.scrollHeight - 160; // the dock comes back at the end of the page
+      if (Math.abs(dy) > 400) { turnY = y; dir = 0; }                    // big jumps (reload, anchors) are not the reader scrolling
+      else if (dy !== 0) {
+        var nd = dy > 0 ? 1 : -1;
+        if (nd !== dir) { dir = nd; turnY = lastY; }
+        if (y <= 520 || atEnd) set('data-pm-hide', false);
+        else if (dir > 0 && y - turnY > 80) set('data-pm-hide', true);
+        else if (dir < 0 && turnY - y > 40) set('data-pm-hide', false);
+      }
+      if (y <= 520 || atEnd) set('data-pm-hide', false);
+      lastY = y;
+    };
+    var ask = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    update();
+    setTimeout(update, 600);
+  }
+
+  /* ---------- 6, 10. Mouse: cursor light, card tilt + sheen (buttons stay still) ---------- */
+  function watchPointer() {
+    if (reduce || !finePointer) return;
+    var raf = 0, ev = null;
+    var frame = function () {
+      raf = 0;
+      var e = ev, wm = $('.gwm-watermark');
+      if (wm) { wm.style.setProperty('--pm-mx', String(e.clientX)); wm.style.setProperty('--pm-my', String(e.clientY)); }
+      var card = e.target.closest && e.target.closest('.gwm-home a.gwm-on-photo');
+      if (card) {
+        var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--pm-rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+        card.style.setProperty('--pm-ry', ((x - 0.5) * 10).toFixed(2) + 'deg');
+        card.style.setProperty('--pm-sx', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--pm-sy', (y * 100).toFixed(1) + '%');
+      }
+    };
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      ev = e;
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, { passive: true });
+  }
+
+  /* ---------- 9. Models stage: the car drives in from the side it came from, the big name slides behind it ---------- */
+  function watchModels() {
+    var stage = null, mo = null, last = '', lastI = 0;
+    var flip = function () { return d.dir === 'rtl' ? -1 : 1; };
+    var key = function () { var n = $('.gwm-stage-name', stage); return n ? n.textContent : ''; };
+    var idx = function () { return +stage.getAttribute('data-idx') || 0; };
+    var drive = function (dir) {
+      if (reduce || !stage) return;
+      var car = $('.gwm-stage-car > span', stage), ghost = $('.gwm-stage-ghost', stage), copy = $('.gwm-stage-copy', stage);
+      var x = 220 * dir * flip();
+      if (car) car.animate([
+        { transform: 'translateX(' + x + 'px) scale(.94)', filter: 'blur(12px)', opacity: 0 },
+        { transform: 'none', filter: 'blur(0px)', opacity: 1 }
+      ], { duration: 1300, easing: EXPO });
+      if (ghost) ghost.animate([
+        { transform: 'translateX(' + (x * .45) + 'px)', opacity: 0 },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 1600, easing: EXPO });
+      if (copy) copy.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 900, delay: 150, easing: EXPO, fill: 'backwards' });
+    };
+    // React may replace the stage after its first render: follow the live element.
+    var bind = function () {
+      var el = $('.gwm-stage');
+      if (!el || el === stage) return;
+      if (mo) mo.disconnect();
+      stage = el; last = key(); lastI = idx();
+      mo = new MutationObserver(function () {
+        var k = key(), i = idx();
+        if (k === last) return;
+        drive(i < lastI ? -1 : 1);
+        last = k; lastI = i;
+      });
+      mo.observe(stage, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['data-idx'] });
+    };
+    bind();
+    setInterval(bind, 700);
+    // first entrance is a soft CSS reveal (the car is hidden until then, so nothing jumps)
+    whenSeen('.gwm-stage', 0.2, function () { bind(); d.classList.add('pm-stage-in'); });
+  }
+
+  /* ---------- 12. Stats: each column comes up and counts as it enters the view ---------- */
+  function countUp(item) {
+    if (reduce) return;
+    $$('.gwm-num-n', item).forEach(function (s) {
+      var t = s.firstChild;
+      if (!t || t.nodeType !== 3 || s.childNodes.length !== 1) return;
+      var m = /^(\d+)(\D*)$/.exec(t.data.trim());
+      if (!m) return;
+      var end = +m[1], suffix = m[2], full = t.data, t0 = performance.now() + 200, dur = 2200;
+      var step = function (now) {
+        var p = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(2, -10 * p);
+        t.data = p < 1 ? Math.round(end * e) + suffix : full;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      t.data = '0' + suffix;
+      requestAnimationFrame(step);
+    });
+  }
+  function watchIn(sel, share) {
+    var check = function () {
+      var vh = window.innerHeight;
+      $$(sel + ':not(.pm-in)').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * (1 - share) && r.bottom > 0) el.classList.add('pm-in');
+      });
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    setInterval(check, 400);
+    check();
+  }
+  function watchStats() {
+    // looks the columns up every time (React may replace them), so none can stay hidden
+    var check = function () {
+      var vh = window.innerHeight;
+      $$('.gwm-num:not(.pm-in)').forEach(function (el) {
+        var v = el.querySelector('.gwm-num-v') || el, r = v.getBoundingClientRect();
+        if (r.bottom < vh * 0.9 && r.bottom > 0) { el.classList.add('pm-in'); countUp(el); }
+      });
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    setInterval(check, 400);
+    check();
+  }
+
+  /* Runs fn(el) once an element matching sel is that far into the viewport. It looks the element up
+     again every time (React may replace it after the first render), so a reveal can never get stuck hidden. */
+  function whenSeen(sel, share, fn) {
+    var done = false;
+    var check = function () {
+      if (done) return;
+      var el = $(sel);
+      if (!el) return;
+      var r = el.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.top < vh * (1 - share) && r.bottom > 0) { done = true; fn(el); }
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    var timer = setInterval(function () { check(); if (done) clearInterval(timer); }, 400);
+    check();
+  }
+
+  /* ---------- 13. Leaving: the page sinks and fades, then the next page opens ---------- */
+  function watchLeave() {
+    if (reduce) return;
+    window.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+      var url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/\.html$/.test(url.pathname) || (url.pathname === location.pathname && url.hash)) return;
+      e.preventDefault();
+      d.classList.add('pm-leave');
+      setTimeout(function () { location.href = url.href; }, 520);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) d.classList.remove('pm-leave'); });
+  }
+
+  var boot = function () {
+    if (!reduce) startIntro();
+    watchSlides(); watchScroll(); watchPointer(); watchModels(); watchStats(); watchIn('.gwm-home [data-name="About GWM"]', 0.3); watchLeave();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

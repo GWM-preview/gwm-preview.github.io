@@ -1,0 +1,19 @@
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --accent-cyan-500: rgb(65,117,139); /* @kind color */
+  --accent-orange-100: rgb(248,88,4); /* @kind color */
+  --accent-yellow: rgb(252,248,239); /* @kind color */
+  --bg-100: rgb(213,230,236); /* @kind color */
+  --bg-300: rgb(185,212,223); /* @kind color */
+  --black: rgb(0,0,0); /* @kind color */
+  --colours-colour-palette-nebula-black: var(--light-mode-colour-palette-nebula-black); /* @kind color */
+  --dark-mode-colour-palette-nebula-white: rgb(252,248,239); /* @kind color */
+  --light-mode-colour-palette-nebula-black: rgb(16,16,14); /* @kind color */
+  --yellow: rgb(253,237,93); /* @kind color */
+}
+
+:root[data-theme="dark"], .dark {
+  --colours-colour-palette-nebula-black: var(--dark-mode-colour-palette-nebula-white); /* @kind color */
+}

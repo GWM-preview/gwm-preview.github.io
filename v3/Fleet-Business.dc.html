@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="./gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<script src="./carousel.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css"><title>GWM — Fleet &amp; Business</title><style>
+.fb-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fb-input { width: 100%; border: 0; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 14px 16px; font-family: var(--font); font-size: 15px; color: var(--fg); box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+</style></helmet>
+<div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
+<div class="gwm-rsp gwm-dsk gwm-fleet" data-screen-label="Fleet & Business" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
+    <sc-for list="{{ blobs }}" as="b" hint-placeholder-count="0">
+      <div style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; border-radius: 50%; background-color: {{ b.c }}; filter: blur(60px);"></div>
+    </sc-for>
+  </div>
+
+  <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
+    <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+  </div>
+
+  <!-- HERO -->
+  <section class="gwm-phero" data-name="Hero" style="position: relative; z-index: 1; height: calc(100svh - 70px); min-height: 640px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;">
+    <div style="position: absolute; inset: 0; background: url(assets/img/b1d9732080b6c28d.png) 50% 30% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
+    <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 44%, rgba(var(--bg-rgb),0.7) 62%, rgba(var(--bg-rgb),0.45) 88%, rgba(var(--bg-rgb),0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);"></div>
+    <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px);">
+      <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Fleets that<br>work harder</span><span style="display: var(--ar);">أساطيل<br>تعمل بكفاءة أكبر</span></h1>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">Vehicles, ownership options and service support for companies, government agencies and public services across the Middle East.</span><span style="display: var(--ar);">مركبات وخيارات تملّك ودعم خدمات للشركات والجهات الحكومية والخدمات العامة في الشرق الأوسط.</span></p>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 12px;">
+        <a class="gwm-btn" href="#fleet-enquiry" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
+          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span></span>
+          <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- In-page navigation -->
+  <nav class="gwm-subnav" aria-label="On this page" style="position: sticky; top: 68px; z-index: 30; display: flex; flex-direction: row; gap: 8px; padding: 12px var(--px, 28px); overflow-x: auto; scrollbar-width: none;">
+    <sc-for list="{{ jump }}" as="j" hint-placeholder-count="2">
+      <a href="{{ j.href }}" style="height: 36px; flex-shrink: 0; border-radius: 8px; padding: 0 14px; display: flex; align-items: center; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); color: var(--fg); font-weight: 600; font-size: 13px; line-height: 20px; white-space: nowrap;"><span style="display: var(--en);">{{ j.en }}</span><span style="display: var(--ar);">{{ j.ar }}</span></a>
+    </sc-for>
+  </nav>
+
+  <!-- BUSINESS: overview -->
+  <section id="business" data-name="Fleet solutions overview" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px); scroll-margin-top: 128px;">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Fleet solutions</span><span style="display: var(--ar);">حلول الأساطيل</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">From a few pool cars to hundreds of work vehicles, GWM helps you choose the right models, the right way to pay and the right service plan — with one point of contact for the whole fleet.</span><span style="display: var(--ar);">من بضع سيارات مشتركة إلى مئات مركبات العمل، تساعدك GWM على اختيار الطرازات المناسبة وطريقة الدفع وخطة الخدمة — مع جهة تواصل واحدة للأسطول بالكامل.</span></p>
+    </div>
+    <div class="gwm-dgrid gwm-dg-many" style="display: flex; flex-direction: column; gap: 8px;">
+      <sc-for list="{{ overview }}" as="o" hint-placeholder-count="3">
+        <div class="gwm-dcard" style="display: flex; flex-direction: row; gap: 14px; align-items: center; padding: 16px; border-radius: 16px; background-color: var(--surface);">
+          <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: var(--accent); mask: url(assets/icons/{{ o.icon }}.svg) center / contain no-repeat;"></span></span>
+          <span style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-weight: 600; font-size: 15px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ o.en }}</span><span style="display: var(--ar);">{{ o.ar }}</span></span>
+            <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ o.den }}</span><span style="display: var(--ar);">{{ o.dar }}</span></span>
+          </span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Suitable models & powertrains -->
+  <section data-name="Suitable models" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 32px 0;">
+    <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end; padding: 0 var(--px, 28px);">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Models for<br>your fleet</span><span style="display: var(--ar);">طرازات<br>لأسطولك</span></h2>
+      <a href="Brands.dc.html" style="min-height: 44px; display: flex; flex-direction: row; gap: 8px; align-items: center; color: var(--fg);">
+        <span style="font-weight: 700; font-size: 12px; white-space: nowrap; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">All models</span><span style="display: var(--ar);">كل الطرازات</span></span>
+        <span style="width: 12px; height: 12px; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+      </a>
+    </div>
+    <div role="tablist" aria-label="Powertrain" style="display: flex; flex-direction: row; gap: 8px; padding: 0 var(--px, 28px); overflow-x: auto; scrollbar-width: none;">
+      <sc-for list="{{ ptChips }}" as="c" hint-placeholder-count="5">
+        <button type="button" role="tab" aria-selected="{{ c.on }}" onClick="{{ c.pick }}" style="height: 36px; flex-shrink: 0; border-radius: 8px; padding: 0 14px; background-color: {{ c.bg }}; box-shadow: {{ c.ring }}; color: {{ c.color }}; font-family: var(--font); font-weight: 700; font-size: 13px; line-height: 20px; white-space: nowrap; transition: background-color .2s;"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></button>
+      </sc-for>
+    </div>
+    <div class="gwm-hscroll gwm-carousel" aria-label="Fleet models. Scroll horizontally to see more." style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
+      <div style="display: flex; flex-direction: row; gap: 28px; padding: 0 var(--px, 28px); width: max-content;">
+        <sc-for list="{{ models }}" as="m" hint-placeholder-count="4">
+          <article style="width: 300px; flex-shrink: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 20px; color: var(--fg);">
+            <div style="display: flex; flex-direction: column;">
+              <div role="img" aria-label="{{ m.brand }} {{ m.name }}" style="height: 160px; background: {{ m.car }};"></div>
+              <div aria-hidden="true" style="height: 1px; background: linear-gradient(90deg, rgba(var(--fg-rgb),0) 0%, rgba(var(--fg-rgb),0.22) 50%, rgba(var(--fg-rgb),0) 100%);"></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px;">{{ m.name }}</h3>
+              <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ m.useEn }}</span><span style="display: var(--ar);">{{ m.useAr }}</span></span>
+              <span style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; padding-top: 8px;">
+                <sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2">
+                  <span style="padding: 3px 10px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: calc(1px * var(--ls));">{{ p.t }}</span>
+                </sc-for>
+              </span>
+            </div>
+            <a href="Product.dc.html" class="gwm-btn-ghost" aria-label="Explore {{ m.name }}" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
+              <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span></span>
+              <span class="gwm-arrow" style="width: 13px; height: 13px;"></span>
+            </a>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+    <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
+  </section>
+
+  <!-- Purchase, leasing, financing -->
+  <section data-name="Ownership options" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px);">
+    <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Buy, lease or finance</span><span style="display: var(--ar);">شراء أو تأجير أو تمويل</span></h2>
+    <div role="tablist" aria-label="Ownership options" style="display: flex; flex-direction: row; gap: 20px; border-bottom: 1px solid var(--line-strong);">
+      <sc-for list="{{ ownTabs }}" as="t" hint-placeholder-count="3">
+        <button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="height: 40px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; color: {{ t.color }};">
+          <span style="font-weight: 600; font-size: 14px; line-height: 21px; white-space: nowrap; padding-top: 6px;"><span style="display: var(--en);">{{ t.en }}</span><span style="display: var(--ar);">{{ t.ar }}</span></span>
+          <span style="align-self: stretch; height: 2px; background-color: {{ t.line }};"></span>
+        </button>
+      </sc-for>
+    </div>
+    <div role="tabpanel" style="display: flex; flex-direction: column; gap: 14px;">
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ own.den }}</span><span style="display: var(--ar);">{{ own.dar }}</span></p>
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px;">
+        <sc-for list="{{ own.points }}" as="p" hint-placeholder-count="3">
+          <li style="display: flex; flex-direction: row; gap: 10px; align-items: flex-start;">
+            <span aria-hidden="true" style="width: 15px; height: 15px; margin-top: 3px; flex-shrink: 0; background-color: var(--accent-check, var(--accent)); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
+            <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span>
+          </li>
+        </sc-for>
+      </ul>
+      <p style="margin: 0; font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Availability depends on your country and our finance partners. Your fleet manager confirms the options in your market.</span><span style="display: var(--ar);">يعتمد التوفر على بلدك وشركاء التمويل لدينا. سيؤكد مدير الأسطول الخيارات المتاحة في سوقك.</span></p>
+    </div>
+  </section>
+
+  <!-- Corporate benefits -->
+  <section data-name="Corporate benefits" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 32px 0;">
+    <h2 style="margin: 0; padding: 0 var(--px, 28px); font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Corporate customer benefits</span><span style="display: var(--ar);">مزايا عملاء الشركات</span></h2>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 var(--px, 28px);">
+      <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="6">
+        <div style="min-height: 156px; border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; box-sizing: border-box;">
+          <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: var(--accent); mask: url(assets/icons/{{ b.icon }}.svg) center / contain no-repeat;"></span></span>
+          <span style="font-weight: 600; font-size: 15px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ b.en }}</span><span style="display: var(--ar);">{{ b.ar }}</span></span>
+          <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ b.den }}</span><span style="display: var(--ar);">{{ b.dar }}</span></span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Fleet management support -->
+  <section data-name="Fleet management support" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px);">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Fleet management support</span><span style="display: var(--ar);">دعم إدارة الأسطول</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">A dedicated team supports your fleet through its whole life cycle.</span><span style="display: var(--ar);">فريق مخصص يدعم أسطولك طوال دورة حياته.</span></p>
+    </div>
+    <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+        <li style="display: flex; flex-direction: row; gap: 16px;">
+          <span style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+            <span style="width: 36px; height: 36px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; font-weight: 600; font-size: 14px; color: var(--fg);">{{ s.n }}</span>
+            <span style="display: {{ s.line }}; flex: 1 1 0; width: 1px; min-height: 20px; background-color: var(--line-strong);"></span>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 4px; padding: 6px 0 22px 0;">
+            <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span>
+            <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ s.den }}</span><span style="display: var(--ar);">{{ s.dar }}</span></span>
+          </span>
+        </li>
+      </sc-for>
+    </ol>
+  </section>
+
+  <!-- Case studies (placeholder layout until approved stories are supplied) -->
+  <section data-name="Customer stories" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 32px 0;">
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 var(--px, 28px);">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Customer stories</span><span style="display: var(--ar);">قصص العملاء</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">How organisations in the region run GWM fleets.</span><span style="display: var(--ar);">كيف تدير المؤسسات في المنطقة أساطيل GWM.</span></p>
+    </div>
+    <div class="gwm-hscroll gwm-carousel" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
+      <div style="display: flex; flex-direction: row; gap: 12px; padding: 0 var(--px, 28px); width: max-content;">
+        <sc-for list="{{ stories }}" as="c" hint-placeholder-count="3">
+          <article style="width: 300px; flex-shrink: 0; scroll-snap-align: start; overflow: hidden; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); display: flex; flex-direction: column;">
+            <div style="position: relative; height: 150px; background: {{ c.bg }};">
+              <span style="position: absolute; top: 14px; inset-inline-start: 14px; padding: 3px 10px; border-radius: 100px; background-color: rgba(8,8,8,0.7); font-weight: 700; font-size: 10px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: rgb(255,255,255);"><span style="display: var(--en);">{{ c.sEn }}</span><span style="display: var(--ar);">{{ c.sAr }}</span></span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 20px 20px;">
+              <span style="font-weight: 600; font-size: 18px; line-height: 24px; color: var(--fg);">[Customer name]</span>
+              <span style="font-weight: 600; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6); text-transform: uppercase;"><span style="display: var(--en);">{{ c.cEn }} · Fleet: [XX] × {{ c.model }}</span><span style="display: var(--ar);">{{ c.cAr }} · الأسطول: [XX] × {{ c.model }}</span></span>
+              <dl style="margin: 0; display: flex; flex-direction: column; gap: 8px;">
+                <sc-for list="{{ storyParts }}" as="p" hint-placeholder-count="3">
+                  <div style="display: flex; flex-direction: column; gap: 2px;">
+                    <dt style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase; color: var(--accent);"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></dt>
+                    <dd style="margin: 0; font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">[Approved copy from the customer]</span><span style="display: var(--ar);">[نص معتمد من العميل]</span></dd>
+                  </div>
+                </sc-for>
+              </dl>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+    <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
+  </section>
+
+  <!-- GOVERNMENT & PUBLIC SECTOR -->
+  <section id="government" data-name="Government & public sector" class="gwm-block" style="position: relative; z-index: 1; overflow: hidden; display: flex; flex-direction: column; gap: 28px; padding: 40px 0 36px 0; margin-top: 24px; scroll-margin-top: 128px;">
+    <div aria-hidden="true" style="position: absolute; inset-inline-start: -80px; top: -60px; width: 260px; height: 220px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.12); filter: blur(60px); pointer-events: none;"></div>
+    <div style="position: relative; display: flex; flex-direction: column; gap: 12px; padding: 0 var(--bpx, 28px);">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Serving the people who serve the public</span><span style="display: var(--ar);">في خدمة من يخدمون المجتمع</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Solutions for ministries, government agencies, municipalities and public service providers — from a single official car to a full municipal fleet.</span><span style="display: var(--ar);">حلول للوزارات والجهات الحكومية والبلديات ومقدمي الخدمات العامة — من سيارة رسمية واحدة إلى أسطول بلدي كامل.</span></p>
+    </div>
+
+    <div style="position: relative; display: flex; flex-direction: column; gap: 14px;">
+      <h3 style="margin: 0; padding: 0 var(--bpx, 28px); font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Vehicles for every service</span><span style="display: var(--ar);">مركبات لكل خدمة</span></h3>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 var(--bpx, 28px);">
+        <sc-for list="{{ govUses }}" as="u" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: row; gap: 14px; padding: 16px; border-radius: 16px; background-color: var(--bg);">
+            <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: var(--accent); mask: url(assets/icons/{{ u.icon }}.svg) center / contain no-repeat;"></span></span>
+            <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
+              <span style="font-weight: 600; font-size: 15px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ u.en }}</span><span style="display: var(--ar);">{{ u.ar }}</span></span>
+              <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ u.den }}</span><span style="display: var(--ar);">{{ u.dar }}</span></span>
+              <span style="font-weight: 600; font-size: 12px; line-height: 18px; color: var(--fg);"><span style="display: var(--en);">Suggested: {{ u.models }}</span><span style="display: var(--ar);">مقترح: {{ u.models }}</span></span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="position: relative; display: flex; flex-direction: column; gap: 6px;">
+      <h3 style="margin: 0; padding: 0 var(--bpx, 28px) 8px var(--bpx, 28px); font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Compliance</span><span style="display: var(--ar);">الامتثال</span></h3>
+      <div style="border-top: 1px solid var(--line-strong);">
+        <sc-for list="{{ compliance }}" as="c" hint-placeholder-count="3">
+          <div style="border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column;">
+            <button type="button" onClick="{{ c.toggle }}" aria-expanded="{{ c.open }}" style="min-height: 60px; display: flex; flex-direction: row; padding: 0 var(--bpx, 28px); justify-content: space-between; align-items: center; gap: 12px; color: var(--fg); text-align: start;">
+              <span style="font-family: var(--font); font-weight: 600; font-size: 17px; line-height: 22px;"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></span>
+              <span style="width: 24px; height: 24px; flex-shrink: 0; background-color: {{ c.iconColor }}; mask: {{ c.icon }} center / contain no-repeat;"></span>
+            </button>
+            <sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 10px; padding: 0 var(--bpx, 28px) 22px var(--bpx, 28px);">
+                <p style="margin: 0; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ c.den }}</span><span style="display: var(--ar);">{{ c.dar }}</span></p>
+                <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;">
+                  <sc-for list="{{ c.points }}" as="p" hint-placeholder-count="3">
+                    <li style="display: flex; flex-direction: row; gap: 10px; align-items: flex-start;">
+                      <span aria-hidden="true" style="width: 15px; height: 15px; margin-top: 3px; flex-shrink: 0; background-color: var(--accent-check, var(--accent)); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
+                      <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span>
+                    </li>
+                  </sc-for>
+                </ul>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin: 0; padding: 12px var(--bpx, 28px) 0 var(--bpx, 28px); font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Only certifications verified for your model and market are listed in tender documents.</span><span style="display: var(--ar);">تُدرج في وثائق المناقصات الشهادات المتحقق منها لطرازك وسوقك فقط.</span></p>
+    </div>
+
+    <div style="position: relative; display: flex; flex-direction: column; gap: 14px;">
+      <h3 style="margin: 0; padding: 0 var(--bpx, 28px); font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Tenders, configurations &amp; service</span><span style="display: var(--ar);">المناقصات والتجهيزات والخدمة</span></h3>
+      <div class="gwm-hscroll gwm-carousel" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--bpx, 28px);">
+        <div style="display: flex; flex-direction: row; gap: 12px; padding: 0 var(--bpx, 28px); width: max-content;">
+          <sc-for list="{{ govSupport }}" as="g" hint-placeholder-count="3">
+            <article style="width: 260px; flex-shrink: 0; scroll-snap-align: start; border-radius: 16px; background-color: var(--bg); display: flex; flex-direction: column; gap: 10px; padding: 20px;">
+              <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: var(--accent); mask: url(assets/icons/{{ g.icon }}.svg) center / contain no-repeat;"></span></span>
+              <span style="font-weight: 600; font-size: 17px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></span>
+              <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ g.den }}</span><span style="display: var(--ar);">{{ g.dar }}</span></span>
+            </article>
+          </sc-for>
+        </div>
+      </div>
+      <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--bpx, 28px); color: var(--fg);"></div>
+    </div>
+  </section>
+
+  <!-- CTA: Discuss your fleet -->
+  <section id="fleet-enquiry" data-name="Discuss your fleet" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(48px * var(--sp, 1)) var(--px, 28px) calc(32px * var(--sp, 1)) var(--px, 28px); scroll-margin-top: 80px;">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Tell us about your organisation and a fleet specialist will contact you.</span><span style="display: var(--ar);">أخبرنا عن مؤسستك وسيتواصل معك أحد متخصصي الأساطيل.</span></p>
+    </div>
+    <sc-if value="{{ formView }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ submit }}" style="display: flex; flex-direction: column; gap: 14px;">
+        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px;">
+          <legend style="padding: 0 0 8px 0; font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Organisation type</span><span style="display: var(--ar);">نوع المؤسسة</span></legend>
+          <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{ orgChips }}" as="o" hint-placeholder-count="2">
+              <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height: 36px; border-radius: 8px; padding: 0 14px; background-color: {{ o.bg }}; box-shadow: {{ o.ring }}; color: {{ o.color }}; font-weight: 700; font-size: 13px; line-height: 20px; white-space: nowrap;"><span style="display: var(--en);">{{ o.en }}</span><span style="display: var(--ar);">{{ o.ar }}</span></button>
+            </sc-for>
+          </div>
+        </fieldset>
+        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px;">
+          <legend style="padding: 0 0 8px 0; font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Fleet size</span><span style="display: var(--ar);">حجم الأسطول</span></legend>
+          <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{ sizeChips }}" as="o" hint-placeholder-count="4">
+              <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height: 36px; border-radius: 8px; padding: 0 14px; background-color: {{ o.bg }}; box-shadow: {{ o.ring }}; color: {{ o.color }}; font-weight: 700; font-size: 13px; line-height: 20px; white-space: nowrap;" dir="ltr">{{ o.t }}</button>
+            </sc-for>
+          </div>
+        </fieldset>
+        <sc-for list="{{ fields }}" as="f" hint-placeholder-count="5">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="{{ f.id }}" style="font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label>
+            <input id="{{ f.id }}" class="fb-input" type="{{ f.type }}" autocomplete="{{ f.ac }}" dir="{{ f.dir }}" required>
+          </div>
+        </sc-for>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <label for="fb-msg" style="font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Tell us about your needs (optional)</span><span style="display: var(--ar);">أخبرنا عن احتياجاتك (اختياري)</span></label>
+          <textarea id="fb-msg" class="fb-input" rows="3" style="resize: vertical;"></textarea>
+        </div>
+        <label style="display: flex; flex-direction: row; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.8); cursor: pointer;">
+          <input type="checkbox" required style="width: 18px; height: 18px; margin: 1px 0 0 0; flex-shrink: 0; accent-color: var(--accent-strong);">
+          <span><span style="display: var(--en);">I agree that GWM may contact me about this enquiry.</span><span style="display: var(--ar);">أوافق على أن تتواصل معي GWM بخصوص هذا الاستفسار.</span></span>
+        </label>
+        <button class="gwm-btn" type="submit" style="margin-top: 4px; height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
+          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span></span>
+          <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+        </button>
+      </form>
+    </sc-if>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding: 28px 20px; border-radius: 16px; background-color: var(--surface);">
+        <span style="width: 56px; height: 56px; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 24px; height: 24px; background-color: var(--accent-check, var(--accent)); mask: url(assets/icons/check.svg) center / contain no-repeat;"></span></span>
+        <span style="font-weight: 600; font-size: 22px; line-height: 28px; color: var(--fg);"><span style="display: var(--en);">Thank you</span><span style="display: var(--ar);">شكراً لك</span></span>
+        <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">A fleet specialist will contact you within two working days.</span><span style="display: var(--ar);">سيتواصل معك متخصص أساطيل خلال يومي عمل.</span></span>
+        <button type="button" onClick="{{ reset }}" style="margin-top: 4px; min-height: 44px; font-weight: 700; font-size: 12px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase; color: var(--fg); text-decoration: underline;"><span style="display: var(--en);">Send another enquiry</span><span style="display: var(--ar);">إرسال استفسار آخر</span></button>
+      </div>
+    </sc-if>
+  </section>
+
+  <div style="position: relative; z-index: 1;">
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
+  </div>
+  <div style="position: sticky; bottom: 0; z-index: 40;">
+    <dc-import name="GWM Quick Nav" hint-size="100%,70px"></dc-import>
+  </div>
+</div>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Main navigation menu" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 414px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Menu" theme="{{ theme }}" on-theme="{{ setTheme }}" on-close="{{ closeMenu }}" on-language="{{ toggleLang }}" hint-size="100%,100%"></dc-import>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ sitemapOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Sitemap" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 480px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Sitemap" on-close="{{ closeSitemap }}" hint-size="100%,876px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, pt: 'all', own: 0, orgType: 'business', fleetSize: null, compOpen: 0, sent: false };
+  componentDidMount() {
+    let theme = this.props.theme, lang = this.props.lang;
+    try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
+    this.setState({ theme: theme || 'dark', lang: lang || 'en' });
+    this._onStick = () => { const n = document.querySelector('.gwm-subnav'); if (!n) return; const stuck = n.getBoundingClientRect().top <= 68.5 && window.scrollY > 0; if ((n.dataset.stuck === '1') !== stuck) n.dataset.stuck = stuck ? '1' : '0'; };
+    window.addEventListener('scroll', this._onStick, { passive: true }); setTimeout(this._onStick, 0);
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this._onStick); }
+  componentDidUpdate(prev) {
+    if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
+    if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
+    const d = document.documentElement;
+    d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
+    d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+  }
+  renderVals() {
+    const { theme, lang } = this.state;
+    const { pt = 'all', own = 0, orgType = 'business', fleetSize = null, compOpen = 0, sent = false } = this.state;
+    const F = (en, ar) => ({ en, ar });
+    const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
+    const chip = (on) => ({ bg: on ? 'var(--fg)' : 'transparent', ring: on ? 'none' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.25)', color: on ? 'var(--bg)' : 'var(--fg)' });
+    const PT = { ice: 'ICE', hev: 'HEV', phev: 'PHEV', bev: 'EV' };
+    // Fleet line-up — powertrains as on the Brands page; to be confirmed with GWM ME
+    const MODELS = [
+      { brand: 'HAVAL', name: 'Jolion', car: 'url(assets/img/own/jolion.png) center / contain no-repeat', pt: ['ice', 'hev'], bg: img('efd5cf54caf0db8d.jpg'), useEn: 'Pool cars and sales teams', useAr: 'سيارات مشتركة وفرق المبيعات' },
+      { brand: 'HAVAL', name: 'H6', car: 'url(assets/img/own/h6.png) center / contain no-repeat', pt: ['ice', 'hev', 'phev'], bg: img('ee90026d97f55fbd.png', '27.338% 50% / 134.783% 100%'), useEn: 'Managers and long-distance sales', useAr: 'المديرون والمبيعات لمسافات طويلة' },
+      { brand: 'HAVAL', name: 'H9', car: 'url(assets/img/own/h9.png) center / contain no-repeat', pt: ['ice'], bg: img('bdeecadfc977998c.png'), useEn: 'Field operations off the paved road', useAr: 'العمليات الميدانية خارج الطرق المعبدة' },
+      { brand: 'TANK', name: 'Tank 300', car: 'url(assets/img/own/tank300.png) center / contain no-repeat', pt: ['ice', 'hev'], bg: img('733a6947091b59ba.png'), useEn: 'Site visits, survey and desert work', useAr: 'زيارات المواقع والمسح والعمل الصحراوي' },
+      { brand: 'TANK', name: 'Tank 500', car: 'url(assets/img/own/tank500.png) center / contain no-repeat', pt: ['ice', 'hev'], bg: img('bcc84221b2da4292.png'), useEn: 'Executive and VIP transport', useAr: 'نقل التنفيذيين وكبار الشخصيات' },
+      { brand: 'WEY', name: 'V9X', car: 'url(assets/img/own/v9x.png) center / contain no-repeat', pt: ['phev'], bg: img('875531a9ba3e9921.png'), useEn: 'Executive shuttles', useAr: 'تنقلات تنفيذية' },
+      { brand: 'ORA', name: 'Ora 5', car: 'url(assets/img/own/ora5.png) center / contain no-repeat', pt: ['bev'], bg: img('ebb2811b94788282.png'), useEn: 'Zero-emission city mobility', useAr: 'تنقل حضري بدون انبعاثات' },
+      { brand: 'POER', name: 'Poer 2.4T', car: 'url(assets/img/own/poer.png) center / contain no-repeat', pt: ['ice'], bg: img('b1d9732080b6c28d.png'), useEn: 'Utility, logistics and trades', useAr: 'الخدمات والنقل والحِرف' },
+      { brand: 'WINGLE', name: 'Wingle 7', car: 'url(assets/img/own/wingle7.png) center / contain no-repeat', pt: ['ice'], bg: img('b1d9732080b6c28d.png'), useEn: 'Light-duty work and delivery', useAr: 'الأعمال الخفيفة والتوصيل' },
+    ];
+    const OWN = [
+      { en: 'Purchase', ar: 'الشراء', den: 'Buy outright at fleet pricing and keep the vehicles on your balance sheet.', dar: 'اشترِ مباشرةً بأسعار الأساطيل واحتفظ بالمركبات ضمن أصولك.',
+        points: [F('Volume-based fleet pricing', 'أسعار أساطيل حسب الكمية'), F('Staggered delivery to match your rollout', 'تسليم على مراحل حسب خطة التشغيل'), F('Optional pre-paid service plans', 'خطط خدمة مدفوعة مسبقاً اختيارية')] },
+      { en: 'Leasing', ar: 'التأجير', den: 'Operating lease through our leasing partners — one fixed monthly payment, no residual-value risk.', dar: 'تأجير تشغيلي عبر شركائنا — دفعة شهرية ثابتة دون مخاطر القيمة المتبقية.',
+        points: [F('12 to 60-month terms', 'مدد من 12 إلى 60 شهراً'), F('Maintenance, insurance and registration can be bundled', 'إمكانية دمج الصيانة والتأمين والتسجيل'), F('Replace or extend at the end of the term', 'الاستبدال أو التمديد عند نهاية المدة')] },
+      { en: 'Financing', ar: 'التمويل', den: 'Finance the fleet with partner banks and spread the cost over time.', dar: 'موّل الأسطول عبر البنوك الشريكة ووزّع التكلفة على فترة زمنية.',
+        points: [F('Conventional and Islamic finance options', 'خيارات تمويل تقليدية وإسلامية'), F('Terms tailored to your cash flow', 'شروط مصممة حسب تدفقك النقدي'), F('One credit line for the whole fleet', 'خط ائتمان واحد للأسطول بالكامل')] },
+    ];
+    const COMP = [
+      { en: 'Procurement', ar: 'المشتريات', den: 'We work within government procurement frameworks and supply the documents tenders ask for.', dar: 'نعمل ضمن أطر المشتريات الحكومية ونقدم الوثائق المطلوبة في المناقصات.',
+        points: [F('Supplier registration on procurement portals', 'التسجيل كمورد في بوابات المشتريات'), F('Technical specifications and compliance sheets per model', 'المواصفات الفنية وجداول الامتثال لكل طراز'), F('Certificates of origin and local-content documentation where required', 'شهادات المنشأ ووثائق المحتوى المحلي عند الطلب')] },
+      { en: 'Safety', ar: 'السلامة', den: 'Safety documentation is provided per model and market, as verified for each tender.', dar: 'تُقدم وثائق السلامة لكل طراز وسوق بعد التحقق منها لكل مناقصة.',
+        points: [F('Homologation and type-approval documents', 'وثائق الاعتماد والموافقة على الطراز'), F('Independent crash-test ratings, where available', 'تصنيفات اختبارات التصادم المستقلة عند توفرها'), F('Driver-assistance specification by trim', 'مواصفات مساعدة السائق حسب الفئة')] },
+      { en: 'Accessibility', ar: 'إمكانية الوصول', den: 'Accessible vehicles are delivered through approved conversion partners, where offered in your market.', dar: 'تُوفر المركبات المهيأة عبر شركاء تحويل معتمدين حيثما يتوفر ذلك في سوقك.',
+        points: [F('Wheelchair access and passenger-lift conversions', 'تحويلات لدخول الكراسي المتحركة ورافعات الركاب'), F('Driving aids and adapted controls', 'مساعدات القيادة وأدوات التحكم المهيأة'), F('Conversion documentation for approval', 'وثائق التحويل لأغراض الاعتماد')] },
+    ];
+    const ORG = [['business', 'Business', 'شركة'], ['gov', 'Government & public sector', 'جهة حكومية أو عامة']];
+    return {
+      jump: [{ href: '#business', en: 'Business fleets', ar: 'أساطيل الأعمال' }, { href: '#government', en: 'Government & public sector', ar: 'القطاع الحكومي والعام' }, { href: '#fleet-enquiry', en: 'Contact', ar: 'تواصل معنا' }],
+      overview: [
+        { icon: 'nav-brands', en: 'One partner, six brands', ar: 'شريك واحد وست علامات', den: 'SUVs, pickups, executive cars and EVs from one supplier.', dar: 'سيارات SUV وبيك أب وسيارات تنفيذية وكهربائية من مورد واحد.' },
+        { icon: 'ic-gear', en: 'Every powertrain', ar: 'كل أنظمة الدفع', den: 'Petrol, hybrid, plug-in hybrid and fully electric.', dar: 'بنزين وهجين وهجين قابل للشحن وكهربائي بالكامل.' },
+        { icon: 'pin', en: 'Regional network', ar: 'شبكة إقليمية', den: 'Sales and service through authorised GWM dealers across the region.', dar: 'المبيعات والخدمة عبر وكلاء GWM المعتمدين في المنطقة.' },
+      ],
+      ptChips: [['all', 'All', 'الكل'], ['ice', 'ICE', 'ICE'], ['hev', 'Hybrid (HEV)', 'هجين (HEV)'], ['phev', 'Plug-in (PHEV)', 'قابل للشحن (PHEV)'], ['bev', 'Electric (EV)', 'كهربائي (EV)']]
+        .map(([v, en, ar]) => ({ en, ar, on: pt === v, pick: () => this.setState({ pt: v }), ...chip(pt === v) })),
+      models: MODELS.filter(m => pt === 'all' || m.pt.includes(pt)).map(m => ({ ...m, pts: m.pt.map(p => ({ t: PT[p] })) })),
+      ownTabs: OWN.map((o, i) => ({ en: o.en, ar: o.ar, on: own === i, pick: () => this.setState({ own: i }),
+        color: own === i ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.6)', line: own === i ? 'var(--accent)' : 'transparent' })),
+      own: OWN[own],
+      benefits: [
+        { icon: 'ic-document', en: 'Fleet pricing', ar: 'أسعار الأساطيل', den: 'Volume pricing agreed for your organisation.', dar: 'أسعار حسب الكمية متفق عليها لمؤسستك.' },
+        { icon: 'ic-wrench', en: 'Priority servicing', ar: 'أولوية في الخدمة', den: 'Fast-track workshop slots to keep vehicles on the road.', dar: 'مواعيد ورشة سريعة لإبقاء المركبات على الطريق.' },
+        { icon: 'ic-shield', en: 'Warranty coverage', ar: 'تغطية الضمان', den: 'Manufacturer warranty on every vehicle, with extensions available.', dar: 'ضمان الشركة المصنعة لكل مركبة مع إمكانية التمديد.' },
+        { icon: 'ic-lifebuoy', en: 'Roadside assistance', ar: 'المساعدة على الطريق', den: '24/7 support wherever your drivers are.', dar: 'دعم على مدار الساعة أينما كان سائقوك.' },
+        { icon: 'ic-calendar', en: 'Service plans', ar: 'خطط الخدمة', den: 'Fixed-price maintenance for predictable running costs.', dar: 'صيانة بسعر ثابت لتكاليف تشغيل متوقعة.' },
+        { icon: 'ic-heart', en: 'Dedicated manager', ar: 'مدير مخصص', den: 'One fleet account manager for all your questions.', dar: 'مدير حساب أسطول واحد لكل أسئلتك.' },
+      ],
+      steps: [
+        F('Fleet assessment', 'تقييم الأسطول'), F('Configuration and quote', 'التجهيز وعرض السعر'), F('Delivery and handover', 'التسليم'),
+        F('Service and reporting', 'الخدمة والتقارير'), F('Renewal and remarketing', 'التجديد وإعادة البيع'),
+      ].map((s, i, a) => ({ ...s, n: i + 1, line: i < a.length - 1 ? 'block' : 'none', ...[
+        F('We review your routes, usage and running costs to recommend the right mix of models.', 'نراجع مساراتك واستخدامك وتكاليف التشغيل لنوصي بالمزيج المناسب من الطرازات.'),
+        F('Trims, colours, livery and equipment are specified once for the whole order.', 'تُحدد الفئات والألوان والهوية والتجهيزات مرة واحدة للطلب بالكامل.'),
+        F('Vehicles are registered, prepared and handed over to your drivers.', 'تُسجل المركبات وتُجهز وتُسلم لسائقيك.'),
+        F('Scheduled maintenance across the dealer network, with consolidated invoicing and fleet reports.', 'صيانة مجدولة عبر شبكة الوكلاء مع فواتير موحدة وتقارير للأسطول.'),
+        F('We plan replacements and help you remarket vehicles at the end of their cycle.', 'نخطط للاستبدال ونساعدك على إعادة بيع المركبات في نهاية دورتها.'),
+      ].map(d => ({ den: d.en, dar: d.ar }))[i] })),
+      stories: [
+        { sEn: 'Logistics', sAr: 'الخدمات اللوجستية', cEn: 'UAE', cAr: 'الإمارات', model: 'Poer', bg: img('b1d9732080b6c28d.png') },
+        { sEn: 'Construction', sAr: 'البناء', cEn: 'Saudi Arabia', cAr: 'السعودية', model: 'Tank 300', bg: img('733a6947091b59ba.png') },
+        { sEn: 'Hospitality', sAr: 'الضيافة', cEn: 'Qatar', cAr: 'قطر', model: 'H6 HEV', bg: img('ee90026d97f55fbd.png', '27.338% 50% / 134.783% 100%') },
+      ],
+      storyParts: [F('Challenge', 'التحدي'), F('Solution', 'الحل'), F('Result', 'النتيجة')],
+      govUses: [
+        { icon: 'nav-brands', en: 'Official & executive', ar: 'رسمية وتنفيذية', den: 'Protocol, ministry and VIP transport.', dar: 'المراسم والوزارات ونقل كبار الشخصيات.', models: 'Tank 500, WEY V9X, H6' },
+        { icon: 'ic-wrench', en: 'Utility & municipal', ar: 'خدمية وبلدية', den: 'Maintenance crews, inspection and parks services.', dar: 'فرق الصيانة والتفتيش وخدمات الحدائق.', models: 'Poer, Wingle 7, Tank 300' },
+        { icon: 'ic-alert', en: 'Emergency response', ar: 'الاستجابة للطوارئ', den: 'Base vehicles for upfitting by approved converters.', dar: 'مركبات أساسية للتجهيز لدى محوّلين معتمدين.', models: 'Tank 300, H9' },
+        { icon: 'ic-lifebuoy', en: 'Other public services', ar: 'خدمات عامة أخرى', den: 'Patrol, staff mobility, education and health services.', dar: 'الدوريات وتنقل الموظفين وخدمات التعليم والصحة.', models: 'Jolion, H6, Ora 5' },
+      ],
+      compliance: COMP.map((c, i) => { const open = compOpen === i; return { ...c, open,
+        toggle: () => this.setState({ compOpen: open ? -1 : i }),
+        icon: open ? 'url(assets/icons/minus.svg)' : 'url(assets/icons/add.svg)', iconColor: open ? 'var(--accent)' : 'var(--icon-muted)' }; }),
+      govSupport: [
+        { icon: 'ic-document', en: 'Tenders & RFQs', ar: 'المناقصات وطلبات الأسعار', den: 'A dedicated government team prepares bids, pricing and technical responses within tender deadlines.', dar: 'فريق حكومي مخصص يعد العروض والأسعار والردود الفنية ضمن مواعيد المناقصات.' },
+        { icon: 'ic-gear', en: 'Special configurations', ar: 'تجهيزات خاصة', den: 'Livery, light bars, partitions, racks and communications fitted by approved upfitters.', dar: 'الهوية والأضواء والفواصل والحوامل وأنظمة الاتصال يركبها مجهزون معتمدون.' },
+        { icon: 'ic-wrench', en: 'Service support', ar: 'دعم الخدمة', den: 'Agreed service levels, priority workshop access, mobile service and parts availability.', dar: 'مستويات خدمة متفق عليها وأولوية في الورش وخدمة متنقلة وتوفر قطع الغيار.' },
+      ],
+      formView: !sent, sent,
+      orgChips: ORG.map(([v, en, ar]) => ({ en, ar, on: orgType === v, pick: () => this.setState({ orgType: v }), ...chip(orgType === v) })),
+      sizeChips: ['1–10', '11–50', '51–200', '200+'].map(t => ({ t, on: fleetSize === t, pick: () => this.setState({ fleetSize: t }), ...chip(fleetSize === t) })),
+      fields: [
+        { id: 'fb-name', type: 'text', ac: 'name', dir: 'auto', en: 'Full name', ar: 'الاسم الكامل' },
+        { id: 'fb-org', type: 'text', ac: 'organization', dir: 'auto', en: orgType === 'gov' ? 'Agency or department' : 'Company', ar: orgType === 'gov' ? 'الجهة أو الإدارة' : 'الشركة' },
+        { id: 'fb-job', type: 'text', ac: 'organization-title', dir: 'auto', en: 'Job title', ar: 'المسمى الوظيفي' },
+        { id: 'fb-email', type: 'email', ac: 'email', dir: 'ltr', en: 'Work email', ar: 'البريد الإلكتروني للعمل' },
+        { id: 'fb-phone', type: 'tel', ac: 'tel', dir: 'ltr', en: 'Phone', ar: 'رقم الهاتف' },
+      ],
+      submit: (e) => { try { e.preventDefault(); } catch (x) {} this.setState({ sent: true }); },
+      reset: () => this.setState({ sent: false, fleetSize: null }),
+      theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
+      menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,
+      toggleLang: () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' })),
+      setTheme: (t) => this.setState({ theme: t }),
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      openSitemap: () => this.setState({ sitemapOpen: true }),
+      closeSitemap: () => this.setState({ sitemapOpen: false }),
+      blobs: [[100,180,330,152],[-71,900,330,152],[146,1700,330,154],[-89,2600,194,182],[211,3500,287,103],[-40,4300,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,20,271,208],[370,900,271,208],[-230,1900,271,208],[370,2900,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
+    };
+  }
+}
+</script>
+</body>
+</html>

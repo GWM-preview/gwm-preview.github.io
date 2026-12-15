@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="./gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css"><style>
+.gwm-input { width: 100%; border: 0; border-radius: 8px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 14px 16px; font-family: var(--font); font-size: 15px; line-height: 20px; color: var(--fg); box-sizing: border-box; transition: box-shadow .2s; }
+.gwm-input:hover { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); }
+.gwm-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+select.gwm-input { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 17px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-inline-end: 40px; }
+[dir="rtl"] select.gwm-input { background-position: 17px 50%, 22px 50%; }
+.gwm-toc a:hover { color: var(--fg) !important; }
+</style><title>GWM — Privacy Policy</title></helmet>
+<div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
+<div class="gwm-rsp gwm-dsk gwm-legal" data-screen-label="Privacy Policy" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
+    <sc-for list="{{ blobs }}" as="b" hint-placeholder-count="0">
+      <div style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; border-radius: 50%; background-color: {{ b.c }}; filter: blur(60px);"></div>
+    </sc-for>
+  </div>
+
+  <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
+    <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+  </div>
+
+  <!-- Legal text below is sample copy for the design. Final wording must come from GWM's legal team. -->
+  <section data-name="Hero" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; padding: calc(100px * var(--sp, 1)) var(--px, 28px) calc(32px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
+    <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Privacy Policy</span><span style="display: var(--ar);">سياسة الخصوصية</span></h1>
+    <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">How GWM collects, uses and protects your personal data on this website.</span><span style="display: var(--ar);">كيف تجمع GWM بياناتك الشخصية وتستخدمها وتحميها على هذا الموقع.</span></p>
+    <span style="font-weight: 600; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.5); text-transform: uppercase; letter-spacing: calc(1px * var(--ls));"><span style="display: var(--en);">Last updated: 1 December 2026</span><span style="display: var(--ar);">آخر تحديث: 1 ديسمبر 2026</span></span>
+  </section>
+
+  <nav aria-label="Legal documents" style="position: relative; z-index: 1; padding: 0 var(--px, 28px) 8px var(--px, 28px);">
+    <div style="display: flex; flex-direction: row; gap: 8px;">
+        <a href="Privacy-Policy.dc.html" aria-current="page" style="flex: 1 1 0; height: 44px; border-radius: 8px; display: flex; justify-content: center; align-items: center; background-color: var(--fg); color: var(--bg); font-weight: 600; font-size: 13px; line-height: 20px; white-space: nowrap;"><span style="display: var(--en);">Privacy Policy</span><span style="display: var(--ar);">سياسة الخصوصية</span></a>
+        <a href="Terms-of-Use.dc.html" aria-current="false" style="flex: 1 1 0; height: 44px; border-radius: 8px; display: flex; justify-content: center; align-items: center; background-color: transparent; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); color: var(--fg); font-weight: 600; font-size: 13px; line-height: 20px; white-space: nowrap;"><span style="display: var(--en);">Terms of Use</span><span style="display: var(--ar);">شروط الاستخدام</span></a>
+    </div>
+  </nav>
+
+  <nav aria-label="Contents" class="gwm-toc" style="position: relative; z-index: 1; margin: 24px var(--px, 28px) 8px var(--px, 28px); padding: 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
+    <h2 style="margin: 0 0 12px 0; font-weight: 600; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase; color: rgba(var(--fg-rgb),0.5);"><span style="display: var(--en);">Contents</span><span style="display: var(--ar);">المحتويات</span></h2>
+    <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+      <sc-for list="{{ toc }}" as="t" hint-placeholder-count="9">
+        <li><a href="#{{ t.id }}" style="min-height: 40px; display: flex; flex-direction: row; gap: 12px; align-items: center; font-weight: 400; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.75);"><span style="width: 20px; flex-shrink: 0; font-weight: 600; font-size: 12px; color: rgba(var(--fg-rgb),0.4);">{{ t.n }}</span><span><span style="display: var(--en);">{{ t.en }}</span><span style="display: var(--ar);">{{ t.ar }}</span></span></a></li>
+      </sc-for>
+    </ol>
+  </nav>
+
+  <div style="position: relative; z-index: 1; display: flex; flex-direction: column; padding: 16px var(--px, 28px) 48px var(--px, 28px);">
+    <sc-for list="{{ sections }}" as="s" hint-placeholder-count="9">
+      <section id="{{ s.id }}" style="display: flex; flex-direction: column; gap: 12px; padding: 28px 0; border-bottom: 1px solid rgba(var(--fg-rgb),0.08); scroll-margin-top: 80px;">
+        <h2 style="margin: 0; display: flex; flex-direction: row; gap: 12px; align-items: baseline; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span aria-hidden="true" style="font-size: 12px; color: rgba(var(--fg-rgb),0.5);">{{ s.n }}</span><span><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span></h2>
+        <sc-for list="{{ s.ps }}" as="p" hint-placeholder-count="2">
+          <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></p>
+        </sc-for>
+      </section>
+    </sc-for>
+  </div>
+
+  <section data-name="Questions" class="gwm-block" style="position: relative; z-index: 1; margin: 0 0 32px 0; padding: 40px var(--bpx, 28px); display: flex; flex-direction: column; gap: 16px; overflow: hidden;">
+    <h2 style="position: relative; margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Questions about this page?</span><span style="display: var(--ar);">هل لديك أسئلة حول هذه الصفحة؟</span></h2>
+    <p style="position: relative; margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Our team will help with any question about how we handle your data or how you can use this website.</span><span style="display: var(--ar);">سيساعدك فريقنا في أي سؤال حول كيفية تعاملنا مع بياناتك أو كيفية استخدام هذا الموقع.</span></p>
+    <a href="Contact.dc.html" class="gwm-btn-ghost" style="position: relative; height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);"><span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Contact us</span><span style="display: var(--ar);">اتصل بنا</span></span><span aria-hidden="true" style="width: 13px; height: 13px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span></a>
+  </section>
+
+  <div style="position: relative; z-index: 1;">
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
+  </div>
+  <div style="position: sticky; bottom: 0; z-index: 40;">
+    <dc-import name="GWM Quick Nav" hint-size="100%,70px"></dc-import>
+  </div>
+</div>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Main navigation menu" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 414px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Menu" theme="{{ theme }}" on-theme="{{ setTheme }}" on-close="{{ closeMenu }}" on-language="{{ toggleLang }}" hint-size="100%,100%"></dc-import>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ sitemapOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Sitemap" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 480px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Sitemap" on-close="{{ closeSitemap }}" hint-size="100%,876px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false };
+  componentDidMount() {
+    let theme = this.props.theme, lang = this.props.lang;
+    try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
+    this.setState({ theme: theme || 'dark', lang: lang || 'en' });
+  }
+  componentDidUpdate(prev) {
+    if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
+    if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
+    const d = document.documentElement;
+    d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
+    d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+  }
+  renderVals() {
+    const { theme, lang } = this.state;
+    return {
+      theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
+      menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,
+      toggleLang: () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' })),
+      setTheme: (t) => this.setState({ theme: t }),
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      openSitemap: () => this.setState({ sitemapOpen: true }),
+      closeSitemap: () => this.setState({ sitemapOpen: false }),
+      blobs: [[100, 260, 330, 152, 0], [-71, 900, 330, 152, 1], [146, 1700, 330, 154, 0], [-89, 2600, 194, 182, 0], [207, 3400, 365, 131, 1]].map(([x, y, w, h, r]) => ({ x, y, w, h, c: r ? 'var(--glow-red)' : 'var(--blob)' })),
+      toc: [
+        {"id": "who", "n": "01", "en": "Who we are", "ar": "من نحن"},
+        {"id": "collect", "n": "02", "en": "Data we collect", "ar": "البيانات التي نجمعها"},
+        {"id": "use", "n": "03", "en": "How we use your data", "ar": "كيف نستخدم بياناتك"},
+        {"id": "share", "n": "04", "en": "Who we share it with", "ar": "مع من نشاركها"},
+        {"id": "cookies", "n": "05", "en": "Cookies and analytics", "ar": "ملفات تعريف الارتباط والتحليلات"},
+        {"id": "keep", "n": "06", "en": "How long we keep it", "ar": "مدة الاحتفاظ بالبيانات"},
+        {"id": "rights", "n": "07", "en": "Your rights", "ar": "حقوقك"},
+        {"id": "security", "n": "08", "en": "Security", "ar": "الأمان"},
+        {"id": "changes", "n": "09", "en": "Changes to this policy", "ar": "التغييرات على هذه السياسة"}
+      ],
+      sections: [
+        {"id": "who", "n": "01", "en": "Who we are", "ar": "من نحن", "ps": [{"en": "This Privacy Policy explains how GWM Middle East (\"GWM\", \"we\", \"us\") collects, uses and protects personal data when you visit this website or contact us through it.", "ar": "توضّح سياسة الخصوصية هذه كيف تجمع GWM الشرق الأوسط (\"GWM\" أو \"نحن\") البيانات الشخصية وتستخدمها وتحميها عند زيارتك لهذا الموقع أو تواصلك معنا من خلاله."}, {"en": "Authorised GWM dealers are independent companies. When we pass your enquiry to a dealer, that dealer handles your data under its own privacy policy.", "ar": "وكلاء GWM المعتمدون شركات مستقلة. عندما نحيل استفسارك إلى أحد الوكلاء، يتعامل الوكيل مع بياناتك وفق سياسة الخصوصية الخاصة به."}]},
+        {"id": "collect", "n": "02", "en": "Data we collect", "ar": "البيانات التي نجمعها", "ps": [{"en": "Information you give us: your name, email address, phone number, country, preferred dealer, the model you are interested in and any message you write in our forms.", "ar": "المعلومات التي تقدّمها لنا: اسمك وبريدك الإلكتروني ورقم هاتفك وبلدك والوكيل المفضّل والطراز الذي يهمّك وأي رسالة تكتبها في نماذجنا."}, {"en": "Information collected automatically: device and browser type, pages visited, approximate location based on your IP address, and how you use the website.", "ar": "المعلومات التي تُجمع تلقائياً: نوع الجهاز والمتصفح والصفحات التي تزورها والموقع التقريبي استناداً إلى عنوان IP وطريقة استخدامك للموقع."}]},
+        {"id": "use", "n": "03", "en": "How we use your data", "ar": "كيف نستخدم بياناتك", "ps": [{"en": "To answer your enquiry, arrange a test drive or pass your request to the dealer you choose; to improve the website and our services; and to send you news and offers if you have agreed to receive them.", "ar": "للرد على استفسارك أو ترتيب تجربة قيادة أو إحالة طلبك إلى الوكيل الذي تختاره؛ ولتحسين الموقع وخدماتنا؛ ولإرسال الأخبار والعروض إليك إذا وافقت على استلامها."}, {"en": "We do not sell your personal data.", "ar": "نحن لا نبيع بياناتك الشخصية."}]},
+        {"id": "share", "n": "04", "en": "Who we share it with", "ar": "مع من نشاركها", "ps": [{"en": "Your chosen GWM dealer, service providers that host and support this website on our behalf, and authorities where the law requires it. Every provider is bound to protect your data and use it only for our instructions.", "ar": "وكيل GWM الذي تختاره، ومزوّدو الخدمات الذين يستضيفون هذا الموقع ويدعمونه نيابةً عنا، والجهات الرسمية حين يقتضي القانون ذلك. ويلتزم كل مزوّد بحماية بياناتك واستخدامها وفق تعليماتنا فقط."}]},
+        {"id": "cookies", "n": "05", "en": "Cookies and analytics", "ar": "ملفات تعريف الارتباط والتحليلات", "ps": [{"en": "We use cookies that are needed for the website to work and, with your consent, analytics cookies that help us understand how the website is used. You can change your choice at any time in the cookie settings.", "ar": "نستخدم ملفات تعريف الارتباط اللازمة لعمل الموقع، ومع موافقتك، ملفات تحليلية تساعدنا على فهم طريقة استخدام الموقع. يمكنك تغيير اختيارك في أي وقت من إعدادات ملفات تعريف الارتباط."}]},
+        {"id": "keep", "n": "06", "en": "How long we keep it", "ar": "مدة الاحتفاظ بالبيانات", "ps": [{"en": "We keep enquiry data only as long as needed to handle your request and meet legal obligations, and then delete or anonymise it.", "ar": "نحتفظ ببيانات الاستفسار فقط للمدة اللازمة لمعالجة طلبك والوفاء بالتزاماتنا القانونية، ثم نحذفها أو نجعلها مجهولة الهوية."}]},
+        {"id": "rights", "n": "07", "en": "Your rights", "ar": "حقوقك", "ps": [{"en": "Depending on where you live, you can ask to see, correct or delete your data, object to or limit how we use it, and withdraw your consent to marketing at any time.", "ar": "بحسب مكان إقامتك، يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها، والاعتراض على استخدامنا لها أو تقييده، وسحب موافقتك على الرسائل التسويقية في أي وقت."}, {"en": "To make a request, use the Contact Us page. We may need to confirm your identity first.", "ar": "لتقديم طلب، استخدم صفحة اتصل بنا. قد نحتاج إلى التحقق من هويتك أولاً."}]},
+        {"id": "security", "n": "08", "en": "Security", "ar": "الأمان", "ps": [{"en": "We use technical and organisational measures to protect your data, including encrypted connections and restricted access.", "ar": "نستخدم إجراءات تقنية وتنظيمية لحماية بياناتك، منها الاتصالات المشفّرة وتقييد الوصول."}]},
+        {"id": "changes", "n": "09", "en": "Changes to this policy", "ar": "التغييرات على هذه السياسة", "ps": [{"en": "We may update this policy from time to time. The date at the top of the page shows when it last changed.", "ar": "قد نحدّث هذه السياسة من وقت لآخر. يوضّح التاريخ في أعلى الصفحة آخر مرة تم فيها تغييرها."}]}
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

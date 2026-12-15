@@ -1,0 +1,344 @@
+/* ==================================================================
+   Home v3 — layout + motion layer. Scoped to html.pm (set by premium.js).
+   html.pm-motion = motion allowed (off with the OS "reduce motion" setting).
+   Shared pieces (header, Find a Dealer button, bottom dock) live at the end of styles.css.
+   ================================================================== */
+:root { --pm-ease: cubic-bezier(.22, 1, .36, 1); --pm-ease-io: cubic-bezier(.65, 0, .35, 1); --pm-expo: cubic-bezier(.16, 1, .3, 1); }
+html.pm .gwm-home { --hero: [data-name="Section - GWM featured vehicles"]; }
+
+/* ================= Buttons: one radius (8px). Glass-filled variant for buttons that sit on photos ================= */
+html.pm .gwm-home .gwm-btn-glass {
+  height: 52px; border-radius: 8px !important; padding: 0 26px !important; gap: 10px;
+  display: inline-flex !important; align-items: center; justify-content: center; box-sizing: border-box;
+  color: var(--fg) !important; font-family: var(--font); font-weight: 600; font-size: 14px; white-space: nowrap;
+  background-color: rgba(var(--bg-rgb), .38) !important;
+  backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .28), inset 0 1px 0 rgba(var(--fg-rgb), .18), 0 12px 32px rgba(0, 0, 0, .25) !important;
+  transition: background-color .35s ease, color .35s ease, box-shadow .35s ease, translate .5s var(--pm-expo) !important;
+}
+html.pm .gwm-home .gwm-btn-glass:is(:hover, :focus-visible) { background-color: var(--fg) !important; color: var(--bg) !important; box-shadow: 0 14px 36px rgba(0, 0, 0, .3) !important; }
+html.pm .gwm-home .gwm-btn-glass .gwm-arrow { width: 13px; height: 13px; }
+
+/* ================= Hero: full screen, oversized headline line by line, chapters along the bottom ================= */
+html.pm .gwm-home [data-name="Section - GWM featured vehicles"] { height: 100svh !important; min-height: 620px; max-height: none; }
+html.pm .gwm-home [data-name="Section - GWM featured vehicles"] > [data-name="Gradient"] {
+  background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 45%, rgba(0,0,0,.6) 78%, rgba(0,0,0,.82) 100%),
+              linear-gradient(90deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 55%) !important;
+}
+html.pm[dir="rtl"] .gwm-home [data-name="Section - GWM featured vehicles"] > [data-name="Gradient"] {
+  background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 45%, rgba(0,0,0,.6) 78%, rgba(0,0,0,.82) 100%),
+              linear-gradient(270deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 55%) !important;
+}
+html.pm .gwm-home .gwm-hero-content { justify-content: flex-end !important; gap: 28px !important; padding: 96px 20px 20px !important; }
+html.pm .gwm-home .gwm-hero-content > [aria-live] { margin: 0 !important; gap: 28px !important; }
+html.pm .gwm-home .gwm-hero-content > [aria-live] > div { gap: 14px !important; }
+html.pm .gwm-hero-tag { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font); font-weight: 600; font-size: 12px; line-height: 1; letter-spacing: .28em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
+html.pm .gwm-hero-tag::before { content: ""; width: 36px; height: 1px; background-color: currentColor; }
+html.pm .gwm-hero-h1 { font-weight: 500 !important; font-size: clamp(46px, 13vw, 64px) !important; line-height: .98 !important; letter-spacing: -.02em; color: #fff !important; text-shadow: 0 2px 30px rgba(0, 0, 0, .25); }
+html.pm[data-lang="ar"] .gwm-hero-h1 { letter-spacing: 0; line-height: 1.2 !important; }
+html.pm .gwm-hl { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+html.pm .gwm-hl-in { display: block; }
+html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass { align-self: flex-start !important; color: rgb(15, 16, 20) !important; background-color: rgba(255, 255, 255, .9) !important; box-shadow: inset 0 1px 0 #fff, 0 14px 40px rgba(0, 0, 0, .35) !important; }
+html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass:is(:hover, :focus-visible) { background-color: rgba(12, 13, 16, .5) !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45), 0 14px 40px rgba(0, 0, 0, .35) !important; }
+@media (min-width: 768px) {
+  html.pm .gwm-home .gwm-hero-content { padding: 120px var(--gut, 40px) 72px !important; gap: 44px !important; }
+  html.pm .gwm-hero-h1 { font-size: clamp(60px, 7.4vw, 120px) !important; }
+  html.pm .gwm-home .gwm-hero-content > [aria-live] { flex-direction: row !important; align-items: flex-end !important; justify-content: space-between !important; }
+  html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass { align-self: flex-end !important; margin-bottom: .6em; }
+}
+
+/* chapters: 01 GWM TANK — 02 HAVAL V7 — 03 GWM POER, the running one fills its line */
+html.pm .gwm-home .gwm-hero-content .gwm-ctrls { height: auto !important; align-items: flex-end !important; gap: 24px !important; color: #fff !important; }
+html.pm .gwm-home .gwm-hero-content .gwm-count { display: none !important; }
+html.pm .gwm-chaps { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 760px; }
+html.pm .gwm-chap { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; row-gap: 12px; padding: 4px 0; text-align: start; color: rgba(255, 255, 255, .55); font-family: var(--font); cursor: pointer; transition: color .4s ease; }
+html.pm .gwm-chap[aria-selected="true"], html.pm .gwm-chap:hover { color: #fff; }
+html.pm .gwm-chap-n { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+html.pm .gwm-chap-t { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.pm[data-lang="ar"] .gwm-chap-t { letter-spacing: 0; }
+html.pm .gwm-chap-bar { grid-column: 1 / -1; position: relative; height: 2px; border-radius: 2px; background-color: rgba(255, 255, 255, .2); overflow: hidden; }
+html.pm .gwm-chap-fill { position: absolute; inset: 0; background-color: #fff; transform-origin: left center; transform: scaleX(0); }
+html.pm[dir="rtl"] .gwm-chap-fill { transform-origin: right center; }
+html.pm .gwm-chap[aria-selected="true"] .gwm-chap-fill { transform: scaleX(var(--pm-hp, 0)); }
+html.pm .gwm-home .gwm-hero-content .gwm-ctrl-group { gap: 4px !important; }
+html.pm .gwm-home .gwm-hero-content .gwm-ctrl { box-shadow: none !important; background: none !important; color: #fff !important; opacity: 1; transition: opacity .3s ease !important; }
+html.pm .gwm-home .gwm-hero-content .gwm-ctrl:is(:hover, :focus-visible) { opacity: .7; }
+html.pm .gwm-home .gwm-hero-content .gwm-ctrl .gwm-arrow { width: 20px !important; height: 20px !important; }
+@media (max-width: 767px) {
+  html.pm .gwm-home .gwm-hero-content { padding-bottom: 104px !important; }
+  html.pm .gwm-chap-t { display: none; }
+  html.pm .gwm-chaps { gap: 8px; }
+  html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass { align-self: stretch !important; }
+}
+html.pm .gwm-scroll-cue { display: none !important; }
+
+/* ================= Logo screen (first page of a visit): the GWM logo lights up, a gleam passes, it fades ================= */
+.pm-logo-screen { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background-color: #000; pointer-events: none; transition: opacity .8s ease .15s; }
+.pm-logo-mark {
+  width: min(230px, 54vw); aspect-ratio: 138 / 29;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 42%, #fff 50%, rgba(255, 255, 255, 0) 58%) 90% 0 / 300% 100% no-repeat, rgba(255, 255, 255, .8);
+  -webkit-mask: url(assets/icons/gwm-logo.svg) center / contain no-repeat; mask: url(assets/icons/gwm-logo.svg) center / contain no-repeat;
+  opacity: 0; scale: .92; filter: blur(10px);
+  transition: opacity 1s ease, scale 2s var(--pm-expo), filter 1.1s ease, background-position 1.6s var(--pm-ease-io) .35s;
+}
+.pm-logo-screen.is-on .pm-logo-mark { opacity: 1; scale: 1; filter: blur(0); background-position: 10% 0, 0 0; }
+.pm-logo-screen.is-out { opacity: 0; }
+.pm-logo-screen.is-out .pm-logo-mark { opacity: 0; scale: 1.05; filter: blur(6px); transition: opacity .7s ease, scale .9s ease-in, filter .7s ease; }
+
+/* ================= Intro: an aperture opens on the picture, then the headline rises line by line ================= */
+html.pm-intro, html.pm-intro body { background-color: #000 !important; }
+html.pm-intro .gwm-hero-slide { clip-path: inset(49.6% 0 49.6% 0); scale: 1.35; filter: blur(18px) brightness(.5); }
+html.pm-intro.pm-go .gwm-hero-slide {
+  clip-path: inset(0 0 0 0); scale: 1; filter: blur(0) brightness(1);
+  transition: clip-path 1.4s cubic-bezier(.4, 0, .2, 1) .1s, scale 3.2s var(--pm-expo) .1s, filter 2s ease-out .2s, opacity 0s, transform 7s ease-out !important;
+}
+html.pm-intro [data-name="Section - GWM featured vehicles"] > [data-name="Gradient"] { opacity: 0; }
+html.pm-intro.pm-go [data-name="Section - GWM featured vehicles"] > [data-name="Gradient"] { opacity: 1; transition: opacity 1.4s ease 1.15s; }
+html.pm-intro .gwm-home > div[style*="sticky"]:has(.gwm-hdr) { translate: 0 -120%; opacity: 0; }
+html.pm-intro.pm-go .gwm-home > div[style*="sticky"]:has(.gwm-hdr) { translate: 0 0; opacity: 1; transition: translate 1.1s var(--pm-expo) 1.45s, opacity .8s ease 1.45s; }
+html.pm-intro .gwm-hl-in { translate: 0 110%; }
+html.pm-intro.pm-go .gwm-hl-in { translate: 0 0; transition: translate 1.3s var(--pm-expo) 1.7s; }
+html.pm-intro.pm-go .gwm-hl:nth-child(2) .gwm-hl-in { transition-delay: 1.8s; }
+html.pm-intro.pm-go .gwm-hl:nth-child(3) .gwm-hl-in { transition-delay: 1.95s; }
+html.pm-intro .gwm-hero-tag, html.pm-intro .gwm-hero-content a.gwm-btn-glass, html.pm-intro .gwm-hero-content .gwm-ctrls { opacity: 0 !important; translate: 0 22px; }
+html.pm-intro.pm-go .gwm-hero-tag, html.pm-intro.pm-go .gwm-hero-content a.gwm-btn-glass, html.pm-intro.pm-go .gwm-hero-content .gwm-ctrls { opacity: 1 !important; translate: 0 0; transition: opacity 1s ease 2.25s, translate 1.2s var(--pm-expo) 2.25s !important; }
+html.pm-intro.pm-go .gwm-hero-tag { transition-delay: 1.55s !important; }
+html.pm-intro.pm-go .gwm-hero-content .gwm-ctrls { transition-delay: 1.7s !important; }
+
+/* ================= Slide change: the old picture rushes forward and fades, the new one settles in ================= */
+html.pm-motion .gwm-hero-slide { transition: opacity 1.3s var(--pm-ease-io), filter 1.3s var(--pm-ease-io), scale 2.2s var(--pm-expo), transform 7s ease-out !important; }
+html.pm-motion .gwm-hero-slide[aria-hidden="true"] { filter: blur(14px) brightness(1.3); scale: 1.18; }
+html.pm-motion .gwm-hero-slide[aria-hidden="false"] { filter: blur(0) brightness(1); scale: 1; }
+
+/* ================= Hero on scroll: the picture sinks back into a rounded card =================
+   Driven by the scroll position itself (CSS scroll timeline), so it moves exactly with the page. */
+@supports (animation-timeline: scroll()) {
+  html.pm-motion .gwm-home [data-name="Section - GWM featured vehicles"] { transform-origin: 50% 0; animation: pm-hero-sink linear both; animation-timeline: scroll(root block); animation-range: 0 100vh; }
+  html.pm-motion .gwm-home [data-name="Section - GWM featured vehicles"] .gwm-hero-slide { animation: pm-hero-drift linear both; animation-timeline: scroll(root block); animation-range: 0 100vh; }
+  html.pm-motion .gwm-home [data-name="Section - GWM featured vehicles"] > .gwm-hero-content { animation: pm-hero-fade linear both; animation-timeline: scroll(root block); animation-range: 0 60vh; }
+}
+@keyframes pm-hero-sink { to { scale: .92; border-radius: 28px; } }
+@keyframes pm-hero-drift { to { translate: 0 30vh; } }
+@keyframes pm-hero-fade { to { translate: 0 -14vh; opacity: 0; } }
+
+/* ================= Header: hides while reading down, returns on the way up ================= */
+html.pm .gwm-home > div[style*="sticky"]:has(.gwm-hdr) { transition: translate .55s var(--pm-ease); }
+html.pm[data-pm-hide] .gwm-home > div[style*="sticky"]:has(.gwm-hdr) { translate: 0 -110%; }
+html.pm[data-pm-scrolled] .gwm-hdr-bar { background-color: rgba(var(--bg-rgb), .66) !important; }
+html.pm .gwm-hdr-bar { transition: background-color .45s ease; }
+
+/* ================= Section headings: bigger, tighter ================= */
+@media (min-width: 768px) {
+  html.pm .gwm-home #brands > h2, html.pm .gwm-home [data-name="Technology"] > h2, html.pm .gwm-home [data-name="Latest from GWM"] h2 { font-size: clamp(36px, 4vw, 56px) !important; font-weight: 500 !important; letter-spacing: -.015em; line-height: 1.05 !important; }
+}
+
+/* ================= New block: GWM in numbers — no cards: a hairline, an index, a huge light figure ================= */
+html.pm .gwm-nums { display: grid; grid-template-columns: minmax(0, 1fr); padding: 80px 28px 8px; }
+html.pm .gwm-num { position: relative; min-width: 0; display: flex; flex-direction: column; padding: 22px 0 40px; container-type: inline-size; }
+html.pm .gwm-num::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, rgba(var(--fg-rgb), .4), rgba(var(--fg-rgb), .06)); transform-origin: left center; }
+html.pm[dir="rtl"] .gwm-num::before { background: linear-gradient(270deg, rgba(var(--fg-rgb), .4), rgba(var(--fg-rgb), .06)); transform-origin: right center; }
+html.pm .gwm-num-i { font-family: var(--font); font-weight: 600; font-size: 11px; line-height: 1; letter-spacing: .2em; color: rgba(var(--fg-rgb), .4); font-variant-numeric: tabular-nums; }
+html.pm .gwm-num-v { display: flex; align-items: flex-start; margin-top: calc(26px - .1em); padding: .1em 0 .05em; overflow: hidden; font-family: var(--font); font-weight: 200; font-size: min(112px, 36cqw); line-height: .8; letter-spacing: -.05em; color: var(--fg); font-variant-numeric: tabular-nums; }
+html.pm .gwm-num-s { margin-top: .06em; margin-inline-start: .06em; font-size: .4em; font-weight: 300; letter-spacing: -.02em; color: rgba(var(--fg-rgb), .45); }
+html.pm .gwm-num-l { margin-top: 22px; font-family: var(--font); font-weight: 700; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: rgba(var(--fg-rgb), .6); }
+html.pm[data-lang="ar"] .gwm-num-l { letter-spacing: 0; font-size: 13px; }
+html.pm .gwm-num-d { margin-top: 10px; font-family: var(--font); font-size: 15px; line-height: 1.5; color: rgba(var(--fg-rgb), .62); max-width: 30ch; }
+html.pm[dir="rtl"] .gwm-num-v { direction: ltr; justify-content: flex-end; }
+@media (min-width: 768px) {
+  html.pm .gwm-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; padding: 128px var(--gut, 40px) 24px; width: 100%; box-sizing: border-box; }
+  html.pm .gwm-num { padding: 26px 0 0; }
+  html.pm .gwm-num-v { margin-top: calc(40px - .1em); font-size: min(150px, 36cqw); }
+}
+@media (min-width: 1024px) {
+  html.pm .gwm-nums { column-gap: 80px; }
+  html.pm .gwm-num:nth-child(2) { margin-top: 72px; }
+  html.pm .gwm-num:nth-child(3) { margin-top: 144px; }
+  html.pm .gwm-nums { padding-bottom: 0; }
+}
+
+/* ================= Models stage: giant name behind the car, thumbnails underneath ================= */
+html.pm .gwm-stage { display: flex; flex-direction: column; gap: 28px; padding: 24px 0 72px; overflow: hidden; }
+html.pm .gwm-stage-main { position: relative; height: 240px; display: flex; align-items: center; justify-content: center; touch-action: pan-y; user-select: none; }
+html.pm .gwm-stage-ghost {
+  position: absolute; inset-inline: 0; top: 50%; translate: 0 -62%; text-align: center; white-space: nowrap; pointer-events: none;
+  font-family: var(--font); font-weight: 800; font-size: clamp(56px, 14vw, 220px); line-height: 1; letter-spacing: -.03em; text-transform: uppercase;
+  /* solid letters fading downward (an outline would show the crossing strokes inside the font's letters) */
+  color: transparent; background: linear-gradient(180deg, rgba(var(--fg-rgb), .3), rgba(var(--fg-rgb), .02) 90%); -webkit-background-clip: text; background-clip: text;
+}
+html.pm .gwm-stage-light { position: absolute; left: 50%; bottom: 6%; width: min(90%, 900px); height: 40%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--fg-rgb), .2), rgba(var(--fg-rgb), .05) 60%, transparent); filter: blur(12px); pointer-events: none; }
+html.pm .gwm-stage-car { position: relative; width: min(92%, 980px) !important; }
+html.pm .gwm-stage-info { display: flex; flex-direction: column; gap: 20px; padding: 0 28px; }
+html.pm .gwm-stage-copy { display: flex; flex-direction: column; gap: 6px; }
+html.pm .gwm-stage-name { margin: 0; font-family: var(--font); font-weight: 600; font-size: 26px; line-height: 1.1; color: var(--fg); }
+html.pm .gwm-stage-sub { font-family: var(--font); font-size: 15px; color: rgba(var(--fg-rgb), .65); }
+html.pm .gwm-stage-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+html.pm .gwm-stage-thumbs { display: flex; gap: 10px; padding: 0 28px; scroll-padding-inline: 28px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+html.pm .gwm-stage-thumb { flex: 0 0 148px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; border-radius: 14px; text-align: center; color: rgba(var(--fg-rgb), .55); box-shadow: none; transition: background-color .35s, color .35s, box-shadow .35s; cursor: pointer; }
+html.pm .gwm-stage-thumb .gwm-car { width: 100%; opacity: .6; transition: opacity .35s, translate .5s var(--pm-expo); }
+html.pm .gwm-stage-thumb-name { max-width: 100%; font-family: var(--font); font-weight: 600; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.pm .gwm-stage-thumb:hover, html.pm .gwm-stage-thumb[aria-selected="true"] { color: var(--fg); background-color: rgba(var(--fg-rgb), .05); }
+html.pm .gwm-stage-thumb[aria-selected="true"] { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .4); }
+html.pm .gwm-stage-thumb:hover .gwm-car, html.pm .gwm-stage-thumb[aria-selected="true"] .gwm-car { opacity: 1; }
+html.pm .gwm-stage-thumb:hover .gwm-car { translate: calc(4px * var(--flip)) 0; }
+@media (min-width: 768px) {
+  html.pm .gwm-stage { padding: 16px 0 96px; gap: 36px; }
+  html.pm .gwm-stage-main { height: clamp(320px, 34vw, 480px); }
+  html.pm .gwm-stage-info { flex-direction: row; align-items: flex-end; justify-content: space-between; padding: 0 var(--gut, 40px); width: 100%; box-sizing: border-box; }
+  html.pm .gwm-stage-name { font-size: 40px; }
+  html.pm .gwm-stage-actions { gap: 24px; }
+  html.pm .gwm-stage-thumbs { padding: 0 var(--gut, 40px); }
+}
+
+/* ================= Cursor light over the dark page ================= */
+@media (hover: hover) {
+  html.pm-motion .gwm-watermark::after {
+    content: ""; position: absolute; width: 900px; height: 900px; left: 0; top: 0; border-radius: 50%;
+    translate: calc(var(--pm-mx, -2000) * 1px - 450px) calc(var(--pm-my, -2000) * 1px - 450px);
+    background: radial-gradient(closest-side, rgba(var(--fg-rgb), .07), rgba(var(--fg-rgb), .025) 45%, transparent 70%);
+    transition: translate .9s var(--pm-expo);
+  }
+}
+
+/* ================= Scroll reveal: headings rise out of a mask, photos open up ================= */
+html.pm-motion.gwm-reveal-on .gwm-home h2[data-reveal] {
+  clip-path: inset(-20% -5% -30% -5%);
+  transition-property: opacity, transform, clip-path; transition-duration: 1s, 1.2s, 1.2s; transition-timing-function: ease, var(--pm-expo), var(--pm-expo);
+}
+html.pm-motion.gwm-reveal-on .gwm-home h2[data-reveal]:not([data-in]) { clip-path: inset(0 0 100% 0); transform: translate3d(0, 70%, 0); }
+html.pm-motion.gwm-reveal-on .gwm-home a.gwm-on-photo[data-reveal] { clip-path: inset(0 round 16px); transition-property: opacity, transform, clip-path; transition-duration: .8s, 1.2s, 1.4s; transition-timing-function: ease, var(--pm-expo), var(--pm-expo); }
+html.pm-motion.gwm-reveal-on .gwm-home a.gwm-on-photo[data-reveal]:not([data-in]) { clip-path: inset(14% 10% 14% 10% round 16px); }
+html.pm-motion.gwm-reveal-on .gwm-home a.gwm-on-photo[data-reveal] > div:first-child { scale: 1; transition: transform .9s var(--pm-ease), scale 2s var(--pm-expo); }
+html.pm-motion.gwm-reveal-on .gwm-home a.gwm-on-photo[data-reveal]:not([data-in]) > div:first-child { scale: 1.3; }
+html.pm-motion .gwm-num::before { scale: 0 1; transition: scale 1.8s var(--pm-expo); }
+html.pm-motion .gwm-num :is(.gwm-num-i, .gwm-num-l, .gwm-num-d) { opacity: 0; translate: 0 18px; transition: opacity 1s ease, translate 1.2s var(--pm-expo); }
+html.pm-motion .gwm-num :is(.gwm-num-n, .gwm-num-s) { translate: 0 108%; filter: blur(10px); transition: translate 1.8s var(--pm-expo), filter 1.2s ease; }
+html.pm-motion .gwm-num.pm-in::before { scale: 1 1; }
+html.pm-motion .gwm-num.pm-in :is(.gwm-num-i, .gwm-num-l, .gwm-num-d, .gwm-num-n, .gwm-num-s) { opacity: 1; translate: 0 0; filter: blur(0); }
+html.pm-motion .gwm-num.pm-in .gwm-num-i { transition-delay: .15s; }
+html.pm-motion .gwm-num.pm-in .gwm-num-n { transition-delay: .2s; }
+html.pm-motion .gwm-num.pm-in .gwm-num-s { transition-delay: .42s; }
+html.pm-motion .gwm-num.pm-in .gwm-num-l { transition-delay: .6s; }
+html.pm-motion .gwm-num.pm-in .gwm-num-d { transition-delay: .72s; }
+
+/* ================= Big pictures grow with the scroll (About GWM, brand card) — CSS view timelines ================= */
+@supports (animation-timeline: view()) {
+  html.pm-motion .gwm-home [data-name="About GWM"] { view-timeline-name: --pm-about; animation: pm-about-open linear both; animation-timeline: --pm-about; animation-range: entry 0% cover 50%; }
+  html.pm-motion .gwm-home [data-name="About GWM"] > div:first-child { animation: pm-about-par linear both; animation-timeline: --pm-about; animation-range: cover 0% cover 100%; }
+  html.pm-motion .gwm-home #brand-panel > a { view-timeline-name: --pm-brand; animation: pm-grow linear both; animation-timeline: --pm-brand; animation-range: entry 0% cover 45%; }
+  html.pm-motion .gwm-home #brand-panel .gwm-bstrip { animation: pm-settle linear both; animation-timeline: --pm-brand; animation-range: entry 0% cover 45%; }
+}
+@keyframes pm-grow { from { scale: .86; } to { scale: 1; } }
+@keyframes pm-settle { from { scale: 1.22; } to { scale: 1; } }
+
+/* ================= Photo cards tilt toward the mouse, a sheen follows it ================= */
+@media (hover: hover) {
+  html.pm-motion .gwm-home [data-name="Latest from GWM"] a.gwm-on-photo[data-in] { transition-property: opacity, transform, clip-path; transition-duration: .8s, .5s, 1.4s; }
+  html.pm-motion .gwm-home [data-name="Latest from GWM"] a.gwm-on-photo[data-in]:hover { transform: perspective(900px) rotateX(var(--pm-rx, 0deg)) rotateY(var(--pm-ry, 0deg)) scale(1.02); transition-duration: .8s, .15s, 1.4s; }
+  html.pm-motion .gwm-home a.gwm-on-photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(420px circle at var(--pm-sx, 50%) var(--pm-sy, 0%), rgba(255, 255, 255, .2), transparent 45%); mix-blend-mode: soft-light; opacity: 0; transition: opacity .5s ease; }
+  html.pm-motion .gwm-home a.gwm-on-photo:hover::after { opacity: 1; }
+}
+
+/* ================= Magnetic buttons, arrows nudge forward ================= */
+html.pm .gwm-btn-ghost, html.pm .gwm-ctrl { transition: background-color .3s ease, color .3s ease, box-shadow .3s ease, translate .5s var(--pm-expo); }
+html.pm .gwm-btn-ghost .gwm-arrow, html.pm .gwm-arrow-btn .gwm-arrow { transition: translate .45s var(--pm-ease); }
+html.pm .gwm-btn-ghost:is(:hover, :focus-visible) .gwm-arrow, html.pm a:is(:hover, :focus-visible) .gwm-arrow-btn .gwm-arrow { translate: calc(3px * var(--flip)) 0; }
+
+/* ================= Leaving the page: content sinks and fades ================= */
+html.pm-leave, html.pm-leave body { background-color: #000 !important; }
+html.pm-leave .gwm-home { opacity: 0; scale: .96; filter: blur(8px); transition: opacity .55s ease, scale .6s var(--pm-ease-io), filter .55s ease; transform-origin: 50% 30vh; }
+/* the hero shade stays whole in both themes (styles.css fades it out at the bottom with a mask) */
+html.pm .gwm-home [data-name="Section - GWM featured vehicles"] > [data-name="Gradient"] { -webkit-mask: none !important; mask: none !important; }
+
+/* ================= Technology: the card under the mouse widens and pushes the others along.
+   The text keeps a fixed width, so it never re-wraps while the card moves. ================= */
+@media (min-width: 1024px) and (hover: hover) {
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo {
+    --tw: calc((var(--cw) - 48px) / 3.5);
+    width: var(--tw) !important;
+    transition: width .9s var(--pm-expo), opacity .8s ease, clip-path 1.4s var(--pm-expo) !important;
+  }
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:hover { width: calc(var(--tw) + 150px) !important; }
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo h3 { white-space: nowrap; }
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo p { flex: 0 0 auto; width: calc(var(--tw) - 40px - 44px - 16px); }
+}
+
+/* ================= Light theme: filled buttons are near-black, with a soft shadow ================= */
+html.pm[data-theme="light"] .gwm-home .gwm-btn-glass { background-color: rgb(17, 18, 22) !important; color: #fff !important; box-shadow: 0 4px 14px rgba(0, 0, 0, .12) !important; }
+html.pm[data-theme="light"] .gwm-home .gwm-btn-glass:is(:hover, :focus-visible) { background-color: #000 !important; color: #fff !important; }
+
+/* ================= Models: from 1024px the thumbnails sit on the same grid as the name and buttons above ================= */
+@media (min-width: 1024px) {
+  html.pm .gwm-stage-thumbs { width: 100%; box-sizing: border-box; justify-content: flex-start; gap: 12px; overflow: visible; }
+  html.pm .gwm-stage-thumb { flex: 1 1 0; min-width: 0; padding: 18px 10px 16px; gap: 12px; border-radius: 16px; }
+  html.pm .gwm-stage-thumb-name { font-size: 13px; }
+}
+
+/* ================= About GWM — cinematic panel: photo full-bleed, huge light title, text column on the right ================= */
+html.pm .gwm-home [data-name="About GWM"] { --fg-rgb: 255, 255, 255; --fg: #fff; height: 600px !important; justify-content: flex-end !important; background-color: #0a0b0e !important; color: #fff !important; isolation: isolate; }
+html.pm .gwm-home [data-name="About GWM"] > div:first-child { inset: 0 !important; width: 100% !important; height: 100% !important; background-size: cover !important; background-position: 22% 50% !important; -webkit-mask: none !important; mask: none !important; }
+html.pm .gwm-home [data-name="About GWM"]::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(0deg, rgba(8, 9, 12, .97) 0%, rgba(8, 9, 12, .72) 34%, rgba(8, 9, 12, 0) 64%), radial-gradient(130% 100% at 50% 30%, transparent 55%, rgba(8, 9, 12, .6) 100%); }
+html.pm .gwm-home [data-name="About GWM"] > .pm-about-c { z-index: 1; gap: 0 !important; padding: 0 28px 32px !important; }
+html.pm .gwm-home .pm-about-t { overflow: hidden; padding-bottom: .08em; }
+html.pm .gwm-home .pm-about-side { display: flex; flex-direction: column; }
+html.pm .gwm-home .pm-about-logo { width: 96px; aspect-ratio: 138 / 29; margin-top: 28px; background-color: #fff; -webkit-mask: url(assets/icons/gwm-logo.svg) center / contain no-repeat; mask: url(assets/icons/gwm-logo.svg) center / contain no-repeat; }
+html.pm .gwm-home [data-name="About GWM"] h2 { font-weight: 300 !important; font-size: clamp(48px, 15vw, 64px) !important; line-height: .92 !important; letter-spacing: -.04em; color: #fff !important; }
+html.pm[data-lang="ar"] .gwm-home [data-name="About GWM"] h2 { letter-spacing: 0; line-height: 1.15 !important; font-weight: 500 !important; }
+html.pm .gwm-home [data-name="About GWM"] p { position: relative; margin: 22px 0 0 !important; padding-top: 22px; font-size: 15px !important; line-height: 1.6 !important; color: rgba(255, 255, 255, .72) !important; max-width: 36ch; }
+html.pm .gwm-home [data-name="About GWM"] p::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .06)); transform-origin: left; }
+html.pm[dir="rtl"] .gwm-home [data-name="About GWM"] p::before { background: linear-gradient(270deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .06)); transform-origin: right; }
+html.pm .gwm-home [data-name="About GWM"] a.gwm-btn-ghost { margin-top: 28px; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4) !important; background-color: rgba(255, 255, 255, .04) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+html.pm .gwm-home [data-name="About GWM"] a.gwm-btn-ghost:is(:hover, :focus-visible) { color: rgb(12, 13, 16) !important; background-color: #fff !important; box-shadow: inset 0 0 0 1px #fff !important; }
+html.pm .gwm-home [data-name="About GWM"] a.gwm-btn-ghost:is(:hover, :focus-visible) .gwm-arrow { background-color: rgb(12, 13, 16) !important; }
+
+@media (min-width: 768px) {
+  html.pm .gwm-home [data-name="About GWM"] { height: clamp(620px, 86vh, 820px) !important; }
+  html.pm .gwm-home [data-name="About GWM"] > div:first-child { background-position: 18% 46% !important; }
+  html.pm .gwm-home [data-name="About GWM"]::after { background: linear-gradient(0deg, rgba(8, 9, 12, .95) 0%, rgba(8, 9, 12, .55) 30%, rgba(8, 9, 12, 0) 58%), linear-gradient(90deg, rgba(8, 9, 12, .45) 0%, rgba(8, 9, 12, 0) 40%); }
+  html.pm[dir="rtl"] .gwm-home [data-name="About GWM"]::after { background: linear-gradient(0deg, rgba(8, 9, 12, .95) 0%, rgba(8, 9, 12, .55) 30%, rgba(8, 9, 12, 0) 58%), linear-gradient(270deg, rgba(8, 9, 12, .45) 0%, rgba(8, 9, 12, 0) 40%); }
+  html.pm .gwm-home [data-name="About GWM"] > .pm-about-c { max-width: none !important; width: 100%; padding: 0 var(--gut, 40px) 64px !important; }
+  html.pm .gwm-home [data-name="About GWM"] h2 { font-size: clamp(72px, 9vw, 96px) !important; }
+  html.pm .gwm-home [data-name="About GWM"] p { font-size: 16px !important; }
+  html.pm .gwm-home [data-name="About GWM"] a.gwm-btn-ghost { align-self: flex-start !important; }
+}
+@media (min-width: 1024px) {
+  html.pm .gwm-home [data-name="About GWM"] > .pm-about-c { display: grid !important; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 64px; align-items: start; padding-bottom: 72px !important; }
+  /* logo, title and line share the grid edges */
+  html.pm .gwm-home [data-name="About GWM"] { --ah: clamp(80px, 8.4vw, 132px); }
+  /* the logo moves into the side column; the title's cap line sits level with the top of the logo */
+  html.pm .gwm-home .pm-about-t { margin-top: calc(var(--ah) * -.0885); }
+  html.pm .gwm-home .pm-about-logo { width: 132px; margin: 0 0 40px; }
+  html.pm .gwm-home [data-name="About GWM"] h2 { font-size: var(--ah) !important; line-height: .86 !important; white-space: nowrap; }
+  html.pm .gwm-home [data-name="About GWM"] p { margin: 0 !important; }
+}
+
+/* reveal: the panel opens from the content width to full bleed, the photo drifts; the title rises out of its mask, then the line, text and button */
+@keyframes pm-about-open { from { clip-path: inset(0 7% round 32px); } to { clip-path: inset(0 0 round 32px); } }
+@keyframes pm-about-par { from { scale: 1.22; translate: 0 -5%; } to { scale: 1.1; translate: 0 5%; } }
+html.pm-motion .gwm-home [data-name="About GWM"] h2 { translate: 0 110%; transition: translate 1.6s var(--pm-expo); }
+html.pm-motion .gwm-home [data-name="About GWM"] p::before { scale: 0 1; transition: scale 1.6s var(--pm-expo) .5s; }
+html.pm-motion .gwm-home [data-name="About GWM"] p, html.pm-motion .gwm-home [data-name="About GWM"] a.gwm-btn-ghost { opacity: 0; translate: 0 16px; transition: opacity 1s ease, translate 1.2s var(--pm-expo), background-color .3s ease, color .3s ease, box-shadow .3s ease; }
+html.pm-motion .gwm-home [data-name="About GWM"].pm-in h2 { translate: 0 0; }
+html.pm-motion .gwm-home [data-name="About GWM"].pm-in p::before { scale: 1 1; }
+html.pm-motion .gwm-home [data-name="About GWM"].pm-in :is(p, a.gwm-btn-ghost) { opacity: 1; translate: 0 0; }
+html.pm-motion .gwm-home [data-name="About GWM"].pm-in p { transition-delay: .4s; }
+html.pm-motion .gwm-home [data-name="About GWM"].pm-in a.gwm-btn-ghost { transition-delay: .7s, .7s, 0s, 0s, 0s; }
+html.pm-motion .gwm-home .pm-about-logo { opacity: 0; translate: 0 12px; transition: opacity 1.2s ease .25s, translate 1.4s var(--pm-expo) .25s; }
+html.pm-motion .gwm-home [data-name="About GWM"].pm-in .pm-about-logo { opacity: 1; translate: 0 0; }
+
+/* ================= Models stage: soft first entrance — the name fades in, the light glows, the car rises into focus ================= */
+html.pm-motion:not(.pm-stage-in) .gwm-stage-car > span { opacity: 0; translate: -50% calc(-50% + 48px); scale: .94; filter: blur(16px); }
+html.pm-motion:not(.pm-stage-in) .gwm-stage-ghost { opacity: 0; letter-spacing: .04em; }
+html.pm-motion:not(.pm-stage-in) .gwm-stage-light { opacity: 0; }
+html.pm-motion .gwm-stage-car > span { transition: opacity 1.4s ease .3s, translate 2.2s var(--pm-expo) .3s, scale 2.4s var(--pm-expo) .3s, filter 1.6s ease .3s; }
+html.pm-motion .gwm-stage-ghost { transition: opacity 2s ease, letter-spacing 2.6s var(--pm-expo); }
+html.pm-motion .gwm-stage-light { transition: opacity 2s ease .6s; }
+
+/* ================= Models: on phones the thumbnail row shows two and a good part of the third, so it reads as swipeable ================= */
+@media (max-width: 767px) {
+  html.pm .gwm-stage-thumb { flex: 0 0 calc((100vw - 28px - 20px) / 2.4); }
+}
+
+/* ================= Brand panel (Explore the GWM Family): a taller picture ================= */
+html.pm .gwm-home #brand-panel > a { height: 300px !important; }
+@media (min-width: 768px) { html.pm .gwm-home #brand-panel > a { height: 480px !important; } }
+@media (min-width: 1024px) { html.pm .gwm-home #brand-panel > a { height: clamp(520px, 42vw, 620px) !important; } }

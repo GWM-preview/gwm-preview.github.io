@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="./gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css"><title>GWM — Dealers</title><style>
+.dl-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dl-input { width: 100%; border: 0; border-radius: 16px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 14px 16px; font-family: var(--font); font-size: 15px; color: var(--fg); box-sizing: border-box; }
+.dl-input::placeholder { color: rgba(var(--fg-rgb),0.45); }
+</style></helmet>
+<div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
+<div class="gwm-rsp gwm-dsk gwm-dealers" data-screen-label="Dealers" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
+    <sc-for list="{{ blobs }}" as="b" hint-placeholder-count="0">
+      <div style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; border-radius: 50%; background-color: {{ b.c }}; filter: blur(60px);"></div>
+    </sc-for>
+  </div>
+
+  <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
+    <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+  </div>
+
+  <section data-name="Intro" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; padding: calc(100px * var(--sp, 1)) var(--px, 28px) calc(24px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
+    <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Dealers</span><span style="display: var(--ar);">الوكلاء</span></h1>
+    <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Find showrooms, service centres and parts locations near you.</span><span style="display: var(--ar);">اعثر على المعارض ومراكز الخدمة ومواقع قطع الغيار القريبة منك.</span></p>
+  </section>
+
+  <!-- US-6.1 Country selector -->
+  <section data-name="Country selector" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; padding: 8px var(--px, 28px) calc(24px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
+    <h2 style="margin: 0; font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Select your country</span><span style="display: var(--ar);">اختر دولتك</span></h2>
+    <dc-import name="GWM Country Picker" countries="{{ pickerCountries }}" selected="{{ country }}" on-select="{{ pickCountry }}" hint-size="100%,432px"></dc-import>
+
+    <!-- US-6.2 GWM Global link (URL per country comes from the CMS) -->
+    <sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}">
+      <a href="{{ globalHref }}" target="_blank" rel="noopener" style="display: flex; flex-direction: row; gap: 14px; align-items: center; padding: 18px 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.08); color: var(--fg);">
+        <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 18px; height: 18px; background-color: var(--fg); mask: url(assets/icons/language.svg) center / contain no-repeat;"></span></span>
+        <span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+          <span style="font-weight: 700; font-size: 15px; line-height: 21px;"><span style="display: var(--en);">{{ globalEn }}</span><span style="display: var(--ar);">{{ globalAr }}</span></span>
+          <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Offers, news and models for your country on GWM Global</span><span style="display: var(--ar);">العروض والأخبار والطرازات في دولتك على موقع GWM العالمي</span></span>
+        </span>
+        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip)) rotate(-45deg);"></span>
+      </a>
+    </sc-if>
+  </section>
+
+  <!-- US-6.4 Filters (dropdowns) -->
+  <section data-name="Dealer filters" aria-label="Find a dealer" style="position: relative; z-index: 6; display: flex; flex-direction: column; gap: 14px; padding: 8px var(--px, 28px) calc(24px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
+    <sc-for list="{{ dropdowns }}" as="dd" hint-placeholder-count="2">
+      <div style="position: relative; display: flex; flex-direction: column; gap: 8px; z-index: {{ dd.z }};">
+        <span id="{{ dd.labelId }}" style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ dd.en }}</span><span style="display: var(--ar);">{{ dd.ar }}</span></span>
+        <button type="button" onClick="{{ dd.toggle }}" disabled="{{ dd.disabled }}" aria-haspopup="listbox" aria-expanded="{{ dd.open }}" aria-labelledby="{{ dd.labelId }}" style="height: 52px; border-radius: 8px; background-color: transparent; box-shadow: {{ dd.ring }}; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; padding: 0 18px; box-sizing: border-box; color: var(--fg); text-align: start; opacity: {{ dd.opacity }}; cursor: {{ dd.cursor }};">
+          <span style="font-weight: 600; font-size: 15px; line-height: 21px; color: {{ dd.valueColor }};"><span style="display: var(--en);">{{ dd.valueEn }}</span><span style="display: var(--ar);">{{ dd.valueAr }}</span></span>
+          <span aria-hidden="true" style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: rotate({{ dd.rot }}deg); transition: transform .2s;"></span>
+        </button>
+        <sc-if value="{{ dd.open }}" hint-placeholder-val="{{ false }}">
+          <ul role="listbox" aria-labelledby="{{ dd.labelId }}" style="position: absolute; top: 86px; left: 0; right: 0; margin: 0; padding: 6px; list-style: none; max-height: 280px; overflow-y: auto; border-radius: 12px; background-color: var(--surface); box-shadow: 0 12px 32px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(var(--fg-rgb),0.12);">
+            <sc-for list="{{ dd.options }}" as="o" hint-placeholder-count="5">
+              <li role="option" aria-selected="{{ o.on }}">
+                <button type="button" onClick="{{ o.pick }}" style="width: 100%; min-height: 44px; border-radius: 6px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; padding: 0 12px; box-sizing: border-box; background-color: {{ o.bg }}; color: var(--fg); text-align: start;">
+                  <span style="font-weight: {{ o.weight }}; font-size: 15px; line-height: 21px;"><span style="display: var(--en);">{{ o.en }}</span><span style="display: var(--ar);">{{ o.ar }}</span></span>
+                  <span aria-hidden="true" style="display: {{ o.chk }}; width: 14px; height: 14px; flex-shrink: 0; background-color: var(--accent-check); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
+                </button>
+              </li>
+            </sc-for>
+          </ul>
+        </sc-if>
+      </div>
+    </sc-for>
+  </section>
+
+  <!-- US-6.3 Integrated map (preview: final build uses a live map provider) -->
+  <section data-name="Map" aria-label="Dealer map" style="position: relative; z-index: 1; padding: 0 8px 8px 8px; box-sizing: border-box;">
+    <div style="position: relative; width: 398px; max-width: 100%; height: 340px; margin: 0 auto; overflow: hidden; border-radius: 20px; background-color: {{ mapBg }}; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.08); isolation: isolate;">
+      <div aria-hidden="true" data-name="Map image" style="position: absolute; left: 0; top: 0; width: 398px; height: 340px; background: {{ mapImg }}; transition: opacity .3s;"></div>
+
+      <sc-for list="{{ clusters }}" as="cl" hint-placeholder-count="0">
+        <button type="button" onClick="{{ cl.pick }}" aria-label="{{ cl.label }}" style="position: absolute; left: {{ cl.x }}px; top: {{ cl.y }}px; transform: translate(-50%, -50%); display: flex; flex-direction: column; gap: 6px; align-items: center; color: var(--fg); z-index: 2;">
+          <span style="width: 34px; height: 34px; border-radius: 100px; background-color: var(--accent-strong); box-shadow: 0 0 0 5px rgba(var(--fg-rgb),0.22), 0 6px 14px rgba(0,0,0,0.35); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 13px; line-height: 1; color: rgb(255,255,255);">{{ cl.n }}</span>
+          <span style="padding: 2px 8px; border-radius: 100px; background-color: rgba(var(--bg-rgb),0.85); font-weight: 700; font-size: 11px; line-height: 16px; white-space: nowrap;"><span style="display: var(--en);">{{ cl.en }}</span><span style="display: var(--ar);">{{ cl.ar }}</span></span>
+        </button>
+      </sc-for>
+
+      <sc-for list="{{ mapAreas }}" as="ma" hint-placeholder-count="0">
+        <button type="button" onClick="{{ ma.pick }}" aria-label="{{ ma.label }}" style="position: absolute; left: {{ ma.x }}px; top: {{ ma.y }}px; transform: translate(-50%, -50%); display: flex; flex-direction: column; gap: 4px; align-items: center; transition: left .5s, top .5s; color: var(--fg);">
+          <span style="width: {{ ma.size }}px; height: {{ ma.size }}px; border-radius: 100px; background-color: var(--accent-strong); box-shadow: 0 0 0 4px rgba(var(--fg-rgb),0.2);"></span>
+          <span style="padding: 1px 8px; border-radius: 100px; background-color: rgba(var(--bg-rgb),0.8); font-weight: 700; font-size: 11px; line-height: 16px; white-space: nowrap;"><span style="display: var(--en);">{{ ma.en }}</span><span style="display: var(--ar);">{{ ma.ar }}</span></span>
+        </button>
+      </sc-for>
+
+      <sc-for list="{{ pins }}" as="p" hint-placeholder-count="0">
+        <button type="button" onClick="{{ p.pick }}" aria-label="{{ p.label }}" aria-pressed="{{ p.on }}" style="position: absolute; left: {{ p.x }}px; top: {{ p.y }}px; transform: translate(-50%, -100%); width: 32px; height: 40px; display: flex; justify-content: center; align-items: flex-start; transition: left .5s, top .5s; z-index: {{ p.z }};">
+          <span style="width: {{ p.size }}px; height: {{ p.size }}px; border-radius: 100px 100px 100px 0; transform: rotate(-45deg); background-color: var(--accent-strong); box-shadow: 0 0 0 2px rgb(255,255,255), 0 4px 10px rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; transition: width .2s, height .2s;"><span style="width: 6px; height: 6px; border-radius: 100px; background-color: rgb(255,255,255);"></span></span>
+        </button>
+      </sc-for>
+
+      <div style="position: absolute; top: 12px; inset-inline-start: 12px; inset-inline-end: 12px; display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none;">
+        <span style="padding: 6px 12px; border-radius: 100px; background-color: rgba(var(--bg-rgb),0.85); font-weight: 700; font-size: 12px; line-height: 18px; color: var(--fg);"><span style="display: var(--en);">{{ mapTitleEn }}</span><span style="display: var(--ar);">{{ mapTitleAr }}</span></span>
+        <sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{ zoomOut }}" style="pointer-events: auto; height: 32px; padding: 0 12px; border-radius: 100px; background-color: rgba(var(--bg-rgb),0.85); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.2); display: flex; flex-direction: row; gap: 6px; align-items: center; color: var(--fg);">
+            <span style="width: 12px; height: 12px; background-color: currentColor; mask: url(assets/icons/minus.svg) center / contain no-repeat;"></span>
+            <span style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Zoom out</span><span style="display: var(--ar);">تصغير</span></span>
+          </button>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ hasPopup }}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-direction: row; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; background-color: var(--surface); box-shadow: 0 8px 24px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(var(--fg-rgb),0.08);">
+          <span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-weight: 600; font-size: 15px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ popup.en }}</span><span style="display: var(--ar);">{{ popup.ar }}</span></span>
+            <span style="font-weight: 400; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ popup.svcEn }}</span><span style="display: var(--ar);">{{ popup.svcAr }}</span></span>
+          </span>
+          <a href="{{ popup.anchor }}" style="flex-shrink: 0; height: 40px; padding: 0 14px; border-radius: 8px; background-color: var(--accent-strong); display: flex; align-items: center; color: rgb(255,255,255); font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Details</span><span style="display: var(--ar);">التفاصيل</span></a>
+        </div>
+      </sc-if>
+    </div>
+    <p style="margin: 8px 20px 0 20px; font-weight: 400; font-size: 11px; line-height: 16px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Map preview in the site’s dark/light style (map data: Natural Earth, GeoNames). The live site uses Google Maps with a matching custom style and the same country, city and service behaviour.</span><span style="display: var(--ar);">معاينة للخريطة. يستخدم الموقع الفعلي خريطة تفاعلية بنفس سلوك الدولة والمدينة والخدمة.</span></p>
+  </section>
+
+  <!-- US-6.4 Dealers list -->
+  <section data-name="Dealers list" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; padding: calc(32px * var(--sp, 1)) var(--px, 28px) calc(64px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
+    <div aria-live="polite" style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Dealers</span><span style="display: var(--ar);">الوكلاء</span></h2>
+      <sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}">
+        <span style="padding-bottom: 6px; font-weight: 600; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ countEn }}</span><span style="display: var(--ar);">{{ countAr }}</span></span>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ noCountry }}" hint-placeholder-val="{{ true }}">
+      <div data-name="Empty state" style="display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; padding: 32px 24px; border-radius: 16px; border: 1px dashed rgba(var(--fg-rgb),0.25);">
+        <span style="width: 28px; height: 28px; background-color: rgba(var(--fg-rgb),0.7); mask: url(assets/icons/pin.svg) center / contain no-repeat;"></span>
+        <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Choose a country to see dealers</span><span style="display: var(--ar);">اختر دولة لعرض الوكلاء</span></span>
+        <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Then narrow down by city and type of service.</span><span style="display: var(--ar);">ثم حدّد المدينة ونوع الخدمة.</span></span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; padding: 32px 24px; border-radius: 16px; background-color: var(--surface);">
+        <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">No locations offer this service here yet</span><span style="display: var(--ar);">لا توجد مواقع تقدم هذه الخدمة هنا حالياً</span></span>
+        <button type="button" onClick="{{ clearService }}" style="min-height: 44px; font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase; color: var(--fg); text-decoration: underline;"><span style="display: var(--en);">Show all services</span><span style="display: var(--ar);">عرض كل الخدمات</span></button>
+      </div>
+    </sc-if>
+
+    <sc-for list="{{ dealers }}" as="d" hint-placeholder-count="0">
+      <article id="{{ d.id }}" style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: 16px; background-color: var(--surface); box-shadow: {{ d.ring }}; scroll-margin-top: 90px;">
+        <div style="position: relative; display: flex; flex-direction: column; gap: 8px;">
+          <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">{{ d.en }}</span><span style="display: var(--ar);">{{ d.ar }}</span></h3>
+          <sc-if value="{{ d.hasDist }}" hint-placeholder-val="{{ true }}">
+            <span style="font-weight: 400; font-size: 13px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">{{ d.distEn }}</span><span style="display: var(--ar);">{{ d.distAr }}</span></span>
+          </sc-if>
+          <ul aria-label="Services offered" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px;">
+            <sc-for list="{{ d.svcs }}" as="s" hint-placeholder-count="3">
+              <li style="padding: 3px 10px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); font-weight: 600; font-size: 11px; line-height: 16px; color: var(--fg);"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></li>
+            </sc-for>
+          </ul>
+        </div>
+        <dl style="position: relative; margin: 0; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px 12px; border-top: 1px solid rgba(var(--fg-rgb),0.08); padding-top: 14px;">
+          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">City</span><span style="display: var(--ar);">المدينة</span></dt>
+          <dd style="margin: 0; font-size: 14px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ d.cityEn }}</span><span style="display: var(--ar);">{{ d.cityAr }}</span></dd>
+          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Address</span><span style="display: var(--ar);">العنوان</span></dt>
+          <dd style="margin: 0; font-size: 14px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ d.addrEn }}</span><span style="display: var(--ar);">{{ d.addrAr }}</span></dd>
+          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Phone</span><span style="display: var(--ar);">الهاتف</span></dt>
+          <dd style="margin: 0; font-size: 14px; line-height: 20px;"><a href="{{ d.tel }}" dir="ltr" style="color: var(--fg); text-decoration: underline; text-underline-offset: 3px;">{{ d.phone }}</a></dd>
+          <sc-if value="{{ d.hasPhone2 }}" hint-placeholder-val="{{ false }}">
+          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Direct</span><span style="display: var(--ar);">مباشر</span></dt>
+          <dd style="margin: 0; font-size: 14px; line-height: 20px;"><a href="{{ d.tel2 }}" dir="ltr" style="color: var(--fg); text-decoration: underline; text-underline-offset: 3px;">{{ d.phone2 }}</a></dd>
+          </sc-if>
+          <sc-if value="{{ d.hasToll }}" hint-placeholder-val="{{ false }}">
+          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Toll-free</span><span style="display: var(--ar);">مجاني</span></dt>
+          <dd style="margin: 0; font-size: 14px; line-height: 20px;"><a href="{{ d.telToll }}" dir="ltr" style="color: var(--fg); text-decoration: underline; text-underline-offset: 3px;">{{ d.toll }}</a></dd>
+          </sc-if>
+          <sc-if value="{{ d.hasEmail }}" hint-placeholder-val="{{ false }}">
+          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Email</span><span style="display: var(--ar);">البريد</span></dt>
+          <dd style="margin: 0; font-size: 14px; line-height: 20px; overflow-wrap: anywhere;"><a href="{{ d.mailto }}" dir="ltr" style="color: var(--fg); text-decoration: underline; text-underline-offset: 3px;">{{ d.email }}</a></dd>
+          </sc-if>
+          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Hours</span><span style="display: var(--ar);">الساعات</span></dt>
+          <dd style="margin: 0; font-size: 14px; line-height: 20px; color: var(--fg); white-space: pre-line;"><span style="display: var(--en);">{{ d.hoursEn }}</span><span style="display: var(--ar);">{{ d.hoursAr }}</span></dd>
+          <sc-if value="{{ d.hasApps }}" hint-placeholder-val="{{ false }}">
+          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Message</span><span style="display: var(--ar);">مراسلة</span></dt>
+          <dd style="margin: 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{ d.apps }}" as="ap" hint-placeholder-count="1">
+              <a href="{{ ap.href }}" target="_blank" rel="noopener" aria-label="{{ ap.label }}" class="gwm-link" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span aria-hidden="true" style="width: 24px; height: 24px; background-color: currentColor; mask: url(assets/icons/{{ ap.icon }}.svg) center / contain no-repeat;"></span></a>
+            </sc-for>
+          </dd>
+          </sc-if>
+        </dl>
+        <div style="position: relative; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+            <a href="{{ d.site }}" target="_blank" rel="noopener" class="gwm-btn-ghost" style="height: 44px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; justify-content: center; align-items: center; color: var(--fg); font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Dealer Website</span><span style="display: var(--ar);">صفحة الوكيل</span></a>
+            <a href="{{ d.directions }}" target="_blank" rel="noopener" class="gwm-btn-ghost" style="height: 44px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 6px; justify-content: center; align-items: center; color: var(--fg); font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase;">
+              <span style="width: 12px; height: 12px; background-color: currentColor; mask: url(assets/icons/pin.svg) center / contain no-repeat;"></span>
+              <span><span style="display: var(--en);">Directions</span><span style="display: var(--ar);">الاتجاهات</span></span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </sc-for>
+  </section>
+
+  <!-- US-6.5 Become a dealer -->
+  <section data-name="Become a dealer" class="gwm-block" style="position: relative; z-index: 1; overflow: hidden; display: flex; flex-direction: column; gap: 24px; padding: 40px var(--bpx, 28px); box-sizing: border-box;">
+    <div style="position: relative; display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Become a GWM dealer</span><span style="display: var(--ar);">كن وكيلاً لـ GWM</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Grow with one of the fastest-growing automotive brands in the Middle East. Tell us about your business and our network team will be in touch.</span><span style="display: var(--ar);">انمُ مع واحدة من أسرع علامات السيارات نمواً في الشرق الأوسط. أخبرنا عن نشاطك وسيتواصل معك فريق الشبكة.</span></p>
+    </div>
+    <a class="gwm-btn" href="#partnership-enquiry" data-target="Partnership Enquiry" style="position: relative; height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
+      <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Become a dealer</span><span style="display: var(--ar);">كن وكيلاً</span></span>
+      <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+    </a>
+  </section>
+
+  <div style="position: relative; z-index: 1;">
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,415px"></dc-import>
+  </div>
+  <div style="position: sticky; bottom: 0; z-index: 40;">
+    <dc-import name="GWM Quick Nav" hint-size="100%,70px"></dc-import>
+  </div>
+</div>
+
+<!-- Enquiry sheet -->
+<sc-if value="{{ enquiryOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position: fixed; inset: 0; z-index: 90; background-color: rgba(0,0,0,0.6); display: flex; flex-direction: column; justify-content: flex-end; align-items: center;">
+    <button type="button" onClick="{{ closeEnquiry }}" aria-label="Close" tabindex="-1" style="position: absolute; inset: 0; cursor: default;"></button>
+    <div role="dialog" aria-modal="true" aria-label="Submit an enquiry" style="position: relative; width: 100%; max-width: 414px; max-height: 88vh; overflow-y: auto; border-radius: 16px 28px 0 0; background-color: var(--surface); display: flex; flex-direction: column; gap: 18px; padding: 12px 28px 32px 28px; box-sizing: border-box;">
+      <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.25);"></span>
+      <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Submit an enquiry</span><span style="display: var(--ar);">أرسل استفساراً</span></h2>
+          <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ enqDealer.en }}</span><span style="display: var(--ar);">{{ enqDealer.ar }}</span></span>
+        </div>
+        <button type="button" onClick="{{ closeEnquiry }}" aria-label="Close" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; color: var(--fg);">
+          <span style="width: 14px; height: 14px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat;"></span>
+        </button>
+      </div>
+      <sc-if value="{{ enqForm }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ submitEnquiry }}" style="display: flex; flex-direction: column; gap: 14px;">
+          <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px;">
+            <legend style="padding: 0 0 8px 0; font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">I'm interested in</span><span style="display: var(--ar);">أنا مهتم بـ</span></legend>
+            <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
+              <sc-for list="{{ enqTopics }}" as="t" hint-placeholder-count="5">
+                <button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="height: 36px; border-radius: 8px; padding: 0 14px; background-color: {{ t.bg }}; box-shadow: {{ t.ring }}; color: {{ t.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;"><span style="display: var(--en);">{{ t.en }}</span><span style="display: var(--ar);">{{ t.ar }}</span></button>
+              </sc-for>
+            </div>
+          </fieldset>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="enq-name" style="font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Full name</span><span style="display: var(--ar);">الاسم الكامل</span></label>
+            <input id="enq-name" class="dl-input" type="text" autocomplete="name" required>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="enq-phone" style="font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Mobile number</span><span style="display: var(--ar);">رقم الجوال</span></label>
+            <input id="enq-phone" class="dl-input" type="tel" autocomplete="tel" placeholder="{{ enqPhonePh }}" dir="ltr" required>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="enq-email" style="font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Email</span><span style="display: var(--ar);">البريد الإلكتروني</span></label>
+            <input id="enq-email" class="dl-input" type="email" autocomplete="email" dir="ltr" required>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="enq-msg" style="font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Message (optional)</span><span style="display: var(--ar);">الرسالة (اختياري)</span></label>
+            <textarea id="enq-msg" class="dl-input" rows="3" style="resize: vertical;"></textarea>
+          </div>
+          <label style="display: flex; flex-direction: row; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.8); cursor: pointer;">
+            <input type="checkbox" required style="width: 18px; height: 18px; margin: 1px 0 0 0; flex-shrink: 0; accent-color: var(--accent-strong);">
+            <span><span style="display: var(--en);">I agree that GWM and this dealer may contact me about my enquiry.</span><span style="display: var(--ar);">أوافق على أن تتواصل معي GWM وهذا الوكيل بخصوص استفساري.</span></span>
+          </label>
+          <button class="gwm-btn" type="submit" style="margin-top: 4px; height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; justify-content: center; align-items: center; color: var(--bg);">
+            <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Send enquiry</span><span style="display: var(--ar);">إرسال الاستفسار</span></span>
+          </button>
+        </form>
+      </sc-if>
+      <sc-if value="{{ enqSent }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding: 24px 0 8px 0;">
+          <span style="width: 56px; height: 56px; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 24px; height: 24px; background-color: var(--accent-check); mask: url(assets/icons/check.svg) center / contain no-repeat;"></span></span>
+          <span style="font-weight: 600; font-size: 22px; line-height: 28px; color: var(--fg);"><span style="display: var(--en);">Enquiry sent</span><span style="display: var(--ar);">تم إرسال الاستفسار</span></span>
+          <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">The dealer will contact you within one working day.</span><span style="display: var(--ar);">سيتواصل معك الوكيل خلال يوم عمل واحد.</span></span>
+          <button class="gwm-btn-ghost" type="button" onClick="{{ closeEnquiry }}" style="margin-top: 8px; width: 100%; height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); color: var(--fg); font-weight: 700; font-size: 14px; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Done</span><span style="display: var(--ar);">تم</span></button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Main navigation menu" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 414px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Menu" theme="{{ theme }}" on-theme="{{ setTheme }}" on-close="{{ closeMenu }}" on-language="{{ toggleLang }}" hint-size="100%,100%"></dc-import>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ sitemapOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Sitemap" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 480px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Sitemap" on-close="{{ closeSitemap }}" hint-size="100%,876px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, country: '', city: '', service: '', brand: '', pin: null, enquiry: null, sent: false, openDd: null, topic: 0 };
+  componentDidMount() {
+    let theme = this.props.theme, lang = this.props.lang;
+    try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
+    this.setState({ theme: theme || 'dark', lang: lang || 'en' });
+  }
+  componentDidUpdate(prev) {
+    if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
+    if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
+    const d = document.documentElement;
+    d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
+    d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+  }
+
+  // ---------- Data: real network for SA, KW, LB, IQ, JO, BH, OM, SY (distributor sheets); UAE and Qatar are still samples ----------
+  data() {
+    if (this._d) return this._d;
+    const SERVICES = { S: ['Showroom', 'معرض'], T: ['Test drive', 'تجربة قيادة'], C: ['Service center', 'مركز خدمة'], P: ['Spare parts', 'قطع غيار'], F: ['Commercial / Fleet', 'تجاري / أساطيل'] };
+    const H_GCC = ['Sat–Thu 9:00–22:00\nFri 16:00–22:00', 'السبت–الخميس 9:00–22:00\nالجمعة 16:00–22:00'];
+    const H_UAE = ['Mon–Sat 9:00–21:00\nSun 14:00–21:00', 'الاثنين–السبت 9:00–21:00\nالأحد 14:00–21:00'];
+    const H_SVC = ['Sat–Thu 7:30–17:30\nFri closed', 'السبت–الخميس 7:30–17:30\nالجمعة مغلق'];
+    // [id, en, ar, flag, dial, bbox [minLat, minLon, maxLat, maxLon], hours, cities]
+    // city: [id, en, ar, lat, lon, dealers]; dealer: [areaEn, areaAr, services, dLat, dLon, telegram?]
+    const RAW = [
+      ['ae', 'UAE', 'الإمارات', '🇦🇪', '+971', [22.6, 51.6, 26.1, 56.4], H_UAE, [
+        ['dubai', 'Dubai', 'دبي', 25.20, 55.27, [['Al Quoz', 'القوز', 'STCP', 0.03, -0.08], ['Deira', 'ديرة', 'ST', 0.07, 0.06], ['Jebel Ali', 'جبل علي', 'CPF', -0.17, -0.2]]],
+        ['abudhabi', 'Abu Dhabi', 'أبوظبي', 24.45, 54.38, [['Al Khalidiyah', 'الخالدية', 'ST', 0.02, -0.02], ['Mussafah', 'مصفح', 'CPF', -0.1, 0.12]]],
+        ['sharjah', 'Sharjah', 'الشارقة', 25.35, 55.42, [['Industrial Area', 'المنطقة الصناعية', 'STCP', -0.02, 0.0]]],
+      ]],
+      ['sa', 'Saudi Arabia', 'السعودية', '🇸🇦', '+966', [16.4, 34.6, 32.2, 55.6], H_GCC, [
+        ['riyadh', 'Riyadh', 'الرياض', 24.71, 46.68, [['Al Olaya', 'العليا', 'ST', 0.0, 0.0], ['Al Malqa', 'الملقا', 'STC', 0.1, -0.05], ['Al Sulay', 'السلي', 'CPF', -0.05, 0.12]]],
+        ['jeddah', 'Jeddah', 'جدة', 21.54, 39.17, [['Al Rawdah', 'الروضة', 'STCP', 0.05, 0.0], ['Al Khumrah', 'الخمرة', 'CPF', -0.2, 0.05]]],
+        ['dammam', 'Dammam', 'الدمام', 26.42, 50.09, [['Al Faisaliyah', 'الفيصلية', 'STCP', 0.0, 0.0]]],
+      ]],
+      ['kw', 'Kuwait', 'الكويت', '🇰🇼', '+965', [28.5, 46.5, 30.1, 48.4], H_GCC, [
+        ['kuwaitcity', 'Kuwait City', 'مدينة الكويت', 29.37, 47.98, [['Al Rai', 'الري', 'STCP', -0.07, -0.05], ['Shuwaikh', 'الشويخ', 'CF', -0.03, -0.04]]],
+      ]],
+      ['qa', 'Qatar', 'قطر', '🇶🇦', '+974', [24.5, 50.7, 26.2, 51.7], H_GCC, [
+        ['doha', 'Doha', 'الدوحة', 25.29, 51.53, [['Salwa Road', 'طريق سلوى', 'STCP', -0.03, -0.04], ['Industrial Area', 'المنطقة الصناعية', 'CPF', -0.09, -0.13]]],
+      ]],
+      ['bh', 'Bahrain', 'البحرين', '🇧🇭', '+973', [25.8, 50.35, 26.35, 50.85], H_GCC, [
+        ['manama', 'Manama', 'المنامة', 26.23, 50.59, [['Sitra', 'سترة', 'STCPF', -0.1, 0.04]]],
+      ]],
+      ['om', 'Oman', 'عُمان', '🇴🇲', '+968', [16.7, 52.0, 26.4, 59.8], H_GCC, [
+        ['muscat', 'Muscat', 'مسقط', 23.59, 58.41, [['Al Ghubrah', 'الغبرة', 'STCP', 0.0, -0.1], ['Ghala', 'غلا', 'CPF', -0.02, -0.14]]],
+      ]],
+      ['jo', 'Jordan', 'الأردن', '🇯🇴', '+962', [29.2, 34.9, 33.4, 39.3], H_GCC, [
+        ['amman', 'Amman', 'عمّان', 31.95, 35.93, [['Mecca Street', 'شارع مكة', 'STC', 0.0, -0.06], ['Sahab', 'سحاب', 'CPF', -0.1, 0.1]]],
+      ]],
+      ['lb', 'Lebanon', 'لبنان', '🇱🇧', '+961', [33.05, 35.1, 34.7, 36.6], H_UAE, [
+        ['beirut', 'Beirut', 'بيروت', 33.89, 35.50, [['Dora', 'الدورة', 'STCP', 0.0, 0.06]]],
+      ]],
+      ['iq', 'Iraq', 'العراق', '🇮🇶', '+964', [29.1, 38.8, 37.4, 48.6], H_GCC, [
+        ['baghdad', 'Baghdad', 'بغداد', 33.31, 44.37, [['Al Mansour', 'المنصور', 'STC', 0.0, -0.06]]],
+        ['erbil', 'Erbil', 'أربيل', 36.19, 44.01, [['Gulan Street', 'شارع كولان', 'STCP', 0.0, 0.0]]],
+      ]],
+      ['sy', 'Syria', 'سوريا', '🇸🇾', '+963', [32.3, 35.7, 37.3, 42.4], H_GCC, [
+        ['damascus', 'Damascus', 'دمشق', 33.51, 36.29, [['Mezzeh', 'المزة', 'STC', -0.01, -0.04]]],
+      ]],
+    ];
+    // Real network (Master network sheets from the distributors: Saudi Arabia, Kuwait, Lebanon, Iraq, Jordan).
+    // city: [id, en, ar, lat, lon, map view (null = use the country map), locations]
+    // location: [nameEn, nameAr, addrEn, addrAr, services, lat, lon, phone, hoursEn, hoursAr, map link]
+    // Coordinates come from the sheet where it has them (Kuwait links, Iraq/Jordan DMS); short links (goo.gl, g.co) carry none,
+    // so those pins are placed approximately on the street named — Directions always opens the sheet's own map link.
+    const REAL = {
+      sa: { dist: ["Automotive Distribution & Marketing Company (ADMC)", "شركة توزيع وتسويق السيارات المحدودة"], site: "https://www.haval.com.sa/", cities: [
+        ["riyadh", "Riyadh", "الرياض", 24.71, 46.68, "riyadh", [
+          ["North Ring Showroom", "صالة عرض الدائري الشمالي", "North Ring Road", "طريق الدائري الشمالي", "SCP", 24.795, 46.66, "800 124 2223", "Showroom: 8:30 AM - 12:30 PM / 4:30 - 8:30\nService & Spare parts: 8:30 AM - 6:00 PM", "المعرض: 8:30 AM - 12:30 PM / 4:30 - 8:30\nالخدمة وقطع الغيار: 8:30 AM - 6:00 PM", "https://g.co/kgs/DP1ndcc"],
+          ["Khurais Showroom", "صالة عرض طريق خريص", "Khurais Road- Al Rawdah", "طريق خريص- الروضة", "S", 24.725, 46.775, "800 124 2223", "8:30 AM - 12:30 PM / 4:30 - 8:30", "8:30 AM - 12:30 PM / 4:30 - 8:30", "https://g.co/kgs/KBxu4fd"],
+          ["Riyadh Al Qirawan Service Center", "مركز صيانة القيروان", "Al Qirwan Industrial Area", "المنطقة الصناعية القيروان", "CP", 24.83, 46.575, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/xeoQYwi"],
+          ["Riyadh Exit 17 Service Center", "مركز صيانة مخرج 17", "Exit 17", "مخرج 17", "CP", 24.665, 46.8, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/UoYy3Pq"],
+          ["Riyadh Exit 28 Service Center", "مركز صيانة مخرج 28", "Exit 28", "مخرج 28", "CP", 24.575, 46.765, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/sPqtBLV"]]],
+        ["jeddah", "Jeddah", "جدة", 21.54, 39.17, "jeddah", [
+          ["Auto Mall Showroom", "صالة عرض اوتو مول", "King Abdul Aziz Road- Auto Mall", "طريق الملك عبد العزيز - أوتو مول", "SCP", 21.585, 39.165, "800 124 2223", "Showroom: 8:30 AM - 12:30 PM / 4:30 - 8:30\nService & Spare parts: 8:30 AM - 6:00 PM", "المعرض: 8:30 AM - 12:30 PM / 4:30 - 8:30\nالخدمة وقطع الغيار: 8:30 AM - 6:00 PM", "https://maps.app.goo.gl/BEhZyWE4C7jAy1Pb9?g_st=ipc"],
+          ["The Pearl Showroom", "صالة عرض اللؤلؤة", "Al Madinah Al Munawwara Road", "طريق المدينة المنورة", "S", 21.625, 39.205, "800 124 2223", "8:30 AM - 12:30 PM / 4:30 - 8:30", "8:30 AM - 12:30 PM / 4:30 - 8:30", "https://maps.app.goo.gl/tq2CX4qAQxtQ1yEg9?g_st=ic"],
+          ["Asfan Service Center", "مركز الصيانة عسفان", "Asfan Industrial Area", "المنطقة الصناعية عسفان", "CP", 21.76, 39.22, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/WkS3aGV"],
+          ["Palestine Service Center", "مركز صيانة طريق فلسطين", "Palestine Road", "طريق فلسطين", "CP", 21.52, 39.19, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/qVFTkd6"]]],
+        ["makkah", "Makkah", "مكة المكرمة", 21.39, 39.86, null, [
+          ["Makkah Showroom", "صالة عرض مكة", "Al Lith Road", "طريق الليث", "SCP", 21.36, 39.8, "800 124 2223", "Showroom: 8:30 AM - 12:30 PM / 4:30 - 8:30\nService & Spare parts: 8:30 AM - 6:00 PM", "المعرض: 8:30 AM - 12:30 PM / 4:30 - 8:30\nالخدمة وقطع الغيار: 8:30 AM - 6:00 PM", "https://g.co/kgs/RhCxvGV"]]],
+        ["dammam", "Dammam", "الدمام", 26.42, 50.09, "dammam", [
+          ["Al Dammam Service Center", "مركز صيانة الدمام", "King Abdul Aziz Road", "طريق الملك عبد العزيز", "CP", 26.43, 50.1, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/RjmU3sw"]]],
+        ["khobar", "Al Khobar", "الخبر", 26.28, 50.21, "dammam", [
+          ["Al Fanar Showroom", "صالة عرض الفنار", "King Fahd Road, Al Rakah Al Janubiyah", "طريق الملك فهد الراكة الجنوبية", "SCP", 26.255, 50.205, "800 124 2223", "Showroom: 8:30 AM - 12:30 PM / 4:30 - 8:30\nService & Spare parts: 8:30 AM - 6:00 PM", "المعرض: 8:30 AM - 12:30 PM / 4:30 - 8:30\nالخدمة وقطع الغيار: 8:30 AM - 6:00 PM", "https://g.co/kgs/1hSpKPp"]]],
+        ["hassa", "Al Hassa", "الأحساء", 25.38, 49.59, null, [
+          ["Al Hassa Showroom", "صالة عرض الأحساء", "king Abdullah Road", "طريق الملك عبد الله", "S", 25.365, 49.585, "800 124 2223", "8:30 AM - 12:30 PM / 4:30 - 8:30", "8:30 AM - 12:30 PM / 4:30 - 8:30", "https://maps.app.goo.gl/WhkZ6hoHPvrC3Z258"]]],
+        ["abha", "Abha", "أبها", 18.22, 42.5, null, [
+          ["Abha Showroom", "صالة عرض أبها", "King Fahad Road", "طريق الملك فهد", "S", 18.225, 42.51, "800 124 2223", "8:30 AM - 12:30 PM / 4:30 - 8:30", "8:30 AM - 12:30 PM / 4:30 - 8:30", "https://g.co/kgs/M9M6cyC"]]]
+      ] },
+      kw: { dist: ["MAKFM Automotive Company", "شركة ماكفم للسيارات"], site: "https://www.gwm.com.kw/", cities: [
+        ["kuwaitcity", "Kuwait City", "مدينة الكويت", 29.37, 47.98, "kuwaitcity", [
+          ["Sawaber Quick Service Center", "محطة خدمة سريعة – صوابر", "Al-Shuhada St, Kuwait City", "مدينة الكويت، شارع الشهداء", "C", 29.3735, 47.9835, "1811112", "Saturday – Wednesday (8am – 5pm)\nThursday (8am – 1:30pm)", "من السبت إلى الأربعاء (8 صباحًا - 5 مساءً)\nالخميس (8 صباحًا - 1:30 مساءً)", "https://www.google.com/maps/place/GWM+Quick+Service+Station+Sawaber/@29.3735169,47.9834945,17z/data=!3m1!4b1!4m6!3m5!1s0x3fcf85d89188450f:0x1c90f0dbc2b1d91c!8m2!3d29.3735169!4d47.9834945!16s%2Fg%2F11p1nlzwhh?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"]]],
+        ["jaber", "Jaber Al-Ahmad", "جابر الأحمد", 29.345, 47.77, null, [
+          ["Jaber Mall Showroom", "معرض مول جابر الأحمد", "Opening soon", "الافتتاح قريباً", "S", 29.345, 47.77, "1811112", "Opening soon", "الافتتاح قريباً", "", {"soon": true}]]],
+        ["bayan", "Hawally, Bayan", "حولي، بيان", 29.303, 48.048, null, [
+          ["Bayan Quick Service Center", "محطة خدمة سريعة – بيان", "Opening soon", "الافتتاح قريباً", "C", 29.303, 48.048, "1811112", "Opening soon", "الافتتاح قريباً", "", {"soon": true}]]],
+        ["shuwaikh", "Shuwaikh Industrial", "الشويخ الصناعية", 29.34, 47.94, "kuwaitcity", [
+          ["Shuwaikh Showroom", "معرض الشويخ", "7 St, Shuwaikh Industrial 13076", "شارع 7، منطقة الشويخ الصناعية 13076", "SCP", 29.3343, 47.9461, "1811112", "Showroom: Saturday – Thursday (8am – 8:30pm)\nService & Spare parts: Saturday – Wednesday (8am – 7pm) · Thursday (8am – 5pm)", "المعرض: من السبت إلى الخميس (8 صباحاً – 8:30 مساءً)\nالخدمة وقطع الغيار: من السبت إلى الأربعاء (8 صباحًا - 7 مساءً) · الخميس (8 صباحًا - 5 مساءً)", "https://www.google.com/maps/place/GWM+%D8%AC%D8%B1%D9%8A%D8%AA+%D9%88%D9%88%D9%84+%D9%85%D9%88%D8%AA%D8%B1%E2%80%AD/@29.3349448,47.9444782,18.27z/data=!4m6!3m5!1s0x3fcf9baffa4bf727:0xcd57046d143ee0cf!8m2!3d29.334284!4d47.946135!16s%2Fg%2F11h9bgn6yd?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"]]],
+        ["ahmadi", "Ahmadi", "الأحمدي", 29.08, 48.08, null, [
+          ["Ahmadi Showroom", "معرض الأحمدي", "13002 343 St, Safat", "13002 شارع 343، الصفاة", "SCP", 29.077, 48.083, "1811112", "Showroom: Saturday – Thursday (8am – 8:00pm)\nService & Spare parts: Saturday – Wednesday (8am – 5pm) · Thursday (8am – 1:30pm)", "المعرض: من السبت إلى الخميس (8 صباحاً – 8:00 مساءً)\nالخدمة وقطع الغيار: من السبت إلى الأربعاء (8 صباحًا - 5 مساءً) · الخميس (8 صباحًا - 1:30 مساءً)", "https://www.google.com/maps?sca_esv=912f7c93a37788d4&rlz=1C1YTUH_enKW1066KW1066&sxsrf=AKL5yDjZHnXOYdiK__XT1Pstv7Wa4hVfVA:1795675295203&uact=5&gs_lp=Egxnd3Mtd2l6LXNlcnAiCmd3bSBhaG1hZGkyBBAjGCcyBBAjGCcyBBAjGCcyAhAmMggQABiABBiiBDIIEAAYgAQYogQyCBAAGIAEGKIEMggQABiABBiiBDIFEAAY7wVI4w1Q9QNY_glwAXgAkAEAmAHuA6ABtgyqAQkwLjUuMS4wLjG4AQPIAQD4AQGYAgegAvoIwgIHECMYsAMYJ8ICChAAGEcY1gQYsAPCAg0QABiABBiKBRhDGLADwgIUEC4Y3AYYuAYY2gYYyAMYsAPYAQHCAhcQLhjcBhi4BhjaBhjYAhjIAxiwA9gBAcICChAjGMkCGPAFGCfCAgsQABiABBiKBRiRAsICChAAGIAEGBQYhwLCAgoQABiABBiKBRhDwgIFEAAYgATCAgkQABiABBgKGAvCAgsQABiABBiKBRiGA5gDAIgGAZAGE7oGBggBEAEYGZIHBTEuNS4xoAfwW7IHBTAuNS4xuAfvCMIHBTAuMi41yAccgAgB&um=1&ie=UTF-8&fb=1&gl=kw&sa=X&geocode=KbU6bngAB88_MaTV7WCtGQC1&daddr=13002+343+St,+Safat+00000"]]]
+      ] },
+      lb: { dist: ["Dabboussi Group", "مجموعة دبوسي"], site: "https://gwm-lebanon.com/", cities: [
+        ["jaleldib", "Jal El Dib", "جل الديب", 33.91, 35.58, "beirut", [
+          ["Jal El Dib Showroom", "صالة عرض جل الديب", "Jal el dib, Sea Side Road", "جل الديب، الطريق البحري", "S", 33.91, 35.585, "+961 4 715 666", "Monday-Friday: 08:30 AM - 18:00 PM\nSaturday: 08:30 AM - 13:00 PM", "Monday-Friday: 08:30 AM - 18:00 PM\nSaturday: 08:30 AM - 13:00 PM", "https://maps.app.goo.gl/vEaVRSR2Wpy3ZVSB6"]]],
+        ["tripoli", "Tripoli", "طرابلس", 34.43, 35.84, null, [
+          ["Tripoli Showroom", "صالة عرض طرابلس", "Tripoli, South Tripoli Boulevard", "طرابلس، شارع طرابلس الجنوبي", "S", 34.42, 35.83, "+961 6 410 555", "Monday-Friday: 08:30 AM - 18:00 PM\nSaturday: 08:30 AM - 13:00 PM", "Monday-Friday: 08:30 AM - 18:00 PM\nSaturday: 08:30 AM - 13:00 PM", "https://maps.app.goo.gl/t8XVfFFa4WrJcPsr5"]]]
+      ] },
+      iq: { dist: ["Nahj Al-Iraq", "نهج العراق"], site: "https://gwm.iq/", cities: [
+        ["baghdad", "Baghdad", "بغداد", 33.31, 44.37, "baghdad", [
+          ["Rasafa Showroom", "معرض الرصافة", "Al Nahdha, Close Mohammed Al Qasim Bridge, Baghdad", "النهضة، قرب جسر محمد القاسم، بغداد", "SCP", 33.3367, 44.419, "6955", "Showroom: Sat - Thu: 9:00-21:00 · Fri: 15:00-21:00\nService & parts: Sat - Wed: 8:30-16:30 · Thu: 8:30-15:00", "المعرض: السبت - الخميس: 9:00-21:00 · الجمعة: 15:00-21:00\nالخدمة وقطع الغيار: السبت - الأربعاء: 8:30-16:30 · الخميس: 8:30-15:00", "", {"phone2": "+964 782 900 3000"}],
+          ["Karkh Showroom", "معرض الكرخ", "Nafaq Al-Shurta intersection, Baghdad", "تقاطع نفق الشرطة، بغداد", "S", 33.305, 44.315, "6955", "Sat - Thu: 9:00-21:00\nFri: 15:00-21:00", "السبت - الخميس: 9:00-21:00\nالجمعة: 15:00-21:00", "", {"phone2": "+964 782 783 6157"}],
+          ["Karkh Aftersales Center", "مركز الكرخ لخدمات ما بعد البيع", "Karkh, Police Tunnel, Biscolata Factory Street, Baghdad", "الكرخ، نفق الشرطة، شارع معمل بسكولاتة، بغداد", "CP", 33.3082, 44.3104, "6955", "Sat - Wed: 8:30-16:30\nThu: 8:30-15:00", "السبت - الأربعاء: 8:30-16:30\nالخميس: 8:30-15:00", ""]]],
+        ["erbil", "Erbil", "أربيل", 36.19, 44.01, "erbil", [
+          ["Erbil Showroom", "معرض أربيل", "Near Rozhawa Emergency Hospital, 100m Street, Erbil", "قرب مستشفى روجاوا للطوارئ، شارع 100 متر، أربيل", "SCP", 36.1625, 43.9667, "6955", "Showroom: Sat - Thu: 9:00-21:00\nService & parts: Sat - Wed: 8:30-16:30 · Thu: 8:30-15:00", "المعرض: السبت - الخميس: 9:00-21:00 · الجمعة: 15:00-21:00\nالخدمة وقطع الغيار: السبت - الأربعاء: 8:30-16:30 · الخميس: 8:30-15:00", "", {"phone2": "+964 750 466 3400"}]]],
+        ["basra", "Basra", "البصرة", 30.51, 47.81, null, [
+          ["Basra Wufood Showroom", "معرض الوفود - البصرة", "Wufood Street, Close to Qibla Square, Basra", "شارع الوفود، قرب ساحة القبلة، البصرة", "SCP", 30.4805, 47.8176, "6955", "Showroom: Sat - Thu: 9:00-21:00 · Fri: 15:00-21:00\nService & parts: Sat - Wed: 8:30-16:30 · Thu: 8:30-15:00", "المعرض: السبت - الخميس: 9:00-21:00 · الجمعة: 15:00-21:00\nالخدمة وقطع الغيار: السبت - الأربعاء: 8:30-16:30 · الخميس: 8:30-15:00", "", {"phone2": "+964 783 577 6709"}]]],
+        ["sulaymaniyah", "Sulaymaniyah", "السليمانية", 35.56, 45.43, null, [
+          ["Chwar Chira Showroom", "معرض جوارجرا", "60m Street, Chwar Chira Halabja Group Building, Sulaymaniyah", "شارع 60 متر، جوارجرا، بناية مجموعة حلبجة، السليمانية", "S", 35.565, 45.43, "6955", "Sat - Thu: 9:00-21:00\nFri: 15:00-21:00", "السبت - الخميس: 9:00-21:00\nالجمعة: 15:00-21:00", "", {"phone2": "+964 770 833 0004"}],
+          ["Industrial Area Showroom", "معرض المنطقة الصناعية", "New Exhibition Street, Next to Haval Service Center , Industrial Area, Sulaymaniyah", "شارع المعارض الجديد، بجانب مركز صيانة هافال، المنطقة الصناعية، السليمانية", "S", 35.5563, 45.3957, "6955", "Sat - Thu: 9:00-21:00\nFri: 15:00-21:00", "السبت - الخميس: 9:00-21:00\nالجمعة: 15:00-21:00", "", {"phone2": "+964 770 833 0004"}],
+          ["Sulaymaniyah Aftersales Center", "مركز السليمانية لخدمات ما بعد البيع", "Industry District 1, Near Kajin Center, Sulaymaniyah", "المنطقة الصناعية 1، قرب مركز كاجين، السليمانية", "CP", 35.553, 45.39, "6955", "Sat - Wed: 8:30-16:30\nThu: 8:30-15:00", "السبت - الأربعاء: 8:30-16:30\nالخميس: 8:30-15:00", ""]]],
+        ["duhok", "Duhok", "دهوك", 36.87, 42.95, null, [
+          ["Duhok Showroom", "معرض دهوك", "Close to Evro City, Zakho Way, Duhok, Iraq", "قرب مدينة إيفرو، طريق زاخو، دهوك، العراق", "SCP", 36.8525, 42.9126, "6955", "Showroom: Sat - Thu: 9:00-21:00\nService & parts: Sat - Wed: 8:30-16:30 · Thu: 8:30-15:00", "المعرض: السبت - الخميس: 9:00-21:00\nالخدمة وقطع الغيار: السبت - الأربعاء: 8:30-16:30 · الخميس: 8:30-15:00", "", {"phone2": "+964 750 577 7797"}]]],
+        ["karbala", "Karbala", "كربلاء", 32.62, 44.02, null, [
+          ["Karbala Showroom", "معرض كربلاء", "Karbala Car Exhibition City, Behind Al-Kafeel Hospital, Karbala", "مدينة معارض السيارات، خلف مستشفى الكفيل، كربلاء", "S", 32.5908, 44.035, "6955", "Sat - Thu: 9:00-21:00\nFri: 15:00-21:00", "السبت - الخميس: 9:00-21:00\nالجمعة: 15:00-21:00", "", {"phone2": "+964 788 001 1006"}]]],
+        ["najaf", "Najaf", "النجف", 32.03, 44.35, null, [
+          ["Najaf Aftersales Center", "مركز النجف لخدمات ما بعد البيع", "Across the Northern Garage Bridge, Karbala Street, Najaf", "مقابل جسر الكراج الشمالي، شارع كربلاء، النجف", "CP", 32.072, 44.319, "6955", "Sat - Thu: 8:00-17:00", "السبت - الخميس: 8:00-17:00", ""]]]
+      ] },
+      jo: { dist: ["Nahj Al-Manar", "نهج المنار"], site: "https://gwmjordan.com/", cities: [
+        ["amman", "Amman", "عمّان", 31.95, 35.93, "amman", [
+          ["Nahj Al Manar Showroom", "معرض نهج المنار", "Bldg. No. 123, Mecca Street, Amman, Jordan", "مبنى رقم 123، شارع مكة، عمّان، الأردن", "S", 31.96, 35.905, "+962 6 577 7757", "Sun - Thu: 9:00-21:00\nFri: 16:00-20:00\nSat: 9:00-21:00", "الأحد - الخميس: 9:00-21:00\nالجمعة: 16:00-20:00\nالسبت: 9:00-21:00", ""],
+          ["Nahj Al Manar Service Center & Spare Parts", "مركز نهج المنار للصيانة وقطع الغيار", "Al-Ayoubiyeen St, Abu ‘Alanda - Al Raqeem Industrial Zone, Amman, Jordan", "شارع الأيوبيين، أبو علندا - منطقة الرقيم الصناعية، عمّان، الأردن", "CP", 31.8891, 35.9621, "+962 77 010 1048", "Sun - Wed: 8:00-16:00\nThu: 8:00-15:00\nSat: 8:00-16:00", "الأحد - الأربعاء: 8:00-16:00\nالخميس: 8:00-15:00\nالسبت: 8:00-16:00", ""]]]
+      ] },
+      bh: {"dist": ["Tas’heelat Automotive Company", "شركة التسهيلات للسيارات"], "site": "https://gwmbh.com/", "cities": [["sitra", "Sitra", "سترة", 26.155, 50.62, "manama", [["GWM Showroom", "معرض GWM", "Building 1471, Road 2630, Block 626, Al Akr Al Gharbi, Sitra 1175, Bahrain", "مبنى 1471، طريق 2630، مجمع 626، العكر الغربي، سترة 1175، مملكة البحرين", "S", 26.155, 50.62, "+973 1773 4040", "Saturday – Thursday: 8 AM – 7 PM", "السبت إلى الخميس: 8 صباحاً – 7 مساءً", "https://share.google/ZGa1LosCwVlbwZjaI"]]]]},
+      om: {"dist": ["", ""], "site": "https://www.gwmoman.com/", "cities": [["muscat", "Muscat", "مسقط", 23.59, 58.45, "muscat", [["GWM - Wattayah", "GWM - الوطية", "PB.175, PC.117, Wattayah, Muscat", "ص.ب 175، الرمز البريدي 117، الوطية، مسقط", "S", 23.594507, 58.524072, "+968 9536 0088", "Saturday – Thursday: 8 am – 1 pm & 4 pm – 7 pm\nFriday: closed", "من السبت إلى الخميس: من 8 صباحاً إلى 1 ظهراً ومن 4 عصراً إلى 7 مساءً\nالجمعة: مغلق", "https://www.google.com/maps?ll=23.594507,58.524072&z=16", {"toll": "800 50004"}], ["Wadi Kabir Service Center", "مركز خدمة الوادي الكبير", "HHR4+C45 Muscat, Oman", "HHR4+C45 مسقط، عُمان", "C", 23.591002, 58.552784, "+968 9560 2979", "Sunday – Thursday: 8:00 am – 1:00 pm, 3:00 pm – 6:00 pm\nSaturday: 8:00 am – 1:00 pm, 2:00 pm – 5:00 pm", "من الأحد إلى الخميس: 8:00 صباحاً – 1:00 ظهراً، ومن 3:00 عصراً – 6:00 مساءً\nالسبت: 8:00 صباحاً – 1:00 ظهراً، ومن 2:00 ظهراً – 5:00 مساءً", "https://www.google.com/maps?ll=23.591002,58.552784&z=16", {"toll": "800 50004"}], ["Ghala Service Center", "مركز خدمة غلا", "H9MH+MJW Muscat, Oman", "H9MH+MJW مسقط، عُمان", "C", 23.584249, 58.376507, "+968 9679 1608", "Sunday – Thursday: 8:00 am – 1:00 pm, 2:00 pm – 6:00 pm\nSaturday: 8:00 am – 1:00 pm, 2:00 pm – 5:00 pm", "من الأحد إلى الخميس: 8:00 صباحاً – 1:00 ظهراً، ومن 2:00 ظهراً – 6:00 مساءً\nالسبت: 8:00 صباحاً – 1:00 ظهراً، ومن 2:00 ظهراً – 5:00 مساءً", "https://www.google.com/maps?ll=23.584249,58.376507&z=16", {"toll": "800 50004"}]]], ["mabellah", "Mabellah", "المعبيلة", 23.66, 58.1, null, [["GWM - Mabellah", "GWM - المعبيلة", "Mabellah Saniayah, Muscat", "المعبيلة الصناعية، مسقط", "S", 23.660896, 58.104076, "+968 7905 7084", "Saturday – Thursday: 8 am – 1 pm & 4 pm – 7 pm\nFriday: closed", "من السبت إلى الخميس: من 8 صباحاً إلى 1 ظهراً ومن 4 عصراً إلى 7 مساءً\nالجمعة: مغلق", "https://www.google.com/maps?ll=23.660896,58.104076&z=16", {"toll": "800 50004"}], ["Mabellah Service Center", "مركز خدمة المعبيلة", "M463+9GX Seeb, Oman", "M463+9GX السيب، عُمان", "C", 23.6612, 58.1045, "+968 9550 1071", "Sunday – Thursday: 8:00 am – 1:00 pm, 3:00 pm – 6:00 pm\nSaturday: 8:00 am – 1:00 pm, 2:00 pm – 5:00 pm", "من الأحد إلى الخميس: 8:00 صباحاً – 1:00 ظهراً، ومن 3:00 عصراً – 6:00 مساءً\nالسبت: 8:00 صباحاً – 1:00 ظهراً، ومن 2:00 ظهراً – 5:00 مساءً", "https://www.google.com/maps?ll=23.660896,58.104076&z=16", {"toll": "800 50004"}]]], ["sohar", "Sohar", "صحار", 24.32, 56.75, null, [["GWM - Sohar", "GWM - صحار", "PB.205, PC.321, Ghail Al Shiboul, Al Bahja Street, Sohar", "ص.ب 205، الرمز البريدي 321، غيل الشبول، شارع البهجة، صحار", "S", 24.321667, 56.751111, "+968 9767 9458", "Saturday – Thursday: 8 am – 1 pm & 4 pm – 7 pm\nFriday: closed", "من السبت إلى الخميس: من 8 صباحاً إلى 1 ظهراً ومن 4 عصراً إلى 7 مساءً\nالجمعة: مغلق", "https://www.google.com/maps?ll=24.321667,56.751111&z=16", {"toll": "800 50004"}], ["Sohar Service Center", "مركز خدمة صحار", "8QC2+CP2, Sohar", "8QC2+CP2، صحار", "C", 24.321902, 56.751314, "+968 9937 9134", "Sunday – Thursday: 8:00 am – 1:00 pm, 3:00 pm – 6:00 pm\nSaturday: 8:00 am – 1:00 pm, 2:00 pm – 5:00 pm", "من الأحد إلى الخميس: 8:00 صباحاً – 1:00 ظهراً، ومن 3:00 عصراً – 6:00 مساءً\nالسبت: 8:00 صباحاً – 1:00 ظهراً، ومن 2:00 ظهراً – 5:00 مساءً", "https://www.google.com/maps?ll=24.321902,56.751314&z=16", {"toll": "800 50004"}]]], ["salalah", "Salalah", "صلالة", 17.02, 54.04, null, [["GWM - Salalah", "GWM - صلالة", "P.O. Box 2823, P.C. 211, Salalah (beside Hyundai Showroom)", "ص.ب 2823، الرمز البريدي 211، صلالة (بجانب معرض هيونداي)", "S", 17.016631, 54.044678, "+968 9550 3934", "Saturday – Thursday: 8 am – 1 pm & 4 pm – 7 pm\nFriday: closed", "من السبت إلى الخميس: من 8 صباحاً إلى 1 ظهراً ومن 4 عصراً إلى 7 مساءً\nالجمعة: مغلق", "https://www.google.com/maps?ll=17.016631,54.044678&z=17", {"toll": "800 50004"}], ["Salalah Service Center", "مركز خدمة صلالة", "228V+JQC Salalah, Oman", "228V+JQC صلالة، عُمان", "C", 17.016558, 54.041801, "+968 9436 1114", "Sunday – Thursday: 8:00 am – 1:00 pm, 3:00 pm – 6:00 pm\nSaturday: 8:00 am – 1:00 pm, 2:00 pm – 5:00 pm", "من الأحد إلى الخميس: 8:00 صباحاً – 1:00 ظهراً، ومن 3:00 عصراً – 6:00 مساءً\nالسبت: 8:00 صباحاً – 1:00 ظهراً، ومن 2:00 ظهراً – 5:00 مساءً", "https://www.google.com/maps?ll=17.016558,54.041801&z=16", {"toll": "800 50004"}]]]]},
+      sy: {"dist": ["Ghassan Aboud Automotive", "شركة غسان عبود للسيارات"], "site": "https://gwm.sy/en/", "cities": [["damascusrural", "Damascus Rural", "ريف دمشق", 33.51, 36.32, "damascus", [["Ghassan Aboud Automotive – Harasta", "غسان عبود للسيارات – حرستا", "Harasta Highway, opposite the Ministry of Water Resources", "اوتستراد حرستا، مقابل وزارة الموارد المائية", "S", 33.5504, 36.3534, "+963 011 9414", "Daily: 09:30 – 22:00", "يومياً: 09:30 – 22:00", "https://www.google.com/maps/search/?api=1&query=33.5504,36.3534"], ["Nahhas Sub-dealer", "شركة النحاس – وكيل فرعي", "Sahnaya Bridge", "جسر صحنايا", "S", 33.4340439, 36.2654951, "+963 943 333 014", "Daily: 09:30 – 17:30", "يومياً: 09:30 – 17:30", "https://maps.google.com/maps?q=33.4340439%2C36.2654951&z=17&hl=en", {"dist": ["Nahhas Co. (sub-dealer)", "شركة النحاس (وكيل فرعي)"]}]]], ["aleppo", "Aleppo", "حلب", 36.2, 37.15, null, [["Ghassan Aboud Automotive – Aleppo", "غسان عبود للسيارات – حلب", "Furqan, opposite Martini junction", "الفرقان، مقابل مفرق المارتيني", "S", 36.225, 37.115, "+963 011 9414", "Daily: 09:30 – 20:30", "يومياً: 09:30 – 20:30", "https://maps.app.goo.gl/fUCkFy5uVZ2CB8DY6"], ["Specialized Technical Center for Modern Chinese Car Maintenance", "المركز الفني التخصصي لصيانة السيارات الصينية الحديثة", "Bustan Al Zahra, opposite Huzaifa Ibn Al Yaman Mosque", "بستان الزهرة، مقابل جامع حذيفة بن اليمان", "C", 36.21, 37.13, "+963 932 842 547", "Daily: 09:00 – 17:00", "يومياً: 09:00 – 17:00", "https://maps.app.goo.gl/i6AEWVodYpNmgjtY9?g_st=awb", {"dist": ["Hassan Issano", "حسن عيسانو"]}]]], ["lattakia", "Lattakia", "اللاذقية", 35.53, 35.79, null, [["Mayya Sub-dealer", "شركة ميا التجارية – وكيل فرعي", "Haroun Square", "ساحة هارون", "S", 35.5263443, 35.7916908, "+963 933 477 878", "Daily: 10:00 – 20:00", "يومياً: 10:00 – 20:00", "https://maps.google.com/maps?q=35.526344299316406%2C35.791690826416016&z=17&hl=en", {"dist": ["Mayya Co. (sub-dealer)", "شركة ميا التجارية (وكيل فرعي)"]}]]]]},
+    };
+    let n = 0;
+    const real = (id, en, ar, flag, dial, bbox, R) => ({
+      id, en, ar, flag, dial, bbox, global: R.site, real: true,
+      cities: R.cities.map(([cid, cen, car, lat, lon, tile, ds]) => ({
+        id: cid, en: cen, ar: car, lat, lon, tile,
+        dealers: ds.map(([nen, nar, aen, aar, svc, dlat, dlon, phone, hen, har, link, x]) => {
+          x = x || {}; const dist = x.dist || R.dist;
+          n += 1;
+          const slug = `${cid}-${nen.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}`;
+          return {
+            id: `dealer-${slug}`, country: id, city: cid, svc,
+            en: nen, ar: nar, distEn: dist[0], distAr: dist[1],
+            cityEn: `${cen}, ${en}`, cityAr: `${car}، ${ar}`,
+            addrEn: aen, addrAr: aar,
+            phone, tel: `tel:${phone.replace(/\s/g, '')}`,
+            email: '', mailto: '', hasEmail: false, hasApps: false, hasDist: !!dist[0],
+            phone2: x.phone2 || '', tel2: x.phone2 ? `tel:${x.phone2.replace(/\s/g, '')}` : '', hasPhone2: !!x.phone2,
+            toll: x.toll || '', telToll: x.toll ? `tel:${x.toll.replace(/\s/g, '')}` : '', hasToll: !!x.toll,
+            hoursEn: hen, hoursAr: har,
+            lat: dlat, lon: dlon, site: R.site,
+            map: link || `https://www.google.com/maps/search/?api=1&query=${dlat},${dlon}`,
+            svcs: svc.split('').map(c => ({ code: c, en: SERVICES[c][0], ar: SERVICES[c][1] })),
+          };
+        }),
+      })),
+    });
+    const countries = RAW.map(([id, en, ar, flag, dial, bbox, hours, cities]) => REAL[id] ? real(id, en, ar, flag, dial, bbox, REAL[id]) : ({
+      id, en, ar, flag, dial, bbox,
+      global: '#', // US-6.2: per-country GWM Global URL, configured in CMS
+      cities: cities.map(([cid, cen, car, lat, lon, ds]) => ({
+        id: cid, en: cen, ar: car, lat, lon,
+        dealers: ds.map(([aen, aar, svc, dlat, dlon], k) => {
+          n += 1;
+          const slug = `${cid}-${aen.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+          const num = `${dial} ${String(800 + n).padStart(3, '0')} ${String(1000 + n * 37).slice(-4)}`;
+          const serviceOnly = !svc.includes('S');
+          return {
+            id: `dealer-${slug}`, country: id, city: cid, svc,
+            en: `GWM ${cen} — ${aen}`, ar: `GWM ${car} — ${aar}`,
+            cityEn: `${cen}, ${en}`, cityAr: `${car}، ${ar}`,
+            addrEn: `Building ${10 + n}, Main Road, ${aen}, ${cen}`, addrAr: `مبنى ${10 + n}، الطريق الرئيسي، ${aar}، ${car}`,
+            phone: num, tel: `tel:${num.replace(/\s/g, '')}`,
+            email: `${slug}@example.com`, mailto: `mailto:${slug}@example.com`,
+            hoursEn: (serviceOnly ? H_SVC : hours)[0], hoursAr: (serviceOnly ? H_SVC : hours)[1],
+            lat: lat + dlat, lon: lon + dlon,
+            telegram: k === 0 && ['ae', 'iq', 'jo'].includes(id),
+            distEn: '', distAr: '', hasDist: false, hasEmail: true, hasApps: true, site: '#',
+            map: `https://www.google.com/maps/search/?api=1&query=${(lat + dlat).toFixed(4)},${(lon + dlon).toFixed(4)}`,
+            svcs: svc.split('').map(c => ({ code: c, en: SERVICES[c][0], ar: SERVICES[c][1] })),
+          };
+        }),
+      })),
+    }));
+    this._d = { countries, SERVICES };
+    return this._d;
+  }
+
+  // Fit a lat/lon box into the map frame (simple equirectangular, aspect-corrected)
+  projector(box, W, H) {
+    const [a, b, c, d] = box;
+    const latC = (a + c) / 2, lonC = (b + d) / 2, k = Math.cos(latC * Math.PI / 180);
+    let spanLat = (c - a) * 1.25, spanX = (d - b) * k * 1.25;
+    const aspect = W / H;
+    if (spanX / spanLat > aspect) spanLat = spanX / aspect; else spanX = spanLat * aspect;
+    return (lat, lon) => ({ x: Math.round(W / 2 + ((lon - lonC) * k / spanX) * W), y: Math.round(H / 2 - ((lat - latC) / spanLat) * H) });
+  }
+
+  renderVals() {
+    const { theme, lang, country, city, service, brand, pin, enquiry, sent, openDd, topic } = this.state;
+    const { countries, SERVICES } = this.data();
+    const C = countries.find(c => c.id === country);
+    const CITY = C && C.cities.find(c => c.id === city);
+    const ar = lang === 'ar';
+    const pickCountry = (id) => this.setState({ country: id, city: '', pin: null });
+    const chip = (on) => ({ bg: on ? 'var(--fg)' : 'var(--surface)', ring: on ? 'none' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.12)', color: on ? 'var(--bg)' : 'var(--fg)' });
+
+    // Dealers in scope (country → city → service)
+    const scope = C ? C.cities.filter(c => !city || c.id === city).flatMap(c => c.dealers) : [];
+    // Brands sold at each location: the distributor sheets don't list them yet, so every location carries the full line-up for now (set per location in the CMS)
+    const BRANDS = [['haval', 'HAVAL'], ['tank', 'TANK'], ['wey', 'WEY'], ['ora', 'ORA'], ['poer', 'POER'], ['wingle', 'WINGLE']];
+    const brandsOf = (d) => d.brands || BRANDS.map(b => b[0]);
+    const shown = scope.filter(d => (!service || d.svc.includes(service)) && (!brand || brandsOf(d).includes(brand)));
+
+    // Map
+    const W = 398, H = 340;
+    const REGION = [16, 34, 37.5, 60];
+    // Map views were pre-rendered (Mercator) per region / country / city; same projection here so markers line up
+    const MAPV = {"region":{"k":680.061,"tx":-352.92,"ty":510.11},"ae":{"k":4512.043,"tx":-4053.5,"ty":2149.08},"dubai":{"k":36079.193,"tx":-34582.52,"ty":16541.65},"abudhabi":{"k":36297.831,"tx":-34229.46,"ty":16117.55},"sharjah":{"k":36034.722,"tx":-34633.99,"ty":16625.76},"sa":{"k":1022.423,"tx":-605.79,"ty":626.73},"riyadh":{"k":36222.739,"tx":-29290.25,"ty":16265.24},"jeddah":{"k":37086.94,"tx":-25132.66,"ty":14418.48},"dammam":{"k":35710.351,"tx":-30998.44,"ty":17218.6},"kw":{"k":9992.649,"tx":-8076.5,"ty":5519.17},"kuwaitcity":{"k":34751.916,"tx":-28881.34,"ty":18784.99},"qa":{"k":9746.066,"tx":-8510.17,"ty":4630.61},"doha":{"k":36052.54,"tx":-32203.48,"ty":16592.14},"bh":{"k":29942.628,"tx":-26244.43,"ty":14293.21},"manama":{"k":35768.863,"tx":-31361.7,"ty":17114.25},"om":{"k":1755.285,"tx":-1513.52,"ty":849.01},"muscat":{"k":36540.88,"tx":-37030.16,"ty":15624.08},"jo":{"k":3728.595,"tx":-2215.33,"ty":2318.26},"amman":{"k":33838.096,"tx":-21000.09,"ty":20066.19},"lb":{"k":9225.118,"tx":-5573.16,"ty":5973.64},"beirut":{"k":33105.667,"tx":-20292.78,"ty":20970.27},"iq":{"k":1844.343,"tx":-1207.7,"ty":1309.81},"baghdad":{"k":33328.657,"tx":-25590.44,"ty":20705.54},"erbil":{"k":32188.226,"tx":-24505.74,"ty":21971.27},"sy":{"k":3009.217,"tx":-1851.94,"ty":2124.15},"damascus":{"k":33252.149,"tx":-20841.93,"ty":20797.37}};
+    const viewId = CITY ? (CITY.tile || (MAPV[CITY.id] ? CITY.id : C.id)) : C ? C.id : 'region';
+    const mv = MAPV[viewId];
+    const P = (lat, lon) => ({ x: Math.round(mv.tx + mv.k * lon * Math.PI / 180), y: Math.round(mv.ty - mv.k * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))) });
+    let mapAreas = [];
+    if (!C) mapAreas = countries.map(c => { const cap = c.cities[0]; const p = P(cap.lat, cap.lon);
+      return { ...p, size: 10, en: c.en, ar: c.ar, label: `Select ${c.en}`, pick: () => pickCountry(c.id) }; });
+    // Country view: one numbered cluster per city (keeps the map calm); city view: individual pins
+    const clusters = C && !CITY ? C.cities.map(c => ({ c, n: shown.filter(d => d.city === c.id).length })).filter(x => x.n).map(({ c, n }) => {
+      const p = P(c.lat, c.lon);
+      return { ...p, n, en: c.en, ar: c.ar, label: `${c.en}: ${n} locations, zoom in`, pick: () => this.setState({ city: c.id, pin: null }) }; }) : [];
+    // Nearby markers (Jeddah / Makkah clusters, Karkh showroom / aftersales pins…) would sit on top of each other:
+    // nudge them apart so each stays tappable, and keep them inside the map frame
+    const spread = (list, min, pad, top = pad) => {
+      for (let it = 0; it < 40; it++) {
+        let moved = false;
+        for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+          const a = list[i], b = list[j]; let dx = b.x - a.x, dy = b.y - a.y; const d = Math.hypot(dx, dy);
+          if (d < min) { if (d < 0.5) { dx = 1; dy = 0; } const k = (min - d) / 2 / Math.hypot(dx, dy); a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; moved = true; }
+        }
+        if (!moved) break;
+      }
+      list.forEach(m => { m.x = Math.round(Math.min(W - pad, Math.max(pad, m.x))); m.y = Math.round(Math.min(H - pad, Math.max(top, m.y))); });
+    };
+    spread(clusters, 34, 20);
+    const pins = CITY ? shown.map(d => { const p = P(d.lat, d.lon); const on = pin === d.id;
+      return { ...p, on, size: on ? 26 : 18, z: on ? 3 : 2, label: `${d.en}: ${d.svcs.map(s => s.en).join(', ')}`, pick: () => this.setState({ pin: on ? null : d.id }) }; }) : [];
+    spread(pins, 24, 16, 36);   // pins hang above their point
+    const pd = shown.find(d => d.id === pin);
+    const popup = pd ? { en: pd.en, ar: pd.ar, svcEn: pd.svcs.map(s => s.en).join(' · '), svcAr: pd.svcs.map(s => s.ar).join(' · '), anchor: `#${pd.id}` } : { en: '', ar: '', svcEn: '', svcAr: '', anchor: '#' };
+
+    const svcName = service ? SERVICES[service] : null;
+    const placeEn = CITY ? CITY.en : C ? C.en : 'Middle East';
+    const placeAr = CITY ? CITY.ar : C ? C.ar : 'الشرق الأوسط';
+    const n = shown.length;
+
+        const SVC_OPTS = [['S', 'Showrooms', 'المعارض'], ['T', 'Test-drive locations', 'مواقع تجربة القيادة'], ['C', 'Service centers', 'مراكز الخدمة'], ['P', 'Spare parts locations', 'مواقع قطع الغيار'], ['F', 'Commercial / Fleet centers', 'مراكز المركبات التجارية والأساطيل']];
+
+    return {
+      theme, lang, dir: ar ? 'rtl' : 'ltr',
+      menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,
+      toggleLang: () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' })),
+      setTheme: (t) => this.setState({ theme: t }),
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      openSitemap: () => this.setState({ sitemapOpen: true }),
+      closeSitemap: () => this.setState({ sitemapOpen: false }),
+      blobs: [[100,180,330,152],[-71,760,330,152],[146,1400,330,154],[-89,2100,194,182],[211,2900,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,20,271,208],[370,700,271,208],[-230,1600,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
+
+      // 6.1 / 6.2
+      pickerCountries: countries.map(c => ({ id: c.id, en: c.en, ar: c.ar, count: c.cities.reduce((s, x) => s + x.dealers.length, 0) })),
+      country, pickCountry,
+      hasCountry: !!C, noCountry: !C,
+      globalHref: C ? C.global : '#',
+      globalEn: C ? `Visit GWM ${C.en}` : '', globalAr: C ? `زر موقع GWM ${C.ar}` : '',
+
+      // 6.4 dropdowns (custom so labels can switch EN/AR)
+      dropdowns: [
+        { id: 'brand', en: 'Brand', ar: 'العلامة التجارية', options: [{ v: '', en: 'All brands', ar: 'كل العلامات' }, ...BRANDS.map(([v, n]) => ({ v, en: n, ar: n }))], value: brand, set: (v) => this.setState({ brand: v, pin: null }), disabled: false },
+        { id: 'service', en: 'Facility type', ar: 'نوع المنشأة', options: [{ v: '', en: 'All services', ar: 'كل الخدمات' }, ...SVC_OPTS.map(([v, en, a]) => ({ v, en, ar: a }))], value: service, set: (v) => this.setState({ service: v, pin: null }), disabled: false },
+      ].map((dd, i) => {
+        const open = openDd === dd.id && !dd.disabled;
+        const cur = dd.options.find(o => o.v === dd.value) || dd.options[0];
+        return { en: dd.en, ar: dd.ar, labelId: `dd-${dd.id}`, open, disabled: dd.disabled, z: open ? 20 : 3 - i,
+          valueEn: cur.en, valueAr: cur.ar,
+          valueColor: dd.value ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.75)',
+          ring: open ? 'inset 0 0 0 2px var(--accent)' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.15)',
+          opacity: dd.disabled ? 0.5 : 1, cursor: dd.disabled ? 'not-allowed' : 'pointer', rot: open ? -90 : 90,
+          toggle: () => this.setState({ openDd: open ? null : dd.id }),
+          options: dd.options.map(o => { const on = o.v === dd.value;
+            return { ...o, on, chk: on ? 'block' : 'none', weight: on ? 700 : 400, bg: on ? 'rgba(var(--fg-rgb),0.06)' : 'transparent',
+              pick: () => { dd.set(o.v); this.setState({ openDd: null }); } }; }),
+        };
+      }),
+      clearService: () => this.setState({ service: '', brand: '' }),
+
+      // 6.3 map
+      mapBg: theme === 'light' ? 'rgb(223,229,236)' : 'rgb(11,13,18)',
+      mapImg: `url(assets/maps/map-${theme === 'light' ? 'light' : 'dark'}-${viewId}.png) center / 398px 340px no-repeat`,
+      mapAreas, clusters, pins, hasPopup: !!pd, popup,
+      mapTitleEn: C ? `${placeEn}${svcName ? ' · ' + svcName[0] : ''} · ${n} ${n === 1 ? 'location' : 'locations'}` : 'Tap a country to start',
+      mapTitleAr: C ? `${placeAr}${svcName ? ' · ' + svcName[1] : ''} · ${n} موقع` : 'اضغط على دولة للبدء',
+      zoomOut: () => this.setState(s => s.city ? { city: '', pin: null } : { country: '', city: '', pin: null }),
+
+      // 6.4 list
+      dealers: shown.map(d => ({ ...d,
+        ring: pin === d.id ? 'inset 0 0 0 2px var(--accent)' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.05)',
+        apps: [{ name: 'WhatsApp', icon: 'whatsapp', href: `https://wa.me/${d.phone.replace(/\D/g, '')}`, label: `WhatsApp ${d.en}` },
+          { name: 'Messenger', icon: 'messenger', href: '#', label: `Messenger ${d.en}` }],
+        directions: d.map,
+        enquire: () => this.setState({ enquiry: d.id, sent: false }),
+      })),
+      countEn: `${n} ${n === 1 ? 'location' : 'locations'}`, countAr: `${n} موقع`,
+      noMatch: !!C && n === 0,
+
+      // enquiry
+      enquiryOpen: !!enquiry, enqForm: !sent, enqSent: sent,
+      enqDealer: (() => { const d = scope.find(x => x.id === enquiry); return d ? { en: d.en, ar: d.ar } : { en: '', ar: '' }; })(),
+      enqPhonePh: C ? `${C.dial} …` : '+971 …',
+      enqTopics: [['Buying a new car', 'شراء سيارة جديدة'], ['Test drive', 'تجربة قيادة'], ['Service or repair', 'صيانة أو إصلاح'], ['Spare parts', 'قطع الغيار'], ['Fleet / business', 'أساطيل / شركات']].map(([en, a], i) => ({ en, ar: a, on: topic === i, pick: () => this.setState({ topic: i }), ...chip(topic === i) })),
+      submitEnquiry: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      closeEnquiry: () => this.setState({ enquiry: null, sent: false }),
+    };
+  }
+}
+</script>
+</body>
+</html>

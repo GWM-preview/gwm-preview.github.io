@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="./gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css"><title>GWM — Compare</title></helmet>
+<div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
+<div data-screen-label="Compare" class="gwm-rsp gwm-compare" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
+    <sc-for list="{{ blobs }}" as="b" hint-placeholder-count="0">
+      <div style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; border-radius: 50%; background-color: {{ b.c }}; filter: blur(60px);"></div>
+    </sc-for>
+  </div>
+
+  <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
+    <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+  </div>
+
+  <section data-name="Intro" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; padding: 108px 28px 24px 28px; box-sizing: border-box;">
+    <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 40px; color: var(--fg);"><span style="display: var(--en);">Compare</span><span style="display: var(--ar);">المقارنة</span></h1>
+    <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Put up to three cars side by side: trims of one model, or models from different GWM brands.</span><span style="display: var(--ar);">قارن حتى ثلاث سيارات جنباً إلى جنب: فئات من الطراز نفسه أو طرازات من علامات GWM المختلفة.</span></p>
+  </section>
+
+  <div data-name="Compare slots" class="gwm-subnav" style="position: sticky; top: 68px; z-index: 30; padding: 0 8px 12px 8px; box-sizing: border-box;">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+      <sc-for list="{{ slots }}" as="s" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; min-width: 0;">
+          <sc-if value="{{ s.filled }}" hint-placeholder-val="{{ true }}">
+            <div class="gwm-cmp-slot" style="position: relative; height: 173px; border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); display: flex; flex-direction: column; gap: 8px; padding: 12px; box-sizing: border-box; color: var(--fg);">
+              <div aria-hidden="true" class="gwm-cmp-slot-img" style="position: relative; height: 80px; flex-shrink: 0;">
+                <div style="position: absolute; left: -47px; top: -15px; width: 197px; height: 111px; background: {{ s.bg }}"></div>
+              </div>
+              <button type="button" onClick="{{ s.remove }}" aria-label="{{ s.removeLabel }}" style="position: absolute; top: 4px; inset-inline-end: 4px; width: 28px; height: 28px; border-radius: 100px; background-color: rgba(8,8,8,0.7); display: flex; justify-content: center; align-items: center; color: rgb(255,255,255);">
+                <span style="width: 12px; height: 12px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat;"></span>
+              </button>
+              <div style="position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0;">
+                <span style="font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);">{{ s.brand }}</span>
+                <span class="gwm-cmp-slot-name" style="font-weight: 600; font-size: 14px; line-height: 17px;">{{ s.name }}</span>
+                <span style="font-weight: 600; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ s.trimEn }}</span><span style="display: var(--ar);">{{ s.trimAr }}</span></span>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ s.empty }}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="gwm-cmp-slot" onClick="{{ openPicker }}" style="height: 173px; border-radius: 16px; border: 1px dashed rgba(var(--fg-rgb),0.35); display: flex; flex-direction: column; gap: 8px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
+              <span style="width: 20px; height: 20px; background-color: var(--accent); mask: url(assets/icons/plus.svg) center / contain no-repeat;"></span>
+              <span style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Add car</span><span style="display: var(--ar);">أضف سيارة</span></span>
+            </button>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div data-name="Compare controls" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px 28px 8px 28px; box-sizing: border-box;">
+    <button type="button" role="switch" aria-checked="{{ diffOnly }}" onClick="{{ toggleDiff }}" style="min-height: 44px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 16px; color: var(--fg); text-align: start;">
+      <span style="font-weight: 600; font-size: 16px; line-height: 24px;"><span style="display: var(--en);">Show differences only</span><span style="display: var(--ar);">إظهار الاختلافات فقط</span></span>
+      <span aria-hidden="true" style="position: relative; width: 48px; height: 28px; flex-shrink: 0; border-radius: 100px; background-color: {{ switchBg }}; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); transition: background-color .2s;">
+        <span style="position: absolute; top: 3px; inset-inline-start: {{ knobX }}px; width: 22px; height: 22px; border-radius: 100px; background-color: rgb(255,255,255); transition: inset-inline-start .2s;"></span>
+      </span>
+    </button>
+    <ul aria-label="Legend" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px 20px;">
+      <li style="display: flex; flex-direction: row; gap: 6px; align-items: center; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);">
+        <span style="width: 18px; height: 18px; background-color: var(--accent); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
+        <span><span style="display: var(--en);">Standard</span><span style="display: var(--ar);">قياسي</span></span>
+      </li>
+      <li style="display: flex; flex-direction: row; gap: 6px; align-items: center; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);">
+        <span style="padding: 0 6px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); font-weight: 700; font-size: 9px; line-height: 15px; letter-spacing: calc(0.5px * var(--ls)); text-transform: uppercase; color: var(--fg);"><span style="display: var(--en);">Opt</span><span style="display: var(--ar);">اختياري</span></span>
+        <span><span style="display: var(--en);">Optional</span><span style="display: var(--ar);">اختياري</span></span>
+      </li>
+      <li style="display: flex; flex-direction: row; gap: 6px; align-items: center; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);">
+        <span style="font-weight: 700; font-size: 14px; color: rgba(var(--fg-rgb),0.7);">—</span>
+        <span><span style="display: var(--en);">Not available</span><span style="display: var(--ar);">غير متوفر</span></span>
+      </li>
+    </ul>
+  </div>
+
+  <section data-name="Comparison table" aria-label="Comparison table" style="position: relative; z-index: 1; display: flex; flex-direction: column; padding: 16px 0 64px 0; box-sizing: border-box;">
+    <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="4">
+      <div style="border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column;">
+        <button type="button" onClick="{{ sec.toggle }}" aria-expanded="{{ sec.open }}" style="height: 60px; min-height: 44px; display: flex; flex-direction: row; padding: 18px 28px; justify-content: space-between; align-items: center; box-sizing: border-box; color: var(--fg); text-align: start;">
+          <span style="display: flex; flex-direction: row; gap: 10px; align-items: baseline;">
+            <span style="font-family: var(--font); font-weight: 600; font-size: 18px; line-height: 1;"><span style="display: var(--en);">{{ sec.en }}</span><span style="display: var(--ar);">{{ sec.ar }}</span></span>
+            <span style="font-weight: 600; font-size: 12px; line-height: 1; color: rgba(var(--fg-rgb),0.7);">{{ sec.count }}</span>
+          </span>
+          <span aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; background-color: {{ sec.iconColor }}; mask: {{ sec.icon }} center / contain no-repeat;"></span>
+        </button>
+        <sc-if value="{{ sec.open }}" hint-placeholder-val="{{ true }}">
+          <div role="table" aria-label="{{ sec.en }}" style="display: flex; flex-direction: column; padding: 0 0 20px 0;">
+            <sc-for list="{{ sec.rows }}" as="r" hint-placeholder-count="4">
+              <div role="row" style="display: flex; flex-direction: column; gap: 8px; padding: 16px 8px; border-top: 1px solid rgba(var(--fg-rgb),0.07); box-sizing: border-box;">
+                <span role="rowheader" style="padding: 0 20px; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ r.en }}</span><span style="display: var(--ar);">{{ r.ar }}</span></span>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+                  <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3">
+                    <div role="cell" aria-label="{{ c.label }}" style="min-height: 44px; border-radius: 8px; background-color: var(--surface); box-shadow: {{ c.ring }}; display: flex; justify-content: center; align-items: center; padding: 8px 6px; box-sizing: border-box; text-align: center">
+                      <sc-if value="{{ c.isYes }}" hint-placeholder-val="{{ true }}">
+                        <span aria-hidden="true" style="width: 18px; height: 18px; background-color: var(--accent); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
+                      </sc-if>
+                      <sc-if value="{{ c.isNo }}" hint-placeholder-val="{{ false }}">
+                        <span aria-hidden="true" style="font-weight: 700; font-size: 16px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);">—</span>
+                      </sc-if>
+                      <sc-if value="{{ c.isOpt }}" hint-placeholder-val="{{ false }}">
+                        <span aria-hidden="true" style="padding: 1px 8px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); font-weight: 700; font-size: 10px; line-height: 16px; letter-spacing: calc(0.5px * var(--ls)); text-transform: uppercase; color: var(--fg);"><span style="display: var(--en);">Optional</span><span style="display: var(--ar);">اختياري</span></span>
+                      </sc-if>
+                      <sc-if value="{{ c.isText }}" hint-placeholder-val="{{ false }}">
+                        <span style="font-weight: 400; font-size: 12px; line-height: 18px; color: var(--fg); overflow-wrap: anywhere; text-align: center"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></span>
+                      </sc-if>
+                      <sc-if value="{{ c.isTbc }}" hint-placeholder-val="{{ false }}">
+                        <span style="font-weight: 600; font-size: 11px; line-height: 16px; color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">TBC</span><span style="display: var(--ar);">لاحقاً</span></span>
+                      </sc-if>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ sec.allSame }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; padding: 12px 28px 0 28px; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">No differences in this section.</span><span style="display: var(--ar);">لا توجد اختلافات في هذا القسم.</span></p>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+    <p style="margin: 0; padding: 20px 28px 0 28px; font-weight: 400; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Specifications shown for the Saudi Arabia / Middle East market. Equipment may vary by trim and market. Confirm final specifications with your local GWM dealer.</span><span style="display: var(--ar);">المواصفات المعروضة خاصة بسوق السعودية والشرق الأوسط. قد تختلف التجهيزات حسب الفئة والسوق. يرجى تأكيد المواصفات النهائية مع وكيل GWM المحلي.</span></p>
+  </section>
+
+  <section data-name="Next step" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 24px; padding: 28px; box-sizing: border-box;">
+    <div aria-hidden="true" style="position: absolute; left: -108px; bottom: -110px; width: 330px; height: 154px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.2); filter: blur(80px); pointer-events: none;"></div>
+    <div style="position: relative; display: flex; flex-direction: column; gap: 12px;">
+      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Made Your Choice?</span><span style="display: var(--ar);">هل اتخذت قرارك؟</span></h2>
+      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Feel the difference on the road with your local GWM team.</span><span style="display: var(--ar);">اشعر بالفرق على الطريق مع فريق GWM المحلي.</span></p>
+    </div>
+    <div style="position: relative; display: flex; flex-direction: column; gap: 16px;">
+      <a class="gwm-btn" href="#" style="height: 52px; border-radius: 8px; overflow: hidden; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
+        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Book a test drive</span><span style="display: var(--ar);">احجز تجربة قيادة</span></span>
+        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+      </a>
+      <a class="gwm-btn-ghost" href="Brands.dc.html" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 16px 0; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
+        <span style="font-weight: 700; font-size: 14px; text-align: center; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Browse all models</span><span style="display: var(--ar);">تصفّح جميع الطرازات</span></span>
+        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
+      </a>
+    </div>
+  </section>
+
+  <div style="position: relative; z-index: 1;">
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 64 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
+  </div>
+  <div style="position: sticky; bottom: 0; z-index: 40;">
+    <dc-import name="GWM Quick Nav" active="compare" hint-size="100%,70px"></dc-import>
+  </div>
+</div>
+
+<sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
+  <div class="gwm-cmp-overlay" style="position: fixed; inset: 0; z-index: 90; background-color: rgba(0,0,0,0.6); display: flex; flex-direction: column; justify-content: flex-end; align-items: center;">
+    <button type="button" onClick="{{ closePicker }}" aria-label="Close" tabindex="-1" style="position: absolute; inset: 0; cursor: default;"></button>
+    <div role="dialog" aria-modal="true" aria-label="Add a car to compare" class="gwm-cmp-picker" style="position: relative; width: 100%; max-width: 414px; max-height: 82vh; overflow-y: auto; border-radius: 16px 28px 0 0; background-color: var(--surface); box-shadow: inset 0 1px 0 rgba(var(--fg-rgb),0.1); display: flex; flex-direction: column; gap: 20px; padding: 12px 28px 32px 28px; box-sizing: border-box;">
+      <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.25);"></span>
+      <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Add a car</span><span style="display: var(--ar);">أضف سيارة</span></h2>
+          <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ slotsLeftEn }}</span><span style="display: var(--ar);">{{ slotsLeftAr }}</span></span>
+        </div>
+        <button type="button" onClick="{{ closePicker }}" aria-label="Close" style="width: 44px; height: 44px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; color: var(--fg);">
+          <span style="width: 14px; height: 14px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat;"></span>
+        </button>
+      </div>
+      <div role="group" aria-label="Brand" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{ pickerBrands }}" as="pb" hint-placeholder-count="7">
+          <button type="button" onClick="{{ pb.pick }}" aria-pressed="{{ pb.on }}" style="height: 36px; border-radius: 8px; padding: 0 14px; background-color: {{ pb.bg }}; box-shadow: {{ pb.ring }}; color: {{ pb.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;"><span style="display: var(--en);">{{ pb.en }}</span><span style="display: var(--ar);">{{ pb.ar }}</span></button>
+        </sc-for>
+      </div>
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+        <sc-for list="{{ pickerItems }}" as="pi" hint-placeholder-count="5">
+          <li style="border-top: 1px solid rgba(var(--fg-rgb),0.08);">
+            <button type="button" onClick="{{ pi.add }}" disabled="{{ pi.disabled }}" style="width: 100%; min-height: 68px; display: flex; flex-direction: row; gap: 14px; align-items: center; padding: 10px 0; box-sizing: border-box; color: var(--fg); text-align: start; opacity: {{ pi.opacity }}; cursor: {{ pi.cursor }};">
+              <span aria-hidden="true" style="width: 72px; height: 48px; flex-shrink: 0; border-radius: 8px; background: {{ pi.bg }}; background-color: rgb(15,16,20);"></span>
+              <span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                <span style="font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;">{{ pi.brand }}</span>
+                <span style="font-weight: 600; font-size: 16px; line-height: 20px;">{{ pi.name }}</span>
+                <span style="font-weight: 400; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ pi.trimEn }}</span><span style="display: var(--ar);">{{ pi.trimAr }}</span></span>
+              </span>
+              <span style="flex-shrink: 0; display: flex; flex-direction: row; gap: 6px; align-items: center; font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: {{ pi.actionColor }};">
+                <span style="width: 14px; height: 14px; background-color: currentColor; mask: {{ pi.icon }} center / contain no-repeat;"></span>
+                <span><span style="display: var(--en);">{{ pi.actionEn }}</span><span style="display: var(--ar);">{{ pi.actionAr }}</span></span>
+              </span>
+            </button>
+          </li>
+        </sc-for>
+      </ul>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Main navigation menu" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 414px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Menu" theme="{{ theme }}" on-theme="{{ setTheme }}" on-close="{{ closeMenu }}" on-language="{{ toggleLang }}" hint-size="100%,100%"></dc-import>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ sitemapOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Sitemap" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 480px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Sitemap" on-close="{{ closeSitemap }}" hint-size="100%,876px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
+class Component extends DCLogic {
+  DEFAULT = ['v7-high-2wd', 'v7-top-4wd', 'v7-top-phev'];
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, pickerOpen: false, pickerBrand: 'all', diffOnly: false,
+    items: ['v7-high-2wd', 'v7-top-4wd', 'v7-top-phev'], open: { overview: true, chassis: true, exterior: false, interior: false, seats: false, safety: true, security: false, media: false, glass: false, lights: false, climate: false } };
+  componentWillUnmount() { window.removeEventListener('scroll', this._onStick); }
+  componentDidMount() {
+    // Sticky slots: no background in place; frosted like the header once stuck under it
+    this._onStick = () => { const n = document.querySelector('.gwm-subnav'); if (!n) return; const stuck = n.getBoundingClientRect().top <= 68.5 && window.scrollY > 0; if ((n.dataset.stuck === '1') !== stuck) n.dataset.stuck = stuck ? '1' : '0'; };
+    window.addEventListener('scroll', this._onStick, { passive: true }); setTimeout(this._onStick, 0);
+    let theme = this.props.theme, lang = this.props.lang, items = null;
+    try {
+      theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang;
+      items = JSON.parse(localStorage.getItem('gwm.compare') || 'null');
+    } catch (e) {}
+    const next = { theme: theme || 'dark', lang: lang || 'en' };
+    if (Array.isArray(items)) next.items = items.filter(id => this.car(id)).slice(0, 3);
+    this.setState(next);
+  }
+  componentDidUpdate(prev) {
+    if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
+    if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
+    const d = document.documentElement;
+    d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
+    d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); localStorage.setItem('gwm.compare', JSON.stringify(this.state.items)); } catch (e) {}
+  }
+
+  // ---------- Catalogue ----------
+  // HAVAL V7 variants come from "V7 Specs.xlsx" (Middle East / Saudi config sheet: High & TOP columns).
+  // Other models are listed so cross-brand comparison works; their detailed specs are TBC.
+  img(f, pos) { return `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`; }
+  catalogue() {
+    if (this._cat) return this._cat;
+    const v7 = this.img('07ad7ad72b70f63c.png', 'center / contain');
+    const C = [
+      { id: 'v7-high-2wd', brand: 'HAVAL', bid: 'haval', name: 'V7', trimEn: 'High · 2.0T 2WD', trimAr: 'High · ‏2.0T دفع ثنائي', bg: v7, spec: 'A' },
+      { id: 'v7-top-4wd', brand: 'HAVAL', bid: 'haval', name: 'V7', trimEn: 'TOP · 2.0T 4WD', trimAr: 'TOP · ‏2.0T دفع رباعي', bg: v7, spec: 'B' },
+      { id: 'v7-top-phev', brand: 'HAVAL', bid: 'haval', name: 'V7', trimEn: 'TOP · PHEV 4WD', trimAr: 'TOP · هجين قابل للشحن رباعي', bg: v7, spec: 'C' },
+    ];
+    const O = [
+      ['haval', 'HAVAL', 'Jolion', 'ICE · HEV', 'e5c5b426e52ac6e9.png'], ['haval', 'HAVAL', 'Jolion Max', 'ICE', '08b9988383fae93b.png'],
+      ['haval', 'HAVAL', 'H6', 'ICE · HEV · PHEV', 'bc61bfe5451a1385.png'], ['haval', 'HAVAL', 'H6 GT', 'ICE', '3e724e222f7756c9.png'],
+      ['haval', 'HAVAL', 'H7', 'ICE · HEV', '958ca0aebe0c44f3.png'], ['haval', 'HAVAL', 'H9', 'ICE', '572cd2c18edd6c06.png'],
+      ['tank', 'TANK', 'Tank 300', 'ICE · HEV', '81a31f8cfe25e09c-crop.png'], ['tank', 'TANK', 'Tank 500', 'ICE · HEV', '95dcb6268d0ef963-crop.png'],
+      ['tank', 'TANK', 'Tank 700', 'HEV', '5e32b68f089952f7-crop.png'], ['tank', 'TANK', 'Tank 700 Hi4T', 'PHEV', '5e32b68f089952f7-crop.png'],
+      ['wey', 'WEY', 'V9X', 'PHEV', '875531a9ba3e9921.png'], ['ora', 'ORA', 'Ora 5', 'BEV', 'c321bde0e79ba819-crop.png'],
+      ['poer', 'POER', 'Poer 2.0T', 'ICE', 'd586264d14101ec9-crop.png'], ['poer', 'POER', 'Poer 2.4T', 'ICE', 'd586264d14101ec9-crop.png'],
+      ['wingle', 'WINGLE', 'Wingle 5', 'ICE', 'b1d9732080b6c28d.png'], ['wingle', 'WINGLE', 'Wingle 7', 'ICE', 'c98673332d261f50-crop.png'],
+    ].map(([bid, brand, name, pt, f]) => ({ id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), bid, brand, name, trimEn: pt, trimAr: pt, bg: this.img(f, /-crop|^(e5c5|08b9|bc61|3e72|958c|572c)/.test(f) ? 'center / contain' : 'center / cover'), spec: null }));
+    this._cat = C.concat(O);
+    return this._cat;
+  }
+  car(id) { return this.catalogue().find(c => c.id === id); }
+
+  // ---------- Spec data (A = High 2.0T 2WD, B = TOP 2.0T 4WD, C = TOP PHEV 4WD) ----------
+  // 1 = standard, 0 = not available, 2 = optional, [en, ar] = text value
+  specs() {
+    const T = (en, ar) => [en, ar || en];
+    const R = (en, ar, a, b, c) => ({ en, ar, v: { A: a, B: b, C: c } });
+    return [
+      { id: 'overview', en: 'Overview', ar: 'نظرة عامة', rows: [
+        R('Powertrain', 'نظام الدفع', T('Petrol (ICE)', 'بنزين (ICE)'), T('Petrol (ICE)', 'بنزين (ICE)'), T('Plug-in hybrid (PHEV)', 'هجين قابل للشحن (PHEV)')),
+        R('Engine', 'المحرك', T('2.0T (4N20A)'), T('2.0T (4N20A)'), T('1.5T (4B15M) + e-motor', '1.5T (4B15M) + محرك كهربائي')),
+        R('Transmission', 'ناقل الحركة', T('9-speed DCT', 'DCT بـ9 سرعات'), T('9-speed DCT', 'DCT بـ9 سرعات'), T('DHT hybrid', 'DHT هجين')),
+        R('Drive', 'الدفع', T('2WD', 'ثنائي'), T('4WD', 'رباعي'), T('4WD (e-motor)', 'رباعي كهربائي')),
+        R('Wheels & tyres', 'العجلات والإطارات', T('18" · 265/60 R18'), T('19" · 255/60 R19'), T('19" · 255/60 R19')),
+        R('Emissions', 'الانبعاثات', T('Euro 5 / Euro 6b', 'يورو 5 / يورو 6b'), T('Euro 5 / Euro 6b', 'يورو 5 / يورو 6b'), T('Euro 5 / Euro 6b', 'يورو 5 / يورو 6b')),
+        R('Terrain modes', 'أوضاع التضاريس', T('Standard, Sport, Eco, Snow, Auto', 'عادي، رياضي، اقتصادي، ثلج، تلقائي'), T('Standard, Sport, Eco, Snow, Mud, Sand, Grass, Auto', 'عادي، رياضي، اقتصادي، ثلج، طين، رمل، عشب، تلقائي'), T('Standard, Sport, Eco, Snow, Sand, Mud, 4WD', 'عادي، رياضي، اقتصادي، ثلج، رمل، طين، رباعي')),
+      ] },
+      { id: 'chassis', en: 'Chassis & steering', ar: 'الهيكل والتوجيه', rows: [
+        R('MacPherson front / multi-link rear suspension', 'تعليق ماكفرسون أمامي / متعدد الوصلات خلفي', 1, 1, 1),
+        R('Speed-sensitive electric power steering', 'توجيه كهربائي متغير حسب السرعة', 1, 1, 1),
+        R('Steering modes: Sport, Comfort, Light', 'أوضاع التوجيه: رياضي، مريح، خفيف', 1, 1, 1),
+        R('Electronic parking brake + auto hold', 'فرامل يد إلكترونية + تثبيت تلقائي', 1, 1, 1),
+        R('Braking torque control (BTC)', 'التحكم بعزم الكبح (BTC)', 1, 1, 1),
+        R('Intelligent electronic 4WD', 'دفع رباعي إلكتروني ذكي', 0, 1, 0),
+        R('Electric-motor 4WD', 'دفع رباعي بمحرك كهربائي', 0, 0, 1),
+        R('Rear electronic differential lock', 'قفل تفاضلي خلفي إلكتروني', 0, 1, 1),
+        R('Column-mounted gear shifter', 'ذراع تبديل على عمود التوجيه', 1, 1, 1),
+        R('Brakes', 'المكابح', T('Vented front / disc rear', 'أمامية مهواة / خلفية قرصية'), T('Vented front / disc rear', 'أمامية مهواة / خلفية قرصية'), T('Vented front & rear', 'مهواة أمامية وخلفية')),
+        R('Stationary charging mode', 'الشحن أثناء التوقف', 0, 0, 1),
+        R('Rear-mounted full-size spare wheel', 'إطار احتياطي كامل الحجم خلفي', 1, 1, 1),
+        R('Smart start-stop', 'نظام التشغيل والإيقاف الذكي', 1, 1, 0),
+      ] },
+      { id: 'exterior', en: 'Exterior', ar: 'الخارجية', rows: [
+        R('Panoramic sunroof', 'فتحة سقف بانورامية', 2, 1, 1),
+        R('Rain-sensing wipers', 'مساحات بحساس مطر', 1, 1, 1),
+        R('Roof rails', 'قضبان السقف', 1, 1, 1),
+        R('Gloss black window trim', 'إطار نوافذ أسود لامع', 1, 1, 1),
+        R('Fender trim', 'زخرفة الرفارف', 0, 1, 1),
+        R('Vehicle-to-load (V2L) power station', 'محطة طاقة متنقلة (V2L)', 0, 0, 1),
+        R('Remote engine start (key)', 'تشغيل عن بُعد (المفتاح)', 1, 1, 1),
+      ] },
+      { id: 'interior', en: 'Interior', ar: 'المقصورة', rows: [
+        R('Microfibre leather multi-function steering wheel', 'مقود متعدد الوظائف بجلد مايكروفايبر', 1, 1, 1),
+        R('50 W wireless charging', 'شحن لاسلكي 50 واط', 1, 1, 1),
+        R('Soft-touch dashboard & door panels', 'لوحة قيادة وأبواب ناعمة الملمس', 1, 1, 1),
+        R('Cooled centre armrest box', 'صندوق مسند ذراع مبرّد', 1, 1, 1),
+        R('Rear sunshades', 'ستائر شمسية خلفية', 0, 1, 1),
+        R('Camping lights', 'أضواء التخييم', 0, 1, 1),
+        R('Paddle shifters', 'مبدلات خلف المقود', 1, 1, 0),
+        R('220 V power outlet', 'مخرج كهرباء 220 فولت', T('400 W', '400 واط'), T('400 W', '400 واط'), T('2.2 kW', '2.2 كيلوواط')),
+        R('12 V outlets (front & boot)', 'مخارج 12 فولت (أمامي وصندوق)', 1, 1, 1),
+        R('Fixed cargo hooks', 'خطافات تثبيت أمتعة', 1, 0, 0),
+      ] },
+      { id: 'seats', en: 'Seats', ar: 'المقاعد', rows: [
+        R('Leatherette upholstery', 'تنجيد جلد صناعي', 1, 1, 1),
+        R('Driver seat', 'مقعد السائق', T('6-way power', 'كهربائي 6 اتجاهات'), T('8-way power', 'كهربائي 8 اتجاهات'), T('8-way power', 'كهربائي 8 اتجاهات')),
+        R('Passenger seat', 'مقعد الراكب', T('4-way manual', 'يدوي 4 اتجاهات'), T('4-way power', 'كهربائي 4 اتجاهات'), T('4-way power', 'كهربائي 4 اتجاهات')),
+        R('Driver lumbar support', 'دعم أسفل الظهر للسائق', T('2-way power', 'كهربائي باتجاهين'), T('4-way power', 'كهربائي 4 اتجاهات'), T('4-way power', 'كهربائي 4 اتجاهات')),
+        R('Ventilated front seats', 'مقاعد أمامية مهواة', 1, 1, 1),
+        R('Driver seat memory + welcome function', 'ذاكرة مقعد السائق + وضع الترحيب', 0, 1, 1),
+        R('Heated steering wheel & front seats', 'تدفئة المقود والمقاعد الأمامية', 2, 2, 2),
+        R('60/40 split-folding rear seats', 'مقاعد خلفية قابلة للطي 60/40', 1, 1, 1),
+        R('Reclining rear backrest (2 positions)', 'مسند ظهر خلفي قابل للإمالة (وضعان)', 1, 1, 1),
+        R('Rear centre armrest with cupholders', 'مسند ذراع خلفي مع حامل أكواب', 1, 1, 1),
+      ] },
+      { id: 'safety', en: 'Safety & driver assistance', ar: 'السلامة ومساعدة السائق', rows: [
+        R('Front, side & curtain airbags', 'وسائد هوائية أمامية وجانبية وستائرية', 1, 1, 1),
+        R('ISOFIX child-seat anchors', 'نقاط تثبيت مقاعد الأطفال ISOFIX', 1, 1, 1),
+        R('Traction control & rollover mitigation', 'التحكم بالجر ومنع الانقلاب', 1, 1, 1),
+        R('Hill descent control & hill start assist', 'التحكم بالنزول ومساعد الانطلاق على المرتفعات', 1, 1, 1),
+        R('Brake control system', 'نظام التحكم بالمكابح', T('ESP'), T('ESP'), T('IBC')),
+        R('Tyre pressure monitoring', 'مراقبة ضغط الإطارات', 1, 1, 1),
+        R('360° camera', 'كاميرا 360°', 1, 1, 1),
+        R('Parking sensors (front / rear)', 'حساسات الركن (أمامي / خلفي)', T('4 / 4'), T('4 / 4 · 6 / 6 opt.', '4 / 4 · 6 / 6 اختياري'), T('4 / 4 · 6 / 6 opt.', '4 / 4 · 6 / 6 اختياري')),
+        R('Automatic parking + reverse tracking', 'ركن تلقائي + تتبع مسار الرجوع', 0, 2, 2),
+        R('Cruise control', 'مثبت السرعة', T('Standard', 'عادي'), T('Adaptive', 'تكيّفي'), T('Adaptive', 'تكيّفي')),
+        R('Forward collision warning + AEB', 'تحذير الاصطدام الأمامي + كبح طارئ', 0, 1, 1),
+        R('Lane departure, keeping & centering', 'تحذير مغادرة المسار والحفاظ عليه وتوسيطه', 0, 1, 1),
+        R('Traffic jam & intelligent cruise assist', 'مساعد الازدحام والقيادة الذكية', 0, 1, 1),
+        R('Blind-spot detection + lane change assist', 'رصد النقطة العمياء + مساعد تغيير المسار', 0, 1, 1),
+        R('Emergency lane keeping', 'الحفاظ الطارئ على المسار', 0, 1, 1),
+        R('Rear cross-traffic warning & braking', 'تحذير وكبح حركة المرور الخلفية', 0, 1, 1),
+        R('Rear collision & door opening warning', 'تحذير الاصطدام الخلفي وفتح الأبواب', 0, 1, 1),
+        R('Traffic sign recognition', 'التعرف على إشارات المرور', 0, 1, 1),
+        R('Driver fatigue monitoring', 'مراقبة إرهاق السائق', 1, 1, 1),
+        R('Off-road expert mode & light off-road cruise', 'وضع خبير الطرق الوعرة ومثبت سرعة للطرق الوعرة', 0, 1, 0),
+      ] },
+      { id: 'security', en: 'Security & access', ar: 'الأمان والدخول', rows: [
+        R('Smart keys (2) + push-button start', 'مفتاحان ذكيان + تشغيل بزر', 1, 1, 1),
+        R('Keyless entry (front doors)', 'دخول بدون مفتاح (الأبواب الأمامية)', 1, 1, 1),
+        R('Anti-theft alarm + immobiliser', 'إنذار ضد السرقة + مانع تشغيل', 1, 1, 1),
+        R('Automatic unlock after collision', 'فتح تلقائي للأقفال بعد الاصطدام', 1, 1, 1),
+      ] },
+      { id: 'media', en: 'Multimedia', ar: 'الوسائط المتعددة', rows: [
+        R('12.3" digital instrument cluster', 'عدادات رقمية 12.3 بوصة', 1, 1, 1),
+        R('15.6" touchscreen', 'شاشة لمس 15.6 بوصة', 1, 1, 1),
+        R('9" head-up display', 'شاشة عرض أمامية 9 بوصات', 0, 1, 1),
+        R('Audio system', 'النظام الصوتي', T('8 speakers', '8 سماعات'), T('10 premium speakers + amp', '10 سماعات فاخرة + مضخم'), T('10 premium speakers + amp', '10 سماعات فاخرة + مضخم')),
+        R('Bluetooth & voice recognition', 'بلوتوث والتعرف على الصوت', 1, 1, 1),
+        R('Transparent chassis view', 'رؤية أسفل السيارة الشفافة', 1, 1, 1),
+        R('Off-road information display', 'شاشة معلومات الطرق الوعرة', 0, 1, 1),
+        R('USB-A + USB-C, front & rear', 'منافذ USB-A وUSB-C أمامية وخلفية', 1, 1, 1),
+      ] },
+      { id: 'glass', en: 'Glass & mirrors', ar: 'الزجاج والمرايا', rows: [
+        R('Auto-dimming rear-view mirror', 'مرآة داخلية ذاتية التعتيم', 0, 1, 1),
+        R('One-touch windows with anti-pinch', 'نوافذ بلمسة واحدة مع منع الانحشار', 1, 1, 1),
+        R('Heated, power-folding mirrors', 'مرايا خارجية مدفأة قابلة للطي كهربائياً', 1, 1, 1),
+        R('Mirror memory + reverse tilt-down', 'ذاكرة المرايا + الإمالة عند الرجوع', 0, 1, 1),
+        R('Acoustic front glass', 'زجاج أمامي عازل للصوت', 1, 1, 1),
+      ] },
+      { id: 'lights', en: 'Lighting', ar: 'الإضاءة', rows: [
+        R('LED headlights & taillights', 'مصابيح أمامية وخلفية LED', 1, 1, 1),
+        R('Auto headlights + follow-me-home', 'مصابيح تلقائية + إضاءة المرافقة', 1, 1, 1),
+        R('Automatic high beam', 'تبديل تلقائي للضوء العالي', 0, 1, 1),
+        R('Multi-colour ambient lighting', 'إضاءة محيطية متعددة الألوان', 0, 1, 1),
+      ] },
+      { id: 'climate', en: 'Climate', ar: 'التكييف', rows: [
+        R('Dual-zone automatic climate control', 'تكييف تلقائي ثنائي المناطق', 1, 1, 1),
+        R('Rear air vents', 'فتحات تكييف خلفية', 1, 1, 1),
+        R('High-temperature climate package', 'باقة المناخ الحار', 1, 1, 1),
+      ] },
+    ];
+  }
+
+  cell(val) {
+    const base = { isYes: false, isNo: false, isOpt: false, isText: false, isTbc: false, en: '', ar: '', bg: 'var(--surface)', ring: 'inset 0 0 0 1px rgba(var(--fg-rgb),0.05)' };
+    if (val === undefined) return { ...base, isTbc: true, label: 'To be confirmed', key: '?' };
+    if (val === null) return { ...base, isNo: false, label: 'Empty', key: null, bg: 'transparent', ring: 'inset 0 0 0 1px rgba(var(--fg-rgb),0.05)' };
+    if (val === 1) return { ...base, isYes: true, label: 'Standard', key: '1' };
+    if (val === 0) return { ...base, isNo: true, label: 'Not available', key: '0' };
+    if (val === 2) return { ...base, isOpt: true, label: 'Optional', key: '2' };
+    return { ...base, isText: true, en: val[0], ar: val[1], label: val[0], key: val[0] };
+  }
+
+  renderVals() {
+    const { theme, lang, items, diffOnly, open, pickerBrand } = this.state;
+    const cars = [0, 1, 2].map(i => items[i] ? this.car(items[i]) : null);
+    const setItems = (next) => this.setState({ items: next });
+
+    const slots = cars.map((c, i) => c ? {
+      filled: true, empty: false, brand: c.brand, name: c.name, trimEn: c.trimEn, trimAr: c.trimAr, bg: c.bg,
+      removeLabel: `Remove ${c.brand} ${c.name} ${c.trimEn}`,
+      remove: () => setItems(items.filter((_, j) => j !== i)),
+    } : { filled: false, empty: true });
+
+    const sections = this.specs().map(sec => {
+      let rows = sec.rows.map(r => {
+        const vals = cars.map(c => !c ? null : (c.spec ? r.v[c.spec] : (sec.id === 'overview' && r.en === 'Powertrain' ? [c.trimEn, c.trimAr] : undefined)));
+        const cells = vals.map(v => this.cell(v));
+        const keys = cells.filter(c => c.key !== null).map(c => c.key);
+        const same = keys.length > 1 && keys.every(k => k === keys[0]);
+        return { en: r.en, ar: r.ar, cells, same };
+      });
+      const total = rows.length;
+      if (diffOnly) rows = rows.filter(r => !r.same);
+      const isOpen = !!open[sec.id];
+      return {
+        id: sec.id, en: sec.en, ar: sec.ar, rows, open: isOpen,
+        count: diffOnly ? `${rows.length}/${total}` : `${total}`,
+        allSame: diffOnly && rows.length === 0,
+        toggle: () => this.setState(s => ({ open: { ...s.open, [sec.id]: !s.open[sec.id] } })),
+        icon: isOpen ? 'url(assets/icons/minus.svg)' : 'url(assets/icons/add.svg)',
+        iconColor: isOpen ? 'var(--accent)' : 'var(--icon-muted)',
+      };
+    });
+
+    const full = items.length >= 3;
+    const BR = [['all', 'All', 'الكل'], ['haval', 'HAVAL', 'HAVAL'], ['tank', 'TANK', 'TANK'], ['wey', 'WEY', 'WEY'], ['ora', 'ORA', 'ORA'], ['poer', 'POER', 'POER'], ['wingle', 'WINGLE', 'WINGLE']];
+    const pickerBrands = BR.map(([id, en, ar]) => {
+      const on = pickerBrand === id;
+      return { en, ar, on, pick: () => this.setState({ pickerBrand: id }),
+        bg: on ? 'var(--fg)' : 'transparent', ring: on ? 'none' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.25)', color: on ? 'var(--bg)' : 'var(--fg)' };
+    });
+    const pickerItems = this.catalogue().filter(c => pickerBrand === 'all' || c.bid === pickerBrand).map(c => {
+      const added = items.includes(c.id);
+      const disabled = added || full;
+      return {
+        brand: c.brand, name: c.name, trimEn: c.spec ? c.trimEn : `${c.trimEn} · full specs TBC`, trimAr: c.spec ? c.trimAr : `${c.trimAr} · المواصفات لاحقاً`, bg: c.bg,
+        disabled, opacity: disabled && !added ? 0.5 : 1, cursor: disabled ? 'default' : 'pointer',
+        actionEn: added ? 'Added' : 'Add', actionAr: added ? 'مضافة' : 'أضف',
+        actionColor: added ? 'var(--accent-check)' : 'var(--fg)',
+        icon: added ? 'url(assets/icons/check-sm.svg)' : 'url(assets/icons/plus.svg)',
+        add: () => { if (disabled) return; const next = [...items, c.id]; this.setState({ items: next, pickerOpen: next.length < 3 }); },
+      };
+    });
+    const left = 3 - items.length;
+
+    return {
+      theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
+      menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,
+      toggleLang: () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' })),
+      setTheme: (t) => this.setState({ theme: t }),
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      openSitemap: () => this.setState({ sitemapOpen: true }),
+      closeSitemap: () => this.setState({ sitemapOpen: false }),
+      blobs: [[100,120,330,152],[-144,700,330,152],[146,1400,330,154],[-89,2200,194,182],[211,3000,287,103],[-28,3800,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,20,271,208],[370,900,271,208],[-230,1900,271,208],[370,2900,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
+      slots, sections,
+      diffOnly, toggleDiff: () => this.setState(s => ({ diffOnly: !s.diffOnly })),
+      switchBg: diffOnly ? 'var(--accent-strong)' : 'rgba(var(--fg-rgb),0.15)',
+      knobX: diffOnly ? 23 : 3,
+      pickerOpen: this.state.pickerOpen,
+      openPicker: () => this.setState({ pickerOpen: true }),
+      closePicker: () => this.setState({ pickerOpen: false }),
+      pickerBrands, pickerItems,
+      slotsLeftEn: left === 1 ? '1 slot left' : `${left} slots left`, slotsLeftAr: `الخانات المتبقية: ${left}`,
+    };
+  }
+}
+</script>
+</body>
+</html>

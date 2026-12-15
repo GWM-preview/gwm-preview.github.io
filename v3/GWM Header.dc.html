@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css"></helmet>
+<header data-name="Header" class="gwm-hdr" style="position: relative; height: 68px; display: flex; flex-direction: column; justify-content: center; width: 100%;">
+  <sc-if value="{{ gradient }}" hint-placeholder-val="{{ true }}">
+    <div data-name="Header gradient" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 132px; pointer-events: none; background: linear-gradient(180deg, rgba(var(--bg-rgb),0.92) 0%, rgba(var(--bg-rgb),0.65) 40%, rgba(var(--bg-rgb),0.25) 72%, rgba(var(--bg-rgb),0) 100%);"></div>
+  </sc-if>
+  <div data-name="Background+HorizontalBorder+OverlayBlur" class="gwm-hdr-bar" style="position: relative; flex: 1; align-self: stretch; background-color: {{ barBg }}; backdrop-filter: {{ barBlur }}; -webkit-backdrop-filter: {{ barBlur }}; display: flex; flex-direction: row; padding: 12px 28px; justify-content: space-between; align-items: center; gap: 24px; box-sizing: border-box;">
+    <a href="Home.dc.html" aria-label="GWM home" style="display: block; width: 122px; height: 26px; margin: 1px 0; background-color: rgb(255,255,255); mask: url(assets/icons/gwm-logo.svg) left center / contain no-repeat; flex-shrink: 0;"></a>
+    <nav class="gwm-dnav" aria-label="Main navigation">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
+        <div class="gwm-dnav-item">
+          <sc-if value="{{ n.link }}" hint-placeholder-val="{{ true }}">
+            <a href="{{ n.href }}" class="gwm-dnav-link" aria-current="{{ n.cur }}"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span></a>
+          </sc-if>
+          <sc-if value="{{ n.group }}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="gwm-dnav-link" aria-haspopup="true"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span><span class="gwm-chev" aria-hidden="true"></span></button>
+            <div class="gwm-dd">
+              <sc-for list="{{ n.sub }}" as="sb" hint-placeholder-count="6">
+                <a href="{{ sb.href }}" class="gwm-dd-link"><span style="display: var(--en);">{{ sb.en }}</span><span style="display: var(--ar);">{{ sb.ar }}</span></a>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </nav>
+    <div class="gwm-hdr-actions" style="height: 32px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-shrink: 0;">
+      <sc-if value="{{ hasTheme }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="gwm-hdr-theme" aria-label="{{ themeLabel }}" onClick="{{ flipTheme }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);">
+          <span style="width: 22px; height: 22px; background-color: currentColor; mask: {{ themeIcon }};"></span>
+        </button>
+      </sc-if>
+      <a href="Compare.dc.html" class="gwm-hdr-compare" aria-label="Compare models" style="width: 32px; height: 32px; justify-content: center; align-items: center; color: var(--fg);">
+        <span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/nav-compare.svg) center / contain no-repeat"></span>
+      </a><button aria-label="Switch language" onClick="{{ onLanguage }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);">
+        <span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/language.svg) center / contain no-repeat"></span>
+      </button>
+      <button aria-label="Search" onClick="{{ onSearch }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);">
+        <span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/search.svg) center / contain no-repeat"></span>
+      </button>
+      
+      <button class="gwm-burger" aria-label="Open menu" onClick="{{ onMenu }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);">
+        <span style="width: 24px; height: 24px; background-color: currentColor; mask: url(assets/icons/menu.svg) center / contain no-repeat;"></span>
+      </button>
+      <a href="Dealers.dc.html" class="gwm-cta gwm-hdr-cta"><span class="gwm-cta-label"><span style="display: var(--en);">Find a Dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></span></a>
+    </div>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:68},&quot;onMenu&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;},&quot;onLanguage&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;},&quot;onSearch&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;onTheme&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(t: 'dark' | 'light') =&gt; void&quot;},&quot;gradient&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;reveal&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  // ---- Scroll reveal for the whole page (the header is on every page, so it runs everywhere) ----
+  // Blocks fade in and rise ~32px as they enter the viewport, then stay in place.
+  // Blocks entering together are staggered (data-in="1…8" → 0–1.05s delay, see styles.css),
+  // so on load the hero picture appears first, then the heading, then the copy and the button.
+  componentDidMount() {
+    if ((this.props.reveal ?? true) === false || typeof window === 'undefined') return;
+    if (window.__gwmReveal) return;
+    if (!('IntersectionObserver' in window)) return;
+    // Prototype: the reveal runs even with the OS 'reduce motion' setting on (production should respect it).
+    window.__gwmReveal = this;
+    document.documentElement.classList.add('gwm-reveal-on');
+    this._io = new IntersectionObserver((entries) => {
+      let n = 0;
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        n += 1;
+        e.target.setAttribute('data-in', String(Math.min(n, 8)));
+        this._io.unobserve(e.target);
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    this.tagReveal();
+    this._t = setTimeout(() => this.tagReveal(), 400);
+    const root = document.querySelector('[data-screen-label]');
+    if (root && 'MutationObserver' in window) {
+      this._mo = new MutationObserver(() => { clearTimeout(this._mt); this._mt = setTimeout(() => this.tagReveal(), 60); });
+      this._mo.observe(root, { childList: true, subtree: true });
+    }
+  }
+  componentWillUnmount() {
+    if (window.__gwmReveal !== this) return;
+    if (this._io) this._io.disconnect();
+    if (this._mo) this._mo.disconnect();
+    clearTimeout(this._t); clearTimeout(this._mt);
+    window.__gwmReveal = null;
+    document.documentElement.classList.remove('gwm-reveal-on');
+  }
+  tagSections(root) {
+    // Blocks = the page's top-level sections (and other top-level strips such as tab bars and the footer).
+    // When a block scrolls into view, its items fade in one after another with a slight rise.
+    // An item marked data-reveal-group is split into its own children (e.g. hero copy: title, text, buttons).
+    if (!this._sio) this._sio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const blk = e.target; blk.setAttribute('data-rvs', 'in'); this._sio.unobserve(blk);
+        (blk._rvItems || []).forEach((el, i) => { el.style.transitionDelay = (i * 0.14).toFixed(2) + 's'; el.setAttribute('data-in', '1'); });
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
+    const skip = (el) => /position:\s*(absolute|fixed|sticky)|transform|opacity/.test(el.getAttribute('style') || '') || el.getAttribute('role') === 'dialog';
+    Array.from(root.children).forEach((blk) => {
+      if (blk.tagName === 'SCRIPT' || (!blk.hasAttribute('data-rvs') && skip(blk))) return;
+      const isSec = blk.tagName === 'SECTION';
+      let kids = isSec ? Array.from(blk.children) : [blk];
+      kids = kids.flatMap((k) => (k.hasAttribute('data-reveal-group') ? Array.from(k.children) : [k]));
+      const items = [];
+      kids.forEach((el) => {
+        if (el.hasAttribute('data-reveal')) { items.push(el); return; }
+        if (isSec && skip(el)) return;
+        items.push(el);
+      });
+      blk._rvItems = items;
+      const done = blk.getAttribute('data-rvs') === 'in';
+      const fresh = [];
+      items.forEach((el) => {
+        if (el.hasAttribute('data-rv')) return;
+        if (!done) { el.style.transition = 'none'; fresh.push(el); }   // hide instantly, no fade-out flash
+        if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', '');
+        el.setAttribute('data-rv', '');
+        if (done) el.setAttribute('data-in', '1');
+      });
+      if (fresh.length) { void blk.offsetHeight; requestAnimationFrame(() => fresh.forEach((el) => { el.style.transition = ''; })); }
+      if (!blk.hasAttribute('data-rvs')) { blk.setAttribute('data-rvs', ''); this._sio.observe(blk); }
+    });
+  }
+  tagReveal() {
+    const root = document.querySelector('[data-screen-label]');
+    if (!root || !this._io) return;
+    // hero picture: large background layers of the first block zoom/fade in first
+    const hero = root.querySelector('section');
+    if (hero) hero.querySelectorAll('div[style*="url("]').forEach((el) => {
+      if (el.hasAttribute('data-rv') || el.hasAttribute('data-reveal')) return;
+      const st = el.getAttribute('style') || '';
+      if (/transform|opacity|mask/.test(st) || el.offsetWidth < 300) return;
+      if (el.parentElement && el.parentElement.closest('[data-reveal]')) return;
+      el.setAttribute('data-reveal', 'zoom');
+    });
+    // Section mode (opt-in per page: data-reveal-mode="sections" on the screen root).
+    // Each section's blocks fade in one by one with a slight rise when the section scrolls into view.
+    if (root.getAttribute('data-reveal-mode') === 'sections') return this.tagSections(root);
+    const SEL = '[data-reveal], h1, h2, h3, h4, p, article, figure, img, dl, ul, ol, table, form, details, [role="tablist"], [role="tabpanel"], [role="radiogroup"], [data-name="Border"], a[style*="height: 52px"], button[style*="height: 52px"], a[style*="overflow: hidden"][style*="position: relative"]';
+    root.querySelectorAll(SEL).forEach((el) => {
+      if (el.hasAttribute('data-rv')) return;
+      if (el.closest('[style*="position: sticky"], [role="dialog"], header')) return;
+      const up = el.parentElement && el.parentElement.closest('[data-reveal]');
+      if (up && root.contains(up)) return;
+      if (!el.hasAttribute('data-reveal')) {
+        const st = el.getAttribute('style') || '';
+        if (/transform|opacity/.test(st)) return;
+        el.setAttribute('data-reveal', '');
+      }
+      el.setAttribute('data-rv', '');
+      this._io.observe(el);
+    });
+  }
+  renderVals() {
+    const gradient = this.props.gradient ?? true;
+    const theme = this.props.theme ?? 'dark';
+    return {
+      gradient,
+      barBg: gradient ? 'transparent' : 'var(--header-bg)',
+      barBlur: gradient ? 'blur(10px)' : 'blur(16px)',
+      onMenu: this.props.onMenu, onLanguage: this.props.onLanguage, onSearch: this.props.onSearch,
+      nav: this.nav(),
+      hasTheme: !!this.props.onTheme,
+      themeLabel: theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme',
+      themeIcon: `url(assets/icons/${theme === 'light' ? 'bedtime' : 'clear_day'}.svg) center / contain no-repeat`,
+      flipTheme: () => this.props.onTheme && this.props.onTheme(theme === 'light' ? 'dark' : 'light'),
+    };
+  }
+  // Desktop navigation (≥1024px; the burger menu is used below that). Same structure as the mobile menu.
+  nav() {
+    const page = (typeof location !== 'undefined' && (location.pathname.split('/').pop() || '')) || '';
+    const L = (en, ar, href) => ({ link: true, group: false, en, ar, href, cur: page && href.split('#')[0] === page ? 'page' : undefined });
+    const G = (en, ar, sub) => ({ link: false, group: true, en, ar, sub });
+    const S = (en, ar, href) => ({ en, ar, href });
+    return [
+      L('Home', 'الرئيسية', 'Home.dc.html'),
+      G('Brands', 'العلامات', [S('All brands', 'جميع العلامات', 'Brands.dc.html'), S('HAVAL', 'HAVAL', 'Brands.dc.html'), S('TANK', 'TANK', 'Brands.dc.html'), S('WEY', 'WEY', 'Brands.dc.html'), S('POER', 'POER', 'Brands.dc.html'), S('ORA', 'ORA', 'Brands.dc.html'), S('WINGLE', 'WINGLE', 'Brands.dc.html')]),
+      L('Owners', 'الملاك', 'Owners-Aftersales.dc.html'),
+      G('Discover GWM', 'اكتشف GWM', [S('About GWM', 'عن GWM', 'About.dc.html'), S('Technology & Innovation', 'التقنية والابتكار', 'Innovations.dc.html'), S('Motorsport & Lifestyle', 'رياضة السيارات وأسلوب الحياة', 'Motorsport.dc.html')]),
+      L('News', 'الأخبار', 'News.dc.html'),
+      L('Fleet Business', 'الأساطيل والأعمال', 'Fleet-Business.dc.html'),
+      L('Contact Us', 'اتصل بنا', 'Contact.dc.html'),
+    ];
+  }
+}
+</script>
+</body>
+</html>
