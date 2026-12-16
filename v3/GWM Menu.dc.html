@@ -7,15 +7,16 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=52"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=65"></helmet>
 <div data-name="Main navigation menu" style="position: relative; overflow: hidden; width: 100%; min-height: 100svh; box-sizing: border-box; background-color: var(--bg); display: flex; flex-direction: column; font-family: var(--font); color: var(--fg);">
-  <div data-name="Header" style="position: relative; z-index: 1; height: 68px; display: flex; flex-direction: column; justify-content: center; align-self: stretch; opacity: 1">
-    <div style="flex: 1; align-self: stretch; background-color: transparent; backdrop-filter: blur(16px); display: flex; flex-direction: row; padding: 12px 28px; justify-content: space-between; align-items: center; box-sizing: border-box; opacity: 1; background-image: none">
-      <div style="width: 122px; height: 26px; margin: 1px 0; background-color: rgb(255,255,255); mask: url(assets/icons/gwm-logo.svg) left center / contain no-repeat; flex-shrink: 0;"></div>
-      <div style="width: 112px; height: 32px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-shrink: 0;">
-        <button aria-label="Switch language" onClick="{{ onLanguage }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/language.svg) center / contain no-repeat"></span></button>
-        <button aria-label="Search" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/search.svg) center / contain no-repeat"></span></button>
-        <button aria-label="Close navigation menu" onClick="{{ onClose }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 24px; height: 24px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat"></span></button>
+  <div data-name="Header" style="position: relative; z-index: 1; height: 68px; margin-top: 9px; display: flex; flex-direction: column; justify-content: center; align-self: stretch; opacity: 1">
+    <div style="flex: 1; align-self: stretch; background-color: transparent; backdrop-filter: blur(16px); display: flex; flex-direction: row; padding-block: 12px; padding-inline: 28px 20px; justify-content: space-between; align-items: center; box-sizing: border-box; opacity: 1; background-image: none">
+      <div role="img" aria-label="GWM" style="width: 122px; height: 26px; margin: 1px 0; background-color: var(--fg); mask: url(assets/icons/gwm-logo.svg) left center / contain no-repeat; flex-shrink: 0;"></div>
+      <div style="height: 44px; display: flex; flex-direction: row; gap: 0; align-items: center; flex-shrink: 0;">
+        <button aria-label="Switch language" onClick="{{ onLanguage }}" style="width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/language.svg) center / contain no-repeat"></span></button>
+        <button aria-label="Search" style="width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/search.svg) center / contain no-repeat"></span></button>
+        <button aria-label="Close navigation menu" onClick="{{ onClose }}" style="width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 24px; height: 24px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat"></span></button>
+        <a href="Dealers.dc.html" class="gwm-cta gwm-menu-hdr-cta"><span class="gwm-cta-label"><span style="display: var(--en);">Find a Dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></span></a>
       </div>
     </div>
   </div>
@@ -29,7 +30,7 @@
         </sc-if>
         <sc-if value="{{ it.group }}" hint-placeholder-val="{{ false }}">
           <button type="button" onClick="{{ it.toggle }}" aria-expanded="{{ it.open }}" class="gwm-link" style="height: 52px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; color: var(--fg); text-align: start;">
-            <span style="font-weight: 600; font-size: 17px; white-space: nowrap; line-height: 1;"><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span>
+            <span style="font-weight: 600; font-size: 18px; white-space: nowrap; line-height: 1;"><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span>
             <span class="gwm-chev" aria-hidden="true" style="transform: rotate({{ it.rot }}deg);"></span>
           </button>
           <sc-if value="{{ it.open }}" hint-placeholder-val="{{ false }}">
@@ -42,6 +43,9 @@
         </sc-if>
       </div>
   </sc-for></nav>
+  <div data-name="Find a Dealer" style="position: relative; z-index: 1; display: flex; padding: 16px 28px 0; box-sizing: border-box; align-self: stretch;">
+    <a href="Dealers.dc.html" class="gwm-cta" style="flex: 1 1 auto; height: 53px; font-size: 15px;"><span class="gwm-cta-label"><span style="display: var(--en);">Find a Dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></span></a>
+  </div>
   <div data-name="Theme switch" style="position: relative; z-index: 1; display: flex; flex-direction: row; gap: 8px; padding: 24px 28px; align-items: flex-start; box-sizing: border-box; align-self: stretch;">
     <button onClick="{{ setDark }}" aria-pressed="{{ isDark }}" style="height: 53px; border-radius: 100px; box-shadow: {{ darkRing }}; display: flex; flex-direction: row; gap: 8px; padding: 16px; justify-content: center; align-items: center; box-sizing: border-box; flex: 1 1 0; color: var(--fg);">
       <span style="width: 20px; height: 20px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/bedtime.svg) center / 15.375px 15.361px no-repeat;"></span>
@@ -64,16 +68,13 @@ class Component extends DCLogic {
       const open = this.state.open === id;
       return { link: false, group: true, en, ar, sub, open, rot: open ? 180 : 0, toggle: () => this.setState({ open: open ? null : id }) };
     };
-    // Figma (Prototype Mobile Updated › Main navigation menu): one flat list, no dropdowns.
-    // Home, Brands and Compare live in the bottom quick nav.
+    // Same items, order and dropdowns as the desktop header nav (GWM Header.dc.html › nav()).
     return [
-      L('Discover GWM', 'اكتشف GWM', 'About.dc.html'),
-      L('Technology & Innovation', 'التقنية والابتكار', 'Innovations.dc.html'),
-      L('Motorsport', 'رياضة السيارات', 'Motorsport.dc.html'),
+      G('brands', 'Brands', 'العلامات', [S('All brands', 'جميع العلامات', 'Brands.dc.html'), S('HAVAL', 'HAVAL', 'Brands.dc.html'), S('TANK', 'TANK', 'Brands.dc.html'), S('WEY', 'WEY', 'Brands.dc.html'), S('POER', 'POER', 'Brands.dc.html'), S('ORA', 'ORA', 'Brands.dc.html'), S('WINGLE', 'WINGLE', 'Brands.dc.html')]),
+      L('Owners', 'الملاك', 'Owners-Aftersales.dc.html'),
+      G('discover', 'Discover GWM', 'اكتشف GWM', [S('About GWM', 'عن GWM', 'About.dc.html'), S('Technology & Innovation', 'التقنية والابتكار', 'Innovations.dc.html'), S('Motorsport & Lifestyle', 'رياضة السيارات وأسلوب الحياة', 'Motorsport.dc.html')]),
       L('News', 'الأخبار', 'News.dc.html'),
       L('Fleet Business', 'الأساطيل والأعمال', 'Fleet-Business.dc.html'),
-      L('Owners', 'الملاك', 'Owners-Aftersales.dc.html'),
-      L('Find a Dealer', 'ابحث عن وكيل', 'Dealers.dc.html'),
       L('Contact Us', 'اتصل بنا', 'Contact.dc.html'),
     ];
   }

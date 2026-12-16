@@ -341,14 +341,19 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
 }
 [data-screen-label]::after {
   /* Figma watermark (Prototype Mobile Refined 2 › Home Page / Desktop › Home): GWM emblem image,
-     mobile 414×896 frame: 386.8 × 262.5, centred, upright, 15% opacity */
+     mobile 414×896 frame: 386.8 × 262.5, centred, upright, 6% opacity */
   content: ""; position: fixed; left: calc(50% + 0.36vw); top: 50%; z-index: -1; pointer-events: none;
-  width: 93.43vw; aspect-ratio: 554 / 376; translate: -50% -50%; rotate: none;
-  background: url(assets/img/fig/bg-emblem.png) center / 100% 100% no-repeat; opacity: 0.15;
+  width: 93.43vw; aspect-ratio: 1066 / 742; translate: -50% -50%; rotate: none;
+  /* vector emblem (assets/icons/gwm-emblem-bg.svg, straight-on) as a mask over a gradient: bright at the top, fading out towards the bottom */
+  /* colour follows the theme: light emblem on the dark theme, dark emblem on the light theme */
+  background: linear-gradient(170deg, rgba(var(--fg-rgb),1) 0%, rgba(var(--fg-rgb),.5) 40%, rgba(var(--fg-rgb),.12) 75%, rgba(var(--fg-rgb),0) 100%);
+  -webkit-mask: url(assets/icons/gwm-emblem-bg.svg) center / 100% 100% no-repeat; mask: url(assets/icons/gwm-emblem-bg.svg) center / 100% 100% no-repeat; opacity: 0.06;
 }
+/* footer: solid fill in the page colour so the background emblem does not show through */
+.gwm-ftr { position: relative; background-color: var(--bg) !important; }
 @media (min-width: 1024px) {
-  /* desktop 1440×900 frame: 1013.9 × 688.2, centred, upright, 10% opacity */
-  [data-screen-label]::after { left: 50%; width: 70.41vw; opacity: 0.10; }
+  /* desktop 1440×900 frame: 1013.9 × 688.2, centred, upright, 3.5% opacity */
+  [data-screen-label]::after { left: 50%; width: 70.41vw; opacity: 0.035; }
 }
 
 
@@ -1133,7 +1138,8 @@ html[data-pm-hide] .gwm-qn-wrap { translate: 0 calc(100% + 20px); opacity: 0; }
   .gwm-ftr [role="img"][aria-label="GWM"] { width: 96px !important; height: 20px !important; }
   .gwm-ftr-nav > div:last-child [data-name="List"] { gap: 0 20px !important; }
   .gwm-ftr-nav > div:last-child [data-name="List"] a.gwm-link { height: auto !important; min-height: 40px !important; padding: 0 !important; font-size: 13px !important; color: rgba(var(--fg-rgb), .55) !important; }
-  .gwm-ftr-nav > div:last-child > span:last-child { font-size: 12px !important; color: rgba(var(--fg-rgb), .38) !important; }
+  /* copyright: same size and colour as the legal links next to it */
+  .gwm-ftr-nav > div:last-child > span:last-child { font-size: 13px !important; color: rgba(var(--fg-rgb), .55) !important; }
 }
 
 /* ---- Light theme: header bar and bottom dock are clean frosted white (not grey over dark photos) ---- */
@@ -1169,16 +1175,28 @@ html.pm[data-theme="light"][data-pm-scrolled] .gwm-hdr-bar {
 /* ---- Footer below 1024: all menu columns are shown under the brand line ---- */
 @container gwmftr (max-width: 1023px) {
   .gwm-ftr .gwm-fcols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 20px; padding: 36px 0 8px; border-top: 1px solid rgba(var(--fg-rgb), .1); }
-  .gwm-ftr .gwm-fcols > div { gap: 4px !important; }
-  .gwm-ftr .gwm-fcols > div > span:first-child { margin-bottom: 8px; }
-  .gwm-ftr .gwm-fcols a.gwm-link { min-height: 40px !important; padding-block: 0 !important; font-size: 15px !important; }
+  .gwm-ftr .gwm-fcols > div { gap: 0 !important; }
+  .gwm-ftr .gwm-fcols > div > span:first-child { margin-bottom: 10px; }
+  /* even spacing: equal padding above and below every link, so two-line links get the same gap as one-line ones */
+  .gwm-ftr .gwm-fcols a.gwm-link { height: auto !important; min-height: 0 !important; padding-block: 5px !important; line-height: 1.35 !important; font-size: 15px !important; }
 }
 @container gwmftr (max-width: 767px) {
   .gwm-ftr .gwm-ftr-brand { order: 0; margin-bottom: 28px; }
   .gwm-ftr .gwm-fcols { order: 1; }
-  .gwm-ftr .gwm-fcols > div:nth-child(2) { grid-row: span 2; }
 }
 @container gwmftr (min-width: 768px) and (max-width: 1023px) {
   .gwm-ftr-nav > [data-name="HorizontalBorder"] { order: -1; border-bottom: 0 !important; padding-bottom: 32px !important; }
   .gwm-ftr .gwm-fcols { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---- Burger menu: its top row sits exactly where the page header is, so nothing jumps when it opens.
+   Phones: logo + 3 icons. 768px and up: full-width row like the header bar, Find a Dealer at the far end. ---- */
+.gwm-menu-hdr-cta { display: none !important; }
+@media (min-width: 768px) {
+  .gwm-dlg:has([data-name="Main navigation menu"]) { max-width: none !important; }
+  [data-name="Main navigation menu"] > :not([data-name="Header"]) { width: min(100%, 560px); margin-inline: auto; }
+  [data-name="Main navigation menu"] > [data-name="Header"] { margin-top: 10px !important; }
+  [data-name="Main navigation menu"] > [data-name="Header"] > div { padding-inline: 40px 34px !important; }
+  [data-name="Main navigation menu"] > [data-name="Find a Dealer"] { display: none !important; }
+  .gwm-menu-hdr-cta { display: inline-flex !important; height: 40px; margin-inline-start: 12px; }
 }

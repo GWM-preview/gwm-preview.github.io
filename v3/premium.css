@@ -488,3 +488,8 @@ html.pm-motion.gwm-reveal-on .gwm-home [data-name="Technology"] .gwm-hscroll a.g
 /* ================= Splash: the big background emblem stays hidden on the black splash, fades in with the page ================= */
 html.pm-intro:not(.pm-go) [data-screen-label]::after { opacity: 0 !important; }
 html.pm-intro.pm-go [data-screen-label]::after { transition: opacity 1.2s ease 1.4s; }
+
+/* ================= Hero in the light theme: same dark shade as the dark theme (the photo fades into dark, not into the light page) ================= */
+html.pm [data-theme="light"] .gwm-home [data-name="Section - GWM featured vehicles"] { background-color: rgb(8,8,8); }
+/* Splash in the light theme stays black, exactly as in the dark theme */
+html.pm-intro:not(.pm-go) [data-theme], html.pm-intro:not(.pm-go) .gwm-home { background-color: #000 !important; }
