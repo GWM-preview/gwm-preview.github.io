@@ -44,7 +44,7 @@ html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass:is(:hover, :focus-visible) {
   html.pm .gwm-home .gwm-hero-content { padding: 120px var(--gut, 40px) 72px !important; gap: 44px !important; }
   html.pm .gwm-home .gwm-hero-content h1.gwm-hero-h1 { font-size: clamp(64px, 7vw, 120px) !important; line-height: .96 !important; max-width: none !important; }
   html.pm .gwm-home .gwm-hero-content h1.gwm-hero-h1 .gwm-hl { white-space: nowrap; }
-  html.pm .gwm-home .gwm-hero-content > [aria-live] { flex-direction: row !important; align-items: flex-end !important; justify-content: space-between !important; }
+  html.pm .gwm-home .gwm-hero-content > [aria-live] { flex-direction: column !important; align-items: stretch !important; }
   html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass { align-self: flex-end !important; margin-bottom: .6em; }
 }
 
@@ -101,8 +101,8 @@ html.pm-intro .gwm-hl-in { translate: 0 110%; }
 html.pm-intro.pm-go .gwm-hl-in { translate: 0 0; transition: translate 1.3s var(--pm-expo) 1.7s; }
 html.pm-intro.pm-go .gwm-hl:nth-child(2) .gwm-hl-in { transition-delay: 1.8s; }
 html.pm-intro.pm-go .gwm-hl:nth-child(3) .gwm-hl-in { transition-delay: 1.95s; }
-html.pm-intro .gwm-hero-tag, html.pm-intro .gwm-hero-content a.gwm-btn-glass, html.pm-intro .gwm-hero-content .gwm-ctrls { opacity: 0 !important; translate: 0 22px; }
-html.pm-intro.pm-go .gwm-hero-tag, html.pm-intro.pm-go .gwm-hero-content a.gwm-btn-glass, html.pm-intro.pm-go .gwm-hero-content .gwm-ctrls { opacity: 1 !important; translate: 0 0; transition: opacity 1s ease 2.25s, translate 1.2s var(--pm-expo) 2.25s !important; }
+html.pm-intro .gwm-hero-tag, html.pm-intro .pm-hero-lede, html.pm-intro .gwm-hero-content a.gwm-btn-glass, html.pm-intro .gwm-hero-content .gwm-ctrls { opacity: 0 !important; translate: 0 22px; }
+html.pm-intro.pm-go .gwm-hero-tag, html.pm-intro.pm-go .pm-hero-lede, html.pm-intro.pm-go .gwm-hero-content a.gwm-btn-glass, html.pm-intro.pm-go .gwm-hero-content .gwm-ctrls { opacity: 1 !important; translate: 0 0; transition: opacity 1s ease 2.25s, translate 1.2s var(--pm-expo) 2.25s !important; }
 html.pm-intro.pm-go .gwm-hero-tag { transition-delay: 1.55s !important; }
 html.pm-intro.pm-go .gwm-hero-content .gwm-ctrls { transition-delay: 1.7s !important; }
 
@@ -174,7 +174,8 @@ html.pm .gwm-stage-name { margin: 0; font-family: var(--font); font-weight: 600;
 html.pm .gwm-stage-sub { font-family: var(--font); font-size: 15px; color: rgba(var(--fg-rgb), .65); }
 html.pm .gwm-stage-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 html.pm .gwm-stage-thumbs { display: flex; gap: 10px; padding: 0 28px; scroll-padding-inline: 28px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
-html.pm .gwm-stage-thumb { flex: 0 0 148px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; border-radius: 14px; text-align: center; color: rgba(var(--fg-rgb), .55); box-shadow: none; transition: background-color .35s, color .35s, box-shadow .35s; cursor: pointer; }
+html.pm .gwm-stage-card { flex: 0 0 148px; scroll-snap-align: start; }
+html.pm .gwm-stage-thumb { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; border-radius: 14px; text-align: center; color: rgba(var(--fg-rgb), .55); box-shadow: none; transition: background-color .35s, color .35s, box-shadow .35s; cursor: pointer; }
 html.pm .gwm-stage-thumb .gwm-car { width: 100%; opacity: .6; transition: opacity .35s, translate .5s var(--pm-expo); }
 html.pm .gwm-stage-thumb-name { max-width: 100%; font-family: var(--font); font-weight: 600; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html.pm .gwm-stage-thumb:hover, html.pm .gwm-stage-thumb[aria-selected="true"] { color: var(--fg); background-color: rgba(var(--fg-rgb), .05); }
@@ -228,7 +229,7 @@ html.pm-motion .gwm-num.pm-in .gwm-num-d { transition-delay: .72s; }
   html.pm-motion .gwm-home #brand-panel > a { view-timeline-name: --pm-brand; animation: pm-grow linear both; animation-timeline: --pm-brand; animation-range: entry 0% cover 45%; }
   html.pm-motion .gwm-home #brand-panel .gwm-bstrip { animation: pm-settle linear both; animation-timeline: --pm-brand; animation-range: entry 0% cover 45%; }
 }
-@keyframes pm-grow { from { scale: .86; } to { scale: 1; } }
+@keyframes pm-grow { from { scale: .9; clip-path: inset(0 18% round 16px); } to { scale: 1; clip-path: inset(0 0 round 16px); } }
 @keyframes pm-settle { from { scale: 1.22; } to { scale: 1; } }
 
 /* ================= Photo cards tilt toward the mouse, a sheen follows it ================= */
@@ -250,19 +251,6 @@ html.pm-leave .gwm-home { opacity: 0; scale: .96; filter: blur(8px); transition:
 /* the hero shade stays whole in both themes (styles.css fades it out at the bottom with a mask) */
 html.pm .gwm-home [data-name="Section - GWM featured vehicles"] > [data-name="Gradient"] { -webkit-mask: none !important; mask: none !important; }
 
-/* ================= Technology: the card under the mouse widens and pushes the others along.
-   The text keeps a fixed width, so it never re-wraps while the card moves. ================= */
-@media (min-width: 1024px) and (hover: hover) {
-  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo {
-    --tw: calc((var(--cw) - 48px) / 3.5);
-    width: var(--tw) !important;
-    transition: width .9s var(--pm-expo), opacity .8s ease, clip-path 1.4s var(--pm-expo) !important;
-  }
-  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:hover { width: calc(var(--tw) + 150px) !important; }
-  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo h3 { white-space: nowrap; }
-  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo p { flex: 0 0 auto; width: calc(var(--tw) - 40px - 44px - 16px); }
-}
-
 /* ================= Light theme: filled buttons are near-black, with a soft shadow ================= */
 html.pm[data-theme="light"] .gwm-home .gwm-btn-glass { background-color: rgb(17, 18, 22) !important; color: #fff !important; box-shadow: 0 4px 14px rgba(0, 0, 0, .12) !important; }
 html.pm[data-theme="light"] .gwm-home .gwm-btn-glass:is(:hover, :focus-visible) { background-color: #000 !important; color: #fff !important; }
@@ -270,7 +258,8 @@ html.pm[data-theme="light"] .gwm-home .gwm-btn-glass:is(:hover, :focus-visible) 
 /* ================= Models: from 1024px the thumbnails sit on the same grid as the name and buttons above ================= */
 @media (min-width: 1024px) {
   html.pm .gwm-stage-thumbs { width: 100%; box-sizing: border-box; justify-content: flex-start; gap: 12px; overflow: visible; }
-  html.pm .gwm-stage-thumb { flex: 1 1 0; min-width: 0; padding: 18px 10px 16px; gap: 12px; border-radius: 16px; }
+  html.pm .gwm-stage-card { flex: 1 1 0; min-width: 0; }
+  html.pm .gwm-stage-thumb { padding: 18px 10px 16px; gap: 12px; border-radius: 16px; }
   html.pm .gwm-stage-thumb-name { font-size: 13px; }
 }
 
@@ -336,13 +325,13 @@ html.pm-motion .gwm-stage-light { transition: opacity 2s ease .6s; }
 
 /* ================= Models: on phones the thumbnail row shows two and a good part of the third, so it reads as swipeable ================= */
 @media (max-width: 767px) {
-  html.pm .gwm-stage-thumb { flex: 0 0 calc((100vw - 28px - 20px) / 2.4); }
+  html.pm .gwm-stage-card { flex: 0 0 calc((100vw - 28px - 20px) / 2.4); }
 }
 
 /* ================= Brand panel (Explore the GWM Family): a taller picture ================= */
-html.pm .gwm-home #brand-panel > a { height: 300px !important; }
-@media (min-width: 768px) { html.pm .gwm-home #brand-panel > a { height: 480px !important; } }
-@media (min-width: 1024px) { html.pm .gwm-home #brand-panel > a { height: clamp(520px, 42vw, 620px) !important; } }
+html.pm .gwm-home #brand-panel > a { height: 260px !important; }
+@media (min-width: 768px) { html.pm .gwm-home #brand-panel > a { height: 400px !important; } }
+@media (min-width: 1024px) { html.pm .gwm-home #brand-panel > a { height: clamp(420px, 33vw, 500px) !important; } }
 
 /* ================= Brand panel: CTA text slides out of the arrow on hover ================= */
 html.pm .gwm-home #brand-panel .pm-bcta { display: inline-flex; align-items: center; gap: 16px; }
@@ -354,3 +343,148 @@ html.pm [dir="rtl"] #brand-panel .pm-bcta-t { letter-spacing: 0; font-size: 15px
   html.pm #brand-panel > a:is(:hover, :focus-visible) .pm-bcta-t { opacity: 1 !important; translate: 0 0 !important; clip-path: inset(0 0 0 0) !important; }
 }
 @media (hover: none) { html.pm .gwm-home #brand-panel .pm-bcta-t { display: none; } }
+
+/* ================= Models stage: every card carries its own type line and Explore link =================
+   The card itself selects the car on the stage; the quiet text link under it opens that car's page.
+   It is dim at rest, comes up with the card on hover, and is fully lit on the selected car. */
+html.pm .gwm-stage-card { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+html.pm .gwm-stage-thumb-sub { max-width: 100%; margin-top: -6px; font-family: var(--font); font-weight: 400; font-size: 12px; line-height: 1.3; text-wrap: balance; color: rgba(var(--fg-rgb), .5); transition: color .35s; }
+html.pm .gwm-stage-thumb[aria-selected="true"] .gwm-stage-thumb-sub { color: rgba(var(--fg-rgb), .72); }
+html.pm .gwm-stage-more { align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 6px; font-family: var(--font); font-weight: 600; font-size: 13px; letter-spacing: 0; color: rgba(var(--fg-rgb), .45); transition: color .35s ease; }
+html.pm [dir="rtl"] .gwm-stage-more { font-size: 14px; }
+html.pm .gwm-stage-more > span:first-child { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 3px; transition: background-size .5s var(--pm-expo); }
+html.pm [dir="rtl"] .gwm-stage-more > span:first-child { background-position: 100% 100%; }
+html.pm .gwm-stage-more .gwm-arrow { width: 12px; height: 12px; transition: translate .5s var(--pm-expo); }
+html.pm .gwm-stage-card:hover .gwm-stage-more, html.pm .gwm-stage-card[data-on="true"] .gwm-stage-more { color: rgba(var(--fg-rgb), .85); }
+html.pm .gwm-stage-more:is(:hover, :focus-visible) { color: var(--fg) !important; }
+html.pm .gwm-stage-more:is(:hover, :focus-visible) > span:first-child, html.pm .gwm-stage-card[data-on="true"] .gwm-stage-more > span:first-child { background-size: 100% 1px; }
+html.pm .gwm-stage-more:is(:hover, :focus-visible) .gwm-arrow { translate: calc(4px * var(--flip)) 0; }
+html.pm .gwm-stage-more:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; border-radius: 4px; }
+@media (min-width: 1024px) { html.pm .gwm-stage-thumb-sub { font-size: 13px; } }
+/* cards in a row share one height, so every Explore link sits on the same line */
+html.pm .gwm-stage-thumbs { align-items: stretch; }
+html.pm .gwm-stage-card > .gwm-stage-thumb { flex: 1 1 auto; justify-content: flex-start; }
+/* hero slide 3 (WEY V9X): the car stands mid-frame in the photo, so on wide screens the shot is
+   enlarged a little and anchored left, which moves the car to the right of the headline */
+@media (min-width: 768px) {
+  html.pm .gwm-home .gwm-hero-slide[aria-label^="WEY V9X"] { background-size: auto 142% !important; background-position: left 42% !important; }
+}
+
+/* ================= Hero: a two-line description under the headline, Discover More to its right ================= */
+html.pm .gwm-home .pm-hero-foot { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+html.pm .gwm-home .pm-hero-lede { margin: 0; max-width: 36ch; font-family: var(--font); font-weight: 400; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, .78); text-wrap: pretty; text-shadow: 0 1px 16px rgba(0, 0, 0, .35); }
+html.pm-intro.pm-go .pm-hero-lede { transition-delay: 2.05s !important; }
+@media (min-width: 768px) {
+  html.pm .gwm-home .pm-hero-foot { flex-direction: row; align-items: center; gap: 48px; }
+  html.pm .gwm-home .pm-hero-lede { font-size: 17px; max-width: 40ch; }
+  html.pm .gwm-home .pm-hero-foot a.gwm-btn-glass { align-self: center !important; margin-bottom: 0 !important; flex-shrink: 0; }
+}
+
+/* ================= Explore the GWM Family: brand tabs sit under the picture, underline close to the logo ================= */
+html.pm .gwm-home #brands .gwm-btabs { order: 2; }
+html.pm .gwm-home #brands #brand-panel { order: 1; }
+html.pm .gwm-home #brands .gwm-btab { height: auto !important; min-height: 44px; justify-content: center !important; gap: 6px; padding-top: 6px; }
+
+/* ================= Arrows =================
+   Pagination arrows: no ring, a soft round tint on hover.
+   Arrow inside the round buttons on cards: points up-and-forward at rest and turns to point forward on hover
+   (mirrored in Arabic through --flip), instead of sliding sideways. */
+html.pm .gwm-ctrl, html.pm .gwm-ctrl:disabled { box-shadow: none !important; background: none; }
+html.pm .gwm-ctrl:is(:hover, :focus-visible) { background-color: rgba(var(--fg-rgb), .08) !important; color: var(--fg) !important; box-shadow: none !important; }
+html.pm .gwm-ctrl:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+html.pm .gwm-arrow-btn .gwm-arrow { rotate: calc(-45deg * var(--flip)); translate: none !important; transition: rotate .5s var(--pm-expo) !important; }
+html.pm a:is(:hover, :focus-visible) .gwm-arrow-btn .gwm-arrow { rotate: 0deg; }
+
+/* ================= Technology: the first card rests in its hover look until another card is hovered ================= */
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll:not(:has(a.gwm-on-photo:hover)) a.gwm-on-photo:first-of-type > div:first-child { transform: scale(1.05); }
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll:not(:has(a.gwm-on-photo:hover)) a.gwm-on-photo:first-of-type .gwm-arrow-btn { background-color: var(--fg); color: var(--bg); box-shadow: none; }
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll:not(:has(a.gwm-on-photo:hover)) a.gwm-on-photo:first-of-type .gwm-arrow-btn .gwm-arrow { rotate: 0deg; }
+html.pm .gwm-home [data-name="Technology"] .gwm-on-photo .gwm-arrow-btn { transition: background-color .4s ease, color .4s ease, box-shadow .4s ease; }
+@media (hover: hover) {
+  html.pm-motion .gwm-home [data-name="Technology"] .gwm-hscroll:not(:has(a.gwm-on-photo:hover)) a.gwm-on-photo:first-of-type::after { opacity: 1; }
+}
+
+/* ================= Technology: Explore Technology moves up to the heading row on tablet and desktop ================= */
+@media (min-width: 768px) {
+  html.pm .gwm-home section[data-name="Technology"] { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end; }
+  html.pm .gwm-home section[data-name="Technology"] > * { grid-column: 1 / -1; min-width: 0; }
+  html.pm .gwm-home section[data-name="Technology"] > h2 { grid-column: 1; grid-row: 1; }
+  html.pm .gwm-home section[data-name="Technology"] > a.gwm-btn-ghost { grid-column: 2; grid-row: 1; align-self: end !important; margin: 0 var(--gut, 40px) 0 0 !important; }
+  html.pm .gwm-home [dir="rtl"] section[data-name="Technology"] > a.gwm-btn-ghost, html.pm [dir="rtl"] .gwm-home section[data-name="Technology"] > a.gwm-btn-ghost { margin: 0 0 0 var(--gut, 40px) !important; }
+}
+
+/* models stage: the name and type sit closer under the car */
+@media (min-width: 768px) { html.pm .gwm-stage-info { margin-top: -64px; position: relative; z-index: 1; } }
+@media (max-width: 767px) { html.pm .gwm-stage-info { margin-top: -20px; position: relative; z-index: 1; } }
+/* models stage sits closer under the brand tabs */
+@media (min-width: 768px) {
+  html.pm .gwm-home .gwm-stage { padding-top: 0 !important; }
+  html.pm .gwm-home .gwm-stage-main { margin-top: -56px; }
+}
+@media (max-width: 767px) { html.pm .gwm-home .gwm-stage { padding-top: 8px !important; } }
+/* hero: the text block is not capped at 640px, so long headlines are never clipped */
+@media (min-width: 768px) { html.pm .gwm-home .gwm-hero-content > [aria-live] { max-width: none !important; } }
+/* models stage: thumbnails sit closer under the model name */
+@media (min-width: 768px) { html.pm .gwm-home .gwm-stage-thumbs { margin-top: -20px; } }
+@media (max-width: 767px) { html.pm .gwm-home .gwm-stage-thumbs { margin-top: -16px; } }
+
+/* ================= Technology: bento grid instead of a carousel =================
+   phones: 2 columns (1st, 2nd and last cards full width); tablet: 2 columns (1st full width);
+   desktop: 4 columns x 3 rows, 1st card is the large tile */
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll { overflow: visible !important; scroll-snap-type: none !important; }
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll > div { display: grid !important; width: auto !important; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 200px; gap: 12px !important; padding-inline: var(--gut, 28px) !important; }
+html.pm .gwm-home [data-name="Technology"] .gwm-ctrls { display: none !important; }
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo { width: auto !important; height: auto !important; min-height: 0; scroll-snap-align: none; }
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo > div:first-child > div:first-child { background-size: cover !important; background-position: center !important; }
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:is(:nth-of-type(1), :nth-of-type(2), :nth-of-type(7)) { grid-column: span 2; }
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:nth-of-type(1) { grid-row: span 2; }
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo h3 { white-space: normal !important; }
+@media (max-width: 767px) {
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:not(:nth-of-type(1), :nth-of-type(2), :nth-of-type(7)) h3 { font-size: 16px !important; line-height: 1.2 !important; }
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:not(:nth-of-type(1), :nth-of-type(2), :nth-of-type(7)) p { display: none; }
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:not(:nth-of-type(1), :nth-of-type(2), :nth-of-type(7)) > div:last-child { padding: 14px !important; }
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:not(:nth-of-type(1), :nth-of-type(2), :nth-of-type(7)) .gwm-arrow-btn { display: none; }
+}
+@media (min-width: 768px) {
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll > div { grid-auto-rows: 240px; gap: 16px !important; }
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:is(:nth-of-type(2), :nth-of-type(7)) { grid-column: span 1; }
+}
+@media (min-width: 1024px) {
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll > div { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(220px, 19vw, 280px); }
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:is(:nth-of-type(2), :nth-of-type(7)) { grid-column: span 2; }
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:nth-of-type(1) h3 { font-size: 32px !important; line-height: 1.1 !important; }
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:nth-of-type(1) > div:last-child { padding: 32px !important; gap: 12px !important; }
+}
+@media (max-width: 767px) {
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll > div { grid-auto-rows: auto; }
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo { height: 180px !important; }
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:nth-of-type(1) { grid-row: auto; height: 300px !important; }
+  html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo:is(:nth-of-type(2), :nth-of-type(7)) { height: 220px !important; }
+}
+
+/* Latest from GWM on phones: "View all news" moves under the cards, full width */
+@media (max-width: 767px) {
+  html.pm .gwm-home [data-name="Latest from GWM"] > div:first-child { display: contents !important; }
+  html.pm .gwm-home [data-name="Latest from GWM"] > div:last-child { order: 1; }
+  html.pm .gwm-home [data-name="Latest from GWM"] > div:first-child > a.gwm-btn-ghost { order: 2; align-self: stretch; }
+}
+
+/* ================= Technology bento: darker shade, title + text sit on the button's bottom line ================= */
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo > .gwm-card-shade { background: linear-gradient(0deg, rgba(10,11,14,.94) 0%, rgba(10,11,14,.72) 30%, rgba(10,11,14,.3) 62%, rgba(10,11,14,.12) 100%) !important; }
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo > div:last-child { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 8px; align-items: end; }
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo > div:last-child > h3 { grid-column: 1; grid-row: 1; }
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo > div:last-child > div { display: contents !important; }
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo > div:last-child p { grid-column: 1; grid-row: 2; min-height: 0 !important; }
+html.pm .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo > div:last-child .gwm-arrow-btn { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+
+/* ================= Technology bento: tiles fade in and rise one after another ================= */
+html.pm-motion.gwm-reveal-on .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo[data-reveal] { transition-property: opacity, translate, clip-path, transform; transition-duration: .9s, 1.2s, 1.4s, .5s; transition-timing-function: ease, var(--pm-expo), var(--pm-expo), ease; }
+html.pm-motion.gwm-reveal-on .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo[data-reveal]:not([data-in]) { opacity: 0; translate: 0 64px; }
+html.pm-motion.gwm-reveal-on .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo[data-reveal]:is(:nth-of-type(2), :nth-of-type(6)) { transition-delay: .12s, .12s, .12s, 0s; }
+html.pm-motion.gwm-reveal-on .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo[data-reveal]:is(:nth-of-type(3), :nth-of-type(7)) { transition-delay: .24s, .24s, .24s, 0s; }
+html.pm-motion.gwm-reveal-on .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo[data-reveal]:nth-of-type(4) { transition-delay: .36s, .36s, .36s, 0s; }
+html.pm-motion.gwm-reveal-on .gwm-home [data-name="Technology"] .gwm-hscroll a.gwm-on-photo[data-reveal]:is(:nth-of-type(1), :nth-of-type(5)) { transition-delay: 0s; }
+
+/* ================= Splash: the big background emblem stays hidden on the black splash, fades in with the page ================= */
+html.pm-intro:not(.pm-go) [data-screen-label]::after { opacity: 0 !important; }
+html.pm-intro.pm-go [data-screen-label]::after { transition: opacity 1.2s ease 1.4s; }

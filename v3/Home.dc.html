@@ -5,14 +5,14 @@
 <meta name="robots" content="noindex, nofollow">
 <script src="./gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<script src="./support.js?v=2"></script>
 <script src="./carousel.js"></script>
-<link rel="stylesheet" href="premium.css?v=35">
-<script src="./premium.js?v=29"></script>
+<link rel="stylesheet" href="premium.css?v=60">
+<script src="./premium.js?v=30"></script>
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css"><title>GWM — Home</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=52"><title>GWM — Home</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font); opacity: 1">
 
 
@@ -50,10 +50,13 @@
           <span class="gwm-hero-tag">{{ hero.tag }}</span>
           <h1 class="gwm-hero-h1" data-rv style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);"><sc-for list="{{ heroLinesEn }}" as="ln" hint-placeholder-count="2"><span class="gwm-hl"><span class="gwm-hl-in">{{ ln.t }}</span></span></sc-for></span><span style="display: var(--ar);"><sc-for list="{{ heroLinesAr }}" as="ln" hint-placeholder-count="2"><span class="gwm-hl"><span class="gwm-hl-in">{{ ln.t }}</span></span></sc-for></span></h1>
         </div>
+        <div class="pm-hero-foot">
+        <p class="pm-hero-lede" data-rv><span style="display: var(--en);">{{ hero.ledeEn }}</span><span style="display: var(--ar);">{{ hero.ledeAr }}</span></p>
         <a href="{{ hero.href }}" class="gwm-btn-ghost gwm-btn-glass" data-rv style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; align-self: stretch; color: var(--fg);">
           <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">Discover More</span><span style="display: var(--ar);">اكتشف المزيد</span></span>
           <span class="gwm-arrow" style="width: 13px; height: 13px;"></span>
         </a>
+        </div>
       </div>
       <div class="gwm-ctrls" style="color: var(--fg);">
         <div role="tablist" aria-label="Carousel slides" class="gwm-chaps" data-rv>
@@ -146,10 +149,12 @@
         <span class="gwm-stage-sub"><span style="display: var(--en);">{{ model.en }}</span><span style="display: var(--ar);">{{ model.ar }}</span></span>
       </div>
       <div class="gwm-stage-actions">
-        <a href="Product.dc.html" class="gwm-btn-ghost gwm-btn-glass" aria-label="Explore {{ model.name }}">
-          <span><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span></span>
-          <span class="gwm-arrow"></span>
-        </a>
+        <sc-if value="{{ modelOne }}" hint-placeholder-val="{{ false }}">
+          <a href="Product.dc.html" class="gwm-btn-ghost gwm-btn-glass gwm-stage-explore" aria-label="Explore {{ model.name }}">
+            <span><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span></span>
+            <span class="gwm-arrow"></span>
+          </a>
+        </sc-if>
         <sc-if value="{{ modelMany }}" hint-placeholder-val="{{ true }}">
           <div class="gwm-ctrl-group">
             <button type="button" class="gwm-ctrl" aria-label="Previous model" onClick="{{ modelPrev }}"><span class="gwm-arrow is-prev"></span></button>
@@ -161,10 +166,14 @@
     <sc-if value="{{ modelMany }}" hint-placeholder-val="{{ true }}">
       <div role="tablist" aria-label="{{ brand.name }} models" class="gwm-stage-thumbs">
         <sc-for list="{{ modelThumbs }}" as="m" hint-placeholder-count="5">
-          <button type="button" role="tab" class="gwm-stage-thumb" aria-selected="{{ m.on }}" onClick="{{ m.go }}">
-            <span class="gwm-car" aria-hidden="true"><span style="width: {{ m.cw }}; height: {{ m.ch }}; background-image: {{ m.ci }}; background-size: {{ m.cs }}; background-position: {{ m.cp }}; border-radius: {{ m.r }};"></span></span>
-            <span class="gwm-stage-thumb-name">{{ m.name }}</span>
-          </button>
+          <div class="gwm-stage-card" role="presentation" data-on="{{ m.on }}">
+            <button type="button" role="tab" class="gwm-stage-thumb" aria-selected="{{ m.on }}" onClick="{{ m.go }}">
+              <span class="gwm-car" aria-hidden="true"><span style="width: {{ m.cw }}; height: {{ m.ch }}; background-image: {{ m.ci }}; background-size: {{ m.cs }}; background-position: {{ m.cp }}; border-radius: {{ m.r }};"></span></span>
+              <span class="gwm-stage-thumb-name">{{ m.name }}</span>
+              <span class="gwm-stage-thumb-sub"><span style="display: var(--en);">{{ m.en }}</span><span style="display: var(--ar);">{{ m.ar }}</span></span>
+            </button>
+            <a href="Product.dc.html" class="gwm-stage-more" aria-label="Explore {{ m.name }}"><span><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span></span><span class="gwm-arrow"></span></a>
+          </div>
         </sc-for>
       </div>
     </sc-if>
@@ -216,9 +225,9 @@
   <section data-name="Latest from GWM" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 32px; padding: 32px 28px 64px 28px; box-sizing: border-box; padding-top: 64px">
     <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end;">
       <h2 style="margin: 0; font-weight: 600; font-size: 22px; white-space: nowrap; line-height: 1.2; color: var(--fg);"><span style="display: var(--en);">Latest from GWM</span><span style="display: var(--ar);">أحدث أخبار GWM</span></h2>
-      <a href="News.dc.html" class="gwm-link" style="height: 22px; display: flex; flex-direction: row; gap: 8px; align-items: center; color: var(--fg);">
-        <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 18px; letter-spacing: calc(0.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">All</span><span style="display: var(--ar);">الكل</span></span>
-        <span class="gwm-arrow"></span>
+      <a href="News.dc.html" class="gwm-btn-ghost" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; flex-shrink: 0; color: var(--fg);">
+        <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">View all news</span><span style="display: var(--ar);">عرض كل الأخبار</span></span>
+        <span class="gwm-arrow" style="width: 13px; height: 13px;"></span>
       </a>
     </div>
     <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -363,9 +372,9 @@ class Component extends DCLogic {
     const models = M[B[brandIdx].name] || [];
     // hero slides (assets already in the project); copy is placeholder pending client content
     const H = [
-      { tag: 'GWM TANK', en: 'Conquer\nEvery Terrain', ar: 'تغلّب\nعلى كل التضاريس', href: 'Product.dc.html', alt: 'GWM TANK 300 off-road', x: '-328px', y: '0', w: '769px', h: '762px', bg: img('fig/hero-1-tank.webp', '58% center / cover'), bgd: img('fig/hero-1-tank.webp', 'center / cover') },
-      { tag: 'HAVAL V7', en: 'Designed for\nEvery Journey', ar: 'مصممة\nلكل رحلة', href: 'Product.dc.html', alt: 'GWM SUV at dusk', x: '-230px', y: '-63px', w: '874px', h: '825px', bg: img('fig/hero-m-2.jpg', 'center / cover'), bgd: img('fig/hero-d-2.jpg', 'center / cover') },
-      { tag: 'GWM POER', en: 'Built for Work\nand Adventure', ar: 'صُممت للعمل\nوالمغامرة', href: 'Brands.dc.html', alt: 'GWM TANK 700 at sunset', x: '-270px', y: '0', w: '684px', h: '762px', bg: img('fig/hero-m-3.jpg', 'center / cover'), bgd: img('fig/hero-d-3.jpg', 'center / cover') },
+      { tag: 'HAVAL H9', en: 'Designed for\nEvery Journey', ar: 'مصممة\nلكل رحلة', ledeEn: 'A full-size seven-seat SUV with real off-road ability and the comfort your family expects.', ledeAr: 'SUV كاملة الحجم بسبعة مقاعد، بقدرات حقيقية على الطرق الوعرة وراحة تليق بعائلتك.', href: 'Product.dc.html', alt: 'HAVAL H9 on a desert ridge', x: '-230px', y: '-63px', w: '874px', h: '825px', bg: img('fig/hero-2-h9.webp', '58% center / cover'), bgd: img('fig/hero-2-h9.webp', 'center / cover') },
+      { tag: 'GWM TANK', en: 'Conquer\nEvery Terrain', ar: 'تغلّب\nعلى كل التضاريس', ledeEn: 'Body-on-frame strength, intelligent 4×4 and a cabin made for long days in the desert.', ledeAr: 'هيكل متين على شاسيه، ودفع رباعي ذكي، ومقصورة صُممت لأيام الصحراء الطويلة.', href: 'Product.dc.html', alt: 'GWM TANK 300 off-road', x: '-328px', y: '0', w: '769px', h: '762px', bg: img('fig/hero-1-tank.webp', '58% center / cover'), bgd: img('fig/hero-1-tank.webp', 'center / cover') },
+      { tag: 'WEY V9X', en: 'Built for Work\nand Adventure', ar: 'صُممت للعمل\nوالمغامرة', ledeEn: 'The WEY flagship: plug-in hybrid power, a hushed first-class cabin and care in every detail.', ledeAr: 'رائدة WEY: قوة هجينة قابلة للشحن، ومقصورة هادئة من الدرجة الأولى، وعناية بكل تفصيل.', href: 'Brands.dc.html', alt: 'WEY V9X in a studio', x: '-270px', y: '0', w: '684px', h: '762px', bg: img('fig/hero-3-v9x.webp', '50% 30% / auto 120%'), bgd: img('fig/hero-3-v9x.webp', 'center / cover') },
     ];
     const heroIdx = this.state.heroIdx % H.length, heroPaused = this.state.heroPaused;
     const heroGo = (i) => { this._hp = 0; this.setState({ heroIdx: (i + H.length) % H.length }); };
@@ -428,6 +437,7 @@ class Component extends DCLogic {
       models,
       model: models[Math.min(modelIdx, models.length - 1)] || {},
       modelMany: models.length > 1,
+      modelOne: models.length === 1,
       modelThumbs: models.map((m, i) => ({ ...m, on: i === modelIdx, go: () => this.setState({ modelIdx: i }) })),
       modelPrev: () => this.setState({ modelIdx: (modelIdx - 1 + models.length) % models.length }),
       modelNext: () => this.setState({ modelIdx: (modelIdx + 1) % models.length }),

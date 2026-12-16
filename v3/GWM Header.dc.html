@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<script src="./support.js?v=2"></script>
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=52"></helmet>
 <header data-name="Header" class="gwm-hdr" style="position: relative; height: 68px; display: flex; flex-direction: column; justify-content: center; width: 100%;">
   <sc-if value="{{ gradient }}" hint-placeholder-val="{{ true }}">
     <div data-name="Header gradient" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 132px; pointer-events: none; background: linear-gradient(180deg, rgba(var(--bg-rgb),0.92) 0%, rgba(var(--bg-rgb),0.65) 40%, rgba(var(--bg-rgb),0.25) 72%, rgba(var(--bg-rgb),0) 100%);"></div>
@@ -181,7 +181,6 @@ class Component extends DCLogic {
     const G = (en, ar, sub) => ({ link: false, group: true, en, ar, sub });
     const S = (en, ar, href) => ({ en, ar, href });
     return [
-      L('Home', 'الرئيسية', 'Home.dc.html'),
       G('Brands', 'العلامات', [S('All brands', 'جميع العلامات', 'Brands.dc.html'), S('HAVAL', 'HAVAL', 'Brands.dc.html'), S('TANK', 'TANK', 'Brands.dc.html'), S('WEY', 'WEY', 'Brands.dc.html'), S('POER', 'POER', 'Brands.dc.html'), S('ORA', 'ORA', 'Brands.dc.html'), S('WINGLE', 'WINGLE', 'Brands.dc.html')]),
       L('Owners', 'الملاك', 'Owners-Aftersales.dc.html'),
       G('Discover GWM', 'اكتشف GWM', [S('About GWM', 'عن GWM', 'About.dc.html'), S('Technology & Innovation', 'التقنية والابتكار', 'Innovations.dc.html'), S('Motorsport & Lifestyle', 'رياضة السيارات وأسلوب الحياة', 'Motorsport.dc.html')]),

@@ -80,6 +80,9 @@
       var tag = $('.gwm-hero-tag', live), btn = $('a.gwm-btn-glass', live) || $('a', live);
       if (tag) tag.animate([{ opacity: 0, translate: '0 14px', letterSpacing: '.5em' }, { opacity: 1, translate: '0 0', letterSpacing: '.28em' }],
         { duration: 1100, delay: 40, easing: EXPO, fill: 'backwards' });
+      var lede = $('.pm-hero-lede', live);
+      if (lede) lede.animate([{ opacity: 0, translate: '0 14px', filter: 'blur(4px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }],
+        { duration: 1000, delay: 360, easing: EXPO, fill: 'backwards' });
       if (btn) btn.animate([{ opacity: 0, translate: '0 22px', scale: .94, filter: 'blur(4px)' }, { opacity: 1, translate: '0 0', scale: 1, filter: 'blur(0)' }],
         { duration: 1000, delay: 480, easing: EXPO, fill: 'backwards' });
     }, 120);
