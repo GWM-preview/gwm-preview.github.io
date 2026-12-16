@@ -30,7 +30,7 @@ html { scroll-behavior: smooth; }
 
   <!-- HERO -->
   <section class="gwm-phero" data-name="Hero" style="position: relative; z-index: 1; height: calc(100svh - 70px); min-height: 640px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;">
-    <div style="position: absolute; inset: 0; background: url(assets/img/b1d9732080b6c28d.png) 50% 30% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
+    <div style="position: absolute; inset: 0; background: url(assets/img/b1d9732080b6c28d.webp) 50% 30% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
     <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 44%, rgba(var(--bg-rgb),0.7) 62%, rgba(var(--bg-rgb),0.45) 88%, rgba(var(--bg-rgb),0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);"></div>
     <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px);">
       <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Fleets that<br>work harder</span><span style="display: var(--ar);">أساطيل<br>تعمل بكفاءة أكبر</span></h1>
@@ -381,14 +381,14 @@ class Component extends DCLogic {
     // Fleet line-up — powertrains as on the Brands page; to be confirmed with GWM ME
     const MODELS = [
       { brand: 'HAVAL', name: 'Jolion', car: 'url(assets/img/own/jolion.png) center / contain no-repeat', pt: ['ice', 'hev'], bg: img('efd5cf54caf0db8d.jpg'), useEn: 'Pool cars and sales teams', useAr: 'سيارات مشتركة وفرق المبيعات' },
-      { brand: 'HAVAL', name: 'H6', car: 'url(assets/img/own/h6.png) center / contain no-repeat', pt: ['ice', 'hev', 'phev'], bg: img('ee90026d97f55fbd.png', '27.338% 50% / 134.783% 100%'), useEn: 'Managers and long-distance sales', useAr: 'المديرون والمبيعات لمسافات طويلة' },
-      { brand: 'HAVAL', name: 'H9', car: 'url(assets/img/own/h9.png) center / contain no-repeat', pt: ['ice'], bg: img('bdeecadfc977998c.png'), useEn: 'Field operations off the paved road', useAr: 'العمليات الميدانية خارج الطرق المعبدة' },
-      { brand: 'TANK', name: 'Tank 300', car: 'url(assets/img/own/tank300.png) center / contain no-repeat', pt: ['ice', 'hev'], bg: img('733a6947091b59ba.png'), useEn: 'Site visits, survey and desert work', useAr: 'زيارات المواقع والمسح والعمل الصحراوي' },
-      { brand: 'TANK', name: 'Tank 500', car: 'url(assets/img/own/tank500.png) center / contain no-repeat', pt: ['ice', 'hev'], bg: img('bcc84221b2da4292.png'), useEn: 'Executive and VIP transport', useAr: 'نقل التنفيذيين وكبار الشخصيات' },
-      { brand: 'WEY', name: 'V9X', car: 'url(assets/img/own/v9x.png) center / contain no-repeat', pt: ['phev'], bg: img('875531a9ba3e9921.png'), useEn: 'Executive shuttles', useAr: 'تنقلات تنفيذية' },
-      { brand: 'ORA', name: 'Ora 5', car: 'url(assets/img/own/ora5.png) center / contain no-repeat', pt: ['bev'], bg: img('ebb2811b94788282.png'), useEn: 'Zero-emission city mobility', useAr: 'تنقل حضري بدون انبعاثات' },
-      { brand: 'POER', name: 'Poer 2.4T', car: 'url(assets/img/own/poer.png) center / contain no-repeat', pt: ['ice'], bg: img('b1d9732080b6c28d.png'), useEn: 'Utility, logistics and trades', useAr: 'الخدمات والنقل والحِرف' },
-      { brand: 'WINGLE', name: 'Wingle 7', car: 'url(assets/img/own/wingle7.png) center / contain no-repeat', pt: ['ice'], bg: img('b1d9732080b6c28d.png'), useEn: 'Light-duty work and delivery', useAr: 'الأعمال الخفيفة والتوصيل' },
+      { brand: 'HAVAL', name: 'H6', car: 'url(assets/img/own/h6.png) center / contain no-repeat', pt: ['ice', 'hev', 'phev'], bg: img('ee90026d97f55fbd.webp', '27.338% 50% / 134.783% 100%'), useEn: 'Managers and long-distance sales', useAr: 'المديرون والمبيعات لمسافات طويلة' },
+      { brand: 'HAVAL', name: 'H9', car: 'url(assets/img/own/h9.png) center / contain no-repeat', pt: ['ice'], bg: img('bdeecadfc977998c.webp'), useEn: 'Field operations off the paved road', useAr: 'العمليات الميدانية خارج الطرق المعبدة' },
+      { brand: 'TANK', name: 'Tank 300', car: 'url(assets/img/own/tank300.png) center / contain no-repeat', pt: ['ice', 'hev'], bg: img('733a6947091b59ba.webp'), useEn: 'Site visits, survey and desert work', useAr: 'زيارات المواقع والمسح والعمل الصحراوي' },
+      { brand: 'TANK', name: 'Tank 500', car: 'url(assets/img/own/tank500.png) center / contain no-repeat', pt: ['ice', 'hev'], bg: img('bcc84221b2da4292.webp'), useEn: 'Executive and VIP transport', useAr: 'نقل التنفيذيين وكبار الشخصيات' },
+      { brand: 'WEY', name: 'V9X', car: 'url(assets/img/own/v9x.png) center / contain no-repeat', pt: ['phev'], bg: img('875531a9ba3e9921.webp'), useEn: 'Executive shuttles', useAr: 'تنقلات تنفيذية' },
+      { brand: 'ORA', name: 'Ora 5', car: 'url(assets/img/own/ora5.png) center / contain no-repeat', pt: ['bev'], bg: img('ebb2811b94788282.webp'), useEn: 'Zero-emission city mobility', useAr: 'تنقل حضري بدون انبعاثات' },
+      { brand: 'POER', name: 'Poer 2.4T', car: 'url(assets/img/own/poer.png) center / contain no-repeat', pt: ['ice'], bg: img('b1d9732080b6c28d.webp'), useEn: 'Utility, logistics and trades', useAr: 'الخدمات والنقل والحِرف' },
+      { brand: 'WINGLE', name: 'Wingle 7', car: 'url(assets/img/own/wingle7.png) center / contain no-repeat', pt: ['ice'], bg: img('b1d9732080b6c28d.webp'), useEn: 'Light-duty work and delivery', useAr: 'الأعمال الخفيفة والتوصيل' },
     ];
     const OWN = [
       { en: 'Purchase', ar: 'الشراء', den: 'Buy outright at fleet pricing and keep the vehicles on your balance sheet.', dar: 'اشترِ مباشرةً بأسعار الأساطيل واحتفظ بالمركبات ضمن أصولك.',
@@ -439,9 +439,9 @@ class Component extends DCLogic {
         F('We plan replacements and help you remarket vehicles at the end of their cycle.', 'نخطط للاستبدال ونساعدك على إعادة بيع المركبات في نهاية دورتها.'),
       ].map(d => ({ den: d.en, dar: d.ar }))[i] })),
       stories: [
-        { sEn: 'Logistics', sAr: 'الخدمات اللوجستية', cEn: 'UAE', cAr: 'الإمارات', model: 'Poer', bg: img('b1d9732080b6c28d.png') },
-        { sEn: 'Construction', sAr: 'البناء', cEn: 'Saudi Arabia', cAr: 'السعودية', model: 'Tank 300', bg: img('733a6947091b59ba.png') },
-        { sEn: 'Hospitality', sAr: 'الضيافة', cEn: 'Qatar', cAr: 'قطر', model: 'H6 HEV', bg: img('ee90026d97f55fbd.png', '27.338% 50% / 134.783% 100%') },
+        { sEn: 'Logistics', sAr: 'الخدمات اللوجستية', cEn: 'UAE', cAr: 'الإمارات', model: 'Poer', bg: img('b1d9732080b6c28d.webp') },
+        { sEn: 'Construction', sAr: 'البناء', cEn: 'Saudi Arabia', cAr: 'السعودية', model: 'Tank 300', bg: img('733a6947091b59ba.webp') },
+        { sEn: 'Hospitality', sAr: 'الضيافة', cEn: 'Qatar', cAr: 'قطر', model: 'H6 HEV', bg: img('ee90026d97f55fbd.webp', '27.338% 50% / 134.783% 100%') },
       ],
       storyParts: [F('Challenge', 'التحدي'), F('Solution', 'الحل'), F('Result', 'النتيجة')],
       govUses: [

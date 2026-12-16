@@ -26,7 +26,7 @@
 
   <!-- US-9.1 Motorsport & Lifestyle -->
   <section class="gwm-phero" data-name="Hero" style="position: relative; z-index: 1; height: calc(100svh - 70px); min-height: 640px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;">
-    <div style="position: absolute; inset: 0; background: url(assets/img/bcc84221b2da4292.png) 62% 70% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
+    <div style="position: absolute; inset: 0; background: url(assets/img/bcc84221b2da4292.webp) 62% 70% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
     <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 44%, rgba(var(--bg-rgb),0.7) 62%, rgba(var(--bg-rgb),0.45) 88%, rgba(var(--bg-rgb),0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);"></div>
     <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px);">
       <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Motorsport &amp;<br>Lifestyle</span><span style="display: var(--ar);">رياضة السيارات<br>وأسلوب الحياة</span></h1>
@@ -89,7 +89,7 @@
       <p style="margin: 0; font-weight: 600; font-size: 16px; line-height: 24px; color: var(--fg);"><span style="display: var(--en);">Proven in the world’s toughest desert</span><span style="display: var(--ar);">مُختبرة في أقسى صحارى العالم</span></p>
     </div>
     <div class="gwm-feature-img" style="position: relative; height: 260px; overflow: hidden; border-radius: 20px;">
-      <div role="img" aria-label="TANK 700 Hi4-T in the desert" style="position: absolute; inset: 0; background: url(assets/img/74bc4a455d8261d0.png) center 60% / cover no-repeat;"></div>
+      <div role="img" aria-label="TANK 700 Hi4-T in the desert" style="position: absolute; inset: 0; background: url(assets/img/74bc4a455d8261d0.webp) center 60% / cover no-repeat;"></div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
       <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">In 2026, the TANK line-up took on six punishing stages of desert crossings, technical dune fields, dry riverbeds and extreme temperatures in one of the world’s most demanding off-road endurance events.</span><span style="display: var(--ar);">في عام 2026، خاضت تشكيلة TANK ست مراحل قاسية من عبور الصحارى وحقول الكثبان التقنية والأودية الجافة ودرجات الحرارة القصوى، في واحد من أصعب سباقات التحمل على الطرق الوعرة في العالم.</span></p>
@@ -413,16 +413,16 @@ class Component extends DCLogic {
       ],
       csr: [
         F('Road-safety education', 'التوعية بالسلامة المرورية', { bg: img('6c6e218a0f134d63.jpg'), den: 'Safe-driving programmes with schools and young drivers.', dar: 'برامج القيادة الآمنة مع المدارس والسائقين الشباب.' }),
-        F('Desert & environment', 'الصحراء والبيئة', { bg: img('d32dd88afa3a02ed.jpg'), den: 'Clean-up drives and responsible off-roading with the TANK community.', dar: 'حملات تنظيف وقيادة مسؤولة على الطرق الوعرة مع مجتمع TANK.' }),
-        F('Skills & careers', 'المهارات والوظائف', { bg: img('acd20dee64020abd.jpg'), den: 'Technician training and local hiring across our dealer network.', dar: 'تدريب الفنيين والتوظيف المحلي عبر شبكة الوكلاء.' }),
+        F('Desert & environment', 'الصحراء والبيئة', { bg: img('d32dd88afa3a02ed.webp'), den: 'Clean-up drives and responsible off-roading with the TANK community.', dar: 'حملات تنظيف وقيادة مسؤولة على الطرق الوعرة مع مجتمع TANK.' }),
+        F('Skills & careers', 'المهارات والوظائف', { bg: img('acd20dee64020abd.webp'), den: 'Technician training and local hiring across our dealer network.', dar: 'تدريب الفنيين والتوظيف المحلي عبر شبكة الوكلاء.' }),
       ],
       meWorkshops: [['Saudi Arabia', 'السعودية', 70], ['UAE', 'الإمارات', 6], ['Iraq', 'العراق', 6], ['Oman', 'عُمان', 5], ['Qatar', 'قطر', 3], ['Kuwait', 'الكويت', 2], ['Bahrain', 'البحرين', 1]].map(([en, ar, n]) => ({ en, ar, n })),
       clubValues: [F('Adventure', 'المغامرة'), F('Community', 'المجتمع'), F('Responsibility', 'المسؤولية'), F('Learning', 'التعلّم'), F('Discovery', 'الاكتشاف')],
       clubPerks: [
-        F('Exclusive events', 'فعاليات حصرية', { icon: 'ic-calendar-light', bg: img('d32dd88afa3a02ed.jpg'), den: 'Scenic desert drives, mountain trail expeditions and community meet-ups with fellow owners.', dar: 'رحلات صحراوية خلابة ومغامرات في المسارات الجبلية ولقاءات مجتمعية مع ملاك آخرين.' }),
-        F('Off-road training', 'تدريب على الطرق الوعرة', { icon: 'ic-wrench-light', bg: img('bcc84221b2da4292.png', '60% 70% / cover'), den: 'Build confidence and new skills with guided off-road training for every level.', dar: 'اكتسب الثقة ومهارات جديدة مع تدريب موجّه على الطرق الوعرة لكل المستويات.' }),
+        F('Exclusive events', 'فعاليات حصرية', { icon: 'ic-calendar-light', bg: img('d32dd88afa3a02ed.webp'), den: 'Scenic desert drives, mountain trail expeditions and community meet-ups with fellow owners.', dar: 'رحلات صحراوية خلابة ومغامرات في المسارات الجبلية ولقاءات مجتمعية مع ملاك آخرين.' }),
+        F('Off-road training', 'تدريب على الطرق الوعرة', { icon: 'ic-wrench-light', bg: img('bcc84221b2da4292.webp', '60% 70% / cover'), den: 'Build confidence and new skills with guided off-road training for every level.', dar: 'اكتسب الثقة ومهارات جديدة مع تدريب موجّه على الطرق الوعرة لكل المستويات.' }),
         F('Family-friendly activities', 'أنشطة للعائلة', { icon: 'ic-heart-light', bg: img('6c6e218a0f134d63.jpg'), den: 'Camping weekends and days out designed for the whole family.', dar: 'عطلات تخييم ونزهات مصممة للعائلة بأكملها.' }),
-        F('Culture & nature', 'الثقافة والطبيعة', { icon: 'ic-route', bg: img('733a6947091b59ba.png'), den: 'Unique experiences that celebrate local culture, nature and the spirit of adventure.', dar: 'تجارب فريدة تحتفي بالثقافة المحلية والطبيعة وروح المغامرة.' }),
+        F('Culture & nature', 'الثقافة والطبيعة', { icon: 'ic-route', bg: img('733a6947091b59ba.webp'), den: 'Unique experiences that celebrate local culture, nature and the spirit of adventure.', dar: 'تجارب فريدة تحتفي بالثقافة المحلية والطبيعة وروح المغامرة.' }),
       ],
       rallyStats: [{ v: '1-2-3', en: 'T2.E overall', ar: 'الترتيب العام T2.E' }, { v: '6', en: 'Stages', ar: 'مراحل' }, { v: '468 km', en: 'Longest stage', ar: 'أطول مرحلة' }],
       rallyResults: [
@@ -436,10 +436,10 @@ class Component extends DCLogic {
         F('Overall T2.E standing', 'الترتيب العام في T2.E', { ven: 'Category lead strengthened after six stages', var: 'تعزيز صدارة الفئة بعد ست مراحل' }),
       ],
       rallies: [
-        F('Dakar Rally', 'رالي داكار', { tagEn: 'Rally-raid', tagAr: 'رالي صحراوي', bg: img('bcc84221b2da4292.png', '60% 70% / cover'), den: 'Two weeks across the Saudi desert, the hardest test there is.', dar: 'أسبوعان عبر الصحراء السعودية، أصعب اختبار على الإطلاق.' }),
-        F('Taklimakan Rally', 'رالي تكلامكان', { tagEn: 'Rally-raid', tagAr: 'رالي صحراوي', bg: img('d32dd88afa3a02ed.jpg'), den: 'China’s toughest desert rally, on GWM’s home ground.', dar: 'أصعب رالي صحراوي في الصين، على أرض GWM.' }),
-        F('Regional desert rallies', 'الراليات الصحراوية الإقليمية', { tagEn: 'Middle East', tagAr: 'الشرق الأوسط', bg: img('733a6947091b59ba.png'), den: 'Cross-country rounds in the UAE, Saudi Arabia and Qatar.', dar: 'جولات الراليات في الإمارات والسعودية وقطر.' }),
-        F('Auto shows', 'معارض السيارات', { tagEn: 'Exhibitions', tagAr: 'معارض', bg: img('92f71767efcd6f04.jpg'), den: 'World and regional premieres at Beijing, Shanghai, Dubai and Riyadh.', dar: 'عروض عالمية وإقليمية أولى في بكين وشنغهاي ودبي والرياض.' }),
+        F('Dakar Rally', 'رالي داكار', { tagEn: 'Rally-raid', tagAr: 'رالي صحراوي', bg: img('bcc84221b2da4292.webp', '60% 70% / cover'), den: 'Two weeks across the Saudi desert, the hardest test there is.', dar: 'أسبوعان عبر الصحراء السعودية، أصعب اختبار على الإطلاق.' }),
+        F('Taklimakan Rally', 'رالي تكلامكان', { tagEn: 'Rally-raid', tagAr: 'رالي صحراوي', bg: img('d32dd88afa3a02ed.webp'), den: 'China’s toughest desert rally, on GWM’s home ground.', dar: 'أصعب رالي صحراوي في الصين، على أرض GWM.' }),
+        F('Regional desert rallies', 'الراليات الصحراوية الإقليمية', { tagEn: 'Middle East', tagAr: 'الشرق الأوسط', bg: img('733a6947091b59ba.webp'), den: 'Cross-country rounds in the UAE, Saudi Arabia and Qatar.', dar: 'جولات الراليات في الإمارات والسعودية وقطر.' }),
+        F('Auto shows', 'معارض السيارات', { tagEn: 'Exhibitions', tagAr: 'معارض', bg: img('92f71767efcd6f04.webp'), den: 'World and regional premieres at Beijing, Shanghai, Dubai and Riyadh.', dar: 'عروض عالمية وإقليمية أولى في بكين وشنغهاي ودبي والرياض.' }),
       ],
       achievements: [ F('Dakar starts', 'مشاركة في داكار', { v: '10+' }), F('Stage wins', 'فوز بمراحل', { v: '20+' }), F('Class podiums', 'منصات الفئة', { v: '15+' }) ],
       history: [
@@ -450,9 +450,9 @@ class Component extends DCLogic {
         F('GWM returns to Dakar in Saudi Arabia.', 'عودة GWM إلى داكار في السعودية.', { y: '2026' }),
       ].map((h, i, a) => ({ ...h, line: i === a.length - 1 ? 'none' : 'block' })),
       raceCars: [
-        F('TANK rally car', 'سيارة راليات TANK', { road: 'Tank 500', bg: img('bcc84221b2da4292.png', '60% 70% / cover'), tech: [F('Hi4-T hybrid', 'هجين Hi4-T'), F('Ladder frame', 'إطار سلّمي'), F('Triple diff locks', 'ثلاثة أقفال تفاضلية')] }),
-        F('HAVAL rally car', 'سيارة راليات HAVAL', { road: 'H9', bg: img('bdeecadfc977998c.png'), tech: [F('2.0T engine', 'محرك 2.0T'), F('8-speed auto', 'ناقل أوتوماتيكي 8 سرعات'), F('Terrain modes', 'أوضاع التضاريس')] }),
-        F('POER desert support truck', 'شاحنة دعم POER', { road: 'Poer 2.4T', bg: img('b1d9732080b6c28d.png'), tech: [F('Diesel torque', 'عزم الديزل'), F('Payload', 'الحمولة'), F('4WD low range', 'دفع رباعي منخفض')] }),
+        F('TANK rally car', 'سيارة راليات TANK', { road: 'Tank 500', bg: img('bcc84221b2da4292.webp', '60% 70% / cover'), tech: [F('Hi4-T hybrid', 'هجين Hi4-T'), F('Ladder frame', 'إطار سلّمي'), F('Triple diff locks', 'ثلاثة أقفال تفاضلية')] }),
+        F('HAVAL rally car', 'سيارة راليات HAVAL', { road: 'H9', bg: img('bdeecadfc977998c.webp'), tech: [F('2.0T engine', 'محرك 2.0T'), F('8-speed auto', 'ناقل أوتوماتيكي 8 سرعات'), F('Terrain modes', 'أوضاع التضاريس')] }),
+        F('POER desert support truck', 'شاحنة دعم POER', { road: 'Poer 2.4T', bg: img('b1d9732080b6c28d.webp'), tech: [F('Diesel torque', 'عزم الديزل'), F('Payload', 'الحمولة'), F('4WD low range', 'دفع رباعي منخفض')] }),
       ],
       people: [
         F('Driver name', 'اسم السائق', { ini: 'D1', ren: 'Lead driver · Dakar', rar: 'السائق الرئيسي · داكار' }),
@@ -467,9 +467,9 @@ class Component extends DCLogic {
         sEn: e.up ? 'Upcoming' : 'Result', sAr: e.up ? 'قادم' : 'نتيجة',
         tagBg: e.up ? 'rgba(var(--fg-rgb),0.14)' : 'transparent', tagRing: e.up ? 'none' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.3)', tagColor: e.up ? 'var(--accent)' : 'var(--fg)' })),
       news: [
-        F('TANK completes Dakar stage 7 in the top 10', 'TANK تنهي المرحلة 7 من داكار ضمن العشرة الأوائل', { tEn: 'Result', tAr: 'نتيجة', dEn: 'Jan 2026', dAr: 'يناير 2026', bg: img('733a6947091b59ba.png') }),
-        F('GWM unveils its Middle East line-up in Dubai', 'GWM تكشف عن تشكيلتها للشرق الأوسط في دبي', { tEn: 'Auto show', tAr: 'معرض', dEn: 'Nov 2025', dAr: 'نوفمبر 2025', bg: img('92f71767efcd6f04.jpg') }),
-        F('Hi4-T proves itself at the Taklimakan Rally', 'Hi4-T تثبت قدرتها في رالي تكلامكان', { tEn: 'Rally', tAr: 'رالي', dEn: 'May 2026', dAr: 'مايو 2026', bg: img('d32dd88afa3a02ed.jpg') }),
+        F('TANK completes Dakar stage 7 in the top 10', 'TANK تنهي المرحلة 7 من داكار ضمن العشرة الأوائل', { tEn: 'Result', tAr: 'نتيجة', dEn: 'Jan 2026', dAr: 'يناير 2026', bg: img('733a6947091b59ba.webp') }),
+        F('GWM unveils its Middle East line-up in Dubai', 'GWM تكشف عن تشكيلتها للشرق الأوسط في دبي', { tEn: 'Auto show', tAr: 'معرض', dEn: 'Nov 2025', dAr: 'نوفمبر 2025', bg: img('92f71767efcd6f04.webp') }),
+        F('Hi4-T proves itself at the Taklimakan Rally', 'Hi4-T تثبت قدرتها في رالي تكلامكان', { tEn: 'Rally', tAr: 'رالي', dEn: 'May 2026', dAr: 'مايو 2026', bg: img('d32dd88afa3a02ed.webp') }),
       ],
       theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
       menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,

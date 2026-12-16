@@ -21,7 +21,7 @@
   </div>
 
   <section data-name="Hero" style="position: relative; z-index: 1; height: 836px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;">
-    <div data-reveal="zoom" class="gwm-phero-img" style="position: absolute; left: -333px; top: -90px; width: 1152px; height: 926px; background: url(assets/img/0ed176fa09a15437.png) 50% 0% / 100% 99.94% no-repeat;"></div>
+    <div data-reveal="zoom" class="gwm-phero-img" style="position: absolute; left: -333px; top: -90px; width: 1152px; height: 926px; background: url(assets/img/0ed176fa09a15437.webp) 50% 0% / 100% 99.94% no-repeat;"></div>
     <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28.89%, rgba(0,0,0,0) 57.29%, rgba(var(--bg-rgb),0.36) 63.88%, rgba(var(--bg-rgb),0.75) 82%, rgb(var(--bg-rgb)) 100%);"></div>
     <div data-reveal-group="" class="gwm-phero-content" style="position: relative; display: flex; flex-direction: column; padding: 0 28px 36px 28px; box-sizing: border-box;">
       <h1 style="margin: 0; padding: 8px 0 0 0; display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 40px; line-height: 40px; color: var(--fg);">
@@ -572,13 +572,13 @@ class Component extends DCLogic {
       designIcon: designOpen ? 'url(assets/icons/minus.svg)' : 'url(assets/icons/add.svg)',
       designIconColor: designOpen ? 'var(--accent)' : 'var(--icon-muted)',
       features: [
-        { img: 'd32dd88afa3a02ed.jpg', x: -19.639, y: -21.1, w: 454.278, h: 303, en1: 'Power Meets ', en2: 'Precision', ar1: 'القوة تلتقي ', ar2: 'بالدقة',
+        { img: 'd32dd88afa3a02ed.webp', x: -19.639, y: -21.1, w: 454.278, h: 303, en1: 'Power Meets ', en2: 'Precision', ar1: 'القوة تلتقي ', ar2: 'بالدقة',
           den: 'A powerful turbocharged engine, intelligent driving systems and advanced handling deliver confidence and control on every road.',
           dar: 'محرك توربيني قوي وأنظمة قيادة ذكية وتحكم متقدم يمنحك الثقة والسيطرة على كل طريق.' },
-        { img: '9b544c59126d2e19.jpg', x: -25, y: -0.475, w: 464, h: 261, en1: 'Technology in ', en2: 'Every Detail', ar1: 'التقنية ', ar2: 'في كل تفصيل',
+        { img: '9b544c59126d2e19.webp', x: -25, y: -0.475, w: 464, h: 261, en1: 'Technology in ', en2: 'Every Detail', ar1: 'التقنية ', ar2: 'في كل تفصيل',
           den: 'A modern digital cockpit, intuitive infotainment and premium comfort features transform every journey into a first-class experience.',
           dar: 'قمرة قيادة رقمية حديثة ونظام معلومات وترفيه سهل الاستخدام وميزات راحة فاخرة تحوّل كل رحلة إلى تجربة من الدرجة الأولى.' },
-        { img: '11c340ed55c279ee.jpg', x: -168, y: -114.85, w: 686, h: 458, en1: 'Designed to ', en2: 'Stand Out', ar1: 'مصممة ', ar2: 'لتتميّز',
+        { img: '11c340ed55c279ee.webp', x: -168, y: -114.85, w: 686, h: 458, en1: 'Designed to ', en2: 'Stand Out', ar1: 'مصممة ', ar2: 'لتتميّز',
           den: 'Bold proportions, a distinctive front grille and sculpted body lines give the HAVAL V7 a confident presence wherever the road takes you.',
           dar: 'أبعاد جريئة وشبكة أمامية مميزة وخطوط هيكل منحوتة تمنح HAVAL V7 حضوراً واثقاً أينما أخذك الطريق.' },
       ],
@@ -597,8 +597,8 @@ class Component extends DCLogic {
             color: ct === i ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.6)', line: ct === i ? 'var(--fg)' : 'transparent',
             select: () => this.setState({ colourTab: i }) })),
           // Figma: one picture per colour
-          colourImg: ct === 0 ? { x: -54, y: -23, w: 546, h: 307, bg: `url(assets/img/${['feab62ceb569e42b.png', 'fig/colour-pearl.png', 'fig/colour-crimson.png', '07ad7ad72b70f63c.png'][cur]}) center / cover no-repeat` }
-                              : { x: 0, y: 0, w: 414, h: 260, bg: `url(assets/img/${['fig/colour-int-black.jpg', '9b544c59126d2e19.jpg'][cur]}) center / cover no-repeat` },
+          colourImg: ct === 0 ? { x: -54, y: -23, w: 546, h: 307, bg: `url(assets/img/${['feab62ceb569e42b.webp', 'fig/colour-pearl.webp', 'fig/colour-crimson.png', '07ad7ad72b70f63c.webp'][cur]}) center / cover no-repeat` }
+                              : { x: 0, y: 0, w: 414, h: 260, bg: `url(assets/img/${['fig/colour-int-black.jpg', '9b544c59126d2e19.webp'][cur]}) center / cover no-repeat` },
           colourImgLabel: `HAVAL V7 ${ct === 0 ? 'exterior' : 'interior'}, ${list[cur][0]}`,
           colourKind: ct === 0 ? 'ext' : 'int',
           swatchName: { en: list[cur][0], ar: list[cur][1] },
@@ -611,11 +611,11 @@ class Component extends DCLogic {
         };
       })(),
       gallery: [
-        { img: '5ae5e07345bac909.jpg', x: -82, w: 463, h: 260, en: 'A thoughtful, connected cabin', ar: 'مقصورة مدروسة ومتصلة' },
-        { img: 'acd20dee64020abd.jpg', x: -27, w: 393, h: 262, en: 'Details made for every day', ar: 'تفاصيل مصممة لكل يوم' },
-        { img: 'd32dd88afa3a02ed.jpg', x: -40, w: 390, h: 260, en: 'Built for every terrain', ar: 'مصممة لكل التضاريس' },
-        { img: '11c340ed55c279ee.jpg', x: -90, w: 480, h: 320, en: 'A confident stance', ar: 'حضور واثق' },
-        { img: '9b544c59126d2e19.jpg', x: -40, w: 462, h: 260, en: 'Comfort on every journey', ar: 'راحة في كل رحلة' },
+        { img: '5ae5e07345bac909.webp', x: -82, w: 463, h: 260, en: 'A thoughtful, connected cabin', ar: 'مقصورة مدروسة ومتصلة' },
+        { img: 'acd20dee64020abd.webp', x: -27, w: 393, h: 262, en: 'Details made for every day', ar: 'تفاصيل مصممة لكل يوم' },
+        { img: 'd32dd88afa3a02ed.webp', x: -40, w: 390, h: 260, en: 'Built for every terrain', ar: 'مصممة لكل التضاريس' },
+        { img: '11c340ed55c279ee.webp', x: -90, w: 480, h: 320, en: 'A confident stance', ar: 'حضور واثق' },
+        { img: '9b544c59126d2e19.webp', x: -40, w: 462, h: 260, en: 'Comfort on every journey', ar: 'راحة في كل رحلة' },
       ],
       onGalleryScroll: (e) => { const el = e.currentTarget, max = el.scrollWidth - el.clientWidth; const i = max > 0 ? Math.round(Math.abs(el.scrollLeft) / max * 4) : 0; if (i !== (this.state.galleryIdx || 0)) this.setState({ galleryIdx: i }); },
       ...(() => {

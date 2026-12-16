@@ -26,7 +26,7 @@
 
   <!-- 7.1 INTRO -->
   <section class="gwm-phero" data-name="Intro" style="position: relative; z-index: 1; height: calc(100svh - 70px); min-height: 700px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;">
-    <div style="position: absolute; inset: 0; background: url(assets/img/92f71767efcd6f04.jpg) 55% 30% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
+    <div style="position: absolute; inset: 0; background: url(assets/img/92f71767efcd6f04.webp) 55% 30% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
     <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 44%, rgba(var(--bg-rgb),0.7) 62%, rgba(var(--bg-rgb),0.45) 88%, rgba(var(--bg-rgb),0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);"></div>
     <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px);">
       <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Discover GWM</span><span style="display: var(--ar);">اكتشف GWM</span></h1>
@@ -63,7 +63,7 @@
   <!-- 7.3 Sustainability & New Energy -->
   <section data-name="Sustainability &amp; New Energy" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 32px 0;">
     <div class="gwm-feature-img" style="position: relative; height: 260px; overflow: hidden; border-radius: 20px; background-color: rgb(17,17,17);">
-      <div role="img" aria-label="GWM new-energy vehicle" style="position: absolute; inset: 0; background: url(assets/img/875531a9ba3e9921.png) center / cover no-repeat;"></div>
+      <div role="img" aria-label="GWM new-energy vehicle" style="position: absolute; inset: 0; background: url(assets/img/875531a9ba3e9921.webp) center / cover no-repeat;"></div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px); text-align: center;">
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Intelligent, sustainable<br>mobility</span><span style="display: var(--ar);">تنقل ذكي<br>ومستدام</span></h2>
@@ -371,7 +371,7 @@
   <!-- 7.5 Motorsport & Lifestyle -->
   <!-- Hidden for now (not part of Discover GWM in the 2027 content; kept for reuse) -->
   <section hidden="" data-name="Motorsport &amp; Lifestyle" style="display: none; position: relative; z-index: 1; height: 420px; margin: 32px 0; overflow: hidden; border-radius: 20px; background-color: rgb(15,16,20); color: rgb(255,255,255); flex-direction: column; justify-content: flex-end">
-    <div style="position: absolute; inset: 0; background: url(assets/img/bcc84221b2da4292.png) 60% 70% / cover no-repeat;"></div>
+    <div style="position: absolute; inset: 0; background: url(assets/img/bcc84221b2da4292.webp) 60% 70% / cover no-repeat;"></div>
     <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0.05) 30%, rgba(19,18,26,0.8) 60%, rgba(19,18,26,0.97) 100%);"></div>
     <div style="position: relative; display: flex; flex-direction: column; gap: 12px; padding: 28px;">
       <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(255,255,255,0.7); text-transform: uppercase;"><span style="display: var(--en);">Auto shows · Taklimakan Rally · Dakar Rally</span><span style="display: var(--ar);">معارض السيارات · رالي تاكلاماكان · رالي داكار</span></span>
@@ -518,10 +518,10 @@ class Component extends DCLogic {
         { v: '1.4M+', en: 'Overseas sales', ar: 'مبيعات خارجية', border: '0' },
       ],
       statements: [
-        F('Brand positioning', 'تموضع العلامة', { bg: img('11c340ed55c279ee.jpg'), ten: 'All Scenarios, All Powertrains, All Users', tar: 'كل السيناريوهات، كل أنظمة الدفع، كل المستخدمين', den: 'While the industry chases a unified solution, we choose to respect every desire.', dar: 'بينما تسعى الصناعة إلى حل موحّد، نختار أن نحترم كل رغبة.', gx: 2, gy: -54 }),
-        F('Brand mission', 'رسالة العلامة', { bg: img('d32dd88afa3a02ed.jpg'), ten: 'Tech to Enjoy Every Journey', tar: 'تقنية للاستمتاع بكل رحلة', den: 'The true value of technology lies in taking on the complexity, so users can enjoy the simplicity.', dar: 'تكمن القيمة الحقيقية للتقنية في تحمّل التعقيد، ليستمتع المستخدمون بالبساطة.', gx: 2, gy: 167 }),
-        F('Brand vision', 'رؤية العلامة', { bg: img('9b544c59126d2e19.jpg'), ten: 'Tech with More Love, World with More Life.', tar: 'تقنية بحب أكبر، وعالم بحياة أكثر.', den: 'By creating “technology with love”, we bridge the gap between people and technology.', dar: 'من خلال ابتكار «تقنية بحب» نقرّب المسافة بين الإنسان والتقنية.', gx: 313, gy: 96 }),
-        F('Brand values', 'قيم العلامة', { bg: img('733a6947091b59ba.png'), ten: 'True Spirit, True Passion, True Integration', tar: 'روح حقيقية، شغف حقيقي، تكامل حقيقي', den: 'While automotive trends may change, our commitment remains the same: a pure love for automobiles.', dar: 'قد تتغير توجهات صناعة السيارات، لكن التزامنا يبقى كما هو: حب صادق للسيارات.', gx: 120, gy: -40 }),
+        F('Brand positioning', 'تموضع العلامة', { bg: img('11c340ed55c279ee.webp'), ten: 'All Scenarios, All Powertrains, All Users', tar: 'كل السيناريوهات، كل أنظمة الدفع، كل المستخدمين', den: 'While the industry chases a unified solution, we choose to respect every desire.', dar: 'بينما تسعى الصناعة إلى حل موحّد، نختار أن نحترم كل رغبة.', gx: 2, gy: -54 }),
+        F('Brand mission', 'رسالة العلامة', { bg: img('d32dd88afa3a02ed.webp'), ten: 'Tech to Enjoy Every Journey', tar: 'تقنية للاستمتاع بكل رحلة', den: 'The true value of technology lies in taking on the complexity, so users can enjoy the simplicity.', dar: 'تكمن القيمة الحقيقية للتقنية في تحمّل التعقيد، ليستمتع المستخدمون بالبساطة.', gx: 2, gy: 167 }),
+        F('Brand vision', 'رؤية العلامة', { bg: img('9b544c59126d2e19.webp'), ten: 'Tech with More Love, World with More Life.', tar: 'تقنية بحب أكبر، وعالم بحياة أكثر.', den: 'By creating “technology with love”, we bridge the gap between people and technology.', dar: 'من خلال ابتكار «تقنية بحب» نقرّب المسافة بين الإنسان والتقنية.', gx: 313, gy: 96 }),
+        F('Brand values', 'قيم العلامة', { bg: img('733a6947091b59ba.webp'), ten: 'True Spirit, True Passion, True Integration', tar: 'روح حقيقية، شغف حقيقي، تكامل حقيقي', den: 'While automotive trends may change, our commitment remains the same: a pure love for automobiles.', dar: 'قد تتغير توجهات صناعة السيارات، لكن التزامنا يبقى كما هو: حب صادق للسيارات.', gx: 120, gy: -40 }),
       ],
       values: [
         { name: 'HAVAL', den: 'SUVs for every family and every road.', dar: 'سيارات SUV لكل عائلة وكل طريق.', gx: -108, gy: 37 },
@@ -546,12 +546,12 @@ class Component extends DCLogic {
         { v: '1.4M+', en: 'Overseas sales', ar: 'مبيعات خارجية' },
       ],
       regions: [
-        F('Middle East', 'الشرق الأوسط', { bg: img('d28f0cc1381807f8.png'), den: 'Regional office UAE · Parts centre', dar: 'مكتب إقليمي في الإمارات · مركز قطع غيار' }),
-        F('Eurasia', 'أوراسيا', { bg: img('fc5e71a0ad182f05.png'), den: 'Full-process production', dar: 'إنتاج متكامل' }),
+        F('Middle East', 'الشرق الأوسط', { bg: img('d28f0cc1381807f8.webp'), den: 'Regional office UAE · Parts centre', dar: 'مكتب إقليمي في الإمارات · مركز قطع غيار' }),
+        F('Eurasia', 'أوراسيا', { bg: img('fc5e71a0ad182f05.webp'), den: 'Full-process production', dar: 'إنتاج متكامل' }),
         F('Asia-Pacific', 'آسيا والمحيط الهادئ', { bg: img('6c6e218a0f134d63.jpg'), den: 'Thailand, Australia', dar: 'تايلاند وأستراليا' }),
-        F('Europe', 'أوروبا', { bg: img('11c340ed55c279ee.jpg'), den: 'European HQ in Munich', dar: 'المقر الأوروبي في ميونخ' }),
-        F('Latin America', 'أمريكا اللاتينية', { bg: img('d32dd88afa3a02ed.jpg'), den: 'Brazil, Chile, Ecuador', dar: 'البرازيل وتشيلي والإكوادور' }),
-        F('Africa', 'أفريقيا', { bg: img('733a6947091b59ba.png'), den: 'South Africa', dar: 'جنوب أفريقيا' }),
+        F('Europe', 'أوروبا', { bg: img('11c340ed55c279ee.webp'), den: 'European HQ in Munich', dar: 'المقر الأوروبي في ميونخ' }),
+        F('Latin America', 'أمريكا اللاتينية', { bg: img('d32dd88afa3a02ed.webp'), den: 'Brazil, Chile, Ecuador', dar: 'البرازيل وتشيلي والإكوادور' }),
+        F('Africa', 'أفريقيا', { bg: img('733a6947091b59ba.webp'), den: 'South Africa', dar: 'جنوب أفريقيا' }),
       ],
       salesNet: [
         F('Parts distribution centres', 'مراكز توزيع قطع الغيار', { den: 'Efficient aftersales support and better parts availability.', dar: 'دعم أكفأ لما بعد البيع وتوافر أفضل لقطع الغيار.', items: [F('Australia', 'أستراليا'), F('South Africa', 'جنوب أفريقيا'), F('Middle East', 'الشرق الأوسط')] }),
@@ -599,11 +599,11 @@ class Component extends DCLogic {
       ]).map((l, i, a) => ({ ...l, line: i === a.length - 1 ? 'none' : 'block' })),
       techs: [
         { name: 'Hi4', bg: img('28af50b8ba203c57.png', '50% 383.190% / 148% 100%'), en: 'Intelligent hybrid 4WD: the performance of 4WD with the efficiency of 2WD.', ar: 'دفع رباعي هجين ذكي: أداء الدفع الرباعي بكفاءة الدفع الثنائي.' },
-        { name: 'Hi4-T', bg: img('d32dd88afa3a02ed.jpg'), en: 'TANK hybrid 4WD: exceptional power with outstanding efficiency.', ar: 'دفع رباعي هجين من TANK: قوة استثنائية بكفاءة عالية.' },
-        { name: 'Tank Platform', bg: img('bcc84221b2da4292.png', '60% 70% / cover'), en: 'Powerful, highly reliable, intelligent off-road platform.', ar: 'منصة قوية وموثوقة وذكية للطرق الوعرة.' },
-        { name: 'Coffee AI', bg: img('9b544c59126d2e19.jpg'), en: 'GWM’s intelligent technology brand, including Coffee OS.', ar: 'علامة GWM للتقنيات الذكية، بما فيها Coffee OS.' },
-        { name: 'GWM ONE', bg: img('11c340ed55c279ee.jpg'), en: 'One vehicle, multiple powertrains: PHEV, HEV, BEV, hydrogen, ICE.', ar: 'مركبة واحدة وأنظمة دفع متعددة: PHEV وHEV وBEV والهيدروجين والاحتراق.' },
-        { name: 'V8', bg: img('733a6947091b59ba.png'), en: '4.0L twin-turbo V8 built for performance and adventure.', ar: 'محرك V8 سعة 4.0 لتر مزدوج التوربو للأداء والمغامرة.' },
+        { name: 'Hi4-T', bg: img('d32dd88afa3a02ed.webp'), en: 'TANK hybrid 4WD: exceptional power with outstanding efficiency.', ar: 'دفع رباعي هجين من TANK: قوة استثنائية بكفاءة عالية.' },
+        { name: 'Tank Platform', bg: img('bcc84221b2da4292.webp', '60% 70% / cover'), en: 'Powerful, highly reliable, intelligent off-road platform.', ar: 'منصة قوية وموثوقة وذكية للطرق الوعرة.' },
+        { name: 'Coffee AI', bg: img('9b544c59126d2e19.webp'), en: 'GWM’s intelligent technology brand, including Coffee OS.', ar: 'علامة GWM للتقنيات الذكية، بما فيها Coffee OS.' },
+        { name: 'GWM ONE', bg: img('11c340ed55c279ee.webp'), en: 'One vehicle, multiple powertrains: PHEV, HEV, BEV, hydrogen, ICE.', ar: 'مركبة واحدة وأنظمة دفع متعددة: PHEV وHEV وBEV والهيدروجين والاحتراق.' },
+        { name: 'V8', bg: img('733a6947091b59ba.webp'), en: '4.0L twin-turbo V8 built for performance and adventure.', ar: 'محرك V8 سعة 4.0 لتر مزدوج التوربو للأداء والمغامرة.' },
       ],
       energy: [
         F('Hybrid and plug-in hybrid with Hi4', 'هجين وهجين قابل للشحن مع Hi4', { k: 'HEV · PHEV' }),
@@ -658,8 +658,8 @@ class Component extends DCLogic {
       ],
       csr: [
         F('Road-safety education', 'التوعية بالسلامة المرورية', { bg: img('6c6e218a0f134d63.jpg'), den: 'Safe-driving programmes with schools and young drivers.', dar: 'برامج القيادة الآمنة مع المدارس والسائقين الشباب.' }),
-        F('Desert & environment', 'الصحراء والبيئة', { bg: img('d32dd88afa3a02ed.jpg'), den: 'Clean-up drives and responsible off-roading with the TANK community.', dar: 'حملات تنظيف وقيادة مسؤولة على الطرق الوعرة مع مجتمع TANK.' }),
-        F('Skills & careers', 'المهارات والوظائف', { bg: img('acd20dee64020abd.jpg'), den: 'Technician training and local hiring across our dealer network.', dar: 'تدريب الفنيين والتوظيف المحلي عبر شبكة الوكلاء.' }),
+        F('Desert & environment', 'الصحراء والبيئة', { bg: img('d32dd88afa3a02ed.webp'), den: 'Clean-up drives and responsible off-roading with the TANK community.', dar: 'حملات تنظيف وقيادة مسؤولة على الطرق الوعرة مع مجتمع TANK.' }),
+        F('Skills & careers', 'المهارات والوظائف', { bg: img('acd20dee64020abd.webp'), den: 'Technician training and local hiring across our dealer network.', dar: 'تدريب الفنيين والتوظيف المحلي عبر شبكة الوكلاء.' }),
       ],
     };
   }

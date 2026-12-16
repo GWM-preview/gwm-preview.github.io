@@ -79,7 +79,7 @@
 
   <!-- 2 · About GWM (master brand first) -->
   <section data-name="About GWM" style="position: relative; z-index: 1; height: 360px; overflow: hidden; border-radius: 20px; display: flex; flex-direction: column; justify-content: flex-end; color: var(--fg); opacity: 1">
-    <div data-name="GWM vehicle journey through the Middle East landscape" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: url(assets/img/92f71767efcd6f04.jpg) 7% 32% / auto 121% no-repeat; -webkit-mask: linear-gradient(180deg, #000 30%, rgba(0,0,0,0.4) 56%, rgba(0,0,0,0.1) 76%, transparent 90%); mask: linear-gradient(180deg, #000 30%, rgba(0,0,0,0.4) 56%, rgba(0,0,0,0.1) 76%, transparent 90%); opacity: 1"></div>
+    <div data-name="GWM vehicle journey through the Middle East landscape" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: url(assets/img/92f71767efcd6f04.webp) 7% 32% / auto 121% no-repeat; -webkit-mask: linear-gradient(180deg, #000 30%, rgba(0,0,0,0.4) 56%, rgba(0,0,0,0.1) 76%, transparent 90%); mask: linear-gradient(180deg, #000 30%, rgba(0,0,0,0.4) 56%, rgba(0,0,0,0.1) 76%, transparent 90%); opacity: 1"></div>
     <div class="pm-about-c" style="position: relative; display: flex; flex-direction: column; gap: 24px; padding: 28px; justify-content: flex-end; box-sizing: border-box;">
       <div class="pm-about-t"><h2 data-rv style="margin: 0; font-weight: 600; font-size: 22px; line-height: 1.2; color: var(--fg);"><span style="display: var(--en);">About GWM</span><span style="display: var(--ar);">عن GWM</span></h2></div>
       <div class="pm-about-side">
@@ -320,19 +320,19 @@ class Component extends DCLogic {
     const dots = (n, cur, label) => Array.from({ length: n }, (_, i) => ({ ...pill(i, cur), go: () => scrollTo(label, n, i) }));
     const step = (label, n, cur, d) => () => scrollTo(label, n, Math.min(n - 1, Math.max(0, cur + d)));
     const tech = [
-      { en: 'Coffee OS 3', ar: 'Coffee OS 3', den: 'AI-powered intelligent cabin.', dar: 'مقصورة ذكية مدعومة بالذكاء الاصطناعي.', x: 0, y: -8, w: 260, h: 350, bg: img('528b04189436d937.png'), bg2: 'none' },
+      { en: 'Coffee OS 3', ar: 'Coffee OS 3', den: 'AI-powered intelligent cabin.', dar: 'مقصورة ذكية مدعومة بالذكاء الاصطناعي.', x: 0, y: -8, w: 260, h: 350, bg: img('528b04189436d937.webp'), bg2: 'none' },
       { en: 'Hi4 Technology', ar: 'تقنية Hi4', den: 'Intelligent four-wheel-drive hybrid.', dar: 'نظام هجين ذكي بالدفع الرباعي.', x: -51, y: 0, w: 362, h: 334, bg: img('28af50b8ba203c57.png'), bg2: 'none' },
-      { en: 'Hi4-T', ar: 'Hi4-T', den: 'Off-road hybrid 4WD with three diff locks.', dar: 'دفع رباعي هجين للطرق الوعرة بثلاثة أقفال تفاضلية.', x: 0, y: 0, w: 260, h: 330, bg: img('d32dd88afa3a02ed.jpg'), bg2: 'none' },
+      { en: 'Hi4-T', ar: 'Hi4-T', den: 'Off-road hybrid 4WD with three diff locks.', dar: 'دفع رباعي هجين للطرق الوعرة بثلاثة أقفال تفاضلية.', x: 0, y: 0, w: 260, h: 330, bg: img('d32dd88afa3a02ed.webp'), bg2: 'none' },
       { en: 'Tank Platform', ar: 'منصة TANK', den: 'Powerful, reliable, intelligent off-road.', dar: 'قوة وموثوقية وذكاء على الطرق الوعرة.', x: 0, y: 0, w: 260, h: 330, bg: img('fig/tech-tank-platform.jpg'), bg2: 'none' },
-      { en: 'Coffee AI', ar: 'Coffee AI', den: 'GWM’s intelligent technology brand.', dar: 'علامة GWM للتقنيات الذكية.', x: 0, y: 0, w: 260, h: 330, bg: img('9b544c59126d2e19.jpg'), bg2: 'none' },
-      { en: 'GWM ONE Platform', ar: 'منصة GWM ONE', den: 'One vehicle, multiple powertrains.', dar: 'مركبة واحدة وأنظمة دفع متعددة.', x: 0, y: 0, w: 260, h: 330, bg: img('11c340ed55c279ee.jpg'), bg2: 'none' },
+      { en: 'Coffee AI', ar: 'Coffee AI', den: 'GWM’s intelligent technology brand.', dar: 'علامة GWM للتقنيات الذكية.', x: 0, y: 0, w: 260, h: 330, bg: img('9b544c59126d2e19.webp'), bg2: 'none' },
+      { en: 'GWM ONE Platform', ar: 'منصة GWM ONE', den: 'One vehicle, multiple powertrains.', dar: 'مركبة واحدة وأنظمة دفع متعددة.', x: 0, y: 0, w: 260, h: 330, bg: img('11c340ed55c279ee.webp'), bg2: 'none' },
       { en: '4.0L V8', ar: 'V8 سعة 4.0 لتر', den: 'Twin-turbo V8 for flagship off-roaders.', dar: 'محرك V8 مزدوج التوربو لسيارات الطرق الوعرة الرائدة.', x: 0, y: 0, w: 260, h: 330, bg: img('fig/tech-v8.jpg'), bg2: 'none' },
     ];
     const B = [
-      { name: 'HAVAL', w: 81, h: 10, lw: 162, mask: 'url(assets/img/bd77a8b02e4c1f8e.png) center / cover no-repeat', bg: img('cfab90f553d65db0.jpg', '-135px -191px / 676px 451px'), bgd: img('cfab90f553d65db0.jpg'), en: 'Smart family SUVs for everyday life', ar: 'سيارات SUV عائلية ذكية للحياة اليومية' },
+      { name: 'HAVAL', w: 81, h: 10, lw: 162, mask: 'url(assets/img/bd77a8b02e4c1f8e.png) center / cover no-repeat', bg: img('cfab90f553d65db0.webp', '-135px -191px / 676px 451px'), bgd: img('cfab90f553d65db0.webp'), en: 'Smart family SUVs for everyday life', ar: 'سيارات SUV عائلية ذكية للحياة اليومية' },
       { name: 'TANK', w: 71, h: 10, lw: 142, mask: 'url(assets/img/2439a505f52f3cc0.png) 98.408% 40.991% / 191.650% 120% no-repeat', bg: img('fig/brand-tank-d.jpg'), bgd: img('fig/brand-tank-d.jpg'), en: 'Luxury off-roaders built to go anywhere', ar: 'سيارات دفع رباعي فاخرة تصل إلى أي مكان' },
       { name: 'WEY', w: 80, h: 10, lw: 160, mask: 'url(assets/icons/wey.svg) center / contain no-repeat', bg: img('fig/brand-wey-d.jpg'), bgd: img('fig/brand-wey-d.jpg'), en: 'Premium new-energy SUVs', ar: 'سيارات SUV فاخرة بالطاقة الجديدة' },
-      { name: 'POER', w: 62, h: 10, lw: 124, mask: 'url(assets/img/86637ee9748608b6.png) 41.176% 42.308% / 115.315% 533.333% no-repeat', bg: img('fig/brand-poer-d.jpg'), bgd: img('fig/brand-poer-d.jpg'), en: 'High-performance pickups', ar: 'بيك أب عالية الأداء' },
+      { name: 'POER', w: 62, h: 10, lw: 124, mask: 'url(assets/img/86637ee9748608b6.webp) 41.176% 42.308% / 115.315% 533.333% no-repeat', bg: img('fig/brand-poer-d.jpg'), bgd: img('fig/brand-poer-d.jpg'), en: 'High-performance pickups', ar: 'بيك أب عالية الأداء' },
       { name: 'ORA', w: 57, h: 10, lw: 114, mask: 'url(assets/icons/ora.svg) center / contain no-repeat', bg: img('fig/brand-ora.jpg'), bgd: img('fig/brand-ora.jpg'), en: 'Electric cars with character', ar: 'سيارات كهربائية بشخصية مميزة' },
       { name: 'WINGLE', w: 74, h: 9, lw: 148, mask: 'url(assets/img/d4f2bd2a33c00a92.png) 10.685% 52.724% / 124.031% 318.846% no-repeat', bg: img('fig/brand-wingle-m.jpg'), bgd: img('fig/brand-wingle-d.jpg'), en: 'Tough, dependable work pickups', ar: 'بيك أب عملية قوية يُعتمد عليها' },
     ];
@@ -348,7 +348,7 @@ class Component extends DCLogic {
     const TK = [0.82, 0.09, 0.82, 0.09];
     const M = {
       HAVAL: [
-        { name: 'HAVAL V7', ...car('07ad7ad72b70f63c.png', [297, 126], [0.7399, 0.1351, 0.5586, 0.2432], 'Intelligent Compact SUV', 'SUV مدمجة ذكية') },
+        { name: 'HAVAL V7', ...car('07ad7ad72b70f63c.webp', [297, 126], [0.7399, 0.1351, 0.5586, 0.2432], 'Intelligent Compact SUV', 'SUV مدمجة ذكية') },
         { name: 'HAVAL H6', ...car('056f4768b2869a39.png', [352, 118], [1, 0, 0.6689, 0.2266], ...CITY) },
         { name: 'HAVAL H6 GT', ...car('421fadd44e6ac3a5.png', [352, 103], [0.9982, 0.0009, 0.5211, 0.2324], ...CROSS) },
         { name: 'HAVAL JOLION', ...car('fig/car-jolion.png', [480, 126], [1, 0, 0.4662, 0.2618], ...CROSS) },
@@ -359,7 +359,7 @@ class Component extends DCLogic {
       TANK: [
         { name: 'TANK 300', ...car('81a31f8cfe25e09c.png', [224, 126], TK, 'Off-road SUV', 'SUV للطرق الوعرة') },
         { name: 'TANK 500', ...car('95dcb6268d0ef963.png', [224, 126], TK, 'Luxury Off-road SUV', 'SUV فاخرة للطرق الوعرة') },
-        { name: 'TANK 700', ...car('fig/car-tank700.png', [218, 126], null, 'Flagship Off-road SUV', 'SUV رائدة للطرق الوعرة') },
+        { name: 'TANK 700', ...car('fig/car-tank700.webp', [218, 126], null, 'Flagship Off-road SUV', 'SUV رائدة للطرق الوعرة') },
       ],
       WEY: [{ name: 'WEY V9X', ...car('fig/car-wey-v9x.png', [352, 126], [1.5043, -0.2521, 0.8077, 0.0962], 'Premium New Energy SUV', 'SUV فاخرة بالطاقة الجديدة'), r: '12px' }],
       POER: [{ name: 'GWM POER', ...car('d586264d14101ec9.png', [224, 126], TK, ...PICK) }],
@@ -455,9 +455,9 @@ class Component extends DCLogic {
         { v: '25K+', en: 'R&D Staff', enD: 'R&D staff', den: 'Engineers shaping hybrid, off-road and intelligent tech.', dar: 'مهندسون يطوّرون التقنيات الهجينة والذكية وتقنيات الطرق الوعرة.', ar: 'موظف بحث وتطوير', line: '0' },
       ].map((st, i) => ({ ...st, i: String(i + 1).padStart(2, '0'), n: st.v.replace(/\D.*$/, ''), s: st.v.replace(/^\d+/, '') })),
       news: [
-        { en: 'The New Hybrid Standard', ar: 'معيار هجين جديد', x: 0, y: 0, w: 358, h: 220, bg: img('875531a9ba3e9921.png', 'center 40% / cover') },
+        { en: 'The New Hybrid Standard', ar: 'معيار هجين جديد', x: 0, y: 0, w: 358, h: 220, bg: img('875531a9ba3e9921.webp', 'center 40% / cover') },
         { en: 'Designed for Every Journey', ar: 'مصممة لكل رحلة', x: 0, y: 0, w: 358, h: 220, bg: img('865ca152c952159a.jpg') },
-        { en: 'Technology That Moves With You', ar: 'تقنية تتحرك معك', x: 0, y: 0, w: 358, h: 220, bg: img('6aee0d1a3a0f6ceb.png') },
+        { en: 'Technology That Moves With You', ar: 'تقنية تتحرك معك', x: 0, y: 0, w: 358, h: 220, bg: img('6aee0d1a3a0f6ceb.webp') },
       ],
     };
   }

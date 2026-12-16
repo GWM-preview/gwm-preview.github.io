@@ -27,7 +27,7 @@
   <!-- HERO -->
   <!-- Hero fills the first screen above the bottom bar (70px): photo on top, text below it, buttons 16px above the bar -->
   <section class="gwm-phero" data-name="Hero" data-hub="" style="position: relative; z-index: 1; height: calc(100svh - 70px); min-height: 700px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;">
-    <div class="gwm-owners-hero-img" style="position: absolute; inset: 0; background: url(assets/img/d32dd88afa3a02ed.jpg) 40% 30% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
+    <div class="gwm-owners-hero-img" style="position: absolute; inset: 0; background: url(assets/img/d32dd88afa3a02ed.webp) 40% 30% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
     <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 48%, rgba(var(--bg-rgb),0.6) 66%, rgba(var(--bg-rgb),0.35) 88%, rgba(var(--bg-rgb),0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);"></div>
     <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px); box-sizing: border-box;">
       <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Owners</span><span style="display: var(--ar);">الملاك</span></h1>
@@ -670,10 +670,10 @@ class Component extends DCLogic {
     const BRANDS = [['haval', 'HAVAL'], ['tank', 'TANK'], ['wey', 'WEY'], ['ora', 'ORA'], ['poer', 'POER'], ['wingle', 'WINGLE']];
 
     const careCards = [
-      F('Expert service', 'خدمة متخصصة', { icon: 'ic-wrench', bg: img('9b544c59126d2e19.jpg'), den: 'Professional maintenance by GWM-trained technicians using advanced equipment.', dar: 'صيانة احترافية على يد فنيين مدربين من GWM باستخدام معدات متطورة.' }),
+      F('Expert service', 'خدمة متخصصة', { icon: 'ic-wrench', bg: img('9b544c59126d2e19.webp'), den: 'Professional maintenance by GWM-trained technicians using advanced equipment.', dar: 'صيانة احترافية على يد فنيين مدربين من GWM باستخدام معدات متطورة.' }),
       F('Warranty protection', 'حماية الضمان', { icon: 'ic-shield', bg: img('efd5cf54caf0db8d.jpg'), den: 'Peace of mind with a 6 years / 200,000 km vehicle warranty.*', dar: 'راحة بال مع ضمان للمركبة لمدة 6 سنوات / 200,000 كم.*' }),
-      F('Genuine parts', 'قطع أصلية', { icon: 'ic-gear', bg: img('acd20dee64020abd.jpg'), den: 'Original GWM parts for quality, durability and optimal performance.', dar: 'قطع GWM الأصلية للجودة والمتانة والأداء الأمثل.' }),
-      F('Roadside assistance', 'المساعدة على الطريق', { icon: 'ic-truck', bg: img('74bc4a455d8261d0.png', 'center 60% / cover'), den: 'Reliable roadside support to get you back on the road with confidence.', dar: 'دعم موثوق على الطريق لتعود إلى القيادة بثقة.' }),
+      F('Genuine parts', 'قطع أصلية', { icon: 'ic-gear', bg: img('acd20dee64020abd.webp'), den: 'Original GWM parts for quality, durability and optimal performance.', dar: 'قطع GWM الأصلية للجودة والمتانة والأداء الأمثل.' }),
+      F('Roadside assistance', 'المساعدة على الطريق', { icon: 'ic-truck', bg: img('74bc4a455d8261d0.webp', 'center 60% / cover'), den: 'Reliable roadside support to get you back on the road with confidence.', dar: 'دعم موثوق على الطريق لتعود إلى القيادة بثقة.' }),
       F('Service packages', 'باقات الخدمة', { icon: 'ic-clipboard', bg: img('865ca152c952159a.jpg', 'center 65% / cover'), den: 'Convenient maintenance solutions designed to simplify ownership and manage service costs.', dar: 'حلول صيانة مريحة مصممة لتبسيط الملكية وإدارة تكاليف الخدمة.' }),
       F('Customer support', 'دعم العملاء', { icon: 'ic-headset', bg: img('360f502390386123.jpg', 'center 70% / cover'), den: 'Dedicated assistance through our authorised network.', dar: 'مساعدة مخصصة عبر شبكتنا المعتمدة.' }),
     ];
@@ -801,10 +801,10 @@ class Component extends DCLogic {
 
     // ---- US-5.4
     const partCats = [
-      F('Maintenance parts', 'قطع الصيانة', { den: 'Filters, oils, pads and batteries.', dar: 'فلاتر وزيوت وفحمات وبطاريات.', bg: img('d32dd88afa3a02ed.jpg') }),
-      F('Exterior accessories', 'إكسسوارات خارجية', { den: 'Roof racks, side steps, tow bars and mud flaps.', dar: 'حوامل سقف ودرجات جانبية وقضبان سحب وواقيات طين.', bg: img('11c340ed55c279ee.jpg') }),
-      F('Interior accessories', 'إكسسوارات داخلية', { den: 'All-weather mats, cargo liners and organisers.', dar: 'دواسات لكل الأجواء وبطانات صندوق ومنظمات.', bg: img('9b544c59126d2e19.jpg') }),
-      F('Off-road gear', 'معدات الطرق الوعرة', { den: 'Recovery points, skid plates and auxiliary lights.', dar: 'نقاط سحب وواقيات سفلية وأضواء إضافية.', bg: img('733a6947091b59ba.png') }),
+      F('Maintenance parts', 'قطع الصيانة', { den: 'Filters, oils, pads and batteries.', dar: 'فلاتر وزيوت وفحمات وبطاريات.', bg: img('d32dd88afa3a02ed.webp') }),
+      F('Exterior accessories', 'إكسسوارات خارجية', { den: 'Roof racks, side steps, tow bars and mud flaps.', dar: 'حوامل سقف ودرجات جانبية وقضبان سحب وواقيات طين.', bg: img('11c340ed55c279ee.webp') }),
+      F('Interior accessories', 'إكسسوارات داخلية', { den: 'All-weather mats, cargo liners and organisers.', dar: 'دواسات لكل الأجواء وبطانات صندوق ومنظمات.', bg: img('9b544c59126d2e19.webp') }),
+      F('Off-road gear', 'معدات الطرق الوعرة', { den: 'Recovery points, skid plates and auxiliary lights.', dar: 'نقاط سحب وواقيات سفلية وأضواء إضافية.', bg: img('733a6947091b59ba.webp') }),
     ];
     // sample fitment data
     const ACCS = [['Roof crossbars', 'قضبان السقف العرضية'], ['All-weather floor mats', 'دواسات لكل الأجواء'], ['Tow bar kit', 'طقم قضيب السحب'], ['Side steps', 'درجات جانبية'], ['Bed liner', 'بطانة صندوق البيك أب']];

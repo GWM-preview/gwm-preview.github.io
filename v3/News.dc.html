@@ -231,21 +231,21 @@ class Component extends DCLogic {
     const P = (en, ar) => ({ en, ar });
     // Sample articles for the design — real content comes from the CMS.
     const NEWS = [
-      { id: 1, type: 'press', c: 'region', y: 2026, m: 7, d: 1, f: '875531a9ba3e9921.png', pos: '50% 63% / 100% 130%', en: 'The New Hybrid Standard', ar: 'معيار هجين جديد',
+      { id: 1, type: 'press', c: 'region', y: 2026, m: 7, d: 1, f: '875531a9ba3e9921.webp', pos: '50% 63% / 100% 130%', en: 'The New Hybrid Standard', ar: 'معيار هجين جديد',
         sumEn: 'GWM brings its Hi4 intelligent hybrid to the Middle East across HAVAL and TANK.', sumAr: 'تقدم GWM نظام Hi4 الهجين الذكي إلى الشرق الأوسط عبر HAVAL وTANK.', cta: ['Explore Hi4', 'استكشف Hi4', 'Innovations.dc.html'] },
       { id: 2, type: 'news', c: 'global', y: 2026, m: 6, d: 31, f: '6c6e218a0f134d63.jpg', en: 'Designed for Every Journey', ar: 'مصممة لكل رحلة',
         sumEn: 'Inside the design studios shaping the next generation of GWM SUVs.', sumAr: 'داخل استوديوهات التصميم التي تشكّل الجيل القادم من سيارات GWM.', cta: ['Explore all models', 'استكشف جميع الطرازات', 'Brands.dc.html'] },
-      { id: 3, type: 'news', c: 'region', y: 2026, m: 6, d: 30, f: '6aee0d1a3a0f6ceb.png', en: 'Technology That Moves With You', ar: 'تقنية تتحرك معك',
+      { id: 3, type: 'news', c: 'region', y: 2026, m: 6, d: 30, f: '6aee0d1a3a0f6ceb.webp', en: 'Technology That Moves With You', ar: 'تقنية تتحرك معك',
         sumEn: 'Coffee OS 3 arrives with Arabic voice control and new driver-assistance features.', sumAr: 'وصول Coffee OS 3 مع التحكم الصوتي بالعربية وميزات جديدة لمساعدة السائق.', cta: ['Explore Coffee OS', 'استكشف Coffee OS', 'Innovations.dc.html'] },
-      { id: 4, type: 'event', c: 'ae', y: 2025, m: 10, d: 14, f: '92f71767efcd6f04.jpg', video: true, en: 'GWM at the Dubai International Motor Show', ar: 'GWM في معرض دبي الدولي للسيارات',
+      { id: 4, type: 'event', c: 'ae', y: 2025, m: 10, d: 14, f: '92f71767efcd6f04.webp', video: true, en: 'GWM at the Dubai International Motor Show', ar: 'GWM في معرض دبي الدولي للسيارات',
         sumEn: 'Regional premieres from HAVAL, TANK and WEY, plus a first look at the next TANK flagship.', sumAr: 'عروض إقليمية أولى من HAVAL وTANK وWEY، ونظرة أولى على طراز TANK الرائد القادم.', cta: ['Find a dealer', 'ابحث عن وكيل', 'Dealers.dc.html'] },
-      { id: 5, type: 'press', c: 'sa', y: 2025, m: 8, d: 5, f: 'fc5e71a0ad182f05.png', en: 'New Flagship Showroom Opens in Riyadh', ar: 'افتتاح صالة عرض رئيسية جديدة في الرياض',
+      { id: 5, type: 'press', c: 'sa', y: 2025, m: 8, d: 5, f: 'fc5e71a0ad182f05.webp', en: 'New Flagship Showroom Opens in Riyadh', ar: 'افتتاح صالة عرض رئيسية جديدة في الرياض',
         sumEn: 'The new GWM showroom brings all six brands under one roof.', sumAr: 'تجمع صالة عرض GWM الجديدة العلامات الست تحت سقف واحد.', cta: ['Find a dealer', 'ابحث عن وكيل', 'Dealers.dc.html'] },
-      { id: 6, type: 'event', c: 'sa', y: 2026, m: 0, d: 18, f: 'bcc84221b2da4292.png', pos: '60% 70% / cover', video: true, en: 'TANK Finishes the Dakar Rally', ar: 'TANK تنهي رالي داكار',
+      { id: 6, type: 'event', c: 'sa', y: 2026, m: 0, d: 18, f: 'bcc84221b2da4292.webp', pos: '60% 70% / cover', video: true, en: 'TANK Finishes the Dakar Rally', ar: 'TANK تنهي رالي داكار',
         sumEn: 'Two weeks across the Saudi desert with Hi4-T hybrid technology.', sumAr: 'أسبوعان عبر الصحراء السعودية بتقنية Hi4-T الهجينة.', cta: ['Motorsport & Lifestyle', 'رياضة السيارات', 'Motorsport.dc.html'] },
-      { id: 7, type: 'news', c: 'kw', y: 2025, m: 3, d: 22, f: 'd32dd88afa3a02ed.jpg', en: 'Owners’ Desert Drive in Kuwait', ar: 'رحلة صحراوية للملاك في الكويت',
+      { id: 7, type: 'news', c: 'kw', y: 2025, m: 3, d: 22, f: 'd32dd88afa3a02ed.webp', en: 'Owners’ Desert Drive in Kuwait', ar: 'رحلة صحراوية للملاك في الكويت',
         sumEn: 'More than 100 GWM owners joined a guided off-road day.', sumAr: 'أكثر من 100 مالك لسيارات GWM شاركوا في يوم قيادة على الطرق الوعرة.', cta: ['Owners & Aftersales', 'الملاك وما بعد البيع', 'Owners-Aftersales.dc.html'] },
-      { id: 8, type: 'press', c: 'qa', y: 2024, m: 11, d: 2, f: '733a6947091b59ba.png', en: 'GWM Expands Its Network in Qatar', ar: 'GWM توسع شبكتها في قطر',
+      { id: 8, type: 'press', c: 'qa', y: 2024, m: 11, d: 2, f: '733a6947091b59ba.webp', en: 'GWM Expands Its Network in Qatar', ar: 'GWM توسع شبكتها في قطر',
         sumEn: 'A new service centre in Doha doubles workshop capacity.', sumAr: 'مركز خدمة جديد في الدوحة يضاعف سعة الورشة.', cta: ['Book a service', 'احجز صيانة', 'Dealers.dc.html'] },
     ];
     const BODY = (n) => [

@@ -246,7 +246,7 @@ class Component extends DCLogic {
   img(f, pos) { return `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`; }
   catalogue() {
     if (this._cat) return this._cat;
-    const v7 = this.img('07ad7ad72b70f63c.png', 'center / contain');
+    const v7 = this.img('07ad7ad72b70f63c.webp', 'center / contain');
     const C = [
       { id: 'v7-high-2wd', brand: 'HAVAL', bid: 'haval', name: 'V7', trimEn: 'High · 2.0T 2WD', trimAr: 'High · ‏2.0T دفع ثنائي', bg: v7, spec: 'A' },
       { id: 'v7-top-4wd', brand: 'HAVAL', bid: 'haval', name: 'V7', trimEn: 'TOP · 2.0T 4WD', trimAr: 'TOP · ‏2.0T دفع رباعي', bg: v7, spec: 'B' },
@@ -257,10 +257,10 @@ class Component extends DCLogic {
       ['haval', 'HAVAL', 'H6', 'ICE · HEV · PHEV', 'bc61bfe5451a1385.png'], ['haval', 'HAVAL', 'H6 GT', 'ICE', '3e724e222f7756c9.png'],
       ['haval', 'HAVAL', 'H7', 'ICE · HEV', '958ca0aebe0c44f3.png'], ['haval', 'HAVAL', 'H9', 'ICE', '572cd2c18edd6c06.png'],
       ['tank', 'TANK', 'Tank 300', 'ICE · HEV', '81a31f8cfe25e09c-crop.png'], ['tank', 'TANK', 'Tank 500', 'ICE · HEV', '95dcb6268d0ef963-crop.png'],
-      ['tank', 'TANK', 'Tank 700', 'HEV', '5e32b68f089952f7-crop.png'], ['tank', 'TANK', 'Tank 700 Hi4T', 'PHEV', '5e32b68f089952f7-crop.png'],
-      ['wey', 'WEY', 'V9X', 'PHEV', '875531a9ba3e9921.png'], ['ora', 'ORA', 'Ora 5', 'BEV', 'c321bde0e79ba819-crop.png'],
+      ['tank', 'TANK', 'Tank 700', 'HEV', '5e32b68f089952f7-crop.webp'], ['tank', 'TANK', 'Tank 700 Hi4T', 'PHEV', '5e32b68f089952f7-crop.webp'],
+      ['wey', 'WEY', 'V9X', 'PHEV', '875531a9ba3e9921.webp'], ['ora', 'ORA', 'Ora 5', 'BEV', 'c321bde0e79ba819-crop.png'],
       ['poer', 'POER', 'Poer 2.0T', 'ICE', 'd586264d14101ec9-crop.png'], ['poer', 'POER', 'Poer 2.4T', 'ICE', 'd586264d14101ec9-crop.png'],
-      ['wingle', 'WINGLE', 'Wingle 5', 'ICE', 'b1d9732080b6c28d.png'], ['wingle', 'WINGLE', 'Wingle 7', 'ICE', 'c98673332d261f50-crop.png'],
+      ['wingle', 'WINGLE', 'Wingle 5', 'ICE', 'b1d9732080b6c28d.webp'], ['wingle', 'WINGLE', 'Wingle 7', 'ICE', 'c98673332d261f50-crop.png'],
     ].map(([bid, brand, name, pt, f]) => ({ id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), bid, brand, name, trimEn: pt, trimAr: pt, bg: this.img(f, /-crop|^(e5c5|08b9|bc61|3e72|958c|572c)/.test(f) ? 'center / contain' : 'center / cover'), spec: null }));
     this._cat = C.concat(O);
     return this._cat;
