@@ -366,11 +366,6 @@ html.pm .gwm-stage-more:focus-visible { outline: 2px solid var(--fg); outline-of
 /* cards in a row share one height, so every Explore link sits on the same line */
 html.pm .gwm-stage-thumbs { align-items: stretch; }
 html.pm .gwm-stage-card > .gwm-stage-thumb { flex: 1 1 auto; justify-content: flex-start; }
-/* hero slide 3 (WEY V9X): the car stands mid-frame in the photo, so on wide screens the shot is
-   enlarged a little and anchored left, which moves the car to the right of the headline */
-@media (min-width: 768px) {
-  html.pm .gwm-home .gwm-hero-slide[aria-label^="WEY V9X"] { background-size: auto 142% !important; background-position: left 42% !important; }
-}
 
 /* ================= Hero: a two-line description under the headline, Discover More to its right ================= */
 html.pm .gwm-home .pm-hero-foot { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }

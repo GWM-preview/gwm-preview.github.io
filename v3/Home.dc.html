@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
 <script src="./carousel.js"></script>
-<link rel="stylesheet" href="premium.css?v=64">
+<link rel="stylesheet" href="premium.css?v=65">
 <script src="./premium.js?v=32"></script>
 </head>
 <body>
@@ -379,7 +379,7 @@ class Component extends DCLogic {
     const H = [
       { tag: 'HAVAL H9', en: 'Designed for\nEvery Journey', ar: 'مصممة\nلكل رحلة', ledeEn: 'A full-size seven-seat SUV with real off-road ability and the comfort your family expects.', ledeAr: 'SUV كاملة الحجم بسبعة مقاعد، بقدرات حقيقية على الطرق الوعرة وراحة تليق بعائلتك.', href: 'Product.dc.html', alt: 'HAVAL H9 on a desert ridge', x: '-230px', y: '-63px', w: '874px', h: '825px', bg: img('fig/hero-2-h9.webp', '58% center / cover'), bgd: img('fig/hero-2-h9.webp', 'center / cover') },
       { tag: 'GWM TANK', en: 'Conquer\nEvery Terrain', ar: 'تغلّب\nعلى كل التضاريس', ledeEn: 'Body-on-frame strength, intelligent 4×4 and a cabin made for long days in the desert.', ledeAr: 'هيكل متين على شاسيه، ودفع رباعي ذكي، ومقصورة صُممت لأيام الصحراء الطويلة.', href: 'Product.dc.html', alt: 'GWM TANK 300 off-road', x: '-328px', y: '0', w: '769px', h: '762px', bg: img('fig/hero-2-tank-ridge.webp', '58% center / cover'), bgd: img('fig/hero-2-tank-ridge.webp', 'center / cover') },
-      { tag: 'WEY V9X', en: 'Built for Work\nand Adventure', ar: 'صُممت للعمل\nوالمغامرة', ledeEn: 'The WEY flagship: plug-in hybrid power, a hushed first-class cabin and care in every detail.', ledeAr: 'رائدة WEY: قوة هجينة قابلة للشحن، ومقصورة هادئة من الدرجة الأولى، وعناية بكل تفصيل.', href: 'Brands.dc.html', alt: 'WEY V9X in a studio', x: '-270px', y: '0', w: '684px', h: '762px', bg: img('fig/hero-3-v9x.webp', '50% 30% / auto 120%'), bgd: img('fig/hero-3-v9x.webp', 'center / cover') },
+      { tag: 'WEY V9X', en: 'Built for Work\nand Adventure', ar: 'صُممت للعمل\nوالمغامرة', ledeEn: 'The WEY flagship: plug-in hybrid power, a hushed first-class cabin and care in every detail.', ledeAr: 'رائدة WEY: قوة هجينة قابلة للشحن، ومقصورة هادئة من الدرجة الأولى، وعناية بكل تفصيل.', href: 'Brands.dc.html', alt: 'WEY V9X in a studio', x: '-270px', y: '0', w: '684px', h: '762px', bg: img('fig/hero-3-v9x-studio.webp', '50% center / cover'), bgd: img('fig/hero-3-v9x-studio.webp', 'center / cover') },
     ];
     const heroIdx = this.state.heroIdx % H.length, heroPaused = this.state.heroPaused;
     const heroGo = (i) => { this._hp = 0; this.setState({ heroIdx: (i + H.length) % H.length }); };
