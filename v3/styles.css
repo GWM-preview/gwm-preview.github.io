@@ -1035,6 +1035,9 @@ a[style*="height: 22px"], a[style*="height: 24px"]:not([style*="mask"]) { height
   animation: gwm-cta-orbit 4.5s linear infinite; transition: opacity .3s ease;
 }
 @keyframes gwm-cta-orbit { to { --cta-a: 360deg; } }
+/* the glow repaints every frame: pause it while the header is tucked away, and drop it for reduced motion */
+html[data-pm-hide] .gwm-hdr-cta::before { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .gwm-cta::before { animation: none; } }
 .gwm-cta-label::before {
   background: conic-gradient(from 180deg, rgb(var(--cta-ln)) 0deg var(--cta-t), transparent var(--cta-t) calc(360deg - var(--cta-t)), rgb(var(--cta-ln)) calc(360deg - var(--cta-t)));
   opacity: 0; transition: --cta-t .5s ease, opacity .35s ease;

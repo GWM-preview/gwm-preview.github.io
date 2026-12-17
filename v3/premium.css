@@ -36,7 +36,8 @@ html.pm .gwm-hero-tag { display: inline-flex; align-items: center; gap: 12px; fo
 html.pm .gwm-hero-tag::before { content: ""; width: 36px; height: 1px; background-color: currentColor; }
 html.pm .gwm-hero-h1 { font-weight: 500 !important; font-size: clamp(46px, 13vw, 64px) !important; line-height: .98 !important; letter-spacing: -.02em; color: #fff !important; text-shadow: 0 2px 30px rgba(0, 0, 0, .25); }
 html.pm[data-lang="ar"] .gwm-hero-h1 { letter-spacing: 0; line-height: 1.2 !important; }
-html.pm .gwm-hl { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+/* room for descenders (g, y, j) inside the clipped line; the negative margin keeps line spacing unchanged */
+html.pm .gwm-hl { display: block; overflow: hidden; padding-bottom: .24em; margin-bottom: -.24em; }
 html.pm .gwm-hl-in { display: block; }
 html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass { align-self: flex-start !important; color: rgb(15, 16, 20) !important; background-color: rgba(255, 255, 255, .9) !important; box-shadow: inset 0 1px 0 #fff, 0 14px 40px rgba(0, 0, 0, .35) !important; }
 html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass:is(:hover, :focus-visible) { background-color: rgba(12, 13, 16, .5) !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45), 0 14px 40px rgba(0, 0, 0, .35) !important; }
@@ -110,7 +111,8 @@ html.pm-intro.pm-go .gwm-hero-content .gwm-ctrls { transition-delay: 1.7s !impor
 /* slide change: a slow cross-fade; the new picture settles from a slight zoom over several seconds (no fast start) */
 html.pm-motion .gwm-hero-slide { transition: opacity 1.8s cubic-bezier(.45,0,.25,1), filter 1.8s cubic-bezier(.45,0,.25,1), scale 6s cubic-bezier(.25,.1,.25,1), transform 8s cubic-bezier(.25,.1,.25,1) !important; }
 html.pm-motion .gwm-hero-slide[aria-hidden="true"] { filter: blur(6px) brightness(1.08); scale: 1.06; }
-html.pm-motion .gwm-hero-slide[aria-hidden="false"] { filter: blur(0) brightness(1); scale: 1; }
+/* "none" looks the same as blur(0) brightness(1) but drops the full-screen filter layer once the slide has settled */
+html.pm-motion .gwm-hero-slide[aria-hidden="false"] { filter: none; scale: 1; }
 
 /* ================= Hero on scroll: the picture sinks back into a rounded card =================
    Driven by the scroll position itself (CSS scroll timeline), so it moves exactly with the page. */
@@ -215,7 +217,7 @@ html.pm-motion .gwm-num::before { scale: 0 1; transition: scale 1.8s var(--pm-ex
 html.pm-motion .gwm-num :is(.gwm-num-i, .gwm-num-l, .gwm-num-d) { opacity: 0; translate: 0 18px; transition: opacity 1s ease, translate 1.2s var(--pm-expo); }
 html.pm-motion .gwm-num :is(.gwm-num-n, .gwm-num-s) { translate: 0 108%; filter: blur(10px); transition: translate 1.8s var(--pm-expo), filter 1.2s ease; }
 html.pm-motion .gwm-num.pm-in::before { scale: 1 1; }
-html.pm-motion .gwm-num.pm-in :is(.gwm-num-i, .gwm-num-l, .gwm-num-d, .gwm-num-n, .gwm-num-s) { opacity: 1; translate: 0 0; filter: blur(0); }
+html.pm-motion .gwm-num.pm-in :is(.gwm-num-i, .gwm-num-l, .gwm-num-d, .gwm-num-n, .gwm-num-s) { opacity: 1; translate: 0 0; filter: none; }
 html.pm-motion .gwm-num.pm-in .gwm-num-i { transition-delay: .15s; }
 html.pm-motion .gwm-num.pm-in .gwm-num-n { transition-delay: .2s; }
 html.pm-motion .gwm-num.pm-in .gwm-num-s { transition-delay: .42s; }

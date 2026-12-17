@@ -59,12 +59,22 @@
     setTimeout(go, 3000); // never wait for the picture longer than this
   }
 
-  /* ---------- 2. New slide: the tag, headline and button leave, then the new ones rise in.
-     The hero block is looked up again on every check: the page re-renders it after load, so a watcher
-     tied to the first copy would never fire. ---------- */
+  /* ---------- Shared change watcher: one MutationObserver on the page instead of timers.
+     React re-renders blocks after load, so every check looks its element up again; the checks run
+     at most once per frame and only when the page content actually changed. ---------- */
+  var onChange = [], pending = false;
+  function runChecks() { pending = false; onChange.forEach(function (fn) { fn(); }); }
+  function changed(fn) { onChange.push(fn); }
+  function startWatching() {
+    new MutationObserver(function () { if (!pending) { pending = true; requestAnimationFrame(runChecks); } })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+    runChecks();
+  }
+
+  /* ---------- 2. New slide: the tag, headline and button leave, then the new ones rise in. ---------- */
   function watchSlides() {
     var last = null;
-    setInterval(function () {
+    changed(function () {
       var live = $('.gwm-hero-content [aria-live]');
       if (!live) return;
       var h1 = $('.gwm-hero-h1', live), txt = h1 ? h1.textContent : '';
@@ -85,7 +95,7 @@
         { duration: 1000, delay: 360, easing: EXPO, fill: 'backwards' });
       if (btn) btn.animate([{ opacity: 0, translate: '0 22px', scale: .94, filter: 'blur(4px)' }, { opacity: 1, translate: '0 0', scale: 1, filter: 'blur(0)' }],
         { duration: 1000, delay: 480, easing: EXPO, fill: 'backwards' });
-    }, 120);
+    });
   }
 
   /* ---------- 3, 4. Scroll: glass header that steps aside while reading down.
@@ -121,10 +131,11 @@
   /* ---------- 6, 10. Mouse: cursor light, card tilt + sheen (buttons stay still) ---------- */
   function watchPointer() {
     if (reduce || !finePointer) return;
-    var raf = 0, ev = null;
+    var raf = 0, ev = null, wm = null;
     var frame = function () {
       raf = 0;
-      var e = ev, wm = $('.gwm-watermark');
+      var e = ev;
+      if (!wm || !wm.isConnected) wm = $('.gwm-watermark');
       if (wm) { wm.style.setProperty('--pm-mx', String(e.clientX)); wm.style.setProperty('--pm-my', String(e.clientY)); }
       var card = e.target.closest && e.target.closest('.gwm-home a.gwm-on-photo');
       if (card) {
@@ -144,7 +155,7 @@
 
   /* ---------- 9. Models stage: the car drives in from the side it came from, the big name slides behind it ---------- */
   function watchModels() {
-    var stage = null, mo = null, last = '', lastI = 0;
+    var stage = null, last = '', lastI = 0;
     var flip = function () { return d.dir === 'rtl' ? -1 : 1; };
     var key = function () { var n = $('.gwm-stage-name', stage); return n ? n.textContent : ''; };
     var idx = function () { return +stage.getAttribute('data-idx') || 0; };
@@ -162,32 +173,28 @@
       ], { duration: 1600, easing: EXPO });
       if (copy) copy.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 900, delay: 150, easing: EXPO, fill: 'backwards' });
     };
-    // React may replace the stage after its first render: follow the live element.
-    var bind = function () {
+    // React may replace the stage after its first render: a new element is adopted without animating.
+    changed(function () {
       var el = $('.gwm-stage');
-      if (!el || el === stage) return;
-      if (mo) mo.disconnect();
-      stage = el; last = key(); lastI = idx();
-      mo = new MutationObserver(function () {
-        var k = key(), i = idx();
-        if (k === last) return;
-        drive(i < lastI ? -1 : 1);
-        last = k; lastI = i;
-      });
-      mo.observe(stage, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['data-idx'] });
-    };
-    bind();
-    setInterval(bind, 700);
+      if (!el) return;
+      if (el !== stage) { stage = el; last = key(); lastI = idx(); return; }
+      var k = key(), i = idx();
+      if (k === last) return;
+      drive(i < lastI ? -1 : 1);
+      last = k; lastI = i;
+    });
     // first entrance is a soft CSS reveal (the car is hidden until then, so nothing jumps)
-    whenSeen('.gwm-stage', 0.2, function () { bind(); d.classList.add('pm-stage-in'); });
+    whenSeen('.gwm-stage', 0.2, function () { d.classList.add('pm-stage-in'); });
   }
 
   /* ---------- 12. Stats: each column comes up and counts as it enters the view ---------- */
   function countUp(item) {
     if (reduce) return;
     $$('.gwm-num-n', item).forEach(function (s) {
-      var t = s.firstChild;
-      if (!t || t.nodeType !== 3 || s.childNodes.length !== 1) return;
+      // the number may sit inside one or more wrapper elements: go down to its single text node
+      var t = s;
+      while (t && t.nodeType === 1 && t.childNodes.length === 1) t = t.firstChild;
+      if (!t || t.nodeType !== 3) return;
       var m = /^(\d+)(\D*)$/.exec(t.data.trim());
       if (!m) return;
       var end = +m[1], suffix = m[2], full = t.data, t0 = performance.now() + 200, dur = 2200;
@@ -200,46 +207,38 @@
       requestAnimationFrame(step);
     });
   }
-  function watchIn(sel, share) {
-    var check = function () {
-      var vh = window.innerHeight;
-      $$(sel + ':not(.pm-in)').forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.top < vh * (1 - share) && r.bottom > 0) el.classList.add('pm-in');
+  /* Reveal-on-view with IntersectionObserver: the browser reports when an element crosses the line
+     `share` of the viewport height above the bottom edge, so nothing is measured on scroll.
+     Every element matching sel is observed, including copies React renders later (found by the shared
+     change watcher). An element that was revealed keeps its class even if a re-render drops it. */
+  var THRESHOLDS = [0, 0.25, 0.5, 0.75, 1];
+  function reveal(sel, share, fn, target) {
+    var seen = new WeakSet(), done = new WeakSet();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var el = en.target.__pmItem || en.target;
+        if (done.has(el) || !en.isIntersecting) return;
+        if (target && en.boundingClientRect.bottom > en.rootBounds.bottom) return; // the whole value must be in
+        done.add(el); io.unobserve(en.target); fn(el);
       });
-    };
-    window.addEventListener('scroll', check, { passive: true });
-    setInterval(check, 400);
-    check();
-  }
-  function watchStats() {
-    // looks the columns up every time (React may replace them), so none can stay hidden
-    var check = function () {
-      var vh = window.innerHeight;
-      $$('.gwm-num:not(.pm-in)').forEach(function (el) {
-        var v = el.querySelector('.gwm-num-v') || el, r = v.getBoundingClientRect();
-        if (r.bottom < vh * 0.9 && r.bottom > 0) { el.classList.add('pm-in'); countUp(el); }
+    }, { rootMargin: '0px 0px -' + (share * 100) + '% 0px', threshold: THRESHOLDS });
+    changed(function () {
+      $$(sel).forEach(function (el) {
+        if (done.has(el)) { if (!el.classList.contains('pm-in')) el.classList.add('pm-in'); return; }
+        if (seen.has(el)) return;
+        seen.add(el);
+        var t = (target && el.querySelector(target)) || el;
+        t.__pmItem = el;
+        io.observe(t);
       });
-    };
-    window.addEventListener('scroll', check, { passive: true });
-    setInterval(check, 400);
-    check();
+    });
   }
-
-  /* Runs fn(el) once an element matching sel is that far into the viewport. It looks the element up
-     again every time (React may replace it after the first render), so a reveal can never get stuck hidden. */
+  function watchIn(sel, share) { reveal(sel, share, function (el) { el.classList.add('pm-in'); }); }
+  function watchStats() { reveal('.gwm-num', 0.1, function (el) { el.classList.add('pm-in'); countUp(el); }, '.gwm-num-v'); }
+  // runs fn once, the first time an element matching sel is that far into the viewport
   function whenSeen(sel, share, fn) {
-    var done = false;
-    var check = function () {
-      if (done) return;
-      var el = $(sel);
-      if (!el) return;
-      var r = el.getBoundingClientRect(), vh = window.innerHeight;
-      if (r.top < vh * (1 - share) && r.bottom > 0) { done = true; fn(el); }
-    };
-    window.addEventListener('scroll', check, { passive: true });
-    var timer = setInterval(function () { check(); if (done) clearInterval(timer); }, 400);
-    check();
+    var fired = false;
+    reveal(sel, share, function (el) { if (!fired) { fired = true; fn(el); } });
   }
 
   /* ---------- 13. Leaving: the page sinks and fades, then the next page opens ---------- */
@@ -261,6 +260,7 @@
   var boot = function () {
     if (!reduce) startIntro();
     watchSlides(); watchScroll(); watchPointer(); watchModels(); watchStats(); watchIn('.gwm-home [data-name="About GWM"]', 0.3); watchLeave();
+    startWatching();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
