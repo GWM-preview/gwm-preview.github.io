@@ -10,7 +10,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=76"><title>GWM — HAVAL</title><style>
+<helmet><link rel="stylesheet" href="styles.css?v=77"><title>GWM — HAVAL</title><style>
 .hv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Hero: brand photo, logo, one line and the line-up in numbers, all on the page grid */
 .hv-hero { position: relative; z-index: 1; isolation: isolate; overflow: hidden; min-height: 600px; height: 86svh; max-height: 860px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--px) 36px; box-sizing: border-box; background-color: rgb(8,8,10); }
@@ -154,15 +154,12 @@
     <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}">
       <p class="hv-empty"><span style="display: var(--en);">No HAVAL models match these filters.</span><span style="display: var(--ar);">لا توجد طرازات HAVAL تطابق هذه الفلاتر.</span></p>
     </sc-if>
-    <div class="hv-grid" data-all="{{ isAll }}">
+    <div class="gx-grid gx-grid-s">
       <sc-for list="{{ cards }}" as="m" hint-placeholder-count="7">
-        <a href="{{ m.href }}" class="hv-card gx-plate" aria-label="{{ m.label }}">
-          <span aria-hidden="true" class="hv-pic"><span style="background-image: url(assets/img/own/{{ m.f }}.png);"></span></span>
-          <span class="hv-card-row">
-            <span class="hv-card-t"><b>{{ m.name }}</b><span><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span></span></span>
-            <span aria-hidden="true" class="gx-go"></span>
-          </span>
-          <span class="hv-tags"><sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2"><span class="hv-tag">{{ p }}</span></sc-for></span>
+        <a href="{{ m.href }}" class="gx-card gx-plate" aria-label="{{ m.label }}">
+          <span aria-hidden="true" class="gx-pic"><span style="background-image: url(assets/img/own/{{ m.f }}.png);"></span></span>
+          <span class="gx-card-row"><span class="gx-card-t"><b>{{ m.name }}</b><span><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span></span></span></span>
+          <span class="gx-tags"><sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2"><span class="gx-tag">{{ p }}</span></sc-for></span>
         </a>
       </sc-for>
     </div>

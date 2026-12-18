@@ -1345,7 +1345,9 @@ html.pm[data-theme="light"][data-pm-scrolled] .gwm-hdr-bar {
 .gx-grid-s .gx-card-row { padding: 0 8px; gap: 8px; }
 .gx-grid-s .gx-card-t b { font-size: 17px; line-height: 22px; }
 .gx-grid-s .gx-card-t > span { font-size: 13px; line-height: 18px; }
-.gx-grid-s .gx-tags { padding: 0 8px; }
+.gx-grid-s .gx-tags { padding: 0 8px; gap: 4px; flex-wrap: nowrap; }
+/* compact tags: ICE · HEV · PHEV fit one line on a 2-column phone card */
+.gx-grid-s .gx-tag { height: 22px; padding: 0 6px; font-size: 11px; }
 .gx-grid-s .gx-go { display: none; }
 /* Flagship chapter on a brand page: full-bleed photo */
 .gx-spot { position: relative; z-index: 1; isolation: isolate; overflow: hidden; margin-top: var(--sec); min-height: 560px; height: 90svh; max-height: 860px; display: flex; flex-direction: column; justify-content: flex-end; gap: 28px; padding: 0 var(--px) 40px; box-sizing: border-box; background-color: rgb(8,8,10); }

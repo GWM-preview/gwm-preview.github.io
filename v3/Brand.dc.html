@@ -10,7 +10,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=76"><title>GWM — Brand</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=77"><title>GWM — Brand</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
 <div class="gwm-rsp gx" data-screen-label="Brand" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
@@ -54,7 +54,7 @@
     <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}">
       <p class="gx-empty"><span style="display: var(--en);">No {{ b.name }} models match these filters.</span><span style="display: var(--ar);">لا توجد طرازات {{ b.name }} تطابق هذه الفلاتر.</span></p>
     </sc-if>
-    <div class="gx-grid" data-n="{{ shownN }}">
+    <div class="gx-grid gx-grid-s">
       <sc-for list="{{ cards }}" as="m" hint-placeholder-count="3">
         <a href="{{ m.href }}" class="gx-card gx-plate" aria-label="{{ m.label }}">
           <span aria-hidden="true" class="gx-pic"><span style="background-image: url({{ m.img }});"></span></span>
