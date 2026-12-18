@@ -98,8 +98,10 @@ html.pm-intro [data-name="Section - GWM featured vehicles"] > [data-name="Gradie
 html.pm-intro.pm-go [data-name="Section - GWM featured vehicles"] > [data-name="Gradient"] { opacity: 1; transition: opacity 1.4s ease 1.15s; }
 html.pm-intro .gwm-home > div[style*="sticky"]:has(.gwm-hdr) { translate: 0 -120%; opacity: 0; }
 html.pm-intro.pm-go .gwm-home > div[style*="sticky"]:has(.gwm-hdr) { translate: 0 0; opacity: 1; transition: translate 1.1s var(--pm-expo) 1.45s, opacity .8s ease 1.45s; }
-html.pm-intro .gwm-hl-in { translate: 0 110%; }
-html.pm-intro.pm-go .gwm-hl-in { translate: 0 0; transition: translate 1.3s var(--pm-expo) 1.7s; }
+/* before the intro plays: no slit of the picture and no tops of the headline letters peeking out */
+html.pm-intro:not(.pm-go) .gwm-hero-slide { clip-path: inset(50% 0 50% 0); }
+html.pm-intro .gwm-hl-in { translate: 0 110%; opacity: 0; }
+html.pm-intro.pm-go .gwm-hl-in { translate: 0 0; opacity: 1; transition: translate 1.3s var(--pm-expo) 1.7s, opacity .5s ease 1.7s; }
 html.pm-intro.pm-go .gwm-hl:nth-child(2) .gwm-hl-in { transition-delay: 1.8s; }
 html.pm-intro.pm-go .gwm-hl:nth-child(3) .gwm-hl-in { transition-delay: 1.95s; }
 html.pm-intro .gwm-hero-tag, html.pm-intro .pm-hero-lede, html.pm-intro .gwm-hero-content a.gwm-btn-glass, html.pm-intro .gwm-hero-content .gwm-ctrls { opacity: 0 !important; translate: 0 22px; }

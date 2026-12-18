@@ -18,8 +18,10 @@
   /* ---------- 1. Intro: the GWM logo lights up and fades (first page of the visit only),
      then, once the first hero picture is loaded, the picture opens and the headline rises ---------- */
   var withLogo = false;
-  // the logo screen plays on every load of the home page (prototype)
-  withLogo = !reduce;
+  // the logo screen plays only on the first open of the site in this tab, not when coming back via the logo
+  var seen = false;
+  try { seen = sessionStorage.getItem('gwm.splash') === '1'; sessionStorage.setItem('gwm.splash', '1'); } catch (e) {}
+  withLogo = !reduce && !seen;
   if (withLogo) d.classList.add('pm-logo');
   function showLogo(done) {
     if (!withLogo) return done();

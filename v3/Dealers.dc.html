@@ -6,13 +6,214 @@
 <script src="./gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<script src="./assets/vendor/leaflet/leaflet.js"></script>
+<script src="./dealers.js?v=15"></script>
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=66"><title>GWM — Dealers</title><style>
+<helmet><link rel="stylesheet" href="styles.css?v=68"><title>GWM — Dealers</title><style>
 .dl-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .dl-input { width: 100%; border: 0; border-radius: 16px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 14px 16px; font-family: var(--font); font-size: 15px; color: var(--fg); box-sizing: border-box; }
 .dl-input::placeholder { color: rgba(var(--fg-rgb),0.45); }
+
+/* ---------- Dealer locator ---------- */
+.dl-ico { display: inline-block; width: 18px; height: 18px; flex-shrink: 0; background-color: currentColor; mask: center / contain no-repeat; -webkit-mask: center / contain no-repeat; }
+.dl-ico-sm { width: 16px; height: 16px; }
+.dl-ico-xs { width: 12px; height: 12px; }
+.dl-flag { display: inline-block; width: 22px; height: 16px; flex-shrink: 0; border-radius: 3px; background: center / cover no-repeat; box-shadow: 0 0 0 1px rgba(var(--fg-rgb),0.15); }
+.dl-logo { display: block; flex-shrink: 0; background-color: currentColor; }
+.dl-loc { position: relative; z-index: 6; display: flex; flex-direction: column; padding: 0 var(--px, 20px) calc(24px * var(--sp, 1)); box-sizing: border-box; font-family: var(--font); color: var(--fg); }
+.dl-loc button, .dl-loc input { font-family: inherit; color: inherit; }
+.dl-loc :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.dl-top { padding-bottom: 20px; }
+
+
+/* Filter dropdowns (compact, next to the search) */
+.dl-dds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dl-dd { position: relative; min-width: 0; }
+.dl-dd[data-open="true"] { z-index: 40; }
+.dl-dd-btn { width: 100%; height: 52px; padding: 0 12px 0 14px; border-radius: 8px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 8px; align-content: center; text-align: start; background-color: var(--surface); transition: background-color .2s; }
+.dl-dd-btn:hover, .dl-dd[data-open="true"] .dl-dd-btn { background-color: rgba(var(--fg-rgb),0.1); }
+.dl-dd-k { font-weight: 500; font-size: 10px; line-height: 14px; color: rgba(var(--fg-rgb),0.75); }
+.dl-dd-v { grid-row: 2; min-width: 0; display: flex; align-items: center; gap: 8px; height: 20px; font-weight: 600; font-size: 14px; }
+.dl-dd-v > .dl-ico { color: rgba(var(--fg-rgb),0.7); }
+.dl-dd-vt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-dd-chev { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: rgba(var(--fg-rgb),0.6); transition: rotate .2s; }
+.dl-dd[data-open="true"] .dl-dd-chev { rotate: 180deg; }
+@media (max-width: 767px) { .dl-dds { grid-template-columns: minmax(0, 1fr); } .dl-dd:last-child .dl-menu { inset-inline-start: 0; } }
+.dl-menu { position: absolute; top: calc(100% + 6px); inset-inline-start: 0; z-index: 40; min-width: max(100%, 240px); margin: 0; padding: 6px; list-style: none; max-height: 380px; overflow-y: auto; border-radius: 12px; background-color: var(--surface); box-shadow: 0 18px 44px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(var(--fg-rgb),0.1); }
+.dl-dd:last-child .dl-menu { inset-inline-start: auto; inset-inline-end: 0; }
+.dl-menu-item { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; gap: 12px; text-align: start; font-size: 14px; font-weight: 500; }
+.dl-menu-item:hover { background-color: rgba(var(--fg-rgb),0.07); }
+.dl-menu-item[data-on="true"] { font-weight: 600; background-color: rgba(var(--fg-rgb),0.05); }
+.dl-menu-item > .dl-ico:first-child { color: rgba(var(--fg-rgb),0.7); }
+.dl-menu-t { flex: 1 1 auto; white-space: nowrap; }
+.dl-menu-n { font-size: 12px; font-weight: 600; color: rgba(var(--fg-rgb),0.5); }
+.dl-menu-n:empty { display: none; }
+.dl-check { visibility: hidden; flex-shrink: 0; }
+.dl-menu-item[data-on="true"] .dl-check { visibility: visible; }
+
+.dl-site .dl-ico, .dl-gh-site .dl-ico { rotate: -45deg; }
+[dir="rtl"] .dl-site .dl-ico, [dir="rtl"] .dl-gh-site .dl-ico { transform: scaleX(-1); rotate: 45deg; }
+/* Country group headers in the full list */
+.dl-gh { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 4px 4px; }
+.dl-group + .dl-group { margin-top: 24px; }
+.dl-gh-b { display: flex; align-items: center; gap: 12px; min-height: 40px; font-weight: 600; font-size: 22px; line-height: 28px; }
+.dl-gh-b .dl-flag { width: 44px; height: 33px; border-radius: 5px; }
+.dl-gh-b:hover .dl-gh-t { text-decoration: underline; text-underline-offset: 3px; }
+.dl-gh-n { padding: 2px 9px; border-radius: 6px; font-size: 13px; font-weight: 600; background-color: rgba(var(--fg-rgb),0.08); }
+.dl-gh-site { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-size: 13px; font-weight: 600; color: rgba(var(--fg-rgb),0.75); text-decoration: none; }
+.dl-gh-site:hover { color: var(--fg); }
+
+
+
+/* Panel and tile tint: a step darker in the dark theme, a touch deeper grey in the light theme */
+.gwm-dealers { --dl-k: 1; }
+[data-theme="dark"] .gwm-dealers { --dl-k: .72; }
+[data-theme="light"] .gwm-dealers { --dl-k: 1.25; }
+.dl-card { position: relative; border-radius: 14px; background: linear-gradient(165deg, rgba(var(--fg-rgb),calc(0.08 * var(--dl-k))) 0%, rgba(var(--fg-rgb),calc(0.03 * var(--dl-k))) 55%, rgba(var(--fg-rgb),calc(0.015 * var(--dl-k))) 100%), var(--surface); box-shadow: inset 0 1px 0 rgba(var(--fg-rgb),0.07); scroll-margin: 100px; transition: box-shadow .2s, background .2s; }
+.dl-card:hover { background: linear-gradient(165deg, rgba(var(--fg-rgb),calc(0.12 * var(--dl-k))) 0%, rgba(var(--fg-rgb),calc(0.05 * var(--dl-k))) 55%, rgba(var(--fg-rgb),calc(0.03 * var(--dl-k))) 100%), var(--surface); }
+.dl-card[data-on="true"] { box-shadow: inset 0 0 0 1.5px var(--fg); }
+.dl-card[data-soon="true"] { opacity: .7; }
+.dl-card-hit { width: 100%; padding: 18px 18px 10px; display: flex; flex-direction: column; gap: 4px; text-align: start; border-radius: 12px; }
+.dl-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dl-card-t { font-weight: 600; font-size: 17px; line-height: 23px; }
+.dl-card-s { font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.62); }
+.dl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dl-tag { padding: 3px 9px; border-radius: 6px; font-weight: 600; font-size: 11px; line-height: 16px; background-color: rgba(var(--bg-rgb),0.35); color: rgba(var(--fg-rgb),0.8); }
+.dl-acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 18px 18px; }
+.dl-act { flex: 1 1 auto; justify-content: center; white-space: nowrap; height: 36px; padding: 0 8px; border-radius: 8px; background-color: rgba(var(--fg-rgb),0.08); display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; color: var(--fg); transition: background-color .2s; }
+.dl-act:hover { background-color: rgba(var(--fg-rgb),0.15); }
+.dl-det { margin: 0; padding: 14px 18px 18px; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px 12px; border-top: 1px solid rgba(var(--fg-rgb),0.08); }
+.dl-det dt { font-weight: 500; font-size: 11px; line-height: 20px; color: rgba(var(--fg-rgb),0.75); }
+.dl-det dd { margin: 0; font-size: 14px; line-height: 20px; }
+.dl-det a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.dl-det .dl-apps { display: flex; align-items: center; gap: 14px; height: 20px; }
+.dl-det .dl-apps a { height: 20px; display: inline-flex; align-items: center; text-decoration: none; }
+.dl-det .dl-det-site { grid-column: 1 / -1; padding-top: 4px; }
+.dl-link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-weight: 600; font-size: 12px; color: var(--fg); text-decoration: none !important; }
+.dl-link:hover { text-decoration: underline !important; text-underline-offset: 4px; }
+.dl-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 20px; border-radius: 12px; text-align: center; border: 1px dashed rgba(var(--fg-rgb),0.2); }
+.dl-empty-t { font-weight: 600; font-size: 15px; }
+
+/* Phones and tablets: dropdown filters on top */
+.dl-top { padding-bottom: 20px; }
+
+/* Desktop filter panel: country, brand, service as wrapping tabs (no scrolling) */
+.dl-side { display: none; }
+.dl-frow { display: flex; flex-direction: column; gap: 10px; padding: 16px 0; }
+.dl-flabel { font-weight: 500; font-size: 11px; line-height: 16px; color: rgba(var(--fg-rgb),0.75); }
+.dl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dl-chip { height: 36px; padding: 0 12px; border-radius: 8px; display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; white-space: nowrap; background-color: rgba(var(--fg-rgb),0.06); transition: background-color .2s, color .2s; }
+.dl-chip:hover { background-color: rgba(var(--fg-rgb),0.12); }
+.dl-chip[aria-pressed="true"] { background-color: var(--fg); color: var(--bg); }
+.dl-chip[aria-pressed="true"] .dl-flag { box-shadow: 0 0 0 1px rgba(var(--bg-rgb),0.3); }
+.dl-chip-n { min-width: 22px; height: 20px; padding: 0 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; background-color: rgba(var(--fg-rgb),0.08); }
+.dl-chip[aria-pressed="true"] .dl-chip-n { background-color: rgba(var(--bg-rgb),0.14); }
+.dl-chip-logo { min-width: 56px; justify-content: center; padding: 0 10px; }
+.dl-chip[data-all="true"] { width: 80px; padding: 0; justify-content: center; }
+
+/* Map column: heading + the chosen country's GWM site, then the map */
+.dl-main { display: flex; flex-direction: column; padding: 12px; border-radius: 24px; background: linear-gradient(165deg, rgba(var(--fg-rgb),calc(0.08 * var(--dl-k))) 0%, rgba(var(--fg-rgb),calc(0.03 * var(--dl-k))) 55%, rgba(var(--fg-rgb),calc(0.015 * var(--dl-k))) 100%), var(--surface); box-shadow: inset 0 1px 0 rgba(var(--fg-rgb),0.07); }
+.dl-mapcol { display: flex; flex-direction: column; gap: 14px; min-width: 0; scroll-margin-top: 96px; }
+.dl-maphead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 8px 4px 0; }
+.dl-maph-t { flex: 1 1 260px; }
+@media (min-width: 768px) { .dl-maphead { flex-wrap: nowrap; } .dl-site { margin-inline-start: auto; flex-shrink: 0; } }
+.dl-maph-t { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dl-maph { margin: 0; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 22px; line-height: 28px; }
+.dl-side-h { padding-top: 12px; }
+.dl-maph-flag { width: 36px; height: 27px; border-radius: 4px; }
+.dl-maph-s { margin: 0; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.65); }
+.dl-site { height: 44px; padding: 0 18px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background-color: var(--fg); color: var(--bg) !important; font-weight: 600; font-size: 13px; white-space: nowrap; text-decoration: none; transition: opacity .2s; }
+.dl-site:hover { opacity: .88; }
+
+/* All addresses as tiles below */
+.dl-tiles { margin-top: 40px; }
+.dl-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 20px 0; }
+.dl-count { margin: 0; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 20px; line-height: 26px; }
+.dl-count-flag { width: 44px; height: 33px; border-radius: 5px; }
+.dl-list { display: flex; flex-direction: column; gap: 12px; }
+.dl-group { display: flex; flex-direction: column; gap: 10px; }
+.dl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.dl-grid > .dl-card { display: flex; flex-direction: column; }
+.dl-grid > .dl-card > .dl-card-hit { flex: 1 1 auto; justify-content: flex-start; }
+.dl-grid:has(.dl-card[data-on="true"]) > .dl-card { align-self: start; }
+
+/* Map (colour street map, same in both themes; markers stay dark for contrast) */
+.dl-mapbox { position: relative; height: min(60svh, 440px); min-height: 340px; overflow: hidden; border-radius: 12px; background-color: rgb(232,230,224); isolation: isolate; }
+.dl-map { position: absolute; inset: 0; z-index: 0; background-color: rgb(232,230,224); font-family: var(--font); }
+.dl-mapbox, .dl-map { --mk: rgb(255,255,255); --mk-ink: rgb(15,16,20); }
+.dl-pop { position: absolute; left: 12px; right: 12px; bottom: 12px; max-width: 440px; z-index: 500; display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; border-radius: 12px; background-color: var(--surface); box-shadow: 0 12px 32px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(var(--fg-rgb),0.1); }
+.dl-pop-t { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dl-pop-b { flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 8px; background-color: var(--fg); color: var(--bg) !important; font-weight: 600; font-size: 13px; }
+.dl-map .leaflet-control-zoom { border: 0 !important; margin: 12px 12px 0 0 !important; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.18), inset 0 0 0 1px rgba(0,0,0,0.08); }
+.dl-map .leaflet-control-zoom a { width: 38px !important; height: 38px !important; font: 400 20px/36px var(--font) !important; color: rgb(15,16,20) !important; background-color: rgba(255,255,255,0.94) !important; border-bottom: 1px solid rgba(0,0,0,0.08) !important; }
+.dl-map .leaflet-control-zoom a:hover { background-color: #fff !important; }
+.dl-map .leaflet-control-attribution { font: 10px/16px var(--font); background: rgba(255,255,255,0.75) !important; color: rgba(0,0,0,0.6); }
+.dl-map .leaflet-control-attribution a { color: rgba(0,0,0,0.75); }
+.dl-map .leaflet-div-icon { background: none; border: 0; }
+.dl-pin { display: flex; align-items: center; justify-content: center; }
+.dl-pin-dot { width: 20px; height: 20px; border-radius: 50%; background-color: var(--mk); box-shadow: inset 0 0 0 6px var(--mk), inset 0 0 0 20px var(--mk-ink), 0 0 0 1px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.35); transition: transform .2s; }
+.dl-pin:hover .dl-pin-dot { transform: scale(1.2); }
+.dl-pin.is-on .dl-pin-dot { width: 28px; height: 28px; box-shadow: inset 0 0 0 8px var(--mk), inset 0 0 0 28px var(--mk-ink), 0 0 0 1px rgba(0,0,0,0.12), 0 0 0 9px rgba(255,255,255,0.45), 0 6px 16px rgba(0,0,0,0.4); }
+.dl-pin-label { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; padding: 6px 10px; border-radius: 8px; white-space: nowrap; font-weight: 600; font-size: 12px; line-height: 16px; color: var(--mk-ink); background-color: var(--mk); box-shadow: 0 6px 16px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.08); pointer-events: none; }
+.dl-cluster { display: flex; flex-direction: column; align-items: center; }
+.dl-cluster-n { width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; color: var(--mk-ink); background-color: var(--mk); box-shadow: 0 0 0 1px rgba(0,0,0,0.1), 0 0 0 7px rgba(255,255,255,0.45), 0 6px 16px rgba(0,0,0,0.3); transition: transform .2s; }
+.dl-cluster:hover .dl-cluster-n { transform: scale(1.08); }
+.dl-cluster-name { margin-top: 10px; padding: 3px 8px; border-radius: 6px; white-space: nowrap; font-weight: 600; font-size: 12px; line-height: 16px; color: rgb(15,16,20); background-color: rgba(255,255,255,0.94); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+
+/* Become a dealer: photo card (stays dark in both themes) */
+.dl-join { position: relative; z-index: 1; padding: calc(24px * var(--sp, 1)) var(--px, 20px) calc(64px * var(--sp, 1)); box-sizing: border-box; }
+.dl-join { overflow-x: clip; }
+.dl-join-card { position: relative; color: var(--fg); display: flex; flex-direction: column; align-items: center; padding: 64px 0 48px; }
+.dl-join-copy { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 620px; text-align: center; }
+.dl-join-h { margin: 0; text-align: center; font-weight: 600; font-size: 30px; line-height: 36px; color: var(--fg); }
+.dl-join-copy p { margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7); }
+.dl-join-cars { position: relative; display: flex; align-items: flex-end; justify-content: center; width: 150%; max-width: 1080px; margin-top: 20px; padding-bottom: 24px; }
+.dl-join-cars::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 22px; height: 18px; z-index: -1; border-radius: 50%; background: rgba(0,0,0,0.45); filter: blur(14px); }
+.dl-car { position: relative; display: block; }
+.dl-car img { position: absolute; max-width: none; height: auto; pointer-events: none; user-select: none; }
+.dl-car-main { z-index: 2; width: 46%; margin-inline: -4%; }
+.dl-car-side { z-index: 1; width: 31%; margin-bottom: 18px; }
+.dl-car-wide { width: 35%; }
+/* Become a dealer: plays once when a third of the block is on screen (data-play set in componentDidMount) */
+html.gwm-reveal-on .dl-join[data-reveal] { opacity: 1; }
+html.gwm-reveal-on .dl-join-h, html.gwm-reveal-on .dl-join-copy > * { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform 1.1s cubic-bezier(.16,1,.3,1); }
+html.gwm-reveal-on .dl-car { opacity: 0; transition: opacity 1s ease-out, transform 1.6s cubic-bezier(.16,1,.3,1); }
+html.gwm-reveal-on .dl-car-main { transform: translate3d(0, 56px, 0) scale(.94); transition-delay: .15s; }
+html.gwm-reveal-on .dl-car-side:first-child { transform: translate3d(calc(-90px * var(--flip, 1)), 0, 0); transition-delay: .4s; }
+html.gwm-reveal-on .dl-car-side:last-child { transform: translate3d(calc(90px * var(--flip, 1)), 0, 0); transition-delay: .4s; }
+html.gwm-reveal-on .dl-join-cars::after { opacity: 0; transition: opacity 1.2s ease-out .5s; }
+html.gwm-reveal-on .dl-join-copy > p { transition-delay: .75s; }
+html.gwm-reveal-on .dl-join-copy > a { transition-delay: .9s; }
+html.gwm-reveal-on .dl-join-card[data-play] .dl-join-h, html.gwm-reveal-on .dl-join-card[data-play] .dl-join-copy > *, html.gwm-reveal-on .dl-join-card[data-play] .dl-car { opacity: 1; transform: none; }
+html.gwm-reveal-on .dl-join-card[data-play] .dl-join-cars::after { opacity: 1; }
+.dl-join-btn { margin-top: 8px; height: 52px; padding: 0 24px; border-radius: 8px; display: inline-flex; align-items: center; gap: 10px; background-color: var(--fg); color: var(--bg) !important; font-weight: 600; font-size: 14px; }
+
+/* Phones and tablets: list or map, switched in the results bar */
+@media (max-width: 767px) {
+  .dl-site { flex: 1 1 100%; }
+}
+@media (min-width: 768px) {
+  .dl-join-card { padding: 120px 0 96px; }
+  .dl-join-copy { gap: 18px; }
+  .dl-join-h { font-size: 44px; line-height: 50px; }
+  .dl-join-copy p { font-size: 17px; line-height: 27px; }
+  .dl-join-cars { width: 100%; margin-top: 28px; padding-bottom: 32px; }
+  .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dl-loc, .dl-join { padding-inline: var(--gut); }
+}
+@media (min-width: 1024px) {
+  .dl-top { display: none; }
+  .dl-main { display: grid; grid-template-columns: minmax(360px, 430px) minmax(0, 1fr); gap: 24px; align-items: stretch; padding: 12px 12px 12px 24px; }
+  [dir="rtl"] .dl-main { padding: 12px 24px 12px 12px; }
+  .dl-side { display: block; align-self: stretch; padding: 4px 0 12px; }
+  .dl-mapbox { flex: 1 1 auto; height: auto; min-height: 520px; border-radius: 12px; }
+  .dl-tiles { margin-top: 56px; }
+}
+@media (min-width: 1280px) { .dl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
 <div class="gwm-rsp gwm-dsk gwm-dealers" data-screen-label="Dealers" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
@@ -24,7 +225,7 @@
   </div>
 
   <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
-    <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+    <dc-import name="GWM Header" theme="{{ theme }}" on-theme="{{ setTheme }}" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
   </div>
 
   <section data-name="Intro" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; padding: calc(100px * var(--sp, 1)) var(--px, 28px) calc(24px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
@@ -32,186 +233,216 @@
     <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Find showrooms, service centres and parts locations near you.</span><span style="display: var(--ar);">اعثر على المعارض ومراكز الخدمة ومواقع قطع الغيار القريبة منك.</span></p>
   </section>
 
-  <!-- US-6.1 Country selector -->
-  <section data-name="Country selector" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; padding: 8px var(--px, 28px) calc(24px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
-    <h2 style="margin: 0; font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Select your country</span><span style="display: var(--ar);">اختر دولتك</span></h2>
-    <dc-import name="GWM Country Picker" countries="{{ pickerCountries }}" selected="{{ country }}" on-select="{{ pickCountry }}" hint-size="100%,432px"></dc-import>
-
-    <!-- US-6.2 GWM Global link (URL per country comes from the CMS) -->
-    <sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}">
-      <a href="{{ globalHref }}" target="_blank" rel="noopener" style="display: flex; flex-direction: row; gap: 14px; align-items: center; padding: 18px 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.08); color: var(--fg);">
-        <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 18px; height: 18px; background-color: var(--fg); mask: url(assets/icons/language.svg) center / contain no-repeat;"></span></span>
-        <span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 2px; min-width: 0;">
-          <span style="font-weight: 700; font-size: 15px; line-height: 21px;"><span style="display: var(--en);">{{ globalEn }}</span><span style="display: var(--ar);">{{ globalAr }}</span></span>
-          <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Offers, news and models for your country on GWM Global</span><span style="display: var(--ar);">العروض والأخبار والطرازات في دولتك على موقع GWM العالمي</span></span>
-        </span>
-        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip)) rotate(-45deg);"></span>
-      </a>
-    </sc-if>
-  </section>
-
-  <!-- US-6.4 Filters (dropdowns) -->
-  <section data-name="Dealer filters" aria-label="Find a dealer" style="position: relative; z-index: 6; display: flex; flex-direction: column; gap: 14px; padding: 8px var(--px, 28px) calc(24px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
-    <sc-for list="{{ dropdowns }}" as="dd" hint-placeholder-count="2">
-      <div style="position: relative; display: flex; flex-direction: column; gap: 8px; z-index: {{ dd.z }};">
-        <span id="{{ dd.labelId }}" style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ dd.en }}</span><span style="display: var(--ar);">{{ dd.ar }}</span></span>
-        <button type="button" onClick="{{ dd.toggle }}" disabled="{{ dd.disabled }}" aria-haspopup="listbox" aria-expanded="{{ dd.open }}" aria-labelledby="{{ dd.labelId }}" style="height: 52px; border-radius: 8px; background-color: transparent; box-shadow: {{ dd.ring }}; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; padding: 0 18px; box-sizing: border-box; color: var(--fg); text-align: start; opacity: {{ dd.opacity }}; cursor: {{ dd.cursor }};">
-          <span style="font-weight: 600; font-size: 15px; line-height: 21px; color: {{ dd.valueColor }};"><span style="display: var(--en);">{{ dd.valueEn }}</span><span style="display: var(--ar);">{{ dd.valueAr }}</span></span>
-          <span aria-hidden="true" style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: rotate({{ dd.rot }}deg); transition: transform .2s;"></span>
-        </button>
-        <sc-if value="{{ dd.open }}" hint-placeholder-val="{{ false }}">
-          <ul role="listbox" aria-labelledby="{{ dd.labelId }}" style="position: absolute; top: 86px; left: 0; right: 0; margin: 0; padding: 6px; list-style: none; max-height: 280px; overflow-y: auto; border-radius: 12px; background-color: var(--surface); box-shadow: 0 12px 32px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(var(--fg-rgb),0.12);">
-            <sc-for list="{{ dd.options }}" as="o" hint-placeholder-count="5">
-              <li role="option" aria-selected="{{ o.on }}">
-                <button type="button" onClick="{{ o.pick }}" style="width: 100%; min-height: 44px; border-radius: 6px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; padding: 0 12px; box-sizing: border-box; background-color: {{ o.bg }}; color: var(--fg); text-align: start;">
-                  <span style="font-weight: {{ o.weight }}; font-size: 15px; line-height: 21px;"><span style="display: var(--en);">{{ o.en }}</span><span style="display: var(--ar);">{{ o.ar }}</span></span>
-                  <span aria-hidden="true" style="display: {{ o.chk }}; width: 14px; height: 14px; flex-shrink: 0; background-color: var(--accent-check); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
-                </button>
-              </li>
-            </sc-for>
-          </ul>
-        </sc-if>
-      </div>
-    </sc-for>
-  </section>
-
-  <!-- US-6.3 Integrated map (preview: final build uses a live map provider) -->
-  <section data-name="Map" aria-label="Dealer map" style="position: relative; z-index: 1; padding: 0 8px 8px 8px; box-sizing: border-box;">
-    <div style="position: relative; width: 398px; max-width: 100%; height: 340px; margin: 0 auto; overflow: hidden; border-radius: 20px; background-color: {{ mapBg }}; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.08); isolation: isolate;">
-      <div aria-hidden="true" data-name="Map image" style="position: absolute; left: 0; top: 0; width: 398px; height: 340px; background: {{ mapImg }}; transition: opacity .3s;"></div>
-
-      <sc-for list="{{ clusters }}" as="cl" hint-placeholder-count="0">
-        <button type="button" onClick="{{ cl.pick }}" aria-label="{{ cl.label }}" style="position: absolute; left: {{ cl.x }}px; top: {{ cl.y }}px; transform: translate(-50%, -50%); display: flex; flex-direction: column; gap: 6px; align-items: center; color: var(--fg); z-index: 2;">
-          <span style="width: 34px; height: 34px; border-radius: 100px; background-color: var(--accent-strong); box-shadow: 0 0 0 5px rgba(var(--fg-rgb),0.22), 0 6px 14px rgba(0,0,0,0.35); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 13px; line-height: 1; color: rgb(255,255,255);">{{ cl.n }}</span>
-          <span style="padding: 2px 8px; border-radius: 100px; background-color: rgba(var(--bg-rgb),0.85); font-weight: 700; font-size: 11px; line-height: 16px; white-space: nowrap;"><span style="display: var(--en);">{{ cl.en }}</span><span style="display: var(--ar);">{{ cl.ar }}</span></span>
-        </button>
-      </sc-for>
-
-      <sc-for list="{{ mapAreas }}" as="ma" hint-placeholder-count="0">
-        <button type="button" onClick="{{ ma.pick }}" aria-label="{{ ma.label }}" style="position: absolute; left: {{ ma.x }}px; top: {{ ma.y }}px; transform: translate(-50%, -50%); display: flex; flex-direction: column; gap: 4px; align-items: center; transition: left .5s, top .5s; color: var(--fg);">
-          <span style="width: {{ ma.size }}px; height: {{ ma.size }}px; border-radius: 100px; background-color: var(--accent-strong); box-shadow: 0 0 0 4px rgba(var(--fg-rgb),0.2);"></span>
-          <span style="padding: 1px 8px; border-radius: 100px; background-color: rgba(var(--bg-rgb),0.8); font-weight: 700; font-size: 11px; line-height: 16px; white-space: nowrap;"><span style="display: var(--en);">{{ ma.en }}</span><span style="display: var(--ar);">{{ ma.ar }}</span></span>
-        </button>
-      </sc-for>
-
-      <sc-for list="{{ pins }}" as="p" hint-placeholder-count="0">
-        <button type="button" onClick="{{ p.pick }}" aria-label="{{ p.label }}" aria-pressed="{{ p.on }}" style="position: absolute; left: {{ p.x }}px; top: {{ p.y }}px; transform: translate(-50%, -100%); width: 32px; height: 40px; display: flex; justify-content: center; align-items: flex-start; transition: left .5s, top .5s; z-index: {{ p.z }};">
-          <span style="width: {{ p.size }}px; height: {{ p.size }}px; border-radius: 100px 100px 100px 0; transform: rotate(-45deg); background-color: var(--accent-strong); box-shadow: 0 0 0 2px rgb(255,255,255), 0 4px 10px rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; transition: width .2s, height .2s;"><span style="width: 6px; height: 6px; border-radius: 100px; background-color: rgb(255,255,255);"></span></span>
-        </button>
-      </sc-for>
-
-      <div style="position: absolute; top: 12px; inset-inline-start: 12px; inset-inline-end: 12px; display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none;">
-        <span style="padding: 6px 12px; border-radius: 100px; background-color: rgba(var(--bg-rgb),0.85); font-weight: 700; font-size: 12px; line-height: 18px; color: var(--fg);"><span style="display: var(--en);">{{ mapTitleEn }}</span><span style="display: var(--ar);">{{ mapTitleAr }}</span></span>
-        <sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}">
-          <button type="button" onClick="{{ zoomOut }}" style="pointer-events: auto; height: 32px; padding: 0 12px; border-radius: 100px; background-color: rgba(var(--bg-rgb),0.85); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.2); display: flex; flex-direction: row; gap: 6px; align-items: center; color: var(--fg);">
-            <span style="width: 12px; height: 12px; background-color: currentColor; mask: url(assets/icons/minus.svg) center / contain no-repeat;"></span>
-            <span style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Zoom out</span><span style="display: var(--ar);">تصغير</span></span>
-          </button>
-        </sc-if>
-      </div>
-
-      <sc-if value="{{ hasPopup }}" hint-placeholder-val="{{ false }}">
-        <div style="position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-direction: row; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; background-color: var(--surface); box-shadow: 0 8px 24px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(var(--fg-rgb),0.08);">
-          <span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
-            <span style="font-weight: 600; font-size: 15px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ popup.en }}</span><span style="display: var(--ar);">{{ popup.ar }}</span></span>
-            <span style="font-weight: 400; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ popup.svcEn }}</span><span style="display: var(--ar);">{{ popup.svcAr }}</span></span>
-          </span>
-          <a href="{{ popup.anchor }}" style="flex-shrink: 0; height: 40px; padding: 0 14px; border-radius: 8px; background-color: var(--accent-strong); display: flex; align-items: center; color: rgb(255,255,255); font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Details</span><span style="display: var(--ar);">التفاصيل</span></a>
+  <!-- US-6.1 / 6.3 / 6.4 Dealer locator: search + country + service filters, list next to a live map -->
+  <section data-name="Dealer locator" aria-label="Find a dealer" class="dl-loc" data-reveal="fade">
+    <!-- Phones and tablets: filters as dropdowns -->
+    <div class="dl-top">
+        <div class="dl-dds">
+          <sc-for list="{{ dds }}" as="dd" hint-placeholder-count="3">
+            <div class="dl-dd" data-open="{{ dd.open }}">
+              <button type="button" class="dl-dd-btn" onClick="{{ dd.toggle }}" aria-haspopup="listbox" aria-expanded="{{ dd.open }}" aria-label="{{ dd.aria }}" data-set="{{ dd.isSet }}">
+                <span class="dl-dd-k"><span style="display: var(--en);">{{ dd.en }}</span><span style="display: var(--ar);">{{ dd.ar }}</span></span>
+                <span class="dl-dd-v">
+                  <span aria-hidden="true" class="{{ dd.vCls }}" style="{{ dd.vIc }}"></span>
+                  <span class="dl-dd-vt"><span style="display: var(--en);">{{ dd.vEn }}</span><span style="display: var(--ar);">{{ dd.vAr }}</span></span>
+                </span>
+                <span aria-hidden="true" class="dl-ico dl-ico-xs dl-dd-chev" style="mask-image: url(assets/icons/chevron-down.svg); -webkit-mask-image: url(assets/icons/chevron-down.svg);"></span>
+              </button>
+              <sc-if value="{{ dd.open }}" hint-placeholder-val="{{ false }}">
+                <ul role="listbox" aria-label="{{ dd.aria }}" class="dl-menu">
+                  <sc-for list="{{ dd.options }}" as="o" hint-placeholder-count="6">
+                    <li role="option" aria-selected="{{ o.on }}">
+                      <button type="button" onClick="{{ o.pick }}" class="dl-menu-item" data-on="{{ o.on }}">
+                        <span aria-hidden="true" class="{{ o.cls }}" style="{{ o.ic }}"></span>
+                        <span class="dl-menu-t"><span style="display: var(--en);">{{ o.en }}</span><span style="display: var(--ar);">{{ o.ar }}</span></span>
+                        <span class="dl-menu-n">{{ o.n }}</span>
+                        <span aria-hidden="true" class="dl-ico dl-ico-xs dl-check" style="mask-image: url(assets/icons/check-sm.svg); -webkit-mask-image: url(assets/icons/check-sm.svg);"></span>
+                      </button>
+                    </li>
+                  </sc-for>
+                </ul>
+              </sc-if>
+            </div>
+          </sc-for>
         </div>
-      </sc-if>
-    </div>
-    <p style="margin: 8px 20px 0 20px; font-weight: 400; font-size: 11px; line-height: 16px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Map preview in the site’s dark/light style (map data: Natural Earth, GeoNames). The live site uses Google Maps with a matching custom style and the same country, city and service behaviour.</span><span style="display: var(--ar);">معاينة للخريطة. يستخدم الموقع الفعلي خريطة تفاعلية بنفس سلوك الدولة والمدينة والخدمة.</span></p>
-  </section>
-
-  <!-- US-6.4 Dealers list -->
-  <section data-name="Dealers list" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; padding: calc(32px * var(--sp, 1)) var(--px, 28px) calc(64px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
-    <div aria-live="polite" style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 12px;">
-      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Dealers</span><span style="display: var(--ar);">الوكلاء</span></h2>
-      <sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}">
-        <span style="padding-bottom: 6px; font-weight: 600; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ countEn }}</span><span style="display: var(--ar);">{{ countAr }}</span></span>
-      </sc-if>
     </div>
 
-    <sc-if value="{{ noCountry }}" hint-placeholder-val="{{ true }}">
-      <div data-name="Empty state" style="display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; padding: 32px 24px; border-radius: 16px; border: 1px dashed rgba(var(--fg-rgb),0.25);">
-        <span style="width: 28px; height: 28px; background-color: rgba(var(--fg-rgb),0.7); mask: url(assets/icons/pin.svg) center / contain no-repeat;"></span>
-        <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Choose a country to see dealers</span><span style="display: var(--ar);">اختر دولة لعرض الوكلاء</span></span>
-        <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Then narrow down by city and type of service.</span><span style="display: var(--ar);">ثم حدّد المدينة ونوع الخدمة.</span></span>
-      </div>
-    </sc-if>
-    <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}">
-      <div style="display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; padding: 32px 24px; border-radius: 16px; background-color: var(--surface);">
-        <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">No locations offer this service here yet</span><span style="display: var(--ar);">لا توجد مواقع تقدم هذه الخدمة هنا حالياً</span></span>
-        <button type="button" onClick="{{ clearService }}" style="min-height: 44px; font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase; color: var(--fg); text-decoration: underline;"><span style="display: var(--en);">Show all services</span><span style="display: var(--ar);">عرض كل الخدمات</span></button>
-      </div>
-    </sc-if>
-
-    <sc-for list="{{ dealers }}" as="d" hint-placeholder-count="0">
-      <article id="{{ d.id }}" style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: 16px; background-color: var(--surface); box-shadow: {{ d.ring }}; scroll-margin-top: 90px;">
-        <div style="position: relative; display: flex; flex-direction: column; gap: 8px;">
-          <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">{{ d.en }}</span><span style="display: var(--ar);">{{ d.ar }}</span></h3>
-          <sc-if value="{{ d.hasDist }}" hint-placeholder-val="{{ true }}">
-            <span style="font-weight: 400; font-size: 13px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">{{ d.distEn }}</span><span style="display: var(--ar);">{{ d.distAr }}</span></span>
-          </sc-if>
-          <ul aria-label="Services offered" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px;">
-            <sc-for list="{{ d.svcs }}" as="s" hint-placeholder-count="3">
-              <li style="padding: 3px 10px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); font-weight: 600; font-size: 11px; line-height: 16px; color: var(--fg);"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></li>
+    <div class="dl-main">
+      <!-- US-6.1 / 6.4 Desktop: filter panel (country, brand, service) -->
+      <aside class="dl-side" aria-labelledby="dl-side-h">
+        <h2 id="dl-side-h" class="dl-maph dl-side-h"><span style="display: var(--en);">Filters</span><span style="display: var(--ar);">الفلاتر</span></h2>
+        <div class="dl-frow">
+          <span class="dl-flabel" id="dl-l-country"><span style="display: var(--en);">Country</span><span style="display: var(--ar);">الدولة</span></span>
+          <div role="group" aria-labelledby="dl-l-country" class="dl-chips">
+            <sc-for list="{{ countryChips }}" as="cc" hint-placeholder-count="6">
+              <button type="button" class="dl-chip" onClick="{{ cc.pick }}" aria-pressed="{{ cc.on }}" data-all="{{ cc.isAll }}">
+                <span aria-hidden="true" class="dl-flag" style="{{ cc.flag }}"></span>
+                <span style="display: var(--en);">{{ cc.en }}</span><span style="display: var(--ar);">{{ cc.ar }}</span>
+                <span class="dl-chip-n">{{ cc.n }}</span>
+              </button>
             </sc-for>
-          </ul>
-        </div>
-        <dl style="position: relative; margin: 0; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px 12px; border-top: 1px solid rgba(var(--fg-rgb),0.08); padding-top: 14px;">
-          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">City</span><span style="display: var(--ar);">المدينة</span></dt>
-          <dd style="margin: 0; font-size: 14px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ d.cityEn }}</span><span style="display: var(--ar);">{{ d.cityAr }}</span></dd>
-          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Address</span><span style="display: var(--ar);">العنوان</span></dt>
-          <dd style="margin: 0; font-size: 14px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ d.addrEn }}</span><span style="display: var(--ar);">{{ d.addrAr }}</span></dd>
-          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Phone</span><span style="display: var(--ar);">الهاتف</span></dt>
-          <dd style="margin: 0; font-size: 14px; line-height: 20px;"><a href="{{ d.tel }}" dir="ltr" style="color: var(--fg); text-decoration: underline; text-underline-offset: 3px;">{{ d.phone }}</a></dd>
-          <sc-if value="{{ d.hasPhone2 }}" hint-placeholder-val="{{ false }}">
-          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Direct</span><span style="display: var(--ar);">مباشر</span></dt>
-          <dd style="margin: 0; font-size: 14px; line-height: 20px;"><a href="{{ d.tel2 }}" dir="ltr" style="color: var(--fg); text-decoration: underline; text-underline-offset: 3px;">{{ d.phone2 }}</a></dd>
-          </sc-if>
-          <sc-if value="{{ d.hasToll }}" hint-placeholder-val="{{ false }}">
-          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Toll-free</span><span style="display: var(--ar);">مجاني</span></dt>
-          <dd style="margin: 0; font-size: 14px; line-height: 20px;"><a href="{{ d.telToll }}" dir="ltr" style="color: var(--fg); text-decoration: underline; text-underline-offset: 3px;">{{ d.toll }}</a></dd>
-          </sc-if>
-          <sc-if value="{{ d.hasEmail }}" hint-placeholder-val="{{ false }}">
-          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Email</span><span style="display: var(--ar);">البريد</span></dt>
-          <dd style="margin: 0; font-size: 14px; line-height: 20px; overflow-wrap: anywhere;"><a href="{{ d.mailto }}" dir="ltr" style="color: var(--fg); text-decoration: underline; text-underline-offset: 3px;">{{ d.email }}</a></dd>
-          </sc-if>
-          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Hours</span><span style="display: var(--ar);">الساعات</span></dt>
-          <dd style="margin: 0; font-size: 14px; line-height: 20px; color: var(--fg); white-space: pre-line;"><span style="display: var(--en);">{{ d.hoursEn }}</span><span style="display: var(--ar);">{{ d.hoursAr }}</span></dd>
-          <sc-if value="{{ d.hasApps }}" hint-placeholder-val="{{ false }}">
-          <dt style="font-weight: 600; font-size: 11px; line-height: 20px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Message</span><span style="display: var(--ar);">مراسلة</span></dt>
-          <dd style="margin: 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
-            <sc-for list="{{ d.apps }}" as="ap" hint-placeholder-count="1">
-              <a href="{{ ap.href }}" target="_blank" rel="noopener" aria-label="{{ ap.label }}" class="gwm-link" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span aria-hidden="true" style="width: 24px; height: 24px; background-color: currentColor; mask: url(assets/icons/{{ ap.icon }}.svg) center / contain no-repeat;"></span></a>
-            </sc-for>
-          </dd>
-          </sc-if>
-        </dl>
-        <div style="position: relative; display: flex; flex-direction: column; gap: 10px;">
-          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
-            <a href="{{ d.site }}" target="_blank" rel="noopener" class="gwm-btn-ghost" style="height: 44px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; justify-content: center; align-items: center; color: var(--fg); font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Dealer Website</span><span style="display: var(--ar);">صفحة الوكيل</span></a>
-            <a href="{{ d.directions }}" target="_blank" rel="noopener" class="gwm-btn-ghost" style="height: 44px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 6px; justify-content: center; align-items: center; color: var(--fg); font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase;">
-              <span style="width: 12px; height: 12px; background-color: currentColor; mask: url(assets/icons/pin.svg) center / contain no-repeat;"></span>
-              <span><span style="display: var(--en);">Directions</span><span style="display: var(--ar);">الاتجاهات</span></span>
-            </a>
           </div>
         </div>
-      </article>
-    </sc-for>
+        <div class="dl-frow">
+          <span class="dl-flabel" id="dl-l-brand"><span style="display: var(--en);">Brand</span><span style="display: var(--ar);">العلامة</span></span>
+          <div role="group" aria-labelledby="dl-l-brand" class="dl-chips">
+            <sc-for list="{{ brandChips }}" as="bc" hint-placeholder-count="6">
+              <button type="button" class="dl-chip dl-chip-logo" onClick="{{ bc.pick }}" aria-pressed="{{ bc.on }}" aria-label="{{ bc.label }}" data-all="{{ bc.isAll }}">
+                <sc-if value="{{ bc.isAll }}" hint-placeholder-val="{{ false }}"><span><span style="display: var(--en);">All</span><span style="display: var(--ar);">الكل</span></span></sc-if>
+                <sc-if value="{{ bc.isLogo }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" class="dl-logo" style="{{ bc.logo }}"></span></sc-if>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div class="dl-frow">
+          <span class="dl-flabel" id="dl-l-svc"><span style="display: var(--en);">Service</span><span style="display: var(--ar);">الخدمة</span></span>
+          <div role="group" aria-labelledby="dl-l-svc" class="dl-chips">
+            <sc-for list="{{ svcChips }}" as="sc" hint-placeholder-count="6">
+              <button type="button" class="dl-chip" onClick="{{ sc.pick }}" aria-pressed="{{ sc.on }}" data-all="{{ sc.isAll }}">
+                <span aria-hidden="true" class="dl-ico dl-ico-sm" style="{{ sc.icStyle }}"></span>
+                <span style="display: var(--en);">{{ sc.en }}</span><span style="display: var(--ar);">{{ sc.ar }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </aside>
+
+      <!-- US-6.3 Map with its heading; US-6.2 the chosen country's official GWM site -->
+      <div class="dl-mapcol" id="dl-mapcol">
+        <div class="dl-maphead">
+          <div class="dl-maph-t">
+            <h2 class="dl-maph">
+              <sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="dl-flag dl-maph-flag" style="{{ ctyFlag }}"></span></sc-if>
+              <span><span style="display: var(--en);">{{ mapTitleEn }}</span><span style="display: var(--ar);">{{ mapTitleAr }}</span></span>
+            </h2>
+            <p class="dl-maph-s"><span style="display: var(--en);">{{ mapSubEn }}</span><span style="display: var(--ar);">{{ mapSubAr }}</span></p>
+          </div>
+          <sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ globalHref }}" target="_blank" rel="noopener" class="dl-site"><span style="display: var(--en);">{{ globalEn }}</span><span style="display: var(--ar);">{{ globalAr }}</span><span aria-hidden="true" class="dl-ico dl-ico-xs" style="mask-image: url(assets/icons/arrow.svg); -webkit-mask-image: url(assets/icons/arrow.svg);"></span></a>
+          </sc-if>
+        </div>
+        <div class="dl-mapbox">
+  <div id="dl-map" class="dl-map" dir="ltr" role="region" aria-label="Dealer map"></div>
+      <sc-if value="{{ hasPopup }}" hint-placeholder-val="{{ false }}">
+        <div class="dl-pop">
+          <span class="dl-pop-t">
+            <span class="dl-card-t"><span style="display: var(--en);">{{ popup.en }}</span><span style="display: var(--ar);">{{ popup.ar }}</span></span>
+            <span class="dl-card-s"><span style="display: var(--en);">{{ popup.svcEn }}</span><span style="display: var(--ar);">{{ popup.svcAr }}</span></span>
+          </span>
+          <button type="button" onClick="{{ popup.open }}" class="dl-pop-b"><span style="display: var(--en);">Details</span><span style="display: var(--ar);">التفاصيل</span></button>
+        </div>
+      </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- US-6.4 All addresses as tiles -->
+    <div class="dl-tiles">
+      <div class="dl-bar" aria-live="polite">
+        <h2 class="dl-count">
+          <sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="dl-flag dl-count-flag" style="{{ ctyFlag }}"></span></sc-if>
+          <span style="display: var(--en);">{{ countEn }}</span><span style="display: var(--ar);">{{ countAr }}</span></h2>
+        <sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ globalHref }}" target="_blank" rel="noopener" class="dl-gh-site"><span style="display: var(--en);">Website</span><span style="display: var(--ar);">الموقع</span><span aria-hidden="true" class="dl-ico dl-ico-xs" style="mask-image: url(assets/icons/arrow.svg); -webkit-mask-image: url(assets/icons/arrow.svg);"></span></a>
+        </sc-if>
+      </div>
+      <div class="dl-list" id="dl-list">
+        <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}">
+          <div class="dl-empty">
+            <span class="dl-empty-t"><span style="display: var(--en);">No locations offer this service here yet</span><span style="display: var(--ar);">لا توجد مواقع تقدم هذه الخدمة هنا حالياً</span></span>
+            <button type="button" onClick="{{ clearService }}" class="dl-link"><span style="display: var(--en);">Show all services</span><span style="display: var(--ar);">عرض كل الخدمات</span></button>
+          </div>
+        </sc-if>
+
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="1">
+          <div class="dl-group">
+          <sc-if value="{{ g.head }}" hint-placeholder-val="{{ false }}">
+            <div class="dl-gh">
+              <button type="button" onClick="{{ g.pick }}" class="dl-gh-b" aria-label="{{ g.aria }}">
+                <span aria-hidden="true" class="dl-flag" style="{{ g.flag }}"></span>
+                <span class="dl-gh-t"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></span>
+                <span class="dl-gh-n">{{ g.n }}</span>
+              </button>
+              <a href="{{ g.site }}" target="_blank" rel="noopener" class="dl-gh-site"><span style="display: var(--en);">Website</span><span style="display: var(--ar);">الموقع</span><span aria-hidden="true" class="dl-ico dl-ico-xs" style="mask-image: url(assets/icons/arrow.svg); -webkit-mask-image: url(assets/icons/arrow.svg);"></span></a>
+            </div>
+          </sc-if>
+          <div class="dl-grid">
+          <sc-for list="{{ g.dealers }}" as="d" hint-placeholder-count="3">
+            <article id="{{ d.id }}" class="dl-card" data-on="{{ d.on }}" data-soon="{{ d.soon }}">
+              <button type="button" class="dl-card-hit" onClick="{{ d.select }}" aria-expanded="{{ d.on }}" aria-controls="{{ d.detId }}">
+                <span class="dl-card-head">
+                  <span class="dl-card-t"><span style="display: var(--en);">{{ d.en }}</span><span style="display: var(--ar);">{{ d.ar }}</span></span>
+                </span>
+                <span class="dl-card-s"><span style="display: var(--en);">{{ d.subEn }}</span><span style="display: var(--ar);">{{ d.subAr }}</span></span>
+                <span class="dl-tags">
+                  <sc-for list="{{ d.svcs }}" as="s" hint-placeholder-count="3"><span class="dl-tag"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span></sc-for>
+                </span>
+              </button>
+              <div class="dl-acts">
+                <a href="{{ d.tel }}" class="dl-act"><span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/ic-smartphone.svg); -webkit-mask-image: url(assets/icons/ic-smartphone.svg);"></span><span dir="ltr">{{ d.phone }}</span></a>
+                <a href="{{ d.directions }}" target="_blank" rel="noopener" class="dl-act"><span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/ic-route.svg); -webkit-mask-image: url(assets/icons/ic-route.svg);"></span><span style="display: var(--en);">Directions</span><span style="display: var(--ar);">الاتجاهات</span></a>
+                <button type="button" onClick="{{ d.showOnMap }}" class="dl-act"><span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/pin.svg); -webkit-mask-image: url(assets/icons/pin.svg);"></span><span style="display: var(--en);">Map</span><span style="display: var(--ar);">الخريطة</span></button>
+              </div>
+              <sc-if value="{{ d.on }}" hint-placeholder-val="{{ false }}">
+                <dl id="{{ d.detId }}" class="dl-det">
+                  <dt><span style="display: var(--en);">Address</span><span style="display: var(--ar);">العنوان</span></dt>
+                  <dd><span style="display: var(--en);">{{ d.addrEn }}</span><span style="display: var(--ar);">{{ d.addrAr }}</span></dd>
+                  <dt><span style="display: var(--en);">Hours</span><span style="display: var(--ar);">الساعات</span></dt>
+                  <dd style="white-space: pre-line;"><span style="display: var(--en);">{{ d.hoursEn }}</span><span style="display: var(--ar);">{{ d.hoursAr }}</span></dd>
+                  <sc-if value="{{ d.hasPhone2 }}" hint-placeholder-val="{{ false }}">
+                    <dt><span style="display: var(--en);">Direct</span><span style="display: var(--ar);">مباشر</span></dt>
+                    <dd><a href="{{ d.tel2 }}" dir="ltr">{{ d.phone2 }}</a></dd>
+                  </sc-if>
+                  <sc-if value="{{ d.hasToll }}" hint-placeholder-val="{{ false }}">
+                    <dt><span style="display: var(--en);">Toll-free</span><span style="display: var(--ar);">مجاني</span></dt>
+                    <dd><a href="{{ d.telToll }}" dir="ltr">{{ d.toll }}</a></dd>
+                  </sc-if>
+                  <sc-if value="{{ d.hasEmail }}" hint-placeholder-val="{{ false }}">
+                    <dt><span style="display: var(--en);">Email</span><span style="display: var(--ar);">البريد</span></dt>
+                    <dd style="overflow-wrap: anywhere;"><a href="{{ d.mailto }}" dir="ltr">{{ d.email }}</a></dd>
+                  </sc-if>
+                  <sc-if value="{{ d.hasDist }}" hint-placeholder-val="{{ false }}">
+                    <dt><span style="display: var(--en);">Distributor</span><span style="display: var(--ar);">الموزّع</span></dt>
+                    <dd><span style="display: var(--en);">{{ d.distEn }}</span><span style="display: var(--ar);">{{ d.distAr }}</span></dd>
+                  </sc-if>
+                  <sc-if value="{{ d.hasApps }}" hint-placeholder-val="{{ false }}">
+                    <dt><span style="display: var(--en);">Message</span><span style="display: var(--ar);">مراسلة</span></dt>
+                    <dd class="dl-apps">
+                      <sc-for list="{{ d.apps }}" as="ap" hint-placeholder-count="1">
+                        <a href="{{ ap.href }}" target="_blank" rel="noopener" aria-label="{{ ap.label }}" class="gwm-link"><span aria-hidden="true" class="dl-ico" style="mask-image: url(assets/icons/{{ ap.icon }}.svg); -webkit-mask-image: url(assets/icons/{{ ap.icon }}.svg);"></span></a>
+                      </sc-for>
+                  </dd>
+                </sc-if>
+                <dd class="dl-det-site"><a href="{{ d.site }}" target="_blank" rel="noopener" class="dl-link"><span style="display: var(--en);">Website</span><span style="display: var(--ar);">الموقع الإلكتروني</span><span aria-hidden="true" class="dl-ico dl-ico-xs" style="mask-image: url(assets/icons/arrow.svg); -webkit-mask-image: url(assets/icons/arrow.svg); transform: scaleX(var(--flip)) rotate(-45deg);"></span></a></dd>
+              </dl>
+            </sc-if>
+          </article>
+          </sc-for>
+          </div>
+          </div>
+        </sc-for>
+
+      </div>
+    </div>
   </section>
 
   <!-- US-6.5 Become a dealer -->
-  <section data-name="Become a dealer" class="gwm-block" style="position: relative; z-index: 1; overflow: hidden; display: flex; flex-direction: column; gap: 24px; padding: 40px var(--bpx, 28px); box-sizing: border-box;">
-    <div style="position: relative; display: flex; flex-direction: column; gap: 12px;">
-      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Become a GWM dealer</span><span style="display: var(--ar);">كن وكيلاً لـ GWM</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Grow with one of the fastest-growing automotive brands in the Middle East. Tell us about your business and our network team will be in touch.</span><span style="display: var(--ar);">انمُ مع واحدة من أسرع علامات السيارات نمواً في الشرق الأوسط. أخبرنا عن نشاطك وسيتواصل معك فريق الشبكة.</span></p>
+  <section data-name="Become a dealer" class="dl-join" data-reveal="fade">
+    <div class="dl-join-card" id="dl-join-card">
+      <h2 class="dl-join-h"><span style="display: var(--en);">Become a GWM dealer</span><span style="display: var(--ar);">كن وكيلاً لـ GWM</span></h2>
+      <div aria-hidden="true" class="dl-join-cars">
+        <span class="dl-car dl-car-side" style="aspect-ratio: 657 / 330;"><img src="assets/img/fig/car-h7.png" alt="" loading="lazy" decoding="async" style="width: 216.13%; left: -57.99%; top: -75.76%;"></span>
+        <span class="dl-car dl-car-main" style="aspect-ratio: 1233 / 649;"><img src="assets/img/fig/car-tank700.webp" alt="" loading="lazy" decoding="async" style="width: 116.87%; left: -8.03%; top: -18.64%;"></span>
+        <span class="dl-car dl-car-side dl-car-wide" style="aspect-ratio: 960 / 420;"><img src="assets/img/fig/car-wey-v9x.png" alt="" loading="lazy" decoding="async" style="width: 100%; left: 0; top: -26.67%;"></span>
+      </div>
+      <div class="dl-join-copy">
+        <p><span style="display: var(--en);">Grow with one of the fastest-growing automotive brands in the Middle East. Tell us about your business and our network team will be in touch.</span><span style="display: var(--ar);">انمُ مع واحدة من أسرع علامات السيارات نمواً في الشرق الأوسط. أخبرنا عن نشاطك وسيتواصل معك فريق الشبكة.</span></p>
+        <a class="gwm-btn dl-join-btn" href="#partnership-enquiry" data-target="Partnership Enquiry">
+          <span><span style="display: var(--en);">Become a dealer</span><span style="display: var(--ar);">كن وكيلاً</span></span>
+          <span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/arrow.svg); -webkit-mask-image: url(assets/icons/arrow.svg); transform: scaleX(var(--flip));"></span>
+        </a>
+      </div>
     </div>
-    <a class="gwm-btn" href="#partnership-enquiry" data-target="Partnership Enquiry" style="position: relative; height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
-      <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Become a dealer</span><span style="display: var(--ar);">كن وكيلاً</span></span>
-      <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
-    </a>
   </section>
 
   <div style="position: relative; z-index: 1;">
@@ -268,7 +499,7 @@
             <span><span style="display: var(--en);">I agree that GWM and this dealer may contact me about my enquiry.</span><span style="display: var(--ar);">أوافق على أن تتواصل معي GWM وهذا الوكيل بخصوص استفساري.</span></span>
           </label>
           <button class="gwm-btn" type="submit" style="margin-top: 4px; height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; justify-content: center; align-items: center; color: var(--bg);">
-            <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Send enquiry</span><span style="display: var(--ar);">إرسال الاستفسار</span></span>
+            <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls));"><span style="display: var(--en);">Send enquiry</span><span style="display: var(--ar);">إرسال الاستفسار</span></span>
           </button>
         </form>
       </sc-if>
@@ -277,7 +508,7 @@
           <span style="width: 56px; height: 56px; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 24px; height: 24px; background-color: var(--accent-check); mask: url(assets/icons/check.svg) center / contain no-repeat;"></span></span>
           <span style="font-weight: 600; font-size: 22px; line-height: 28px; color: var(--fg);"><span style="display: var(--en);">Enquiry sent</span><span style="display: var(--ar);">تم إرسال الاستفسار</span></span>
           <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">The dealer will contact you within one working day.</span><span style="display: var(--ar);">سيتواصل معك الوكيل خلال يوم عمل واحد.</span></span>
-          <button class="gwm-btn-ghost" type="button" onClick="{{ closeEnquiry }}" style="margin-top: 8px; width: 100%; height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); color: var(--fg); font-weight: 700; font-size: 14px; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Done</span><span style="display: var(--ar);">تم</span></button>
+          <button class="gwm-btn-ghost" type="button" onClick="{{ closeEnquiry }}" style="margin-top: 8px; width: 100%; height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); color: var(--fg); font-weight: 700; font-size: 14px; line-height: 21px; letter-spacing: calc(1.5px * var(--ls));"><span style="display: var(--en);">Done</span><span style="display: var(--ar);">تم</span></button>
         </div>
       </sc-if>
     </div>
@@ -302,11 +533,24 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
 class Component extends DCLogic {
-  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, country: '', city: '', service: '', brand: '', pin: null, enquiry: null, sent: false, openDd: null, topic: 0 };
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, country: '', service: '', brand: '', pin: null, enquiry: null, sent: false, topic: 0, dd: null };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
     this.setState({ theme: theme || 'dark', lang: lang || 'en' });
+    // Become a dealer plays its entrance once a third of it is on screen
+    const join = document.getElementById('dl-join-card');
+    if (join && 'IntersectionObserver' in window) {
+      this._joinIo = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { join.setAttribute('data-play', ''); this._joinIo.disconnect(); } }, { threshold: 0.35 });
+      // wait until the dealer list has laid out, or the block is briefly on screen during load
+      this._joinT = setTimeout(() => this._joinIo.observe(join), 1200);
+    } else if (join) join.setAttribute('data-play', '');
+    // Close an open filter menu on any tap outside it
+    this._outside = (e) => { const t = e.target; if ((!t.closest || !t.closest('.dl-dd')) && this.state.dd) this.setState({ dd: null }); };
+    this._esc = (e) => { if (e.key === 'Escape' && this.state.dd) this.setState({ dd: null }); };
+    document.addEventListener('keydown', this._esc);
+    document.addEventListener('pointerdown', this._outside);
+    this.mountMap();
   }
   componentDidUpdate(prev) {
     if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
@@ -315,6 +559,7 @@ class Component extends DCLogic {
     d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
     d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
     try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+    this.syncMap();
   }
 
   // ---------- Data: real network for SA, KW, LB, IQ, JO, BH, OM, SY (distributor sheets); UAE and Qatar are still samples ----------
@@ -441,7 +686,7 @@ class Component extends DCLogic {
     };
     let n = 0;
     const real = (id, en, ar, flag, dial, bbox, R) => ({
-      id, en, ar, flag, dial, bbox, global: R.site, real: true,
+      id, en, ar, flag, dial, bbox, global: R.site, real: true, distEn: R.dist[0], distAr: R.dist[1],
       cities: R.cities.map(([cid, cen, car, lat, lon, tile, ds]) => ({
         id: cid, en: cen, ar: car, lat, lon, tile,
         dealers: ds.map(([nen, nar, aen, aar, svc, dlat, dlon, phone, hen, har, link, x]) => {
@@ -467,7 +712,7 @@ class Component extends DCLogic {
     });
     const countries = RAW.map(([id, en, ar, flag, dial, bbox, hours, cities]) => REAL[id] ? real(id, en, ar, flag, dial, bbox, REAL[id]) : ({
       id, en, ar, flag, dial, bbox,
-      global: '#', // US-6.2: per-country GWM Global URL, configured in CMS
+      global: '#', distEn: '', distAr: '', // US-6.2: per-country GWM Global URL, configured in CMS
       cities: cities.map(([cid, cen, car, lat, lon, ds]) => ({
         id: cid, en: cen, ar: car, lat, lon,
         dealers: ds.map(([aen, aar, svc, dlat, dlon], k) => {
@@ -496,73 +741,78 @@ class Component extends DCLogic {
     return this._d;
   }
 
-  // Fit a lat/lon box into the map frame (simple equirectangular, aspect-corrected)
-  projector(box, W, H) {
-    const [a, b, c, d] = box;
-    const latC = (a + c) / 2, lonC = (b + d) / 2, k = Math.cos(latC * Math.PI / 180);
-    let spanLat = (c - a) * 1.25, spanX = (d - b) * k * 1.25;
-    const aspect = W / H;
-    if (spanX / spanLat > aspect) spanLat = spanX / aspect; else spanX = spanLat * aspect;
-    return (lat, lon) => ({ x: Math.round(W / 2 + ((lon - lonC) * k / spanX) * W), y: Math.round(H / 2 - ((lat - latC) / spanLat) * H) });
+  // ---------- Live map (dealers.js + Leaflet): the component owns state, the map only draws it ----------
+  mountMap() {
+    const el = document.getElementById('dl-map');
+    if (!el || !window.L || !window.GWMDealerMap) { this._mapTry = setTimeout(() => this.mountMap(), 120); return; }
+    if (this._map && this._mapEl === el) return;
+    if (this._map) this._map.destroy();
+    this._mapEl = el;
+    this._map = window.GWMDealerMap.create(el, (hit) => {
+      if (hit.country) return this.setState({ country: hit.country, pin: null });
+      this.setState(s => ({ pin: s.pin === hit.id ? null : hit.id }));
+    });
+    this.syncMap();
   }
+  syncMap() {
+    if (!this._map || !this._mapData) return;
+    if (this._mapEl && !this._mapEl.isConnected) { this._map.destroy(); this._map = null; return this.mountMap(); }
+    this._map.update(this._mapData);
+  }
+  // "Map" on a tile: scroll up to the map, where the pin and its popup are shown
+  revealMap() {
+    const el = document.getElementById('dl-mapcol');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  componentWillUnmount() { clearTimeout(this._joinT); if (this._joinIo) this._joinIo.disconnect(); clearTimeout(this._mapTry); if (this._map) this._map.destroy(); document.removeEventListener('pointerdown', this._outside); document.removeEventListener('keydown', this._esc); }
 
   renderVals() {
-    const { theme, lang, country, city, service, brand, pin, enquiry, sent, openDd, topic } = this.state;
+    const { theme, lang, country, service, brand, pin, enquiry, sent, topic } = this.state;
     const { countries, SERVICES } = this.data();
     const C = countries.find(c => c.id === country);
-    const CITY = C && C.cities.find(c => c.id === city);
     const ar = lang === 'ar';
-    const pickCountry = (id) => this.setState({ country: id, city: '', pin: null });
+    const pickCountry = (id) => this.setState({ country: id, pin: null });
+    const all = countries.flatMap(c => c.cities.flatMap(ci => ci.dealers));
+    const total = all.length;
     const chip = (on) => ({ bg: on ? 'var(--fg)' : 'var(--surface)', ring: on ? 'none' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.12)', color: on ? 'var(--bg)' : 'var(--fg)' });
 
-    // Dealers in scope (country → city → service)
-    const scope = C ? C.cities.filter(c => !city || c.id === city).flatMap(c => c.dealers) : [];
     // Brands sold at each location: the distributor sheets don't list them yet, so every location carries the full line-up for now (set per location in the CMS)
-    const BRANDS = [['haval', 'HAVAL'], ['tank', 'TANK'], ['wey', 'WEY'], ['ora', 'ORA'], ['poer', 'POER'], ['wingle', 'WINGLE']];
+    const BRANDS = [
+      ['haval', 'HAVAL', 130, 16, 'url(assets/img/bd77a8b02e4c1f8e.png) center / cover no-repeat'],
+      ['tank', 'TANK', 114, 16, 'url(assets/img/2439a505f52f3cc0.png) 98.408% 40.991% / 191.650% 120% no-repeat'],
+      ['wey', 'WEY', 128, 16, 'url(assets/icons/wey.svg) center / contain no-repeat'],
+      ['poer', 'POER', 99, 16, 'url(assets/img/86637ee9748608b6.webp) 41.176% 42.308% / 115.315% 533.333% no-repeat'],
+      ['ora', 'ORA', 91, 16, 'url(assets/icons/ora.svg) center / contain no-repeat'],
+      ['wingle', 'WINGLE', 118, 15, 'url(assets/img/d4f2bd2a33c00a92.png) 10.685% 52.724% / 124.031% 318.846% no-repeat'],
+    ];
+    const flag = (id) => `background-image: url(assets/flags/${id}.svg);`;
+    const mask = (icon) => `mask-image: url(assets/icons/${icon}.svg); -webkit-mask-image: url(assets/icons/${icon}.svg);`;
     const brandsOf = (d) => d.brands || BRANDS.map(b => b[0]);
-    const shown = scope.filter(d => (!service || d.svc.includes(service)) && (!brand || brandsOf(d).includes(brand)));
+    const match = (d) => (!service || d.svc.includes(service)) && (!brand || brandsOf(d).includes(brand));
 
-    // Map
-    const W = 398, H = 340;
-    const REGION = [16, 34, 37.5, 60];
-    // Map views were pre-rendered (Mercator) per region / country / city; same projection here so markers line up
-    const MAPV = {"region":{"k":680.061,"tx":-352.92,"ty":510.11},"ae":{"k":4512.043,"tx":-4053.5,"ty":2149.08},"dubai":{"k":36079.193,"tx":-34582.52,"ty":16541.65},"abudhabi":{"k":36297.831,"tx":-34229.46,"ty":16117.55},"sharjah":{"k":36034.722,"tx":-34633.99,"ty":16625.76},"sa":{"k":1022.423,"tx":-605.79,"ty":626.73},"riyadh":{"k":36222.739,"tx":-29290.25,"ty":16265.24},"jeddah":{"k":37086.94,"tx":-25132.66,"ty":14418.48},"dammam":{"k":35710.351,"tx":-30998.44,"ty":17218.6},"kw":{"k":9992.649,"tx":-8076.5,"ty":5519.17},"kuwaitcity":{"k":34751.916,"tx":-28881.34,"ty":18784.99},"qa":{"k":9746.066,"tx":-8510.17,"ty":4630.61},"doha":{"k":36052.54,"tx":-32203.48,"ty":16592.14},"bh":{"k":29942.628,"tx":-26244.43,"ty":14293.21},"manama":{"k":35768.863,"tx":-31361.7,"ty":17114.25},"om":{"k":1755.285,"tx":-1513.52,"ty":849.01},"muscat":{"k":36540.88,"tx":-37030.16,"ty":15624.08},"jo":{"k":3728.595,"tx":-2215.33,"ty":2318.26},"amman":{"k":33838.096,"tx":-21000.09,"ty":20066.19},"lb":{"k":9225.118,"tx":-5573.16,"ty":5973.64},"beirut":{"k":33105.667,"tx":-20292.78,"ty":20970.27},"iq":{"k":1844.343,"tx":-1207.7,"ty":1309.81},"baghdad":{"k":33328.657,"tx":-25590.44,"ty":20705.54},"erbil":{"k":32188.226,"tx":-24505.74,"ty":21971.27},"sy":{"k":3009.217,"tx":-1851.94,"ty":2124.15},"damascus":{"k":33252.149,"tx":-20841.93,"ty":20797.37}};
-    const viewId = CITY ? (CITY.tile || (MAPV[CITY.id] ? CITY.id : C.id)) : C ? C.id : 'region';
-    const mv = MAPV[viewId];
-    const P = (lat, lon) => ({ x: Math.round(mv.tx + mv.k * lon * Math.PI / 180), y: Math.round(mv.ty - mv.k * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))) });
-    let mapAreas = [];
-    if (!C) mapAreas = countries.map(c => { const cap = c.cities[0]; const p = P(cap.lat, cap.lon);
-      return { ...p, size: 10, en: c.en, ar: c.ar, label: `Select ${c.en}`, pick: () => pickCountry(c.id) }; });
-    // Country view: one numbered cluster per city (keeps the map calm); city view: individual pins
-    const clusters = C && !CITY ? C.cities.map(c => ({ c, n: shown.filter(d => d.city === c.id).length })).filter(x => x.n).map(({ c, n }) => {
-      const p = P(c.lat, c.lon);
-      return { ...p, n, en: c.en, ar: c.ar, label: `${c.en}: ${n} locations, zoom in`, pick: () => this.setState({ city: c.id, pin: null }) }; }) : [];
-    // Nearby markers (Jeddah / Makkah clusters, Karkh showroom / aftersales pins…) would sit on top of each other:
-    // nudge them apart so each stays tappable, and keep them inside the map frame
-    const spread = (list, min, pad, top = pad) => {
-      for (let it = 0; it < 40; it++) {
-        let moved = false;
-        for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
-          const a = list[i], b = list[j]; let dx = b.x - a.x, dy = b.y - a.y; const d = Math.hypot(dx, dy);
-          if (d < min) { if (d < 0.5) { dx = 1; dy = 0; } const k = (min - d) / 2 / Math.hypot(dx, dy); a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; moved = true; }
-        }
-        if (!moved) break;
-      }
-      list.forEach(m => { m.x = Math.round(Math.min(W - pad, Math.max(pad, m.x))); m.y = Math.round(Math.min(H - pad, Math.max(top, m.y))); });
-    };
-    spread(clusters, 34, 20);
-    const pins = CITY ? shown.map(d => { const p = P(d.lat, d.lon); const on = pin === d.id;
-      return { ...p, on, size: on ? 26 : 18, z: on ? 3 : 2, label: `${d.en}: ${d.svcs.map(s => s.en).join(', ')}`, pick: () => this.setState({ pin: on ? null : d.id }) }; }) : [];
-    spread(pins, 24, 16, 36);   // pins hang above their point
-    const pd = shown.find(d => d.id === pin);
-    const popup = pd ? { en: pd.en, ar: pd.ar, svcEn: pd.svcs.map(s => s.en).join(' · '), svcAr: pd.svcs.map(s => s.ar).join(' · '), anchor: `#${pd.id}` } : { en: '', ar: '', svcEn: '', svcAr: '', anchor: '#' };
-
-    const svcName = service ? SERVICES[service] : null;
-    const placeEn = CITY ? CITY.en : C ? C.en : 'Middle East';
-    const placeAr = CITY ? CITY.ar : C ? C.ar : 'الشرق الأوسط';
+    const scope = C ? C.cities.flatMap(c => c.dealers) : [];
+    const shown = (C ? scope : all).filter(match);
     const n = shown.length;
 
-        const SVC_OPTS = [['S', 'Showrooms', 'المعارض'], ['T', 'Test-drive locations', 'مواقع تجربة القيادة'], ['C', 'Service centers', 'مراكز الخدمة'], ['P', 'Spare parts locations', 'مواقع قطع الغيار'], ['F', 'Commercial / Fleet centers', 'مراكز المركبات التجارية والأساطيل']];
+    // Map data: country bubbles (region), city bubbles (zoomed out), pins (zoomed in)
+    const cityOf = (cid) => C && C.cities.find(c => c.id === cid);
+    const groups = (list, key) => { const m = new Map(); list.forEach(d => { const g = m.get(d[key]) || []; g.push(d); m.set(d[key], g); }); return [...m.entries()]; };
+    const regionList = all.filter(match);
+    this._mapData = {
+      theme,
+      fitKey: `${country}|${service}|${brand}`,
+      bounds: (C ? shown : regionList).map(d => [d.lat, d.lon]),
+      countries: C ? [] : groups(regionList, 'country').map(([id, ds]) => { const c = countries.find(x => x.id === id), cap = c.cities[0];
+        return { lat: cap.lat, lon: cap.lon, n: ds.length, name: ar ? c.ar : c.en, country: id }; }),
+      cities: (C ? groups(shown, 'city').map(([id, ds]) => { const c = cityOf(id); return { lat: c.lat, lon: c.lon, n: ds.length, name: ar ? c.ar : c.en }; })
+        : countries.flatMap(c => c.cities.map(ci => ({ ci, ds: ci.dealers.filter(match) })).filter(x => x.ds.length).map(({ ci, ds }) => ({ lat: ci.lat, lon: ci.lon, n: ds.length, name: ar ? ci.ar : ci.en })))),
+      pins: (C ? shown : regionList).map(d => ({ id: d.id, lat: d.lat, lon: d.lon, name: ar ? d.ar : d.en })),
+      selected: pin,
+    };
+
+    const SVC_OPTS = [['', 'All', 'الكل', 'view-grid'], ['S', 'Showrooms', 'المعارض', 'nav-brands'], ['C', 'Service', 'الخدمة', 'ic-wrench'], ['P', 'Spare parts', 'قطع الغيار', 'ic-gear'], ['T', 'Test drive', 'تجربة قيادة', 'ic-route'], ['F', 'Fleet', 'الأساطيل', 'ic-truck']];
+    const svcName = service ? SERVICES[service] : null;
+    const hoursLine = (s) => String(s || '').split('\n')[0];
 
     return {
       theme, lang, dir: ar ? 'rtl' : 'ltr',
@@ -574,52 +824,67 @@ class Component extends DCLogic {
       openSitemap: () => this.setState({ sitemapOpen: true }),
       closeSitemap: () => this.setState({ sitemapOpen: false }),
       blobs: [[100,180,330,152],[-71,760,330,152],[146,1400,330,154],[-89,2100,194,182],[211,2900,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,20,271,208],[370,700,271,208],[-230,1600,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
+      countryChips: [{ id: '', en: 'All', ar: 'الكل', n: total }].concat(countries.map(c => ({ id: c.id, en: c.en, ar: c.ar, n: c.cities.reduce((s2, x) => s2 + x.dealers.length, 0) })))
+        .map(c => ({ ...c, isAll: !c.id, flag: c.id ? flag(c.id) : 'display: none;', on: c.id === country, pick: () => pickCountry(c.id) })),
+      brandChips: [['', 'All brands']].concat(BRANDS).map(([v, nm, lw, lh, m]) => ({ isAll: !v, isLogo: !!v, label: nm, on: v === brand,
+        logo: v ? `width: ${Math.round(lw * 0.62)}px; height: ${Math.round(lh * 0.62)}px; mask: ${m}; -webkit-mask: ${m};` : '',
+        pick: () => this.setState({ brand: v, pin: null }) })),
+      svcChips: SVC_OPTS.map(([v, en, a, ic]) => ({ isAll: !v, en, ar: a, icStyle: v ? mask(ic) : 'display: none;', on: v === service, pick: () => this.setState({ service: v, pin: null }) })),
 
-      // 6.1 / 6.2
-      pickerCountries: countries.map(c => ({ id: c.id, en: c.en, ar: c.ar, count: c.cities.reduce((s, x) => s + x.dealers.length, 0) })),
-      country, pickCountry,
-      hasCountry: !!C, noCountry: !C,
-      globalHref: C ? C.global : '#',
-      globalEn: C ? `Visit GWM ${C.en}` : '', globalAr: C ? `زر موقع GWM ${C.ar}` : '',
-
-      // 6.4 dropdowns (custom so labels can switch EN/AR)
-      dropdowns: [
-        { id: 'brand', en: 'Brand', ar: 'العلامة التجارية', options: [{ v: '', en: 'All brands', ar: 'كل العلامات' }, ...BRANDS.map(([v, n]) => ({ v, en: n, ar: n }))], value: brand, set: (v) => this.setState({ brand: v, pin: null }), disabled: false },
-        { id: 'service', en: 'Facility type', ar: 'نوع المنشأة', options: [{ v: '', en: 'All services', ar: 'كل الخدمات' }, ...SVC_OPTS.map(([v, en, a]) => ({ v, en, ar: a }))], value: service, set: (v) => this.setState({ service: v, pin: null }), disabled: false },
-      ].map((dd, i) => {
-        const open = openDd === dd.id && !dd.disabled;
-        const cur = dd.options.find(o => o.v === dd.value) || dd.options[0];
-        return { en: dd.en, ar: dd.ar, labelId: `dd-${dd.id}`, open, disabled: dd.disabled, z: open ? 20 : 3 - i,
-          valueEn: cur.en, valueAr: cur.ar,
-          valueColor: dd.value ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.75)',
-          ring: open ? 'inset 0 0 0 2px var(--accent)' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.15)',
-          opacity: dd.disabled ? 0.5 : 1, cursor: dd.disabled ? 'not-allowed' : 'pointer', rot: open ? -90 : 90,
-          toggle: () => this.setState({ openDd: open ? null : dd.id }),
-          options: dd.options.map(o => { const on = o.v === dd.value;
-            return { ...o, on, chk: on ? 'block' : 'none', weight: on ? 700 : 400, bg: on ? 'rgba(var(--fg-rgb),0.06)' : 'transparent',
-              pick: () => { dd.set(o.v); this.setState({ openDd: null }); } }; }),
+      // Search
+      // 6.1 country + 6.4 filters
+      dds: (() => {
+        const ddOf = (id, en, a, opts, cur) => {
+          const open = this.state.dd === id, sel = opts.find(o => o.v === cur) || opts[0];
+          return { en, ar: a, aria: ar ? a : en, open, isSet: !!cur,
+            toggle: () => this.setState({ dd: open ? null : id }),
+            vCls: sel.cls, vIc: sel.ic, vEn: sel.en, vAr: sel.ar,
+            options: opts.map(o => ({ ...o, on: o.v === cur, pick: () => { o.set(); this.setState({ dd: null }); } })) };
         };
-      }),
+        const countryOpts = [{ v: '', en: 'All countries', ar: 'كل الدول', cls: 'dl-ico dl-ico-sm', ic: mask('language'), n: total, set: () => pickCountry('') }]
+          .concat(countries.map(c => ({ v: c.id, en: c.en, ar: c.ar, cls: 'dl-flag', ic: flag(c.id), n: c.cities.reduce((s2, x) => s2 + x.dealers.length, 0), set: () => pickCountry(c.id) })));
+        const svcOpts = SVC_OPTS.map(([v, en, a, ic]) => ({ v, en: v ? en : 'All services', ar: v ? a : 'كل الخدمات', cls: 'dl-ico dl-ico-sm', ic: v ? mask(ic) : 'display: none;', n: '', set: () => this.setState({ service: v, pin: null }) }));
+        const brandOpts = [{ v: '', en: 'All brands', ar: 'كل العلامات', cls: 'dl-ico dl-ico-sm', ic: 'display: none;', n: '', set: () => this.setState({ brand: '', pin: null }) }]
+          .concat(BRANDS.map(([v, nm, lw, lh, m]) => ({ v, en: '', ar: '', cls: 'dl-logo', ic: `width: ${Math.round(lw * 0.7)}px; height: ${Math.round(lh * 0.7)}px; mask: ${m}; -webkit-mask: ${m};`, n: '', set: () => this.setState({ brand: v, pin: null }) })));
+                return [ddOf('country', 'Country', 'الدولة', countryOpts, country), ddOf('brand', 'Brand', 'العلامة', brandOpts, brand), ddOf('svc', 'Service', 'الخدمة', svcOpts, service)];
+      })(),
       clearService: () => this.setState({ service: '', brand: '' }),
 
-      // 6.3 map
-      mapBg: theme === 'light' ? 'rgb(223,229,236)' : 'rgb(11,13,18)',
-      mapImg: `url(assets/maps/map-${theme === 'light' ? 'light' : 'dark'}-${viewId}.png) center / 398px 340px no-repeat`,
-      mapAreas, clusters, pins, hasPopup: !!pd, popup,
-      mapTitleEn: C ? `${placeEn}${svcName ? ' · ' + svcName[0] : ''} · ${n} ${n === 1 ? 'location' : 'locations'}` : 'Tap a country to start',
-      mapTitleAr: C ? `${placeAr}${svcName ? ' · ' + svcName[1] : ''} · ${n} موقع` : 'اضغط على دولة للبدء',
-      zoomOut: () => this.setState(s => s.city ? { city: '', pin: null } : { country: '', city: '', pin: null }),
+      // Before a country is chosen: the countries as a list (no outline shapes)
+      hasCountry: !!C,
+      countEn: C ? `${n} ${n === 1 ? 'location' : 'locations'} in ${C.en}` : `${n} ${n === 1 ? 'location' : 'locations'} in ${countries.length} countries`,
+      countAr: C ? `${n} موقع في ${C.ar}` : `${n} موقع في ${countries.length} دول`,
+      noMatch: n === 0,
+
+      // 6.2
+      globalHref: C ? C.global : '#',
+      globalEn: 'Official website', globalAr: 'الموقع الرسمي',
+      ctyFlag: C ? flag(C.id) : '', mapTitleEn: C ? `GWM ${C.en}` : 'Map', mapTitleAr: C ? `GWM ${C.ar}` : 'الخريطة',
+      ...(() => { if (!C) return { mapSubEn: `${total} locations in ${countries.length} countries`, mapSubAr: `${total} موقعاً في ${countries.length} دول` };
+        const tot = C.cities.reduce((s2, x) => s2 + x.dealers.length, 0), nc = C.cities.filter(x => x.dealers.length).length;
+        const en = `${tot} ${tot === 1 ? 'location' : 'locations'} in ${nc} ${nc === 1 ? 'city' : 'cities'}`, a = `${tot} مواقع في ${nc} مدن`;
+        return { mapSubEn: C.distEn ? `Official distributor: ${C.distEn} · ${en}` : en, mapSubAr: C.distAr ? `الموزّع الرسمي: ${C.distAr} · ${a}` : a }; })(),
+
+      // Map overlay
+      hasPopup: !!shown.find(d => d.id === pin),
+      popup: (() => { const d = shown.find(x => x.id === pin);
+        return d ? { en: d.en, ar: d.ar, svcEn: d.svcs.map(s => s.en).join(' · '), svcAr: d.svcs.map(s => s.ar).join(' · '),
+          open: () => { const el = document.getElementById(d.id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
+          : { en: '', ar: '', svcEn: '', svcAr: '', open: () => {} }; })(),
 
       // 6.4 list
-      dealers: shown.map(d => ({ ...d,
-        ring: pin === d.id ? 'inset 0 0 0 2px var(--accent)' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.05)',
-        apps: [{ name: 'WhatsApp', icon: 'whatsapp', href: `https://wa.me/${d.phone.replace(/\D/g, '')}`, label: `WhatsApp ${d.en}` },
-          { name: 'Messenger', icon: 'messenger', href: '#', label: `Messenger ${d.en}` }],
-        directions: d.map,
-        enquire: () => this.setState({ enquiry: d.id, sent: false }),
-      })),
-      countEn: `${n} ${n === 1 ? 'location' : 'locations'}`, countAr: `${n} موقع`,
-      noMatch: !!C && n === 0,
+      groups: (C ? [C] : countries).map(c => ({ c, ds: C ? shown : shown.filter(d => d.country === c.id) })).filter(x => x.ds.length).map(({ c, ds }) => ({
+        head: !C, en: c.en, ar: c.ar, n: ds.length, flag: flag(c.id), site: c.global, aria: ar ? `اختر ${c.ar}` : `Select ${c.en}`,
+        pick: () => pickCountry(c.id),
+        dealers: ds.map(d => { const on = pin === d.id;
+        return { ...d, on, detId: `${d.id}-details`, soon: /opening soon/i.test(d.addrEn),
+          subEn: `${C ? d.cityEn.split(',')[0] : d.cityEn} · ${hoursLine(d.hoursEn)}`, subAr: `${C ? d.cityAr.split('،')[0] : d.cityAr} · ${hoursLine(d.hoursAr)}`,
+          select: () => this.setState({ pin: on ? null : d.id }),
+          showOnMap: () => this.setState({ pin: d.id }, () => this.revealMap()),
+          apps: [{ name: 'WhatsApp', icon: 'whatsapp', href: `https://wa.me/${d.phone.replace(/\D/g, '')}`, label: `WhatsApp ${d.en}` },
+            { name: 'Messenger', icon: 'messenger', href: '#', label: `Messenger ${d.en}` }],
+          directions: d.map,
+          enquire: () => this.setState({ enquiry: d.id, sent: false }) }; }) })),
 
       // enquiry
       enquiryOpen: !!enquiry, enqForm: !sent, enqSent: sent,

@@ -329,16 +329,10 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
   .gwm-dlg [data-name="SITEMAP"] > [data-name="List"] { border-bottom: 0 !important; padding: 24px 0 !important; }
 }
 
-/* ---- Background depth: soft dark-grey glow (≈20% of the earlier blobs), large and smooth.
-   Fixed behind every page (all widths, both themes); content and cards sit above it. ---- */
-:root, [data-theme="dark"] { --glow-rgb: 77,75,98; --glow-a: 0.45; --wm-a: 0.06; }
-[data-theme="light"] { --glow-rgb: 199,197,214; --glow-a: 0.32; --wm-a: 0.07; }
+/* ---- Page background: GWM emblem watermark fixed behind every page; content and cards sit above it. ---- */
+:root, [data-theme="dark"] { --wm-a: 0.06; }
+[data-theme="light"] { --wm-a: 0.07; }
 [data-screen-label] { isolation: isolate; }
-[data-screen-label]::before {
-  /* Figma page background: one soft radial glow in the centre (no other blobs) */
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse 91% 57% at 54% 50%, rgba(var(--glow-rgb), var(--glow-a)) 0%, rgba(var(--glow-rgb), calc(var(--glow-a) / 3)) 54%, rgba(var(--glow-rgb), 0) 100%);
-}
 [data-screen-label]::after {
   /* Figma watermark (Prototype Mobile Refined 2 › Home Page / Desktop › Home): GWM emblem image,
      mobile 414×896 frame: 386.8 × 262.5, centred, upright, 6% opacity */
@@ -362,6 +356,8 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
    ================================================================ */
 /* Section blocks: dark-grey panel with a clear edge, radius 40 (no gradients) */
 :root, [data-theme="dark"] { --block: rgb(24,25,27); --block-rgb: 24,25,27; }
+/* Home, dark theme: panels a step darker, closer to the black page */
+[data-theme="dark"] .gwm-home { --block: rgb(16,17,19); --block-rgb: 16,17,19; }
 [data-theme="light"] { --block: rgb(232,233,236); --block-rgb: 232,233,236; }   /* light theme: soft grey panel on the off-white page */
 .gwm-block { background-color: var(--block); border-radius: 40px; overflow: hidden; }
 [data-theme="light"] .gwm-block [data-name="Stats"] { background-color: rgb(255,255,255) !important; }
@@ -878,12 +874,6 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
   .gwm-dsk.gwm-innov [data-name="Power details"] > article > .gwm-feature-img { margin: 0 !important; height: 340px !important; }
   .gwm-innov [data-name="Power details"] > article > div:last-child { padding: 0 !important; }
 
-  /* Dealers: bigger map, dealer cards in a grid */
-  .gwm-dealers [data-name="Map"] { padding-inline: var(--gut) !important; }
-  .gwm-dealers [data-name="Map"] > div:first-child { zoom: 1.4; }
-  .gwm-dealers [data-name="Map"] > p { margin-inline: 0 !important; max-width: 720px; }
-  .gwm-dealers [data-name="Dealers list"] { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .gwm-dealers [data-name="Dealers list"] > :not(article) { grid-column: 1 / -1; }
 }
 @media (min-width: 1024px) {
   .gwm-dsk h1 { font-size: 64px !important; line-height: 70px !important; }
@@ -900,11 +890,9 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
   .gwm-dsk [style*="padding: 0 var(--px"] > [style*="display: grid"][style*="grid-template-columns: repeat(2"],
   .gwm-dsk section[style*="var(--px"] > [style*="display: grid"][style*="grid-template-columns: repeat(2"],
   .gwm-dsk section[style*="var(--px"] > [style*="display: grid"][style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  .gwm-dealers [data-name="Map"] > div:first-child { zoom: 1.6; }
   .gwm-dsk ul:has(> li > .gwm-feature-img) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px !important; }
   .gwm-dsk ul:has(> li > .gwm-feature-img):has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gwm-dsk.gwm-dsk ul:has(> li:nth-child(4):last-child) > li > .gwm-feature-img { height: 360px !important; }
-  .gwm-dealers [data-name="Dealers list"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* ================================================================
