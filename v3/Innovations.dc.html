@@ -10,7 +10,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=70"><title>GWM — Innovation &amp; Technology</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=74"><title>GWM — Innovation &amp; Technology</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
 <div class="gwm-rsp gwm-dsk gwm-innov" data-screen-label="Innovation &amp; Technology" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
@@ -30,7 +30,7 @@
     <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 44%, rgba(var(--bg-rgb),0.7) 62%, rgba(var(--bg-rgb),0.45) 88%, rgba(var(--bg-rgb),0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);"></div>
     <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px);">
       <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Innovation &amp;<br>Technology</span><span style="display: var(--ar);">الابتكار<br>والتقنية</span></h1>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">One set of core technologies, developed in-house and shared by HAVAL, TANK, WEY, ORA, POER and WINGLE.</span><span style="display: var(--ar);">مجموعة واحدة من التقنيات الأساسية المطوّرة داخلياً، تتشاركها HAVAL وTANK وWEY وORA وPOER وWINGLE.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">One set of core technologies, developed in-house and shared by HAVAL, TANK, WEY, ORA, POER and WINGLE.</span><span style="display: var(--ar);">مجموعة واحدة من التقنيات الأساسية المطوّرة داخلياً، تتشاركها HAVAL وTANK وWEY وORA وPOER وWINGLE.</span></p>
     </div>
   </section>
 
@@ -61,7 +61,7 @@
           <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);">{{ t.name }}</h2>
           <p style="margin: 0; font-weight: 600; font-size: 16px; line-height: 24px; color: var(--fg);"><span style="display: var(--en);">{{ t.leadEn }}</span><span style="display: var(--ar);">{{ t.leadAr }}</span></p>
           <sc-for list="{{ t.body }}" as="bp" hint-placeholder-count="2">
-            <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ bp.en }}</span><span style="display: var(--ar);">{{ bp.ar }}</span></p>
+            <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ bp.en }}</span><span style="display: var(--ar);">{{ bp.ar }}</span></p>
           </sc-for>
         </div>
         <sc-for list="{{ t.moreVideos }}" as="mv" hint-placeholder-count="0">
@@ -84,7 +84,7 @@
           <div data-name="Power details" style="display: flex; flex-direction: column; gap: 24px;">
             <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 var(--px, 28px);">
               <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">{{ t.powerEn }}</span><span style="display: var(--ar);">{{ t.powerAr }}</span></h3>
-              <span style="font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ t.powerSen }}</span><span style="display: var(--ar);">{{ t.powerSar }}</span></span>
+              <span style="font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ t.powerSen }}</span><span style="display: var(--ar);">{{ t.powerSar }}</span></span>
             </div>
             <sc-for list="{{ t.power }}" as="pw" hint-placeholder-count="4">
               <article style="display: flex; flex-direction: column; gap: 20px;">
@@ -94,11 +94,11 @@
                 <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 var(--px, 28px);">
                   <h4 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.4; color: var(--fg);"><span style="display: var(--en);">{{ pw.en }}</span><span style="display: var(--ar);">{{ pw.ar }}</span></h4>
                   <span style="font-weight: 600; font-size: 16px; line-height: 24px; color: var(--fg);"><span style="display: var(--en);">{{ pw.sen }}</span><span style="display: var(--ar);">{{ pw.sar }}</span></span>
-                  <p style="display: {{ pw.dDisp }}; margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ pw.den }}</span><span style="display: var(--ar);">{{ pw.dar }}</span></p>
+                  <p style="display: {{ pw.dDisp }}; margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ pw.den }}</span><span style="display: var(--ar);">{{ pw.dar }}</span></p>
                   <dl style="display: {{ pw.specDisp }}; margin: 8px 0 0 0; flex-direction: column;">
                     <sc-for list="{{ pw.specs }}" as="ps" hint-placeholder-count="2">
                       <div style="min-height: 48px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid rgba(var(--fg-rgb),0.08);">
-                        <dt style="font-weight: 400; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ ps.en }}</span><span style="display: var(--ar);">{{ ps.ar }}</span></dt>
+                        <dt style="font-weight: 500; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ ps.en }}</span><span style="display: var(--ar);">{{ ps.ar }}</span></dt>
                         <dd style="margin: 0; font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg); white-space: nowrap;">{{ ps.v }}</dd>
                       </div>
                     </sc-for>
@@ -112,7 +112,7 @@
           <div data-name="Feature cards" style="display: flex; flex-direction: column; gap: 12px;">
             <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 var(--px, 28px);">
               <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3>
-              <span style="display: {{ g.subDisp }}; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ g.sen }}</span><span style="display: var(--ar);">{{ g.sar }}</span></span>
+              <span style="display: {{ g.subDisp }}; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ g.sen }}</span><span style="display: var(--ar);">{{ g.sar }}</span></span>
             </div>
             <div class="gwm-hscroll gwm-carousel" aria-label="{{ g.label }}" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
               <div style="display: flex; flex-direction: row; gap: 12px; padding: 0 var(--px, 28px); width: max-content; align-items: stretch;">
@@ -124,7 +124,7 @@
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 18px 16px;">
                       <span style="font-weight: 700; font-size: 15px; line-height: 21px;"><span style="display: var(--en);">{{ fc.en }}</span><span style="display: var(--ar);">{{ fc.ar }}</span></span>
-                      <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ fc.den }}</span><span style="display: var(--ar);">{{ fc.dar }}</span></span>
+                      <span style="font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ fc.den }}</span><span style="display: var(--ar);">{{ fc.dar }}</span></span>
                     </div>
                   </div>
                 </sc-for>
@@ -154,7 +154,7 @@
                       <span aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/{{ sp.icon }}.svg) center / contain no-repeat;"></span>
                       <span style="display: flex; flex-direction: column; gap: 2px;">
                         <span style="font-family: var(--font); font-weight: 600; font-size: 16px; line-height: 21px;"><span style="display: var(--en);">{{ sp.en }}</span><span style="display: var(--ar);">{{ sp.ar }}</span></span>
-                        <span style="display: {{ sp.subDisp }}; font-weight: 400; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ sp.sen }}</span><span style="display: var(--ar);">{{ sp.sar }}</span></span>
+                        <span style="display: {{ sp.subDisp }}; font-weight: 500; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ sp.sen }}</span><span style="display: var(--ar);">{{ sp.sar }}</span></span>
                       </span>
                     </span>
                     <span aria-hidden="true" style="width: 22px; height: 22px; flex-shrink: 0; background-color: {{ sp.iconColor }}; mask: {{ sp.toggleIcon }} center / contain no-repeat;"></span>
@@ -164,7 +164,7 @@
                       <sc-for list="{{ sp.items }}" as="b" hint-placeholder-count="3">
                         <li style="display: flex; flex-direction: row; gap: 12px; align-items: flex-start;">
                           <span aria-hidden="true" style="width: 6px; height: 6px; margin-top: 8px; flex-shrink: 0; border-radius: 100px; background-color: var(--accent);"></span>
-                          <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ b.en }}</span><span style="display: var(--ar);">{{ b.ar }}</span></span>
+                          <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ b.en }}</span><span style="display: var(--ar);">{{ b.ar }}</span></span>
                         </li>
                       </sc-for>
                     </ul>
@@ -178,7 +178,7 @@
           <div data-name="Feature cards" style="display: flex; flex-direction: column; gap: 12px;">
             <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 var(--px, 28px);">
               <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3>
-              <span style="display: {{ g.subDisp }}; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ g.sen }}</span><span style="display: var(--ar);">{{ g.sar }}</span></span>
+              <span style="display: {{ g.subDisp }}; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ g.sen }}</span><span style="display: var(--ar);">{{ g.sar }}</span></span>
             </div>
             <div class="gwm-hscroll gwm-carousel" aria-label="{{ g.label }}" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
               <div style="display: flex; flex-direction: row; gap: 12px; padding: 0 var(--px, 28px); width: max-content; align-items: stretch;">
@@ -190,7 +190,7 @@
                     </div>
                     <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 18px 16px;">
                       <span style="font-weight: 700; font-size: 15px; line-height: 21px;"><span style="display: var(--en);">{{ fc.en }}</span><span style="display: var(--ar);">{{ fc.ar }}</span></span>
-                      <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ fc.den }}</span><span style="display: var(--ar);">{{ fc.dar }}</span></span>
+                      <span style="font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ fc.den }}</span><span style="display: var(--ar);">{{ fc.dar }}</span></span>
                     </div>
                   </div>
                 </sc-for>
@@ -214,7 +214,7 @@
   <section data-name="Next step" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 24px; padding: 28px;">
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <h2 style="margin: 0; font-weight: 600; font-size: 28px; line-height: 35px; color: var(--fg);"><span style="display: var(--en);">Feel it on the road</span><span style="display: var(--ar);">اختبرها على الطريق</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Every technology on this page is available in today’s GWM line-up.</span><span style="display: var(--ar);">كل تقنية في هذه الصفحة متوفرة في تشكيلة GWM الحالية.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Every technology on this page is available in today’s GWM line-up.</span><span style="display: var(--ar);">كل تقنية في هذه الصفحة متوفرة في تشكيلة GWM الحالية.</span></p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 16px;">
       <a class="gwm-btn" href="Brands.dc.html" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--bg);">
@@ -247,7 +247,7 @@
     <button type="button" onClick="{{ vClose }}" aria-label="Close video" style="position: absolute; top: 16px; inset-inline-end: 16px; width: 44px; height: 44px; border-radius: 100px; background-color: rgba(255,255,255,0.12); display: flex; justify-content: center; align-items: center; color: rgb(255,255,255);"><span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat;"></span></button>
     <span style="font-weight: 600; font-size: 18px; line-height: 24px;"><span style="display: var(--en);">{{ vTitleEn }}</span><span style="display: var(--ar);">{{ vTitleAr }}</span></span>
     <video src="{{ vSrc }}" poster="{{ vPoster }}" controls autoplay playsinline onError="{{ vErr }}" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background-color: rgb(15,16,20);"></video>
-    <span style="display: {{ vMsgDisp }}; font-weight: 400; font-size: 14px; line-height: 20px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ vMsgEn }}</span><span style="display: var(--ar);">{{ vMsgAr }}</span></span>
+    <span style="display: {{ vMsgDisp }}; font-weight: 500; font-size: 14px; line-height: 20px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ vMsgEn }}</span><span style="display: var(--ar);">{{ vMsgAr }}</span></span>
     <a href="{{ vPage }}" target="_blank" rel="noopener" style="display: {{ vPageDisp }}; align-self: flex-start; height: 44px; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 20px; color: rgb(255,255,255);"><span><span style="display: var(--en);">Watch on gwm-global.com</span><span style="display: var(--ar);">شاهد على gwm-global.com</span></span><span class="gwm-arrow" style="width: 13px; height: 13px;"></span></a>
   </div>
 </sc-if>

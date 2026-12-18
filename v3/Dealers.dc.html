@@ -12,7 +12,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=70"><title>GWM — Dealers</title><style>
+<helmet><link rel="stylesheet" href="styles.css?v=74"><title>GWM — Dealers</title><style>
 .dl-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .dl-input { width: 100%; border: 0; border-radius: 16px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 14px 16px; font-family: var(--font); font-size: 15px; color: var(--fg); box-sizing: border-box; }
 .dl-input::placeholder { color: rgba(var(--fg-rgb),0.45); }
@@ -170,7 +170,7 @@
 .dl-join-card { position: relative; color: var(--fg); display: flex; flex-direction: column; align-items: center; padding: 64px 0 48px; }
 .dl-join-copy { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 620px; text-align: center; }
 .dl-join-h { margin: 0; text-align: center; font-weight: 600; font-size: 30px; line-height: 36px; color: var(--fg); }
-.dl-join-copy p { margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7); }
+.dl-join-copy p { margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7); }
 .dl-join-cars { position: relative; display: flex; align-items: flex-end; justify-content: center; width: 150%; max-width: 1080px; margin-top: 20px; padding-bottom: 24px; }
 .dl-join-cars::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 22px; height: 18px; z-index: -1; border-radius: 50%; background: rgba(0,0,0,0.45); filter: blur(14px); }
 .dl-car { position: relative; display: block; }
@@ -230,7 +230,7 @@ html.gwm-reveal-on .dl-join-card[data-play] .dl-join-cars::after { opacity: 1; }
 
   <section data-name="Intro" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; padding: calc(100px * var(--sp, 1)) var(--px, 28px) calc(24px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
     <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Dealers</span><span style="display: var(--ar);">الوكلاء</span></h1>
-    <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Find showrooms, service centres and parts locations near you.</span><span style="display: var(--ar);">اعثر على المعارض ومراكز الخدمة ومواقع قطع الغيار القريبة منك.</span></p>
+    <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Find showrooms, service centres and parts locations near you.</span><span style="display: var(--ar);">اعثر على المعارض ومراكز الخدمة ومواقع قطع الغيار القريبة منك.</span></p>
   </section>
 
   <!-- US-6.1 / 6.3 / 6.4 Dealer locator: search + country + service filters, list next to a live map -->
@@ -462,7 +462,7 @@ html.gwm-reveal-on .dl-join-card[data-play] .dl-join-cars::after { opacity: 1; }
       <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 12px;">
         <div style="display: flex; flex-direction: column; gap: 4px;">
           <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Submit an enquiry</span><span style="display: var(--ar);">أرسل استفساراً</span></h2>
-          <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ enqDealer.en }}</span><span style="display: var(--ar);">{{ enqDealer.ar }}</span></span>
+          <span style="font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ enqDealer.en }}</span><span style="display: var(--ar);">{{ enqDealer.ar }}</span></span>
         </div>
         <button type="button" onClick="{{ closeEnquiry }}" aria-label="Close" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; color: var(--fg);">
           <span style="width: 14px; height: 14px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat;"></span>
@@ -507,7 +507,7 @@ html.gwm-reveal-on .dl-join-card[data-play] .dl-join-cars::after { opacity: 1; }
         <div role="status" style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding: 24px 0 8px 0;">
           <span style="width: 56px; height: 56px; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 24px; height: 24px; background-color: var(--accent-check); mask: url(assets/icons/check.svg) center / contain no-repeat;"></span></span>
           <span style="font-weight: 600; font-size: 22px; line-height: 28px; color: var(--fg);"><span style="display: var(--en);">Enquiry sent</span><span style="display: var(--ar);">تم إرسال الاستفسار</span></span>
-          <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">The dealer will contact you within one working day.</span><span style="display: var(--ar);">سيتواصل معك الوكيل خلال يوم عمل واحد.</span></span>
+          <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">The dealer will contact you within one working day.</span><span style="display: var(--ar);">سيتواصل معك الوكيل خلال يوم عمل واحد.</span></span>
           <button class="gwm-btn-ghost" type="button" onClick="{{ closeEnquiry }}" style="margin-top: 8px; width: 100%; height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); color: var(--fg); font-weight: 700; font-size: 14px; line-height: 21px; letter-spacing: calc(1.5px * var(--ls));"><span style="display: var(--en);">Done</span><span style="display: var(--ar);">تم</span></button>
         </div>
       </sc-if>

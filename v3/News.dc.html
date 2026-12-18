@@ -10,7 +10,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=70"><title>GWM — News</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=74"><title>GWM — News</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
 <div class="gwm-rsp gwm-dsk gwm-news" data-screen-label="News" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
@@ -28,7 +28,7 @@
   <sc-if value="{{ listView }}" hint-placeholder-val="{{ true }}">
   <section data-name="Intro" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; padding: calc(108px * var(--sp, 1)) var(--px, 28px) calc(20px * var(--sp, 1)) var(--px, 28px);">
     <h1 style="margin: 0; font-weight: 600; font-size: 44px; line-height: 44px; color: var(--fg);"><span style="display: var(--en);">News</span><span style="display: var(--ar);">الأخبار</span></h1>
-    <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Press releases, events and stories from GWM in the Middle East and around the world.</span><span style="display: var(--ar);">بيانات صحفية وفعاليات وقصص من GWM في الشرق الأوسط وحول العالم.</span></p>
+    <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Press releases, events and stories from GWM in the Middle East and around the world.</span><span style="display: var(--ar);">بيانات صحفية وفعاليات وقصص من GWM في الشرق الأوسط وحول العالم.</span></p>
   </section>
 
   <section data-name="Filters" aria-label="Filter news" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 8px var(--px, 28px);">
@@ -118,7 +118,7 @@
     </div>
     <div style="display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px);">
       <sc-for list="{{ a.body }}" as="p" hint-placeholder-count="3">
-        <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 26px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></p>
+        <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 26px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></p>
       </sc-for>
     </div>
     <div data-name="Related links" style="display: flex; flex-direction: column; gap: 12px; padding: 8px var(--px, 28px) 0 var(--px, 28px);">
@@ -158,7 +158,7 @@
     <div style="position: relative; display: flex; flex-direction: column; gap: 12px;">
       <span style="font-weight: 600; font-size: 12px; line-height: 18px; letter-spacing: calc(3px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">For media</span><span style="display: var(--ar);">للإعلام</span></span>
       <h2 style="margin: 0; font-weight: 600; font-size: 28px; line-height: 35px; color: var(--fg);"><span style="display: var(--en);">Media kit</span><span style="display: var(--ar);">الحقيبة الإعلامية</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Logos, approved photography and fact sheets for editorial use.</span><span style="display: var(--ar);">الشعارات والصور المعتمدة والنشرات التعريفية للاستخدام التحريري.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Logos, approved photography and fact sheets for editorial use.</span><span style="display: var(--ar);">الشعارات والصور المعتمدة والنشرات التعريفية للاستخدام التحريري.</span></p>
     </div>
     <ul style="position: relative; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;">
       <sc-for list="{{ kit }}" as="k" hint-placeholder-count="4">
@@ -167,7 +167,7 @@
             <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.06); display: flex; justify-content: center; align-items: center;"><span style="width: 20px; height: 20px; background-color: var(--fg); mask: url(assets/icons/{{ k.icon }}.svg) center / contain no-repeat;"></span></span>
             <span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 2px;">
               <span style="font-weight: 600; font-size: 14px; line-height: 21px;"><span style="display: var(--en);">{{ k.en }}</span><span style="display: var(--ar);">{{ k.ar }}</span></span>
-              <span style="font-weight: 400; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7);">{{ k.meta }}</span>
+              <span style="font-weight: 500; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7);">{{ k.meta }}</span>
             </span>
             <span aria-hidden="true" style="width: 16px; height: 16px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
           </a>
@@ -178,7 +178,7 @@
       <span style="width: 15px; height: 15px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
       <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Download media kit</span><span style="display: var(--ar);">تنزيل الحقيبة الإعلامية</span></span>
     </a>
-    <span style="position: relative; font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Media enquiries: press@gwm-me.example</span><span style="display: var(--ar);">الاستفسارات الإعلامية: press@gwm-me.example</span></span>
+    <span style="position: relative; font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Media enquiries: press@gwm-me.example</span><span style="display: var(--ar);">الاستفسارات الإعلامية: press@gwm-me.example</span></span>
   </section>
 
   <div style="position: relative; z-index: 1;">

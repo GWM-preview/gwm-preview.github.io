@@ -9,7 +9,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=70"><title>GWM — Compare</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=74"><title>GWM — Compare</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
 <div data-screen-label="Compare" class="gwm-rsp gwm-compare" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
@@ -25,7 +25,7 @@
 
   <section data-name="Intro" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; padding: 108px 28px 24px 28px; box-sizing: border-box;">
     <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 40px; color: var(--fg);"><span style="display: var(--en);">Compare</span><span style="display: var(--ar);">المقارنة</span></h1>
-    <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Put up to three cars side by side: trims of one model, or models from different GWM brands.</span><span style="display: var(--ar);">قارن حتى ثلاث سيارات جنباً إلى جنب: فئات من الطراز نفسه أو طرازات من علامات GWM المختلفة.</span></p>
+    <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Put up to three cars side by side: trims of one model, or models from different GWM brands.</span><span style="display: var(--ar);">قارن حتى ثلاث سيارات جنباً إلى جنب: فئات من الطراز نفسه أو طرازات من علامات GWM المختلفة.</span></p>
   </section>
 
   <div data-name="Compare slots" class="gwm-subnav" style="position: sticky; top: 68px; z-index: 30; padding: 0 8px 12px 8px; box-sizing: border-box;">
@@ -95,7 +95,7 @@
           <div role="table" aria-label="{{ sec.en }}" style="display: flex; flex-direction: column; padding: 0 0 20px 0;">
             <sc-for list="{{ sec.rows }}" as="r" hint-placeholder-count="4">
               <div role="row" style="display: flex; flex-direction: column; gap: 8px; padding: 16px 8px; border-top: 1px solid rgba(var(--fg-rgb),0.07); box-sizing: border-box;">
-                <span role="rowheader" style="padding: 0 20px; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ r.en }}</span><span style="display: var(--ar);">{{ r.ar }}</span></span>
+                <span role="rowheader" style="padding: 0 20px; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ r.en }}</span><span style="display: var(--ar);">{{ r.ar }}</span></span>
                 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
                   <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3">
                     <div role="cell" aria-label="{{ c.label }}" style="min-height: 44px; border-radius: 8px; background-color: var(--surface); box-shadow: {{ c.ring }}; display: flex; justify-content: center; align-items: center; padding: 8px 6px; box-sizing: border-box; text-align: center">
@@ -109,7 +109,7 @@
                         <span aria-hidden="true" style="padding: 1px 8px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); font-weight: 700; font-size: 10px; line-height: 16px; letter-spacing: calc(0.5px * var(--ls)); text-transform: uppercase; color: var(--fg);"><span style="display: var(--en);">Optional</span><span style="display: var(--ar);">اختياري</span></span>
                       </sc-if>
                       <sc-if value="{{ c.isText }}" hint-placeholder-val="{{ false }}">
-                        <span style="font-weight: 400; font-size: 12px; line-height: 18px; color: var(--fg); overflow-wrap: anywhere; text-align: center"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></span>
+                        <span style="font-weight: 500; font-size: 12px; line-height: 18px; color: var(--fg); overflow-wrap: anywhere; text-align: center"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></span>
                       </sc-if>
                       <sc-if value="{{ c.isTbc }}" hint-placeholder-val="{{ false }}">
                         <span style="font-weight: 600; font-size: 11px; line-height: 16px; color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">TBC</span><span style="display: var(--ar);">لاحقاً</span></span>
@@ -120,20 +120,20 @@
               </div>
             </sc-for>
             <sc-if value="{{ sec.allSame }}" hint-placeholder-val="{{ false }}">
-              <p style="margin: 0; padding: 12px 28px 0 28px; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">No differences in this section.</span><span style="display: var(--ar);">لا توجد اختلافات في هذا القسم.</span></p>
+              <p style="margin: 0; padding: 12px 28px 0 28px; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">No differences in this section.</span><span style="display: var(--ar);">لا توجد اختلافات في هذا القسم.</span></p>
             </sc-if>
           </div>
         </sc-if>
       </div>
     </sc-for>
-    <p style="margin: 0; padding: 20px 28px 0 28px; font-weight: 400; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Specifications shown for the Saudi Arabia / Middle East market. Equipment may vary by trim and market. Confirm final specifications with your local GWM dealer.</span><span style="display: var(--ar);">المواصفات المعروضة خاصة بسوق السعودية والشرق الأوسط. قد تختلف التجهيزات حسب الفئة والسوق. يرجى تأكيد المواصفات النهائية مع وكيل GWM المحلي.</span></p>
+    <p style="margin: 0; padding: 20px 28px 0 28px; font-weight: 500; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Specifications shown for the Saudi Arabia / Middle East market. Equipment may vary by trim and market. Confirm final specifications with your local GWM dealer.</span><span style="display: var(--ar);">المواصفات المعروضة خاصة بسوق السعودية والشرق الأوسط. قد تختلف التجهيزات حسب الفئة والسوق. يرجى تأكيد المواصفات النهائية مع وكيل GWM المحلي.</span></p>
   </section>
 
   <section data-name="Next step" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 24px; padding: 28px; box-sizing: border-box;">
     <div aria-hidden="true" style="position: absolute; left: -108px; bottom: -110px; width: 330px; height: 154px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.2); filter: blur(80px); pointer-events: none;"></div>
     <div style="position: relative; display: flex; flex-direction: column; gap: 12px;">
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Made Your Choice?</span><span style="display: var(--ar);">هل اتخذت قرارك؟</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Feel the difference on the road with your local GWM team.</span><span style="display: var(--ar);">اشعر بالفرق على الطريق مع فريق GWM المحلي.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Feel the difference on the road with your local GWM team.</span><span style="display: var(--ar);">اشعر بالفرق على الطريق مع فريق GWM المحلي.</span></p>
     </div>
     <div style="position: relative; display: flex; flex-direction: column; gap: 16px;">
       <a class="gwm-btn" href="#" style="height: 52px; border-radius: 8px; overflow: hidden; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
@@ -163,7 +163,7 @@
       <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
         <div style="display: flex; flex-direction: column; gap: 4px;">
           <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Add a car</span><span style="display: var(--ar);">أضف سيارة</span></h2>
-          <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ slotsLeftEn }}</span><span style="display: var(--ar);">{{ slotsLeftAr }}</span></span>
+          <span style="font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ slotsLeftEn }}</span><span style="display: var(--ar);">{{ slotsLeftAr }}</span></span>
         </div>
         <button type="button" onClick="{{ closePicker }}" aria-label="Close" style="width: 44px; height: 44px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; color: var(--fg);">
           <span style="width: 14px; height: 14px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat;"></span>
@@ -182,7 +182,7 @@
               <span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
                 <span style="font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;">{{ pi.brand }}</span>
                 <span style="font-weight: 600; font-size: 16px; line-height: 20px;">{{ pi.name }}</span>
-                <span style="font-weight: 400; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ pi.trimEn }}</span><span style="display: var(--ar);">{{ pi.trimAr }}</span></span>
+                <span style="font-weight: 500; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ pi.trimEn }}</span><span style="display: var(--ar);">{{ pi.trimAr }}</span></span>
               </span>
               <span style="flex-shrink: 0; display: flex; flex-direction: row; gap: 6px; align-items: center; font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: {{ pi.actionColor }};">
                 <span style="width: 14px; height: 14px; background-color: currentColor; mask: {{ pi.icon }} center / contain no-repeat;"></span>

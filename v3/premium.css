@@ -352,7 +352,7 @@ html.pm [dir="rtl"] #brand-panel .pm-bcta-t { letter-spacing: 0; font-size: 15px
    The card itself selects the car on the stage; the quiet text link under it opens that car's page.
    It is dim at rest, comes up with the card on hover, and is fully lit on the selected car. */
 html.pm .gwm-stage-card { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
-html.pm .gwm-stage-thumb-sub { max-width: 100%; margin-top: -6px; font-family: var(--font); font-weight: 400; font-size: 12px; line-height: 1.3; text-wrap: balance; color: rgba(var(--fg-rgb), .5); transition: color .35s; }
+html.pm .gwm-stage-thumb-sub { max-width: 100%; margin-top: -6px; font-family: var(--font); font-weight: 500; font-size: 12px; line-height: 1.3; text-wrap: balance; color: rgba(var(--fg-rgb), .5); transition: color .35s; }
 html.pm .gwm-stage-thumb[aria-selected="true"] .gwm-stage-thumb-sub { color: rgba(var(--fg-rgb), .72); }
 html.pm .gwm-stage-more { align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 6px; font-family: var(--font); font-weight: 600; font-size: 13px; letter-spacing: 0; color: rgba(var(--fg-rgb), .45); transition: color .35s ease; }
 html.pm [dir="rtl"] .gwm-stage-more { font-size: 14px; }
@@ -371,7 +371,7 @@ html.pm .gwm-stage-card > .gwm-stage-thumb { flex: 1 1 auto; justify-content: fl
 
 /* ================= Hero: a two-line description under the headline, Discover More to its right ================= */
 html.pm .gwm-home .pm-hero-foot { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
-html.pm .gwm-home .pm-hero-lede { margin: 0; max-width: 36ch; font-family: var(--font); font-weight: 400; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, .78); text-wrap: pretty; text-shadow: 0 1px 16px rgba(0, 0, 0, .35); }
+html.pm .gwm-home .pm-hero-lede { margin: 0; max-width: 36ch; font-family: var(--font); font-weight: 500; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, .78); text-wrap: pretty; text-shadow: 0 1px 16px rgba(0, 0, 0, .35); }
 html.pm-intro.pm-go .pm-hero-lede { transition-delay: 2.05s !important; }
 @media (min-width: 768px) {
   html.pm .gwm-home .pm-hero-foot { flex-direction: row; align-items: center; gap: 48px; }

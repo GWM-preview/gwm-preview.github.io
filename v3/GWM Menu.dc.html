@@ -7,7 +7,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=70"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=74"></helmet>
 <div data-name="Main navigation menu" style="position: relative; overflow: hidden; width: 100%; min-height: 100svh; box-sizing: border-box; background-color: var(--bg); display: flex; flex-direction: column; font-family: var(--font); color: var(--fg);">
   <div data-name="Header" style="position: relative; z-index: 1; height: 68px; margin-top: 9px; display: flex; flex-direction: column; justify-content: center; align-self: stretch; opacity: 1">
     <div style="flex: 1; align-self: stretch; background-color: transparent; backdrop-filter: blur(16px); display: flex; flex-direction: row; padding-block: 12px; padding-inline: 28px 20px; justify-content: space-between; align-items: center; box-sizing: border-box; opacity: 1; background-image: none">
@@ -36,7 +36,7 @@
           <sc-if value="{{ it.open }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; flex-direction: column; padding: 0 0 12px 0; padding-inline-start: 16px;">
               <sc-for list="{{ it.sub }}" as="sb" hint-placeholder-count="5">
-                <a href="{{ sb.href }}" class="gwm-link" style="height: 40px; display: flex; align-items: center; font-weight: 400; font-size: 15px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ sb.en }}</span><span style="display: var(--ar);">{{ sb.ar }}</span></a>
+                <a href="{{ sb.href }}" class="gwm-link" style="height: 40px; display: flex; align-items: center; font-weight: 500; font-size: 15px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ sb.en }}</span><span style="display: var(--ar);">{{ sb.ar }}</span></a>
               </sc-for>
             </div>
           </sc-if>

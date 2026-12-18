@@ -7,7 +7,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=70"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=74"></helmet>
 <header data-name="Header" class="gwm-hdr" style="position: relative; height: 68px; display: flex; flex-direction: column; justify-content: center; width: 100%;">
   <sc-if value="{{ gradient }}" hint-placeholder-val="{{ true }}">
     <div data-name="Header gradient" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 132px; pointer-events: none; background: linear-gradient(180deg, rgba(var(--bg-rgb),0.92) 0%, rgba(var(--bg-rgb),0.65) 40%, rgba(var(--bg-rgb),0.25) 72%, rgba(var(--bg-rgb),0) 100%);"></div>
@@ -41,7 +41,7 @@
                   <div class="gwm-mm-grid">
                     <sc-for list="{{ mmCur.models }}" as="m" hint-placeholder-count="7">
                       <a href="{{ m.href }}" class="gwm-mm-car">
-                        <span aria-hidden="true" class="gwm-mm-pic"><span style="width: {{ m.cw }}; height: {{ m.ch }}; background: {{ m.ci }} {{ m.cp }} / {{ m.cs }} no-repeat;"></span></span>
+                        <span aria-hidden="true" class="gwm-mm-pic"><span style="background-image: {{ m.ci }};"></span></span>
                         <span class="gwm-mm-name">{{ m.name }}</span>
                         <span class="gwm-mm-meta"><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span><span class="gwm-mm-pt">{{ m.pt }}</span></span>
                       </a>
@@ -225,30 +225,27 @@ class Component extends DCLogic {
     ];
     const BODY = { city: ['City SUV', 'SUV للمدينة'], offroad: ['Offroad SUV', 'SUV للطرق الوعرة'], crossover: ['Cross-over', 'كروس أوفر'], pickup: ['Pickup', 'بيك أب'] };
     const PT = { ice: 'ICE', hev: 'HEV', phev: 'PHEV', bev: 'BEV' };
-    const TK = [0.82, 0.09, 0.82, 0.09];
+    // cut-outs trimmed to the car (assets/img/own), shown whole with their own proportions on one ground line
     const M = [
-      ['haval', 'HAVAL V7', ['ice'], 'offroad', '07ad7ad72b70f63c.webp', [297, 126], [0.7399, 0.1351, 0.5586, 0.2432], 'Product.dc.html'],
-      ['haval', 'H6', ['ice', 'hev', 'phev'], 'city', '056f4768b2869a39.png', [352, 118], [1, 0, 0.6689, 0.2266]],
-      ['haval', 'H6 GT', ['ice'], 'crossover', '421fadd44e6ac3a5.png', [352, 103], [0.9982, 0.0009, 0.5211, 0.2324]],
-      ['haval', 'JOLION', ['ice', 'hev'], 'crossover', 'fig/car-jolion.png', [480, 126], [1, 0, 0.4662, 0.2618]],
-      ['haval', 'JOLION MAX', ['ice'], 'city', 'fig/car-jolion-max.png', [467, 126], [0.9996, 0.0002, 0.3377, 0.4199]],
-      ['haval', 'H7', ['ice', 'hev'], 'city', 'fig/car-h7.png', [520, 126], [0.9971, 0.0015, 0.4402, 0.3098]],
-      ['haval', 'H9', ['ice'], 'offroad', '96bdf839c6ffb46f.png', [352, 118], [1, 0, 0.6348, 0.2504]],
-      ['tank', 'TANK 300', ['ice', 'hev'], 'offroad', '81a31f8cfe25e09c.png', [224, 126], TK],
-      ['tank', 'TANK 500', ['ice', 'hev'], 'offroad', '95dcb6268d0ef963.png', [224, 126], TK],
-      ['tank', 'TANK 700', ['hev', 'phev'], 'offroad', 'fig/car-tank700.webp', [218, 126], null],
-      ['wey', 'WEY V9X', ['phev'], 'city', 'fig/car-wey-v9x.png', [352, 126], [1.5043, -0.2521, 0.8077, 0.0962]],
-      ['poer', 'GWM POER', ['ice'], 'pickup', 'd586264d14101ec9.png', [224, 126], TK],
-      ['ora', 'ORA 5', ['bev'], 'crossover', 'fig/car-ora5.png', [252, 126], [0.7763, 0.0758, 0.7763, 0.1675]],
-      ['wingle', 'WINGLE 7', ['ice'], 'pickup', 'fig/car-wingle7.png', [239, 126], [0.8595, 0.0704, 0.859, 0.0705]],
-      ['wingle', 'WINGLE 5', ['ice'], 'pickup', 'fig/car-wingle5.png', [342, 126], [0.9524, 0.0238, 0.6238, 0.1782]],
+      ['haval', 'HAVAL V7', ['ice'], 'offroad', 'v7', 'Product.dc.html'],
+      ['haval', 'H6', ['ice', 'hev', 'phev'], 'city', 'h6'],
+      ['haval', 'H6 GT', ['ice'], 'crossover', 'h6gt'],
+      ['haval', 'JOLION', ['ice', 'hev'], 'crossover', 'jolion'],
+      ['haval', 'JOLION MAX', ['ice'], 'city', 'jolion-max'],
+      ['haval', 'H7', ['ice', 'hev'], 'city', 'h7'],
+      ['haval', 'H9', ['ice'], 'offroad', 'h9'],
+      ['tank', 'TANK 300', ['ice', 'hev'], 'offroad', 'tank300'],
+      ['tank', 'TANK 500', ['ice', 'hev'], 'offroad', 'tank500'],
+      ['tank', 'TANK 700', ['hev', 'phev'], 'offroad', 'tank700'],
+      ['wey', 'WEY V9X', ['phev'], 'city', 'v9x'],
+      ['poer', 'GWM POER', ['ice'], 'pickup', 'poer'],
+      ['ora', 'ORA 5', ['bev'], 'crossover', 'ora5'],
+      ['wingle', 'WINGLE 7', ['ice'], 'pickup', 'wingle7'],
+      ['wingle', 'WINGLE 5', ['ice'], 'pickup', 'wingle5'],
     ];
-    const pos = (t, k) => (Math.abs(1 - k) < 1e-3 ? 0 : t / (1 - k) * 100).toFixed(2) + '%';
-    const car = ([, name, pt, body, f, c, cr, href]) => ({
+    const car = ([, name, pt, body, f, href]) => ({
       name, href: href || 'Brands.dc.html', bodyEn: BODY[body][0], bodyAr: BODY[body][1], pt: pt.map(p => PT[p]).join(' · '),
-      ci: `url(assets/img/${f})`, cw: `${(c[0] / 352 * 100).toFixed(2)}%`, ch: `${(c[1] / 126 * 100).toFixed(2)}%`,
-      cs: cr ? `${(100 / cr[0]).toFixed(2)}% ${(100 / cr[2]).toFixed(2)}%` : 'contain',
-      cp: cr ? `${pos(cr[1], cr[0])} ${pos(cr[3], cr[2])}` : 'center',
+      ci: `url(assets/img/own/${f}.png)`,
     });
     const curId = (this.state && this.state.mm) || 'haval';
     const mmBrands = BR.map(b => {

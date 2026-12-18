@@ -10,7 +10,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=70"><title>GWM — Fleet &amp; Business</title><style>
+<helmet><link rel="stylesheet" href="styles.css?v=74"><title>GWM — Fleet &amp; Business</title><style>
 .fb-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .fb-input { width: 100%; border: 0; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 14px 16px; font-family: var(--font); font-size: 15px; color: var(--fg); box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -34,7 +34,7 @@ html { scroll-behavior: smooth; }
     <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 44%, rgba(var(--bg-rgb),0.7) 62%, rgba(var(--bg-rgb),0.45) 88%, rgba(var(--bg-rgb),0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);"></div>
     <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px);">
       <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Fleets that<br>work harder</span><span style="display: var(--ar);">أساطيل<br>تعمل بكفاءة أكبر</span></h1>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">Vehicles, ownership options and service support for companies, government agencies and public services across the Middle East.</span><span style="display: var(--ar);">مركبات وخيارات تملّك ودعم خدمات للشركات والجهات الحكومية والخدمات العامة في الشرق الأوسط.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">Vehicles, ownership options and service support for companies, government agencies and public services across the Middle East.</span><span style="display: var(--ar);">مركبات وخيارات تملّك ودعم خدمات للشركات والجهات الحكومية والخدمات العامة في الشرق الأوسط.</span></p>
       <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 12px;">
         <a class="gwm-btn" href="#fleet-enquiry" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
           <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span></span>
@@ -55,7 +55,7 @@ html { scroll-behavior: smooth; }
   <section id="business" data-name="Fleet solutions overview" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px); scroll-margin-top: 128px;">
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Fleet solutions</span><span style="display: var(--ar);">حلول الأساطيل</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">From a few pool cars to hundreds of work vehicles, GWM helps you choose the right models, the right way to pay and the right service plan — with one point of contact for the whole fleet.</span><span style="display: var(--ar);">من بضع سيارات مشتركة إلى مئات مركبات العمل، تساعدك GWM على اختيار الطرازات المناسبة وطريقة الدفع وخطة الخدمة — مع جهة تواصل واحدة للأسطول بالكامل.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">From a few pool cars to hundreds of work vehicles, GWM helps you choose the right models, the right way to pay and the right service plan — with one point of contact for the whole fleet.</span><span style="display: var(--ar);">من بضع سيارات مشتركة إلى مئات مركبات العمل، تساعدك GWM على اختيار الطرازات المناسبة وطريقة الدفع وخطة الخدمة — مع جهة تواصل واحدة للأسطول بالكامل.</span></p>
     </div>
     <div class="gwm-dgrid gwm-dg-many" style="display: flex; flex-direction: column; gap: 8px;">
       <sc-for list="{{ overview }}" as="o" hint-placeholder-count="3">
@@ -63,7 +63,7 @@ html { scroll-behavior: smooth; }
           <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: var(--accent); mask: url(assets/icons/{{ o.icon }}.svg) center / contain no-repeat;"></span></span>
           <span style="display: flex; flex-direction: column; gap: 2px;">
             <span style="font-weight: 600; font-size: 15px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ o.en }}</span><span style="display: var(--ar);">{{ o.ar }}</span></span>
-            <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ o.den }}</span><span style="display: var(--ar);">{{ o.dar }}</span></span>
+            <span style="font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ o.den }}</span><span style="display: var(--ar);">{{ o.dar }}</span></span>
           </span>
         </div>
       </sc-for>
@@ -94,7 +94,7 @@ html { scroll-behavior: smooth; }
             </div>
             <div style="display: flex; flex-direction: column; gap: 4px;">
               <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px;">{{ m.name }}</h3>
-              <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ m.useEn }}</span><span style="display: var(--ar);">{{ m.useAr }}</span></span>
+              <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ m.useEn }}</span><span style="display: var(--ar);">{{ m.useAr }}</span></span>
               <span style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; padding-top: 8px;">
                 <sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2">
                   <span style="padding: 3px 10px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: calc(1px * var(--ls));">{{ p.t }}</span>
@@ -124,16 +124,16 @@ html { scroll-behavior: smooth; }
       </sc-for>
     </div>
     <div role="tabpanel" style="display: flex; flex-direction: column; gap: 14px;">
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ own.den }}</span><span style="display: var(--ar);">{{ own.dar }}</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ own.den }}</span><span style="display: var(--ar);">{{ own.dar }}</span></p>
       <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px;">
         <sc-for list="{{ own.points }}" as="p" hint-placeholder-count="3">
           <li style="display: flex; flex-direction: row; gap: 10px; align-items: flex-start;">
             <span aria-hidden="true" style="width: 15px; height: 15px; margin-top: 3px; flex-shrink: 0; background-color: var(--accent-check, var(--accent)); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
-            <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span>
+            <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span>
           </li>
         </sc-for>
       </ul>
-      <p style="margin: 0; font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Availability depends on your country and our finance partners. Your fleet manager confirms the options in your market.</span><span style="display: var(--ar);">يعتمد التوفر على بلدك وشركاء التمويل لدينا. سيؤكد مدير الأسطول الخيارات المتاحة في سوقك.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Availability depends on your country and our finance partners. Your fleet manager confirms the options in your market.</span><span style="display: var(--ar);">يعتمد التوفر على بلدك وشركاء التمويل لدينا. سيؤكد مدير الأسطول الخيارات المتاحة في سوقك.</span></p>
     </div>
   </section>
 
@@ -145,7 +145,7 @@ html { scroll-behavior: smooth; }
         <div style="min-height: 156px; border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; box-sizing: border-box;">
           <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: var(--accent); mask: url(assets/icons/{{ b.icon }}.svg) center / contain no-repeat;"></span></span>
           <span style="font-weight: 600; font-size: 15px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ b.en }}</span><span style="display: var(--ar);">{{ b.ar }}</span></span>
-          <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ b.den }}</span><span style="display: var(--ar);">{{ b.dar }}</span></span>
+          <span style="font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ b.den }}</span><span style="display: var(--ar);">{{ b.dar }}</span></span>
         </div>
       </sc-for>
     </div>
@@ -155,7 +155,7 @@ html { scroll-behavior: smooth; }
   <section data-name="Fleet management support" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px);">
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Fleet management support</span><span style="display: var(--ar);">دعم إدارة الأسطول</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">A dedicated team supports your fleet through its whole life cycle.</span><span style="display: var(--ar);">فريق مخصص يدعم أسطولك طوال دورة حياته.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">A dedicated team supports your fleet through its whole life cycle.</span><span style="display: var(--ar);">فريق مخصص يدعم أسطولك طوال دورة حياته.</span></p>
     </div>
     <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
       <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
@@ -166,7 +166,7 @@ html { scroll-behavior: smooth; }
           </span>
           <span style="display: flex; flex-direction: column; gap: 4px; padding: 6px 0 22px 0;">
             <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span>
-            <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ s.den }}</span><span style="display: var(--ar);">{{ s.dar }}</span></span>
+            <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ s.den }}</span><span style="display: var(--ar);">{{ s.dar }}</span></span>
           </span>
         </li>
       </sc-for>
@@ -177,7 +177,7 @@ html { scroll-behavior: smooth; }
   <section data-name="Customer stories" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 32px 0;">
     <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 var(--px, 28px);">
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Customer stories</span><span style="display: var(--ar);">قصص العملاء</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">How organisations in the region run GWM fleets.</span><span style="display: var(--ar);">كيف تدير المؤسسات في المنطقة أساطيل GWM.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">How organisations in the region run GWM fleets.</span><span style="display: var(--ar);">كيف تدير المؤسسات في المنطقة أساطيل GWM.</span></p>
     </div>
     <div class="gwm-hscroll gwm-carousel" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
       <div style="display: flex; flex-direction: row; gap: 12px; padding: 0 var(--px, 28px); width: max-content;">
@@ -193,7 +193,7 @@ html { scroll-behavior: smooth; }
                 <sc-for list="{{ storyParts }}" as="p" hint-placeholder-count="3">
                   <div style="display: flex; flex-direction: column; gap: 2px;">
                     <dt style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase; color: var(--accent);"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></dt>
-                    <dd style="margin: 0; font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">[Approved copy from the customer]</span><span style="display: var(--ar);">[نص معتمد من العميل]</span></dd>
+                    <dd style="margin: 0; font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">[Approved copy from the customer]</span><span style="display: var(--ar);">[نص معتمد من العميل]</span></dd>
                   </div>
                 </sc-for>
               </dl>
@@ -210,7 +210,7 @@ html { scroll-behavior: smooth; }
     <div aria-hidden="true" style="position: absolute; inset-inline-start: -80px; top: -60px; width: 260px; height: 220px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.12); filter: blur(60px); pointer-events: none;"></div>
     <div style="position: relative; display: flex; flex-direction: column; gap: 12px; padding: 0 var(--bpx, 28px);">
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Serving the people who serve the public</span><span style="display: var(--ar);">في خدمة من يخدمون المجتمع</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Solutions for ministries, government agencies, municipalities and public service providers — from a single official car to a full municipal fleet.</span><span style="display: var(--ar);">حلول للوزارات والجهات الحكومية والبلديات ومقدمي الخدمات العامة — من سيارة رسمية واحدة إلى أسطول بلدي كامل.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Solutions for ministries, government agencies, municipalities and public service providers — from a single official car to a full municipal fleet.</span><span style="display: var(--ar);">حلول للوزارات والجهات الحكومية والبلديات ومقدمي الخدمات العامة — من سيارة رسمية واحدة إلى أسطول بلدي كامل.</span></p>
     </div>
 
     <div style="position: relative; display: flex; flex-direction: column; gap: 14px;">
@@ -221,7 +221,7 @@ html { scroll-behavior: smooth; }
             <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: var(--accent); mask: url(assets/icons/{{ u.icon }}.svg) center / contain no-repeat;"></span></span>
             <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
               <span style="font-weight: 600; font-size: 15px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ u.en }}</span><span style="display: var(--ar);">{{ u.ar }}</span></span>
-              <span style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ u.den }}</span><span style="display: var(--ar);">{{ u.dar }}</span></span>
+              <span style="font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ u.den }}</span><span style="display: var(--ar);">{{ u.dar }}</span></span>
               <span style="font-weight: 600; font-size: 12px; line-height: 18px; color: var(--fg);"><span style="display: var(--en);">Suggested: {{ u.models }}</span><span style="display: var(--ar);">مقترح: {{ u.models }}</span></span>
             </span>
           </div>
@@ -240,12 +240,12 @@ html { scroll-behavior: smooth; }
             </button>
             <sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}">
               <div style="display: flex; flex-direction: column; gap: 10px; padding: 0 var(--bpx, 28px) 22px var(--bpx, 28px);">
-                <p style="margin: 0; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ c.den }}</span><span style="display: var(--ar);">{{ c.dar }}</span></p>
+                <p style="margin: 0; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ c.den }}</span><span style="display: var(--ar);">{{ c.dar }}</span></p>
                 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;">
                   <sc-for list="{{ c.points }}" as="p" hint-placeholder-count="3">
                     <li style="display: flex; flex-direction: row; gap: 10px; align-items: flex-start;">
                       <span aria-hidden="true" style="width: 15px; height: 15px; margin-top: 3px; flex-shrink: 0; background-color: var(--accent-check, var(--accent)); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
-                      <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span>
+                      <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span>
                     </li>
                   </sc-for>
                 </ul>
@@ -254,7 +254,7 @@ html { scroll-behavior: smooth; }
           </div>
         </sc-for>
       </div>
-      <p style="margin: 0; padding: 12px var(--bpx, 28px) 0 var(--bpx, 28px); font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Only certifications verified for your model and market are listed in tender documents.</span><span style="display: var(--ar);">تُدرج في وثائق المناقصات الشهادات المتحقق منها لطرازك وسوقك فقط.</span></p>
+      <p style="margin: 0; padding: 12px var(--bpx, 28px) 0 var(--bpx, 28px); font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Only certifications verified for your model and market are listed in tender documents.</span><span style="display: var(--ar);">تُدرج في وثائق المناقصات الشهادات المتحقق منها لطرازك وسوقك فقط.</span></p>
     </div>
 
     <div style="position: relative; display: flex; flex-direction: column; gap: 14px;">
@@ -265,7 +265,7 @@ html { scroll-behavior: smooth; }
             <article style="width: 260px; flex-shrink: 0; scroll-snap-align: start; border-radius: 16px; background-color: var(--bg); display: flex; flex-direction: column; gap: 10px; padding: 20px;">
               <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: var(--accent); mask: url(assets/icons/{{ g.icon }}.svg) center / contain no-repeat;"></span></span>
               <span style="font-weight: 600; font-size: 17px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></span>
-              <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ g.den }}</span><span style="display: var(--ar);">{{ g.dar }}</span></span>
+              <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ g.den }}</span><span style="display: var(--ar);">{{ g.dar }}</span></span>
             </article>
           </sc-for>
         </div>
@@ -278,7 +278,7 @@ html { scroll-behavior: smooth; }
   <section id="fleet-enquiry" data-name="Discuss your fleet" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(48px * var(--sp, 1)) var(--px, 28px) calc(32px * var(--sp, 1)) var(--px, 28px); scroll-margin-top: 80px;">
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Tell us about your organisation and a fleet specialist will contact you.</span><span style="display: var(--ar);">أخبرنا عن مؤسستك وسيتواصل معك أحد متخصصي الأساطيل.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Tell us about your organisation and a fleet specialist will contact you.</span><span style="display: var(--ar);">أخبرنا عن مؤسستك وسيتواصل معك أحد متخصصي الأساطيل.</span></p>
     </div>
     <sc-if value="{{ formView }}" hint-placeholder-val="{{ true }}">
       <form onSubmit="{{ submit }}" style="display: flex; flex-direction: column; gap: 14px;">
@@ -322,7 +322,7 @@ html { scroll-behavior: smooth; }
       <div role="status" style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding: 28px 20px; border-radius: 16px; background-color: var(--surface);">
         <span style="width: 56px; height: 56px; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 24px; height: 24px; background-color: var(--accent-check, var(--accent)); mask: url(assets/icons/check.svg) center / contain no-repeat;"></span></span>
         <span style="font-weight: 600; font-size: 22px; line-height: 28px; color: var(--fg);"><span style="display: var(--en);">Thank you</span><span style="display: var(--ar);">شكراً لك</span></span>
-        <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">A fleet specialist will contact you within two working days.</span><span style="display: var(--ar);">سيتواصل معك متخصص أساطيل خلال يومي عمل.</span></span>
+        <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">A fleet specialist will contact you within two working days.</span><span style="display: var(--ar);">سيتواصل معك متخصص أساطيل خلال يومي عمل.</span></span>
         <button type="button" onClick="{{ reset }}" style="margin-top: 4px; min-height: 44px; font-weight: 700; font-size: 12px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase; color: var(--fg); text-decoration: underline;"><span style="display: var(--en);">Send another enquiry</span><span style="display: var(--ar);">إرسال استفسار آخر</span></button>
       </div>
     </sc-if>

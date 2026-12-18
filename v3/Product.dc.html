@@ -6,243 +6,356 @@
 <script src="./gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
-<script src="./carousel.js"></script>
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=70"><title>GWM — Model page · HAVAL V7</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=74"><title>GWM — Model page · HAVAL V7</title><style>
+/* ---- HAVAL V7 model page. One grid: every block starts at var(--px) (= var(--gut) on desktop). ---- */
+[id^="v7-"] { scroll-margin-top: 150px; }
+.v7-seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; width: fit-content; max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; background-color: rgba(var(--fg-rgb),0.08); }
+.v7-seg::-webkit-scrollbar { display: none; }
+/* Tabs on the page (colours, trim): the same frosted glass as the header and the section bar */
+.v7-seg { background-color: rgba(var(--bg-rgb), .3); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .1), inset 0 1px 0 rgba(var(--fg-rgb), .06), 0 10px 30px rgba(0, 0, 0, .18); }
+[data-theme="light"] .v7-seg { background-color: rgba(255, 255, 255, .78); backdrop-filter: blur(24px) saturate(180%) brightness(1.08); -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.08); box-shadow: inset 0 0 0 1px rgba(15, 16, 20, .08), 0 1px 2px rgba(15, 16, 20, .06), 0 10px 28px rgba(15, 16, 20, .1); }
+.v7-seg button[aria-selected="true"] { box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+.v7-seg button { flex-shrink: 0; height: 38px; padding: 0 16px; border-radius: 8px; font-family: var(--font); font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.78); transition: background-color .2s, color .2s; }
+.v7-seg button:hover { color: var(--fg); }
+.v7-seg button[aria-selected="true"] { background-color: var(--fg); color: var(--bg); }
+.v7-ctrl { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--fg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.22); transition: background-color .2s; }
+.v7-ctrl:hover { background-color: rgba(var(--fg-rgb),0.08); }
+.v7-ctrl.is-prev .gx-arr { transform: scaleX(calc(-1 * var(--flip))); }
+.v7-count { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; color: rgba(var(--fg-rgb),0.6); }
+.v7-nav { display: flex; align-items: center; gap: 8px; }
+.v7-nav .v7-count { margin-inline-end: 8px; }
+/* Hero */
+.v7-hero { position: relative; z-index: 1; isolation: isolate; overflow: hidden; min-height: 680px; height: 100svh; max-height: 960px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--px) 32px; box-sizing: border-box; background-color: rgb(8,8,10); }
+.v7-hero-img { position: absolute; inset: 0; z-index: -2; background: url(assets/img/0ed176fa09a15437.webp) 50% 30% / cover no-repeat; animation: v7-kb 16s ease-out both; }
+.v7-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,8,10,0.5) 0%, rgba(8,8,10,0) 22%, rgba(8,8,10,0) 40%, rgba(8,8,10,0.92) 100%); }
+@keyframes v7-kb { from { transform: scale(1.08); } to { transform: scale(1); } }
+.v7-hero-c { display: flex; flex-direction: column; gap: 32px; }
+.v7-hero h1 { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.v7-brand { display: block; width: 150px; aspect-ratio: 130 / 16; background-color: #fff; -webkit-mask: url(assets/img/bd77a8b02e4c1f8e.png) center / cover no-repeat; mask: url(assets/img/bd77a8b02e4c1f8e.png) center / cover no-repeat; }
+.v7-name { font-weight: 500; font-size: 96px; line-height: 96px; }
+.v7-tag { margin: 8px 0 0; font-size: 18px; line-height: 26px; color: rgba(255,255,255,0.82); }
+.v7-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.v7-hero .gx-btn-g { background-color: rgba(0,0,0,0.25); }
+.v7-hero-side { display: flex; flex-direction: column; gap: 20px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.16); }
+.v7-hero .v7-seg { background-color: rgba(255,255,255,0.08); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14), inset 0 1px 0 rgba(255,255,255,0.12), 0 10px 30px rgba(0,0,0,0.22); }
+.v7-hero .v7-seg button[aria-selected="true"] { background-color: #fff; color: #0f1014; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+/* Sticky section bar */
+/* Section bar: a glass tab tucked under the header bar, slides out once the hero is scrolled past */
+.v7-sub { position: fixed; z-index: 45; top: 62px; left: 50%; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 18px 4px 2px; border-radius: 0 0 14px 14px; display: flex; font-family: var(--font);
+  background-color: rgba(var(--bg-rgb), .3); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .1), 0 10px 40px rgba(0, 0, 0, .18);
+  transform: translate(-50%, -100%); opacity: 0; visibility: hidden; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s, visibility 0s .45s; }
+.v7-sub[data-on="true"] { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s, visibility 0s; }
+[data-theme="light"] .v7-sub { background-color: rgba(255, 255, 255, .78); backdrop-filter: blur(24px) saturate(180%) brightness(1.08); -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 1px 2px rgba(15, 16, 20, .06), 0 12px 32px rgba(15, 16, 20, .12); }
+.v7-sub-links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.v7-sub-links::-webkit-scrollbar { display: none; }
+.v7-sub-links a { flex-shrink: 0; height: 34px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.68); transition: background-color .25s, color .25s; }
+.v7-sub-links a:hover { color: var(--fg); }
+.v7-sub-links a[aria-current="true"] { background-color: rgba(var(--fg-rgb),0.1); color: var(--fg); }
+@media (min-width: 768px) { .v7-sub { top: 63px; } .v7-sub-links a { height: 34px; } }
+@media (min-width: 1360px) { .v7-sub { top: 64px; } }
+@media (prefers-reduced-motion: reduce) { .v7-sub, .v7-sub[data-on="true"] { transition: none; } }
+/* Highlights: one large chapter, then two side by side */
+.v7-ch { display: flex; flex-direction: column; gap: 20px; }
+.v7-ch-img { border-radius: 20px; aspect-ratio: 4 / 3; background: rgb(12,13,16) center / cover no-repeat; }
+.v7-ch-big .v7-ch-img { aspect-ratio: 4 / 3; }
+.v7-ch h3 { margin: 0; font-weight: 500; font-size: 28px; line-height: 34px; color: var(--fg); }
+.v7-ch h3 em { font-style: normal; color: rgba(var(--fg-rgb),0.5); }
+.v7-ch p { margin: 0; max-width: 520px; font-size: 16px; line-height: 26px; color: rgba(var(--fg-rgb),0.7); }
+.v7-ch-txt { display: flex; flex-direction: column; gap: 12px; }
+.v7-pair { display: grid; grid-template-columns: 1fr; gap: 48px; margin-top: 56px; }
+/* Colours: the car is "repainted" (crossfade) with the colour name behind it */
+.v7-stage { position: relative; overflow: hidden; isolation: isolate; container-type: inline-size; aspect-ratio: 4 / 3; border-radius: 24px; }
+.v7-wm { position: absolute; inset: 0; z-index: -1; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-weight: 600; line-height: 1; color: rgba(var(--fg-rgb),0.06); pointer-events: none; transform: translateY(-24%); }
+.v7-wm > span { font-size: min(22cqi, calc(88cqi / (var(--n) * 0.68))); }
+.v7-stage[data-kind="int"] .v7-wm { display: none; }
+/* Colour glow: follows the selected swatch. Any colour works: it is re-lit to a fixed lightness
+   and given a bit more saturation (oklch), so dark paints still glow and new colours need no extra CSS. */
+@property --glow { syntax: "<color>"; inherits: true; initial-value: rgb(120,120,120); }
+.v7-stage { transition: --glow .6s ease; }
+.v7-glow { --neon: oklch(from var(--glow) 0.78 min(calc(c * 1.8 + 0.02), 0.26) h); position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity .4s; }
+.v7-glow::before { content: ""; position: absolute; left: 14%; right: 14%; bottom: 2%; height: 42%; border-radius: 50%; background: radial-gradient(50% 50% at 50% 62%, var(--neon) 0%, transparent 100%); opacity: 0.5; filter: blur(32px); }
+.v7-glow::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--neon) 30%, var(--neon) 70%, transparent); height: 2px; box-shadow: 0 0 14px 2px var(--neon), 0 0 44px 6px var(--neon); opacity: 0.9; }
+[data-theme="light"] .v7-glow::before { opacity: 0.55; }
+.v7-stage[data-kind="int"] .v7-glow { opacity: 0; }
+.v7-shot-car { position: absolute; inset: 13% 2% 1%; background: center 85% / contain no-repeat; opacity: 0; transition: opacity .6s ease; }
+.v7-shot-car[data-on="true"] { opacity: 1; }
+.v7-stage[data-kind="int"] .v7-shot-car { inset: 0; background-size: cover; background-position: center; }
+.v7-col-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 20px; }
+.v7-sw { display: flex; gap: 6px; }
+.v7-sw button { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .2s; }
+.v7-sw button[aria-checked="true"] { box-shadow: inset 0 0 0 1.5px var(--fg); }
+.v7-sw button > span { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.18); }
+.v7-col-name { font-size: 18px; line-height: 24px; font-weight: 500; color: var(--fg); }
+.v7-col-meta { display: flex; align-items: center; gap: 16px; }
+/* Gallery: large frames, captions under the photo, counter */
+.v7-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 160px; gap: 8px; }
+.v7-tile { position: relative; overflow: hidden; border-radius: 16px; background-color: rgb(12,13,16); }
+.v7-tile > span { position: absolute; inset: 0; background: center / cover no-repeat; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.v7-tile:first-child { grid-column: 1 / -1; grid-row: span 2; }
+@media (hover: hover) { .v7-tile:hover > span { transform: scale(1.04); } }
+/* Features & specifications */
+.v7-spec { display: grid; grid-template-columns: 1fr; gap: 40px; }
+.v7-side { display: flex; flex-direction: column; gap: 28px; }
+.v7-trim { display: flex; flex-direction: column; gap: 12px; }
+.v7-lbl { font-size: 14px; font-weight: 600; color: var(--fg); }
+.v7-cfg { font-size: 13px; line-height: 20px; color: rgba(var(--fg-rgb),0.6); }
+.v7-bro { display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 20px; }
+.v7-bro h3 { margin: 0; font-weight: 500; font-size: 22px; line-height: 28px; color: var(--fg); }
+.v7-bro .gx-btn { align-self: flex-start; }
+.v7-bro p, .v7-note { margin: 0; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6); }
+.v7-acc { border-top: 1px solid rgba(var(--fg-rgb),0.16); }
+.v7-acc-i { border-bottom: 1px solid rgba(var(--fg-rgb),0.16); }
+.v7-acc-b { width: 100%; min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; text-align: start; font-family: var(--font); font-weight: 500; font-size: 20px; line-height: 26px; color: var(--fg); }
+.v7-pm { position: relative; width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.22); transition: background-color .2s; }
+.v7-pm::before, .v7-pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; margin: -0.75px 0 0 -6px; border-radius: 1px; background-color: var(--fg); transition: transform .25s; }
+.v7-pm::after { transform: rotate(90deg); }
+.v7-acc-i[data-open="true"] .v7-pm::after { transform: rotate(0deg); }
+.v7-acc-b:hover .v7-pm { background-color: rgba(var(--fg-rgb),0.08); }
+.v7-acc-p { display: flex; flex-direction: column; gap: 24px; padding: 4px 0 32px; }
+.v7-grp-t { margin: 0 0 4px; font-size: 13px; line-height: 18px; font-weight: 600; color: rgba(var(--fg-rgb),0.55); }
+.v7-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr; column-gap: 40px; }
+.v7-list li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(var(--fg-rgb),0.08); font-size: 15px; line-height: 22px; color: rgba(var(--fg-rgb),0.88); }
+.v7-chk { width: 16px; height: 16px; margin-top: 3px; flex-shrink: 0; background-color: rgba(var(--fg-rgb),0.55); -webkit-mask: url(assets/icons/check-sm.svg) center / contain no-repeat; mask: url(assets/icons/check-sm.svg) center / contain no-repeat; }
+.v7-list li > span:nth-child(2) { flex: 1 1 0; }
+.v7-opt { flex-shrink: 0; height: 22px; padding: 0 8px; border-radius: 6px; align-items: center; font-size: 11px; font-weight: 600; color: rgba(var(--fg-rgb),0.7); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.22); }
+.v7-kv { margin: 0; display: flex; flex-direction: column; }
+.v7-kv > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(var(--fg-rgb),0.08); }
+.v7-kv dt { font-size: 14px; line-height: 22px; color: rgba(var(--fg-rgb),0.6); }
+.v7-kv dd { margin: 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--fg); }
+.v7-note { padding-top: 16px; }
+/* Find a dealer */
+.v7-dealer { padding-bottom: var(--sec); }
+.v7-loc { font-size: 14px; color: rgba(var(--fg-rgb),0.6); }
+/* phone: photo on top, copy and figures below it (car stays visible, nothing under the quick nav) */
+@media (max-width: 767px) {
+  .v7-hero { height: auto; max-height: none; min-height: 0; padding-top: calc(min(62svh, 520px) - 150px); padding-bottom: 40px; }
+  .v7-hero-img { bottom: auto; height: min(62svh, 520px); background-position: 62% 50%; }
+  .v7-hero::after { background: linear-gradient(180deg, rgba(8,8,10,0.5) 0%, rgba(8,8,10,0) 18%, rgba(8,8,10,0) min(30svh, 250px), rgb(8,8,10) min(62svh, 520px)); }
+  .v7-name { font-size: 88px; line-height: 88px; }
+}
+@media (min-width: 768px) {
+  .v7-hero { padding-bottom: 48px; }
+  .v7-name { font-size: 128px; line-height: 120px; }
+  .v7-ch-big .v7-ch-img { aspect-ratio: 21 / 10; border-radius: 24px; }
+  .v7-ch-big .v7-ch-txt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .v7-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 72px; }
+  .v7-stage { aspect-ratio: 16 / 9; }
+  .v7-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 200px; gap: 12px; }
+  .v7-tile { border-radius: 20px; grid-column: span 3; }
+  .v7-tile:first-child { grid-column: 1 / -1; grid-row: span 2; }
+  .v7-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .v7-hero { padding-bottom: 56px; }
+  .v7-hero-c { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 64px; }
+  .v7-hero-side { align-items: flex-end; border-top: 0; padding-top: 0; }
+  .v7-hero .gx-fig dd { font-size: 40px; line-height: 44px; }
+  /* figures sized to their content, equal gaps between them (short values like 1.5T leave no hole) */
+  .v7-hero .gx-figs { grid-auto-columns: max-content; }
+  .v7-hero .gx-fig { padding-inline: 32px; }
+  .v7-hero .gx-fig:first-child { padding-inline-start: 0; }
+  .v7-hero .gx-fig:last-child { padding-inline-end: 0; }
+  .v7-name { font-size: 160px; line-height: 148px; }
+  .v7-brand { width: 200px; }
+  .v7-tag { font-size: 20px; line-height: 28px; }
+  .v7-ch h3 { font-size: 36px; line-height: 42px; }
+  .v7-ch-big .v7-ch-txt h3 { font-size: 48px; line-height: 54px; }
+  .v7-pair { gap: 32px; }
+  .v7-stage { aspect-ratio: 21 / 9; border-radius: 28px; }
+  /* bento: one large frame, two stacked beside it, then a wide pair (5 photos) */
+  .v7-bento { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 260px; gap: 16px; }
+  .v7-tile:nth-child(1) { grid-column: 1 / 9; grid-row: 1 / 3; }
+  .v7-tile:nth-child(2) { grid-column: 9 / 13; grid-row: 1; }
+  .v7-tile:nth-child(3) { grid-column: 9 / 13; grid-row: 2; }
+  .v7-tile:nth-child(4) { grid-column: 1 / 6; grid-row: 3; }
+  .v7-tile:nth-child(5) { grid-column: 6 / 13; grid-row: 3; }
+  .v7-spec { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: start; }
+  .v7-side { position: sticky; top: 156px; }
+}
+@media (prefers-reduced-motion: reduce) { .v7-hero-img { animation: none; } .v7-shot-car, .v7-tile > span { transition: none; } }
+</style></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
-<div data-screen-label="Product" class="gwm-rsp gwm-product" data-reveal-mode="sections" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
-
-  <div class="gwm-watermark" aria-hidden="true"></div>
+<div data-screen-label="Product" class="gwm-rsp gwm-v7 gx" data-reveal-mode="sections" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
   <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
     <dc-import name="GWM Header" theme="{{ theme }}" on-theme="{{ setTheme }}" gradient="{{ true }}" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
   </div>
 
-  <section data-name="Hero" style="position: relative; z-index: 1; height: 836px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;">
-    <div data-reveal="zoom" class="gwm-phero-img" style="position: absolute; left: -333px; top: -90px; width: 1152px; height: 926px; background: url(assets/img/0ed176fa09a15437.webp) 50% 0% / 100% 99.94% no-repeat;"></div>
-    <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28.89%, rgba(0,0,0,0) 57.29%, rgba(var(--bg-rgb),0.36) 63.88%, rgba(var(--bg-rgb),0.75) 82%, rgb(var(--bg-rgb)) 100%);"></div>
-    <div data-reveal-group="" class="gwm-phero-content" style="position: relative; display: flex; flex-direction: column; padding: 0 28px 36px 28px; box-sizing: border-box;">
-      <h1 style="margin: 0; padding: 8px 0 0 0; display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 40px; line-height: 40px; color: var(--fg);">
-        <span role="img" aria-label="HAVAL" style="display: block; width: 194px; height: 24px; margin: 6px 0; background-color: var(--fg); mask: url(assets/img/bd77a8b02e4c1f8e.png) center / 100% 100% no-repeat;"></span>
-        <span>V7</span>
-      </h1>
-      <p style="margin: 0; padding: 16px 0 0 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">A new perspective on every day.</span><span style="display: var(--ar);">منظور جديد لكل يوم.</span></p>
-      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 24px 0 0 0;">
-        <a href="Compare.dc.html" class="gwm-btn-ghost" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
-          <span style="width: 16px; height: 16px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/plus.svg) center / contain no-repeat;"></span>
-          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Compare</span><span style="display: var(--ar);">قارن</span></span>
-        </a>
-        <a href="#" class="gwm-btn-ghost" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
-          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Test Drive</span><span style="display: var(--ar);">تجربة قيادة</span></span>
-        </a>
+  <section data-name="V7 hero" class="v7-hero gx-photo" id="v7-overview" style="opacity: 1;">
+    <div aria-hidden="true" class="v7-hero-img"></div>
+    <div class="v7-hero-c">
+      <div>
+        <h1><span role="img" aria-label="HAVAL" class="v7-brand"></span><span class="v7-name">V7</span></h1>
+        <p class="v7-tag"><span style="display: var(--en);">A new perspective on every day.</span><span style="display: var(--ar);">منظور جديد لكل يوم.</span></p>
+        <div class="v7-ctas">
+          <a href="#" class="gx-btn gx-btn-p"><span style="display: var(--en);">Test Drive</span><span style="display: var(--ar);">تجربة قيادة</span></a>
+          <a href="Compare.dc.html" class="gx-btn gx-btn-g"><span aria-hidden="true" class="gx-ico" style="--i: url(assets/icons/plus.svg);"></span><span style="display: var(--en);">Compare</span><span style="display: var(--ar);">قارن</span></a>
+        </div>
+      </div>
+      <div class="v7-hero-side">
+        <div role="tablist" aria-label="Powertrain" class="v7-seg">
+          <sc-for list="{{ ptTabs }}" as="pt" hint-placeholder-count="3">
+            <button type="button" role="tab" aria-selected="{{ pt.on }}" onClick="{{ pt.pick }}"><span style="display: var(--en);">{{ pt.en }}</span><span style="display: var(--ar);">{{ pt.ar }}</span></button>
+          </sc-for>
+        </div>
+        <dl class="gx-figs">
+          <sc-for list="{{ specs }}" as="s" hint-placeholder-count="4">
+            <div class="gx-fig"><dt><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></dt><dd>{{ s.v }}<small>{{ s.u }}</small></dd></div>
+          </sc-for>
+        </dl>
       </div>
     </div>
   </section>
 
-  <div role="tablist" aria-label="Powertrain" data-name="Tablist - Powertrain" style="position: relative; z-index: 1; display: flex; flex-direction: row; flex-wrap: nowrap; gap: 8px; padding: 0 28px; box-sizing: border-box; overflow-x: auto; scrollbar-width: none;">
-    <sc-for list="{{ ptTabs }}" as="pt" hint-placeholder-count="3">
-      <button type="button" role="tab" aria-selected="{{ pt.on }}" onClick="{{ pt.pick }}" style="flex-shrink: 0; height: 40px; border-radius: 8px; padding: 0 12px; background-color: {{ pt.bg }}; color: {{ pt.color }}; font-family: var(--font); font-weight: 600; font-size: 13px; line-height: 20px; white-space: nowrap; transition: background-color .2s, color .2s;"><span style="display: var(--en);">{{ pt.en }}</span><span style="display: var(--ar);">{{ pt.ar }}</span></button>
-    </sc-for>
-  </div>
+  <nav class="v7-sub" data-on="{{ subOn }}" aria-label="HAVAL V7 sections" style="position: fixed;">
+    <div class="v7-sub-links" id="v7-sub-links">
+      <sc-for list="{{ subLinks }}" as="l" hint-placeholder-count="5">
+        <a href="#{{ l.id }}" aria-current="{{ l.on }}"><span style="display: var(--en);">{{ l.en }}</span><span style="display: var(--ar);">{{ l.ar }}</span></a>
+      </sc-for>
+    </div>
+  </nav>
 
-  <section data-name="Section - Key specifications" style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 113px 113px; gap: 8px; padding: 32px 8px 8px 8px; box-sizing: border-box;">
-    <sc-for list="{{ specs }}" as="s" hint-placeholder-count="4">
-      <div style="height: 114px; border-radius: 8px; background-color: var(--surface); display: flex; flex-direction: column; padding: 28px 16px; justify-content: center; align-items: center; box-sizing: border-box;">
-        <div style="height: 32px; display: flex; flex-direction: row; gap: 2px; align-items: flex-end;">
-          <span class="gwm-kspec-v" style="font-weight: 400; font-size: 32px; white-space: nowrap; line-height: 32px; color: var(--fg);">{{ s.v }}</span>
-          <span class="gwm-kspec-u" style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px; color: var(--fg);">{{ s.u }}</span>
-        </div>
-        <span style="padding: 8px 0 0 0; font-weight: 400; font-size: 12px; white-space: nowrap; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.6); text-transform: uppercase;"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span>
+  <section data-name="Highlights" class="gx-sec" id="v7-highlights">
+    <div class="gx-head"><h2 class="gx-h2"><span style="display: var(--en);">Highlights</span><span style="display: var(--ar);">أبرز المزايا</span></h2></div>
+    <article class="v7-ch v7-ch-big">
+      <div aria-hidden="true" class="v7-ch-img" style="background-image: url(assets/img/{{ f0.img }});"></div>
+      <div class="v7-ch-txt">
+        <h3><span style="display: var(--en);">{{ f0.en1 }}<em>{{ f0.en2 }}</em></span><span style="display: var(--ar);">{{ f0.ar1 }}<em>{{ f0.ar2 }}</em></span></h3>
+        <p><span style="display: var(--en);">{{ f0.den }}</span><span style="display: var(--ar);">{{ f0.dar }}</span></p>
       </div>
-    </sc-for>
+    </article>
+    <div class="v7-pair">
+      <sc-for list="{{ featRest }}" as="ft" hint-placeholder-count="2">
+        <article class="v7-ch">
+          <div aria-hidden="true" class="v7-ch-img" style="background-image: url(assets/img/{{ ft.img }});"></div>
+          <div class="v7-ch-txt">
+            <h3><span style="display: var(--en);">{{ ft.en1 }}<em>{{ ft.en2 }}</em></span><span style="display: var(--ar);">{{ ft.ar1 }}<em>{{ ft.ar2 }}</em></span></h3>
+            <p><span style="display: var(--en);">{{ ft.den }}</span><span style="display: var(--ar);">{{ ft.dar }}</span></p>
+          </div>
+        </article>
+      </sc-for>
+    </div>
   </section>
 
-  <section data-name="Specifications" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 32px; padding: 32px 0; box-sizing: border-box;">
-    
-    <div style="display: flex; flex-direction: column;">
-      <div style="border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column;">
-        <button onClick="{{ toggleDesign }}" aria-expanded="{{ designOpen }}" style="height: 60px; min-height: 44px; display: flex; flex-direction: row; padding: 18px 28px; justify-content: space-between; align-items: center; box-sizing: border-box; color: var(--fg); text-align: start;">
-          <span style="font-family: var(--font); font-weight: 600; font-size: 18px; line-height: 1;"><span style="display: var(--en);">Design</span><span style="display: var(--ar);">التصميم</span></span>
-          <span style="width: 24px; height: 24px; flex-shrink: 0; background-color: {{ designIconColor }}; mask: {{ designIcon }} center / contain no-repeat;"></span>
-        </button>
-        <sc-if value="{{ designOpen }}" hint-placeholder-val="{{ true }}">
-          <div class="gwm-design-grid" style="display: flex; flex-direction: column; gap: 40px; padding: 16px 0 64px 0; box-sizing: border-box;">
-            <sc-for list="{{ features }}" as="ft" hint-placeholder-count="3">
-              <article style="display: flex; flex-direction: column; gap: 24px;">
-                <div class="gwm-feature-img" style="position: relative; height: 260px; overflow: hidden;">
-                  <div style="position: absolute; left: {{ ft.x }}px; top: {{ ft.y }}px; width: {{ ft.w }}px; height: {{ ft.h }}px; background: url(assets/img/{{ ft.img }}) center / cover no-repeat;"></div>
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 28px; text-align: start;">
-                  <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.5; color: var(--fg);"><span style="display: var(--en);">{{ ft.en1 }}<span>{{ ft.en2 }}</span></span><span style="display: var(--ar);">{{ ft.ar1 }}<span>{{ ft.ar2 }}</span></span></h3>
-                  <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ ft.den }}</span><span style="display: var(--ar);">{{ ft.dar }}</span></p>
-                </div>
-              </article>
-            </sc-for>
-          </div>
-        </sc-if>
+  <section data-name="Available colors" class="gx-sec" id="v7-colours">
+    <div class="gx-head">
+      <h2 class="gx-h2"><span style="display: var(--en);">Available colors</span><span style="display: var(--ar);">الألوان المتاحة</span></h2>
+      <div role="tablist" aria-label="Colour views" class="v7-seg">
+        <sc-for list="{{ colourTabs }}" as="gt" hint-placeholder-count="2">
+          <button type="button" role="tab" aria-selected="{{ gt.on }}" onClick="{{ gt.select }}"><span style="display: var(--en);">{{ gt.en }}</span><span style="display: var(--ar);">{{ gt.ar }}</span></button>
+        </sc-for>
       </div>
-      <!-- Feature accordions, then "Specifications" (trim level + technical data). Trim and powertrain choices filter the content. -->
-      <sc-for list="{{ specAcc }}" as="a" hint-placeholder-count="6">
-        <div style="border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column;">
-          <button type="button" onClick="{{ a.toggle }}" aria-expanded="{{ a.open }}" style="height: 60px; display: flex; flex-direction: row; padding: 0 28px; justify-content: space-between; align-items: center; box-sizing: border-box; color: var(--fg); text-align: start;">
-            <span style="font-family: var(--font); font-weight: 600; font-size: 18px; line-height: 1;"><span style="display: var(--en);">{{ a.en }}</span><span style="display: var(--ar);">{{ a.ar }}</span></span>
-            <span aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; background-color: {{ a.iconColor }}; mask: {{ a.icon }} center / contain no-repeat;"></span>
-          </button>
-          <sc-if value="{{ a.open }}" hint-placeholder-val="{{ false }}">
-            <div style="display: flex; flex-direction: column;">
-              <sc-if value="{{ a.hasTrim }}" hint-placeholder-val="{{ false }}">
-                <div data-name="Trim level" style="display: flex; flex-direction: column; gap: 12px; padding: 16px 28px 20px 28px; border-bottom: 1px solid rgba(var(--fg-rgb),0.08);">
-                  <span id="gwm-trim-label" style="font-weight: 600; font-size: 15px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Choose trim level</span><span style="display: var(--ar);">اختر الفئة</span></span>
-                  <div role="tablist" aria-labelledby="gwm-trim-label" class="gwm-seg" style="display: flex; flex-direction: row; gap: 4px;">
-                    <sc-for list="{{ trimChips }}" as="tc" hint-placeholder-count="2">
-                      <button type="button" role="tab" class="gwm-seg-opt" aria-selected="{{ tc.on }}" onClick="{{ tc.pick }}" style="height: 44px; border-radius: 8px; padding: 0 16px; background-color: {{ tc.bg }}; color: {{ tc.color }}; font-family: var(--font); font-weight: 600; font-size: 15px; line-height: 20px; white-space: nowrap; transition: background-color .2s, color .2s;"><span style="display: var(--en);">{{ tc.en }}</span><span style="display: var(--ar);">{{ tc.ar }}</span></button>
-                    </sc-for>
-                  </div>
-                  <span style="font-weight: 400; font-size: 13px; line-height: 20px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Showing {{ cfgEn }}</span><span style="display: var(--ar);">المعروض: {{ cfgAr }}</span></span>
-                </div>
-              </sc-if>
-              <div style="display: flex; flex-direction: column; padding: 0 28px 32px 28px;">
+    </div>
+    <div class="v7-stage gx-plate" data-kind="{{ colourKind }}" role="img" aria-label="{{ colourImgLabel }}" style="--glow: {{ swatchColor }};">
+      <span aria-hidden="true" class="v7-glow"></span>
+      <span aria-hidden="true" class="v7-wm"><span style="display: var(--en); --n: {{ swatchName.nEn }};">{{ swatchName.en }}</span><span style="display: var(--ar); --n: {{ swatchName.nAr }};">{{ swatchName.ar }}</span></span>
+      <sc-for list="{{ colourImgs }}" as="ci" hint-placeholder-count="4">
+        <span aria-hidden="true" class="v7-shot-car" data-on="{{ ci.on }}" style="background-image: url(assets/img/{{ ci.f }});"></span>
+      </sc-for>
+    </div>
+    <div class="v7-col-bar">
+      <div role="radiogroup" aria-label="Colour" class="v7-sw">
+        <sc-for list="{{ swatches }}" as="sw" hint-placeholder-count="4">
+          <button type="button" role="radio" aria-checked="{{ sw.on }}" aria-label="{{ sw.en }}" title="{{ sw.en }}" onClick="{{ sw.pick }}"><span style="background-color: {{ sw.c }};"></span></button>
+        </sc-for>
+      </div>
+      <div class="v7-col-meta">
+        <span class="v7-col-name" aria-live="polite"><span style="display: var(--en);">{{ swatchName.en }}</span><span style="display: var(--ar);">{{ swatchName.ar }}</span></span>
+        <span class="v7-count">{{ swatchPos }}</span>
+        <div class="v7-nav">
+          <button type="button" class="v7-ctrl is-prev" aria-label="Previous colour" onClick="{{ swatchPrev }}"><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
+          <button type="button" class="v7-ctrl" aria-label="Next colour" onClick="{{ swatchNext }}"><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-name="Gallery" class="gx-sec" id="v7-gallery">
+    <div class="gx-head"><h2 class="gx-h2"><span style="display: var(--en);">Gallery</span><span style="display: var(--ar);">المعرض</span></h2></div>
+    <div class="v7-bento">
+      <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="5">
+        <div class="v7-tile" role="img" aria-label="{{ g.label }}"><span style="background-image: url(assets/img/{{ g.img }});"></span></div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-name="Features and specifications" class="gx-sec v7-spec" id="v7-specs">
+    <aside class="v7-side">
+      <h2 class="gx-h2"><span style="display: var(--en);">Features &amp; specifications</span><span style="display: var(--ar);">المزايا والمواصفات</span></h2>
+      <div class="v7-trim">
+        <span id="v7-trim-l" class="v7-lbl"><span style="display: var(--en);">Choose trim level</span><span style="display: var(--ar);">اختر الفئة</span></span>
+        <div role="tablist" aria-labelledby="v7-trim-l" class="v7-seg">
+          <sc-for list="{{ trimChips }}" as="tc" hint-placeholder-count="2">
+            <button type="button" role="tab" aria-selected="{{ tc.on }}" onClick="{{ tc.pick }}"><span style="display: var(--en);">{{ tc.en }}</span><span style="display: var(--ar);">{{ tc.ar }}</span></button>
+          </sc-for>
+        </div>
+        <span class="v7-cfg"><span style="display: var(--en);">Showing {{ cfgEn }}</span><span style="display: var(--ar);">المعروض: {{ cfgAr }}</span></span>
+      </div>
+      <div class="v7-bro gx-plate">
+        <h3><span style="display: var(--en);">Meet your V7</span><span style="display: var(--ar);">تعرّف على V7</span></h3>
+        <a href="#" class="gx-btn gx-btn-g"><span style="display: var(--en);">Download brochure</span><span style="display: var(--ar);">حمّل الكتيّب</span><span aria-hidden="true" class="gx-ico" style="--i: url(assets/icons/download.svg);"></span></a>
+        <p><span style="display: var(--en);">Powertrain and equipment may vary by trim and market. Confirm final specifications with your local GWM dealer.</span><span style="display: var(--ar);">قد يختلف نظام الدفع والتجهيزات حسب الفئة والسوق. يرجى تأكيد المواصفات النهائية مع وكيل GWM المحلي.</span></p>
+      </div>
+    </aside>
+    <div>
+      <div class="v7-acc">
+        <sc-for list="{{ specAcc }}" as="a" hint-placeholder-count="6">
+          <div class="v7-acc-i" data-open="{{ a.open }}">
+            <button type="button" class="v7-acc-b" onClick="{{ a.toggle }}" aria-expanded="{{ a.open }}"><span><span style="display: var(--en);">{{ a.en }}</span><span style="display: var(--ar);">{{ a.ar }}</span></span><span aria-hidden="true" class="v7-pm"></span></button>
+            <sc-if value="{{ a.open }}" hint-placeholder-val="{{ false }}">
+              <div class="v7-acc-p">
                 <sc-for list="{{ a.groups }}" as="g" hint-placeholder-count="2">
-                  <div style="display: flex; flex-direction: column;">
-                    <h3 style="margin: 0; padding: 16px 0 4px 0; font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase; color: var(--fg);"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3>
-                    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
-                      <sc-for list="{{ g.rows }}" as="it" hint-placeholder-count="4">
-                        <li style="display: flex; flex-direction: row; align-items: flex-start; gap: 10px; padding: 11px 0; border-bottom: 1px solid rgba(var(--fg-rgb),0.06);">
-                          <span aria-hidden="true" style="width: 15px; height: 15px; margin-top: 3px; flex-shrink: 0; background-color: var(--accent-check, var(--accent)); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
-                          <span style="flex: 1 1 0; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span>
-                          <span style="display: {{ it.opt }}; flex-shrink: 0; padding: 2px 8px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Optional</span><span style="display: var(--ar);">اختياري</span></span>
-                        </li>
-                      </sc-for>
-                    </ul>
+                  <div>
+                    <sc-if value="{{ g.kv }}" hint-placeholder-val="{{ false }}">
+                      <dl class="v7-kv">
+                        <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="4">
+                          <div><dt><span style="display: var(--en);">{{ r.kEn }}</span><span style="display: var(--ar);">{{ r.kAr }}</span></dt><dd><span style="display: var(--en);">{{ r.en }}</span><span style="display: var(--ar);">{{ r.ar }}</span></dd></div>
+                        </sc-for>
+                      </dl>
+                    </sc-if>
+                    <sc-if value="{{ g.isList }}" hint-placeholder-val="{{ true }}">
+                      <h3 class="v7-grp-t"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3>
+                      <ul class="v7-list">
+                        <sc-for list="{{ g.rows }}" as="it" hint-placeholder-count="4">
+                          <li><span aria-hidden="true" class="v7-chk"></span><span><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span><span class="v7-opt" style="display: {{ it.optFlex }};"><span style="display: var(--en);">Optional</span><span style="display: var(--ar);">اختياري</span></span></li>
+                        </sc-for>
+                      </ul>
+                    </sc-if>
                   </div>
                 </sc-for>
               </div>
-            </div>
-          </sc-if>
-        </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <p class="v7-note"><span style="display: var(--en);">Equipment may vary by market. Confirm final specifications with your local GWM dealer.</span><span style="display: var(--ar);">قد تختلف التجهيزات حسب السوق. يرجى تأكيد المواصفات النهائية مع وكيل GWM المحلي.</span></p>
+    </div>
+  </section>
+
+  <section data-name="Find a Dealer" class="gx-sec v7-dealer" id="v7-dealer">
+    <div class="gx-head">
+      <div>
+        <h2 class="gx-h2"><span style="display: var(--en);">Find a Dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></h2>
+        <p class="gx-lead"><span style="display: var(--en);">Find showrooms, service centres and parts locations near you.</span><span style="display: var(--ar);">اعثر على المعارض ومراكز الخدمة ومواقع قطع الغيار القريبة منك.</span></p>
+      </div>
+      <span class="v7-loc"><span style="display: var(--en);">{{ locEn }}</span><span style="display: var(--ar);">{{ locAr }}</span></span>
+    </div>
+    <nav class="gx-ctys" aria-label="Select your country">
+      <sc-for list="{{ countries }}" as="c" hint-placeholder-count="10">
+        <a href="Dealers.dc.html" class="gx-cty gx-plate">
+          <span class="gx-cty-top"><span aria-hidden="true" class="gx-flag" style="background-image: url(assets/flags/{{ c.id }}.svg);"></span><span class="gx-n" aria-label="{{ c.nLabel }}">{{ c.n }}</span></span>
+          <span class="gx-cty-name"><span><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></span><span aria-hidden="true" class="gx-ico gx-arr"></span></span>
+        </a>
       </sc-for>
-      <p style="margin: 0; padding: 16px 28px 0 28px; font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Equipment may vary by market. Confirm final specifications with your local GWM dealer.</span><span style="display: var(--ar);">قد تختلف التجهيزات حسب السوق. يرجى تأكيد المواصفات النهائية مع وكيل GWM المحلي.</span></p>
-    </div>
-  </section>
-
-  <section data-name="Available colors" class="gwm-block" style="position: relative; z-index: 1; display: flex; flex-direction: column; padding: 40px 0 8px 0; margin: 24px 0; box-sizing: border-box;">
-    <div style="display: flex; flex-direction: column; gap: 20px;">
-      <h2 style="margin: 0; padding: 0 28px; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Available colors</span><span style="display: var(--ar);">الألوان المتاحة</span></h2>
-      <div role="tablist" aria-label="Colour views" style="height: 35px; display: flex; flex-direction: row; gap: 24px; padding: 0 28px; align-items: flex-start;">
-        <sc-for list="{{ colourTabs }}" as="gt" hint-placeholder-count="2">
-          <button type="button" role="tab" onClick="{{ gt.select }}" aria-selected="{{ gt.on }}" style="min-width: {{ gt.w }}px; height: 35px; display: flex; flex-direction: column; gap: 12px; align-items: center; color: {{ gt.color }};">
-            <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">{{ gt.en }}</span><span style="display: var(--ar);">{{ gt.ar }}</span></span>
-            <span style="align-self: stretch; height: 2px; background-color: {{ gt.line }};"></span>
-          </button>
-        </sc-for>
-      </div>
-    </div>
-    <div class="gwm-colour-stage" data-kind="{{ colourKind }}" style="position: relative; height: 260px; overflow: hidden;">
-      <div role="img" aria-label="{{ colourImgLabel }}" style="position: absolute; left: {{ colourImg.x }}px; top: {{ colourImg.y }}px; width: {{ colourImg.w }}px; height: {{ colourImg.h }}px; background: {{ colourImg.bg }}; transition: opacity .3s;"></div>
-      <div class="gwm-colour-fade" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--block-rgb)) 0%, rgba(var(--block-rgb),0) 14%, rgba(var(--block-rgb),0) 80%, rgb(var(--block-rgb)) 100%); pointer-events: none;"></div>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 16px; padding: 4px 28px 32px 28px;">
-      <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px;">
-        <span aria-live="polite" style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">{{ swatchName.en }}</span><span style="display: var(--ar);">{{ swatchName.ar }}</span></span>
-      </div>
-      <div class="gwm-ctrls" style="color: var(--fg); gap: 16px">
-        <div role="radiogroup" aria-label="Colour" style="display: flex; flex-direction: row; gap: 6px; align-items: center;">
-          <sc-for list="{{ swatches }}" as="sw" hint-placeholder-count="4">
-            <button type="button" role="radio" aria-checked="{{ sw.on }}" aria-label="{{ sw.en }}" title="{{ sw.en }}" onClick="{{ sw.pick }}" style="width: 40px; height: 40px; border-radius: 999px; display: flex; justify-content: center; align-items: center; flex-shrink: 0; box-shadow: {{ sw.ring }}; transition: box-shadow .2s;">
-              <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 999px; background-color: {{ sw.c }};"></span>
-            </button>
-          </sc-for>
-        </div>
-        <div class="gwm-ctrl-group">
-          <button type="button" class="gwm-ctrl" aria-label="Previous colour" onClick="{{ swatchPrev }}"><span class="gwm-arrow is-prev"></span></button>
-          <button type="button" class="gwm-ctrl" aria-label="Next colour" onClick="{{ swatchNext }}"><span class="gwm-arrow"></span></button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <section data-name="Gallery" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 32px 0; box-sizing: border-box;">
-    <h2 style="margin: 0; padding: 0 28px; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Gallery</span><span style="display: var(--ar);">المعرض</span></h2>
-    
-    <div class="gwm-hscroll" onScroll="{{ onGalleryScroll }}" aria-label="Gallery — scroll to see more" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: 28px;">
-      <div style="display: flex; flex-direction: row; gap: 16px; padding: 0 28px; width: max-content; height: 260px;">
-        <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="2">
-          <article style="position: relative; width: 300px; height: 260px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); flex-shrink: 0; scroll-snap-align: start;">
-            <div style="position: absolute; left: {{ g.x }}px; top: 0; width: {{ g.w }}px; height: {{ g.h }}px; background: url(assets/img/{{ g.img }}) center / cover no-repeat;"></div>
-            <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0.05) 64.62%, rgba(19,18,26,0.8) 77.19%, rgba(19,18,26,0.97) 100%);"></div>
-            <p style="position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 20px; font-weight: 400; font-size: 14px; line-height: 21px; color: rgb(255,255,255);"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></p>
-          </article>
-        </sc-for>
-      </div>
-    </div>
-    <div class="gwm-ctrls" style="padding: 0 28px; color: var(--fg);">
-      <div role="tablist" aria-label="Gallery slides" class="gwm-dots">
-        <sc-for list="{{ galleryDots }}" as="d" hint-placeholder-count="5">
-          <button type="button" role="tab" class="gwm-dot-btn" aria-selected="{{ d.on }}" aria-label="{{ d.label }}" onClick="{{ d.go }}"><span class="gwm-dot" style="width: {{ d.w }}px; background-color: {{ d.c }};"></span></button>
-        </sc-for>
-      </div>
-      <div class="gwm-ctrl-group">
-        <button type="button" class="gwm-ctrl" aria-label="Previous image" onClick="{{ galleryPrev }}"><span class="gwm-arrow is-prev"></span></button>
-        <button type="button" class="gwm-ctrl" aria-label="Next image" onClick="{{ galleryNext }}"><span class="gwm-arrow"></span></button>
-      </div>
-    </div>
-  </section>
-
-  <section data-name="Meet your V7" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 24px; padding: 28px; box-sizing: border-box;">
-    <h2 style="position: relative; margin: 0; font-weight: 600; font-size: 24px; white-space: nowrap; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Meet Your V7</span><span style="display: var(--ar);">تعرّف على V7</span></h2>
-    <div style="position: relative; display: flex; flex-direction: column; gap: 16px;">
-            <a href="#" class="gwm-btn-ghost" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.5); display: flex; flex-direction: row; gap: 8px; padding: 16px 0; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
-        <span style="font-weight: 700; font-size: 14px; text-align: center; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Download brochure</span><span style="display: var(--ar);">حمّل الكتيّب</span></span>
-        <span style="width: 16px; height: 16px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
-      </a>
-      <p style="margin: 0; font-weight: 400; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Powertrain and equipment may vary by trim and market. Confirm final specifications with your local GWM dealer.</span><span style="display: var(--ar);">قد يختلف نظام الدفع والتجهيزات حسب الفئة والسوق. يرجى تأكيد المواصفات النهائية مع وكيل GWM المحلي.</span></p>
-    </div>
-  </section>
-
-  <section data-name="Find a Dealer" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 32px 28px; box-sizing: border-box;">
-    <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end;">
-      <h2 style="margin: 0; width: 248px; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Find a Dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></h2>
-      
-    </div>
-    <nav class="gwm-hscroll" onScroll="{{ onCountryScroll }}" aria-label="Select your country" style="margin: 0 -28px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: 28px;">
-      <div style="display: flex; flex-direction: row; gap: 16px; padding: 0 28px; width: max-content; height: 240px;">
-        <sc-for list="{{ countries }}" as="c" hint-placeholder-count="10">
-          <a href="Dealers.dc.html" data-map="{{ c.map }}" style="position: relative; width: 200px; height: 240px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); display: flex; flex-direction: column; justify-content: space-between; padding: 16px; box-sizing: border-box; flex-shrink: 0; scroll-snap-align: start; color: rgb(255,255,255);">
-            <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0) 0%, rgba(19,18,26,0.4) 50%, rgba(19,18,26,0.97) 100%);"></div>
-            <div aria-hidden="true" style="position: absolute; left: 32px; top: 16px; width: 200px; height: 182px; background-color: rgba(255,255,255,0.75); mask: {{ c.shape }}; -webkit-mask: {{ c.shape }};"></div>
-            <span style="position: relative; align-self: flex-start; display: flex; align-items: center; gap: 4px; font-weight: 600; font-size: 16px; line-height: 24px; color: rgba(255,255,255,0.7);">
-              <span aria-hidden="true" style="width: 16px; height: 16px; background-color: currentColor; mask: url(assets/icons/pin.svg) center / contain no-repeat;"></span>
-              <span>{{ c.n }}</span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">dealers</span>
-            </span>
-            <span style="position: relative; display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 16px;">
-              <span style="font-weight: 600; font-size: 22px; line-height: 22px; text-transform: uppercase; color: rgba(255,255,255,0.8);"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></span>
-              <span aria-hidden="true" style="width: 13px; height: 13px; margin-bottom: 4px; flex-shrink: 0; background-color: rgb(255,255,255); mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
-            </span>
-          </a>
-        </sc-for>
-      </div>
     </nav>
-    <div class="gwm-ctrls" style="color: var(--fg);">
-      <div role="tablist" aria-label="Country cards" class="gwm-dots">
-        <sc-for list="{{ countryDots }}" as="d" hint-placeholder-count="4">
-          <button type="button" role="tab" class="gwm-dot-btn" aria-selected="{{ d.on }}" aria-label="{{ d.label }}" onClick="{{ d.go }}"><span class="gwm-dot" style="width: {{ d.w }}px; background-color: {{ d.c }};"></span></button>
-        </sc-for>
-      </div>
-      <div class="gwm-ctrl-group">
-        <button type="button" class="gwm-ctrl" aria-label="Previous country" onClick="{{ countryPrev }}"><span class="gwm-arrow is-prev"></span></button>
-        <button type="button" class="gwm-ctrl" aria-label="Next country" onClick="{{ countryNext }}"><span class="gwm-arrow"></span></button>
-      </div>
-    </div>
-    
   </section>
-
-  
 
   <div style="position: relative; z-index: 1;">
-    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 64 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
   </div>
   <div style="position: sticky; bottom: 0; z-index: 40;">
     <dc-import name="GWM Quick Nav" hint-size="100%,70px"></dc-import>
@@ -267,27 +380,35 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
 class Component extends DCLogic {
-  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, colourTab: 0, galleryIdx: 0, designOpen: false, specOpen: null, galleryTab: 0, countryIdx: 0 };
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, colourTab: 0 };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
     this.setState({ theme: theme || 'dark', lang: lang || 'en' });
-    // mouse drag-to-scroll for every horizontal carousel (.gwm-hscroll); touch and trackpads scroll natively
-    if (!this._dragOff) {
-      let st = null;
-      const down = (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; const el = e.target.closest && e.target.closest('.gwm-hscroll'); if (!el) return; st = { el, x: e.clientX, l: el.scrollLeft, moved: false }; };
-      const move = (e) => { if (!st) return; const dx = e.clientX - st.x; if (!st.moved && Math.abs(dx) > 5) { st.moved = true; st.el.classList.add('is-drag'); } if (st.moved) { st.el.scrollLeft = st.l - dx; e.preventDefault(); } };
-      const up = () => { if (!st) return; const { el, moved } = st; st = null; if (!moved) return; el.classList.remove('is-drag'); const block = (ev) => { ev.preventDefault(); ev.stopPropagation(); }; el.addEventListener('click', block, { capture: true, once: true }); setTimeout(() => el.removeEventListener('click', block, { capture: true }), 60); };
-      const noDrag = (e) => { if (e.target.closest && e.target.closest('.gwm-hscroll, #brand-panel')) e.preventDefault(); };
-      document.addEventListener('pointerdown', down); window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); document.addEventListener('dragstart', noDrag);
-      this._dragOff = () => { document.removeEventListener('pointerdown', down); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); document.removeEventListener('dragstart', noDrag); };
+    // Section bar: shown once the hero is scrolled past; the section under the bar is marked current
+    if (!this._spyOff) {
+      const ids = ['v7-highlights', 'v7-colours', 'v7-gallery', 'v7-specs', 'v7-dealer'];
+      let raf = 0;
+      const spy = () => { raf = 0;
+        const hero = document.getElementById('v7-overview');
+        const on = !!hero && hero.getBoundingClientRect().bottom < 120;
+        let cur = '';
+        ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) cur = id; });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = ids[ids.length - 1];
+        if (on !== this.state.subOn || cur !== this.state.subCur) this.setState({ subOn: on, subCur: cur });
+      };
+      const onScroll = () => { if (!raf) raf = requestAnimationFrame(spy); };
+      window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll);
+      setTimeout(spy, 300);
+      this._spyOff = () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf); };
     }
   }
-  componentWillUnmount() { if (this._dragOff) this._dragOff(); }
+  componentWillUnmount() { if (this._spyOff) this._spyOff(); }
 
   componentDidUpdate(prev) {
     if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
     if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
+    if (prev !== undefined && this._lastCur !== this.state.subCur) { this._lastCur = this.state.subCur; const bar = document.getElementById('v7-sub-links'); const l = bar && bar.querySelector('a[aria-current="true"]'); if (l && bar.scrollWidth > bar.clientWidth) { const lr = l.getBoundingClientRect(), br = bar.getBoundingClientRect(); bar.scrollBy({ left: (lr.left + lr.width / 2) - (br.left + br.width / 2), behavior: 'smooth' }); } }
     const d = document.documentElement;
     d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
     d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
@@ -523,7 +644,7 @@ class Component extends DCLogic {
       const v = kind === 'u' ? r[2] : (col === 'h' ? r[2] : r[3]);
       (A[grp] = A[grp] || []).push({ en: r[0], ar: r[1], opt: v === 'O' ? 'inline-block' : 'none' });
     })));
-    const open = this.state.openAcc || {};
+    const open = this.state.openAcc || { 'v:Performance': true };
     const build = (kind) => ORDER[kind].filter(a => acc[kind][a]).map(a => {
       const key = kind + ':' + a, isOpen = !!open[key];
       const summary = kind === 'v' && a === 'Performance' ? [
@@ -532,25 +653,48 @@ class Component extends DCLogic {
         { kEn: 'Drive', kAr: 'الدفع', vEn: awd ? 'Four-wheel drive (4WD)' : 'Two-wheel drive (2WD)', vAr: awd ? 'دفع رباعي (4WD)' : 'دفع ثنائي (2WD)' },
         { kEn: 'Emission standard', kAr: 'معيار الانبعاثات', vEn: 'Euro 5 / Euro 6b', vAr: 'يورو 5 / يورو 6b' },
       ] : [];
-      const specGroups = summary.map(x => ({ en: x.kEn, ar: x.kAr, rows: [{ en: x.vEn, ar: x.vAr, opt: 'none' }] }));
+      // Powertrain summary reads as label / value rows; equipment groups read as lists
+      const specGroups = summary.length ? [{ kv: true, en: '', ar: '', rows: summary.map(x => ({ kEn: x.kEn, kAr: x.kAr, en: x.vEn, ar: x.vAr })) }] : [];
       const isSpec = kind === 'v' && a === 'Performance';
       return { en: isSpec ? 'Specifications' : a, ar: isSpec ? 'المواصفات' : NAMES[a], open: isOpen, hasTrim: isSpec, key: a,
-        toggle: () => this.setState(s => ({ openAcc: { ...(s.openAcc || {}), [key]: !isOpen } })),
-        icon: isOpen ? 'url(assets/icons/minus.svg)' : 'url(assets/icons/add.svg)',
-        iconColor: isOpen ? 'var(--accent)' : 'var(--icon-muted)',
-        groups: specGroups.concat(Object.entries(acc[kind][a]).map(([gEn, rows]) => ({ en: gEn, ar: NAMES[gEn] || (SPEC.flatMap(s => s.groups).find(x => x.en === gEn) || {}).ar || gEn, rows }))) };
+        toggle: () => this.setState(s => ({ openAcc: { ...(s.openAcc || { 'v:Performance': true }), [key]: !isOpen } })),
+        groups: specGroups.concat(Object.entries(acc[kind][a]).map(([gEn, rows]) => ({ kv: false, en: gEn, ar: NAMES[gEn] || (SPEC.flatMap(s => s.groups).find(x => x.en === gEn) || {}).ar || gEn, rows }))) };
     });
     return { eng: ENG.eng, gb: ENG.gb, drive,
       cfgEn: `HAVAL V7 ${trimName} · ${ptName.en} · ${drive}`, cfgAr: `HAVAL V7 ${trimName} · ${ptName.ar} · ${drive}`,
       universal: build('u'), variable: build('v'),
-      ordered: (() => { const u = build('u'), v = build('v'), by = (l, k) => l.find(x => x.key === k); return [by(v, 'Exterior'), by(v, 'Interior'), by(u, 'Technologies'), by(u, 'Safety'), by(v, 'Driver assistance'), by(v, 'Performance')].filter(Boolean); })(),
-      trimChips: [F('High', 'High'), F('Top', 'Top')].map((t, i) => ({ ...t, on: trI === i, pick: () => this.setState({ trimIdx: i }),
-        bg: trI === i ? 'var(--fg)' : 'transparent', color: trI === i ? 'var(--bg)' : 'var(--fg)' })) };
+      ordered: (() => { const u = build('u'), v = build('v'), by = (l, k) => l.find(x => x.key === k); return [by(v, 'Performance'), by(v, 'Exterior'), by(v, 'Interior'), by(u, 'Technologies'), by(u, 'Safety'), by(v, 'Driver assistance')].filter(Boolean); })(),
+      trimChips: [F('High', 'High'), F('Top', 'Top')].map((t, i) => ({ ...t, on: trI === i, pick: () => this.setState({ trimIdx: i }) })) };
   }
   renderVals() {
-    const { theme, lang, designOpen, galleryTab, countryIdx } = this.state;
+    const { theme, lang } = this.state;
     const F = (en, ar) => ({ en, ar });
     const cfg = this.specConfig(F);
+    const features = [
+      { img: 'd32dd88afa3a02ed.webp', en1: 'Power Meets ', en2: 'Precision', ar1: 'القوة تلتقي ', ar2: 'بالدقة',
+        den: 'A powerful turbocharged engine, intelligent driving systems and advanced handling deliver confidence and control on every road.',
+        dar: 'محرك توربيني قوي وأنظمة قيادة ذكية وتحكم متقدم يمنحك الثقة والسيطرة على كل طريق.' },
+      { img: '9b544c59126d2e19.webp', en1: 'Technology in ', en2: 'Every Detail', ar1: 'التقنية ', ar2: 'في كل تفصيل',
+        den: 'A modern digital cockpit, intuitive infotainment and premium comfort features transform every journey into a first-class experience.',
+        dar: 'قمرة قيادة رقمية حديثة ونظام معلومات وترفيه سهل الاستخدام وميزات راحة فاخرة تحوّل كل رحلة إلى تجربة من الدرجة الأولى.' },
+      { img: '11c340ed55c279ee.webp', en1: 'Designed to ', en2: 'Stand Out', ar1: 'مصممة ', ar2: 'لتتميّز',
+        den: 'Bold proportions, a distinctive front grille and sculpted body lines give the HAVAL V7 a confident presence wherever the road takes you.',
+        dar: 'أبعاد جريئة وشبكة أمامية مميزة وخطوط هيكل منحوتة تمنح HAVAL V7 حضوراً واثقاً أينما أخذك الطريق.' },
+    ];
+    const gallery = [
+      { img: '5ae5e07345bac909.webp', en: 'A thoughtful, connected cabin', ar: 'مقصورة مدروسة ومتصلة' },
+      { img: 'acd20dee64020abd.webp', en: 'Details made for every day', ar: 'تفاصيل مصممة لكل يوم' },
+      { img: 'd32dd88afa3a02ed.webp', en: 'Built for every terrain', ar: 'مصممة لكل التضاريس' },
+      { img: '11c340ed55c279ee.webp', en: 'A confident stance', ar: 'حضور واثق' },
+      { img: '9b544c59126d2e19.webp', en: 'Comfort on every journey', ar: 'راحة في كل رحلة' },
+    ];
+    // Same countries and dealer counts as the Dealers page
+    const countries = [
+      ['ae', 'UAE', 'الإمارات', 6], ['sa', 'Saudi Arabia', 'السعودية', 14], ['kw', 'Kuwait', 'الكويت', 5], ['qa', 'Qatar', 'قطر', 2], ['bh', 'Bahrain', 'البحرين', 1],
+      ['om', 'Oman', 'عُمان', 9], ['jo', 'Jordan', 'الأردن', 2], ['lb', 'Lebanon', 'لبنان', 2], ['iq', 'Iraq', 'العراق', 11], ['sy', 'Syria', 'سوريا', 5],
+    ];
+    const total = countries.reduce((s, c) => s + c[3], 0);
+    const ptI = this.state.ptIdx || 0;
     return {
       theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
       menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,
@@ -560,92 +704,39 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       openSitemap: () => this.setState({ sitemapOpen: true }),
       closeSitemap: () => this.setState({ sitemapOpen: false }),
-      blobs: [],   // single background pattern (glow + watermark) instead of blobs
       specs: [
-        { v: cfg.eng.replace('T', ' '), u: 'T', en: 'Engine', ar: 'المحرك' },
+        { v: cfg.eng.replace('T', ''), u: 'T', en: 'Engine', ar: 'المحرك' },
         { v: '228', u: 'HP', en: 'Max Power', ar: 'القوة القصوى' },
         { v: cfg.drive, u: '', en: 'Drive', ar: 'الدفع' },
         { v: '380', u: 'N·m', en: 'Max Torque', ar: 'عزم الدوران الأقصى' },
-      ].map((s, i) => ({ ...s, d: (i % 2) * 120 + Math.floor(i / 2) * 80 })),
-      designOpen,
-      toggleDesign: () => this.setState(s => ({ designOpen: !s.designOpen })),
-      designIcon: designOpen ? 'url(assets/icons/minus.svg)' : 'url(assets/icons/add.svg)',
-      designIconColor: designOpen ? 'var(--accent)' : 'var(--icon-muted)',
-      features: [
-        { img: 'd32dd88afa3a02ed.webp', x: -19.639, y: -21.1, w: 454.278, h: 303, en1: 'Power Meets ', en2: 'Precision', ar1: 'القوة تلتقي ', ar2: 'بالدقة',
-          den: 'A powerful turbocharged engine, intelligent driving systems and advanced handling deliver confidence and control on every road.',
-          dar: 'محرك توربيني قوي وأنظمة قيادة ذكية وتحكم متقدم يمنحك الثقة والسيطرة على كل طريق.' },
-        { img: '9b544c59126d2e19.webp', x: -25, y: -0.475, w: 464, h: 261, en1: 'Technology in ', en2: 'Every Detail', ar1: 'التقنية ', ar2: 'في كل تفصيل',
-          den: 'A modern digital cockpit, intuitive infotainment and premium comfort features transform every journey into a first-class experience.',
-          dar: 'قمرة قيادة رقمية حديثة ونظام معلومات وترفيه سهل الاستخدام وميزات راحة فاخرة تحوّل كل رحلة إلى تجربة من الدرجة الأولى.' },
-        { img: '11c340ed55c279ee.webp', x: -168, y: -114.85, w: 686, h: 458, en1: 'Designed to ', en2: 'Stand Out', ar1: 'مصممة ', ar2: 'لتتميّز',
-          den: 'Bold proportions, a distinctive front grille and sculpted body lines give the HAVAL V7 a confident presence wherever the road takes you.',
-          dar: 'أبعاد جريئة وشبكة أمامية مميزة وخطوط هيكل منحوتة تمنح HAVAL V7 حضوراً واثقاً أينما أخذك الطريق.' },
       ],
-      specAcc: cfg.ordered, trimChips: cfg.trimChips, cfgEn: cfg.cfgEn, cfgAr: cfg.cfgAr,
-      ptTabs: [F('ICE', 'ICE'), F('Hybrid (HEV)', 'هجين (HEV)'), F('Plug-in Hybrid (PHEV)', 'هجين قابل للشحن (PHEV)')].map((t, i) => ({ ...t,
-        on: (this.state.ptIdx || 0) === i, pick: () => this.setState({ ptIdx: i }),
-        bg: (this.state.ptIdx || 0) === i ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.05)',
-        color: (this.state.ptIdx || 0) === i ? 'var(--bg)' : 'var(--fg)' })),
+      ptTabs: [F('ICE', 'ICE'), F('Hybrid (HEV)', 'هجين (HEV)'), F('Plug-in Hybrid (PHEV)', 'هجين قابل للشحن (PHEV)')].map((t, i) => ({ ...t, on: ptI === i, pick: () => this.setState({ ptIdx: i }) })),
+      f0: features[0], featRest: features.slice(1),
+      subOn: !!this.state.subOn,
+      subLinks: [['v7-highlights', 'Highlights', 'أبرز المزايا'], ['v7-colours', 'Colors', 'الألوان'], ['v7-gallery', 'Gallery', 'المعرض'], ['v7-specs', 'Specifications', 'المواصفات'], ['v7-dealer', 'Find a Dealer', 'ابحث عن وكيل']].map(([id, en, ar]) => ({ id, en, ar, on: this.state.subCur === id })),
+      specAcc: cfg.ordered.map(a => ({ ...a, groups: a.groups.map(g => ({ ...g, isList: !g.kv, rows: g.rows.map(r => ({ ...r, optFlex: r.opt === 'inline-block' ? 'inline-flex' : 'none' })) })) })),
+      trimChips: cfg.trimChips, cfgEn: cfg.cfgEn, cfgAr: cfg.cfgAr,
       ...(() => {
         const ct = this.state.colourTab || 0, sel = this.state.swatch || [0, 0];
-        const ext = [['Graphite Grey', 'رمادي جرافيت', 'rgb(63,70,77)'], ['Pearl White', 'أبيض لؤلؤي', 'rgb(236,236,236)'], ['Crimson Red', 'أحمر قرمزي', 'rgb(128,22,34)'], ['Forest Green', 'أخضر غابي', 'rgb(7,53,43)']];
-        const int = [['Black', 'أسود', 'rgb(26,26,26)'], ['Black / Brown', 'أسود / بني', 'rgb(92,58,40)']];
+        const ext = [['Graphite Grey', 'رمادي جرافيت', 'rgb(63,70,77)', 'feab62ceb569e42b.webp'], ['Pearl White', 'أبيض لؤلؤي', 'rgb(236,236,236)', 'fig/colour-pearl.webp'], ['Crimson Red', 'أحمر قرمزي', 'rgb(128,22,34)', 'fig/colour-crimson.png'], ['Forest Green', 'أخضر غابي', 'rgb(7,53,43)', '07ad7ad72b70f63c.webp']];
+        const int = [['Black', 'أسود', 'rgb(26,26,26)', 'fig/colour-int-black.jpg'], ['Black / Brown', 'أسود / بني', 'rgb(92,58,40)', '9b544c59126d2e19.webp']];
         const list = ct === 0 ? ext : int, cur = sel[ct] || 0;
+        const set = (i) => { const n = [...sel]; n[ct] = (i + list.length) % list.length; this.setState({ swatch: n }); };
         return {
-          colourTabs: [F('Exterior', 'الخارجية'), F('Interior', 'الداخلية')].map((t, i) => ({ ...t, w: i === 0 ? 81 : 76, on: ct === i,
-            color: ct === i ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.6)', line: ct === i ? 'var(--fg)' : 'transparent',
-            select: () => this.setState({ colourTab: i }) })),
-          // Figma: one picture per colour
-          colourImg: ct === 0 ? { x: -54, y: -23, w: 546, h: 307, bg: `url(assets/img/${['feab62ceb569e42b.webp', 'fig/colour-pearl.webp', 'fig/colour-crimson.png', '07ad7ad72b70f63c.webp'][cur]}) center / cover no-repeat` }
-                              : { x: 0, y: 0, w: 414, h: 260, bg: `url(assets/img/${['fig/colour-int-black.jpg', '9b544c59126d2e19.webp'][cur]}) center / cover no-repeat` },
-          colourImgLabel: `HAVAL V7 ${ct === 0 ? 'exterior' : 'interior'}, ${list[cur][0]}`,
+          colourTabs: [F('Exterior', 'الخارجية'), F('Interior', 'الداخلية')].map((t, i) => ({ ...t, on: ct === i, select: () => this.setState({ colourTab: i }) })),
           colourKind: ct === 0 ? 'ext' : 'int',
-          swatchName: { en: list[cur][0], ar: list[cur][1] },
-          swatches: list.map(([en, ar, c], i) => ({ en, ar, c, on: i === cur,
-            ring: i === cur ? 'inset 0 0 0 1.5px var(--fg)' : 'none',
-            pick: () => { const n = [...sel]; n[ct] = i; this.setState({ swatch: n }); } })),
+          colourImgs: list.map((c, i) => ({ f: c[3], on: i === cur })),
+          colourImgLabel: `HAVAL V7 ${ct === 0 ? 'exterior' : 'interior'}, ${list[cur][0]}`,
+          swatchColor: list[cur][2],
+          swatchName: { en: list[cur][0], ar: list[cur][1], nEn: list[cur][0].length, nAr: list[cur][1].length },
+          swatches: list.map(([en, ar, c], i) => ({ en, ar, c, on: i === cur, pick: () => set(i) })),
           swatchPos: `${cur + 1} / ${list.length}`,
-          swatchPrev: () => { const n = [...sel]; n[ct] = (cur - 1 + list.length) % list.length; this.setState({ swatch: n }); },
-          swatchNext: () => { const n = [...sel]; n[ct] = (cur + 1) % list.length; this.setState({ swatch: n }); },
+          swatchPrev: () => set(cur - 1), swatchNext: () => set(cur + 1),
         };
       })(),
-      gallery: [
-        { img: '5ae5e07345bac909.webp', x: -82, w: 463, h: 260, en: 'A thoughtful, connected cabin', ar: 'مقصورة مدروسة ومتصلة' },
-        { img: 'acd20dee64020abd.webp', x: -27, w: 393, h: 262, en: 'Details made for every day', ar: 'تفاصيل مصممة لكل يوم' },
-        { img: 'd32dd88afa3a02ed.webp', x: -40, w: 390, h: 260, en: 'Built for every terrain', ar: 'مصممة لكل التضاريس' },
-        { img: '11c340ed55c279ee.webp', x: -90, w: 480, h: 320, en: 'A confident stance', ar: 'حضور واثق' },
-        { img: '9b544c59126d2e19.webp', x: -40, w: 462, h: 260, en: 'Comfort on every journey', ar: 'راحة في كل رحلة' },
-      ],
-      onGalleryScroll: (e) => { const el = e.currentTarget, max = el.scrollWidth - el.clientWidth; const i = max > 0 ? Math.round(Math.abs(el.scrollLeft) / max * 4) : 0; if (i !== (this.state.galleryIdx || 0)) this.setState({ galleryIdx: i }); },
-      ...(() => {
-        const gi = this.state.galleryIdx || 0;
-        const to = (i) => { const el = document.querySelector('[aria-label^="Gallery —"]'); if (!el) return; const max = el.scrollWidth - el.clientWidth; el.scrollTo({ left: (lang === 'ar' ? -1 : 1) * max * Math.min(4, Math.max(0, i)) / 4, behavior: 'smooth' }); };
-        return {
-          galleryDots: [0, 1, 2, 3, 4].map(i => ({ on: i === gi, label: `Image ${i + 1}`, w: i === gi ? 22 : 6, c: i === gi ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.35)', go: () => to(i) })),
-          galleryPrev: () => to(gi - 1), galleryNext: () => to(gi + 1),
-        };
-      })(),
-      countries: [
-        { map: 'ae', n: 6, en: 'UAE', ar: 'الإمارات' }, { map: 'sa', n: 14, en: 'Saudi Arabia', ar: 'السعودية' }, { map: 'kw', n: 3, en: 'Kuwait', ar: 'الكويت' },
-        { map: 'qa', n: 2, en: 'Qatar', ar: 'قطر' }, { map: 'bh', n: 1, en: 'Bahrain', ar: 'البحرين' }, { map: 'om', n: 2, en: 'Oman', ar: 'عُمان' },
-        { map: 'jo', n: 2, en: 'Jordan', ar: 'الأردن' }, { map: 'iq', n: 11, en: 'Iraq', ar: 'العراق' }, { map: 'lb', n: 2, en: 'Lebanon', ar: 'لبنان' }, { map: 'sy', n: 1, en: 'Syria', ar: 'سوريا' },
-      ].map(c => ({ ...c, shape: ['sa', 'ae', 'bh', 'om', 'iq', 'kw', 'qa', 'jo', 'lb', 'sy'].includes(c.map) ? `url(assets/icons/countries/${c.map}.png) left top / contain no-repeat` : 'none' })),
-      onCountryScroll: (e) => {
-        const el = e.currentTarget, max = el.scrollWidth - el.clientWidth;
-        const i = Math.round((max > 0 ? Math.abs(el.scrollLeft) / max : 0) * 3);
-        if (i !== countryIdx) this.setState({ countryIdx: i });
-      },
-      countryTabs: [0, 1, 2, 3].map(i => ({ w: i === countryIdx ? 22 : 6, c: i === countryIdx ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.35)' })),
-      // dealer carousel: arrows and dots are extra controls; the cards still scroll on their own
-      ...(() => {
-        const go = (i) => { const el = document.querySelector('[aria-label="Select your country"]'); if (!el) return; const max = el.scrollWidth - el.clientWidth; el.scrollTo({ left: (lang === 'ar' ? -1 : 1) * max * Math.max(0, Math.min(3, i)) / 3, behavior: 'smooth' }); };
-        return {
-          countryDots: [0, 1, 2, 3].map(i => ({ on: i === countryIdx, label: `Slide ${i + 1}`, w: i === countryIdx ? 22 : 6, c: i === countryIdx ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.35)', go: () => go(i) })),
-          countryPrev: () => go(countryIdx - 1),
-          countryNext: () => go(countryIdx + 1),
-        };
-      })(),
+      gallery: gallery.map(g => ({ img: g.img, label: this.state.lang === 'ar' ? g.ar : g.en })),
+      countries: countries.map(([id, en, ar, n]) => ({ id, en, ar, n, nLabel: `${n} ${n === 1 ? 'location' : 'locations'}` })),
+      locEn: `${total} locations in ${countries.length} countries`, locAr: `${total} موقعاً في ${countries.length} دول`,
     };
   }
 }

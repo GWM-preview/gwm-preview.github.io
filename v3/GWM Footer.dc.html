@@ -7,7 +7,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=70"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=74"></helmet>
 <footer data-name="Footer" class="gwm-ftr" style="width: 100%; background-color: {{ bg }}; border: {{ border }}; display: flex; flex-direction: column; padding: 0 0 64px 0; box-sizing: border-box; font-family: var(--font); color: var(--fg); padding-bottom: 0px">
   <div data-name="Nav - Footer navigation" class="gwm-ftr-nav" style="display: flex; flex-direction: column; padding: {{ topPad }}px 28px 0 28px; box-sizing: border-box; align-self: stretch;">
     <div class="gwm-fcols">
@@ -32,10 +32,10 @@
     <div style="display: flex; flex-direction: column; gap: 12px; padding: 32px 0; box-sizing: border-box; align-self: stretch;">
       <div data-name="List" style="display: flex; flex-direction: row; gap: 0 16px; align-items: flex-start; flex-wrap: wrap; align-self: stretch;">
         <sc-for list="{{ legal }}" as="l" hint-placeholder-count="4">
-          <a href="{{ l.href }}" class="gwm-link" style="height: 37px; min-height: 36px; display: flex; align-items: center; padding: 9.25px 0 9.75px 0; box-sizing: border-box; font-weight: 400; font-size: 12px; white-space: nowrap; line-height: 18px; color: rgba(var(--fg-rgb),0.5);"><span style="display: var(--en);">{{ l.en }}</span><span style="display: var(--ar);">{{ l.ar }}</span></a>
+          <a href="{{ l.href }}" class="gwm-link" style="height: 37px; min-height: 36px; display: flex; align-items: center; padding: 9.25px 0 9.75px 0; box-sizing: border-box; font-weight: 500; font-size: 12px; white-space: nowrap; line-height: 18px; color: rgba(var(--fg-rgb),0.5);"><span style="display: var(--en);">{{ l.en }}</span><span style="display: var(--ar);">{{ l.ar }}</span></a>
         </sc-for>
       </div>
-      <span style="font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.5);"><span style="display: var(--en);">© 2026 Great Wall Motor. All rights reserved.</span><span style="display: var(--ar);">© 2026 جريت وول موتور. جميع الحقوق محفوظة.</span></span>
+      <span style="font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.5);"><span style="display: var(--en);">© 2026 Great Wall Motor. All rights reserved.</span><span style="display: var(--ar);">© 2026 جريت وول موتور. جميع الحقوق محفوظة.</span></span>
     </div>
   </div>
 </footer>

@@ -57,6 +57,8 @@
   --en: none; --ar: inline; --ls: 0; --flip: -1; --deg90: 270deg;
 }
 html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+/* Base text weight: Medium (Montserrat Regular is not used on the site) */
+body { font-weight: 500; }
 * { box-sizing: border-box; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--accent); }
@@ -140,7 +142,7 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv]:not([data-reveal="zoo
 html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-reveal="zoom"]) { opacity: 1; transform: none; }
 
 /* Accent script (Figma): one phrase per heading in Meddon + red, e.g. "Never settle. Always go with more." */
-.gwm-script { font-family: var(--font); font-weight: 400; color: inherit; letter-spacing: 0; }   /* second decorative font retired: accent phrase = Montserrat Regular */
+.gwm-script { font-family: var(--font); font-weight: 500; color: inherit; letter-spacing: 0; }   /* second decorative font retired: accent phrase = Montserrat Medium */
 [data-lang="ar"] .gwm-script { font-family: var(--font); font-weight: 600; }
 
 /* ------------------------------------------------------------------
@@ -218,7 +220,7 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
   .gwm-mm-car:nth-child(2) { animation-delay: .03s; } .gwm-mm-car:nth-child(3) { animation-delay: .06s; } .gwm-mm-car:nth-child(4) { animation-delay: .09s; } .gwm-mm-car:nth-child(n+5) { animation-delay: .12s; }
   .gwm-mm-car:hover, .gwm-mm-car:focus-visible { background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.14); }
   .gwm-mm-pic { display: flex; align-items: center; justify-content: center; aspect-ratio: 352 / 126; margin: 0 -4px 6px; }
-  .gwm-mm-pic > span { display: block; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  .gwm-mm-pic > span { display: block; width: 84%; height: 92%; align-self: flex-end; background: center bottom / contain no-repeat; transition: transform .5s cubic-bezier(.16,1,.3,1); }
   .gwm-mm-car:hover .gwm-mm-pic > span { transform: translateX(calc(-6px * var(--flip))) scale(1.04); }
   .gwm-mm-name { font-family: var(--font); font-weight: 600; font-size: 14px; line-height: 20px; color: var(--fg); }
   .gwm-mm-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-family: var(--font); font-size: 12px; line-height: 16px; color: rgba(var(--fg-rgb),0.6); }
@@ -1231,4 +1233,55 @@ html.pm[data-theme="light"][data-pm-scrolled] .gwm-hdr-bar {
   [data-name="Main navigation menu"] > [data-name="Header"] > div { padding-inline: 40px 34px !important; }
   [data-name="Main navigation menu"] > [data-name="Find a Dealer"] { display: none !important; }
   .gwm-menu-hdr-cta { display: inline-flex !important; height: 40px; margin-inline-start: 12px; }
+}
+
+/* ================= Brand + model pages (Haval, Product): one grid and shared blocks ================= */
+.gx { --px: 20px; --sec: 72px; font-family: var(--font); color: var(--fg); }
+@media (min-width: 768px) { .gx { --px: 40px; --sec: 96px; } }
+@media (min-width: 1024px) { .gx { --px: var(--gut); --sec: 120px; } }
+.gx-sec { position: relative; z-index: 1; padding: var(--sec) var(--px) 0; }
+.gx-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; margin-bottom: 32px; }
+.gx-h2 { margin: 0; font-weight: 500; font-size: 34px; line-height: 40px; color: var(--fg); }
+.gx-h2 sup { white-space: nowrap; font-size: 15px; font-weight: 500; vertical-align: top; margin-inline-start: 6px; color: rgba(var(--fg-rgb),0.55); }
+.gx-lead { margin: 12px 0 0; max-width: 520px; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.65); }
+.gx-plate { background: linear-gradient(165deg, rgba(var(--fg-rgb),0.08) 0%, rgba(var(--fg-rgb),0.03) 55%, rgba(var(--fg-rgb),0.015) 100%), var(--surface); box-shadow: inset 0 1px 0 rgba(var(--fg-rgb),0.07); }
+.gx-btn { height: 52px; padding: 0 24px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--font); font-size: 14px; font-weight: 600; white-space: nowrap; transition: opacity .2s, background-color .2s; }
+.gx-btn-p { background-color: var(--fg); color: var(--bg) !important; }
+.gx-btn-p:hover { opacity: .88; }
+.gx-btn-g { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.3); color: var(--fg); }
+.gx-btn-g:hover { background-color: rgba(var(--fg-rgb),0.07); }
+.gx-ico { width: 16px; height: 16px; flex-shrink: 0; background-color: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.gx-arr { --i: url(assets/icons/arrow.svg); transform: scaleX(var(--flip)); transition: translate .3s; }
+.gx-go { position: relative; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.08); transition: background-color .25s; }
+.gx-go::after { content: ""; position: absolute; inset: 12px; background-color: var(--fg); -webkit-mask: url(assets/icons/arrow.svg) center / contain no-repeat; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: rotate(calc(-45deg * var(--flip))) scaleX(var(--flip)); }
+/* Text on photos stays white in both themes */
+.gx-photo { --fg: #fff; --fg-rgb: 255,255,255; --bg: #0b0c0e; --bg-rgb: 11,12,14; color: #fff; }
+/* Key figures: light numerals, small sentence-case labels */
+.gx-figs { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 0; }
+.gx-fig { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding-inline-end: 16px; min-width: 0; }
+.gx-fig dt { font-size: 13px; line-height: 18px; color: rgba(var(--fg-rgb),0.62); }
+.gx-fig dd { margin: 0; font-weight: 500; font-size: 34px; line-height: 38px; white-space: nowrap; color: var(--fg); }
+.gx-fig dd small { font-size: 15px; font-weight: 500; margin-inline-start: 4px; }
+/* Find a dealer: country tiles with flags and dealer counts (same data as the Dealers page) */
+.gx-ctys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.gx-cty { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 128px; padding: 16px; border-radius: 16px; box-sizing: border-box; color: var(--fg); transition: box-shadow .25s; }
+.gx-cty:hover, .gx-cty:focus-visible { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.2); }
+.gx-cty-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gx-flag { display: block; width: 36px; height: 27px; flex-shrink: 0; border-radius: 4px; background: center / cover no-repeat; box-shadow: 0 0 0 1px rgba(var(--fg-rgb),0.15); }
+.gx-n { min-width: 24px; height: 24px; padding: 0 8px; box-sizing: border-box; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: rgba(var(--fg-rgb),0.75); background-color: rgba(var(--fg-rgb),0.08); }
+.gx-cty-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 16px; line-height: 22px; font-weight: 500; }
+.gx-cty-name .gx-arr { width: 14px; height: 14px; opacity: .6; }
+.gx-cty:hover .gx-arr { translate: calc(3px * var(--flip)) 0; opacity: 1; }
+@media (min-width: 768px) {
+  .gx-figs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .gx-fig { padding-inline: 24px; border-inline-start: 1px solid rgba(var(--fg-rgb),0.16); }
+  .gx-fig:first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .gx-ctys { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .gx-h2 { font-size: 48px; line-height: 56px; }
+  .gx-head { margin-bottom: 48px; }
+  .gx-fig dd { font-size: 46px; line-height: 50px; }
+  .gx-ctys { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .gx-cty { min-height: 148px; padding: 20px; }
 }

@@ -10,7 +10,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=70"><title>GWM — Owners</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=74"><title>GWM — Owners</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
 <div class="gwm-rsp gwm-dsk gwm-owners" data-screen-label="Owners" data-owners-view="{{ view }}" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
@@ -31,7 +31,7 @@
     <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 48%, rgba(var(--bg-rgb),0.6) 66%, rgba(var(--bg-rgb),0.35) 88%, rgba(var(--bg-rgb),0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);"></div>
     <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px); box-sizing: border-box;">
       <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Owners</span><span style="display: var(--ar);">الملاك</span></h1>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">Service, warranty and genuine parts, all in one place.</span><span style="display: var(--ar);">الصيانة والضمان والقطع الأصلية في مكان واحد.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">Service, warranty and genuine parts, all in one place.</span><span style="display: var(--ar);">الصيانة والضمان والقطع الأصلية في مكان واحد.</span></p>
       <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 12px;">
         <a class="gwm-btn" href="#booking" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
           <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Book a service</span><span style="display: var(--ar);">احجز موعد صيانة</span></span>
@@ -50,7 +50,7 @@
       <span class="gwm-arrow is-prev" style="width: 13px; height: 13px;"></span><span><span style="display: var(--en);">Owners</span><span style="display: var(--ar);">الملاك</span></span>
     </a>
     <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">{{ subTitleEn }}</span><span style="display: var(--ar);">{{ subTitleAr }}</span></h1>
-    <p style="display: {{ subSubDisp }}; margin: -8px 0 0 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ subSubEn }}</span><span style="display: var(--ar);">{{ subSubAr }}</span></p>
+    <p style="display: {{ subSubDisp }}; margin: -8px 0 0 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ subSubEn }}</span><span style="display: var(--ar);">{{ subSubAr }}</span></p>
   </section>
 
   <!-- QUICK LINKS -->
@@ -69,7 +69,7 @@
 
   <!-- GWM CARE -->
   <section data-sub="care" id="care" data-name="GWM Care" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 32px 0; box-sizing: border-box; scroll-margin-top: 80px;">
-    <p style="margin: 0; padding: 0 var(--px, 28px); font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en)">Experience peace of mind throughout your ownership journey with GWM CARE. From professional maintenance and genuine spare parts to comprehensive warranty coverage and expert technical support, we are committed to keeping your GWM vehicle performing at its best.</span><span style="display: var(--ar)">راحة بال في كل كيلومتر تقطعه.</span></p>
+    <p style="margin: 0; padding: 0 var(--px, 28px); font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en)">Experience peace of mind throughout your ownership journey with GWM CARE. From professional maintenance and genuine spare parts to comprehensive warranty coverage and expert technical support, we are committed to keeping your GWM vehicle performing at its best.</span><span style="display: var(--ar)">راحة بال في كل كيلومتر تقطعه.</span></p>
     <ul class="gwm-care-list" style="margin: 0; padding: 0 0 32px 0; list-style: none; display: flex; flex-direction: column; gap: 40px;">
       <sc-for list="{{ careCards }}" as="cc" hint-placeholder-count="6">
         <li style="display: flex; flex-direction: column; gap: 24px;">
@@ -79,7 +79,7 @@
           </div>
           <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px); text-align: start;">
             <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.5; color: var(--fg);"><span style="display: var(--en);">{{ cc.en }}</span><span style="display: var(--ar);">{{ cc.ar }}</span></h3>
-            <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ cc.den }}</span><span style="display: var(--ar);">{{ cc.dar }}</span></p>
+            <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ cc.den }}</span><span style="display: var(--ar);">{{ cc.dar }}</span></p>
           </div>
         </li>
       </sc-for>
@@ -90,8 +90,8 @@
   <section data-sub="booking" id="booking" data-name="Service booking" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 24px; margin-top: 32px; padding: 40px 20px; box-sizing: border-box; scroll-margin-top: 80px;">
     <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 8px;">
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Book a service</span><span style="display: var(--ar);">احجز موعد صيانة</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Factory-trained technicians and genuine parts at an authorised GWM dealer.</span><span style="display: var(--ar);">فنيون مدربون في المصنع وقطع أصلية لدى وكيل GWM معتمد.</span></p>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Choose your brand and country to book.</span><span style="display: var(--ar);">اختر العلامة والدولة للحجز.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Factory-trained technicians and genuine parts at an authorised GWM dealer.</span><span style="display: var(--ar);">فنيون مدربون في المصنع وقطع أصلية لدى وكيل GWM معتمد.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Choose your brand and country to book.</span><span style="display: var(--ar);">اختر العلامة والدولة للحجز.</span></p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 8px;">
       <span id="book-brand-label" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">1 · Brand</span><span style="display: var(--ar);">1 · العلامة</span></span>
@@ -107,10 +107,10 @@
     <div style="padding: 0 8px;">
       <dc-import name="GWM Country Picker" countries="{{ bookPicker }}" selected="{{ bookCountry }}" on-select="{{ pickBookCountry }}" hint-size="100%,432px"></dc-import>
     </div>
-    <span style="padding: 0 8px; font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ bookNoteEn }}</span><span style="display: var(--ar);">{{ bookNoteAr }}</span></span>
+    <span style="padding: 0 8px; font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ bookNoteEn }}</span><span style="display: var(--ar);">{{ bookNoteAr }}</span></span>
     <a href="#enquiry" style="display: flex; flex-direction: row; gap: 12px; align-items: center; padding: 16px; border-radius: 12px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.1); color: var(--fg);">
       <span aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/ic-mail.svg) center / contain no-repeat;"></span>
-      <span style="flex: 1 1 0; font-weight: 400; font-size: 14px; line-height: 20px;"><span style="display: var(--en);">Complaints or enquiries: <strong>gwm@gwm.cn</strong></span><span style="display: var(--ar);">الشكاوى والاستفسارات: <strong>gwm@gwm.cn</strong></span></span>
+      <span style="flex: 1 1 0; font-weight: 500; font-size: 14px; line-height: 20px;"><span style="display: var(--en);">Complaints or enquiries: <strong>gwm@gwm.cn</strong></span><span style="display: var(--ar);">الشكاوى والاستفسارات: <strong>gwm@gwm.cn</strong></span></span>
       <span aria-hidden="true" style="width: 12px; height: 12px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
     </a>
   </section>
@@ -121,11 +121,11 @@
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg); display: none"><span style="display: var(--en);">Service schedule &amp; parts maintenance</span><span style="display: var(--ar);">جدول الصيانة وصيانة القطع</span></h2>
       <div style="display: flex; flex-direction: column; gap: 4px;">
         <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Service schedule</span><span style="display: var(--ar);">جدول الصيانة</span></span>
-        <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Regular servicing keeps your GWM safe, reliable and ready.</span><span style="display: var(--ar);">الصيانة المنتظمة تبقي سيارتك آمنة وموثوقة وجاهزة.</span></p>
+        <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Regular servicing keeps your GWM safe, reliable and ready.</span><span style="display: var(--ar);">الصيانة المنتظمة تبقي سيارتك آمنة وموثوقة وجاهزة.</span></p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 4px;">
         <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Parts &amp; maintenance</span><span style="display: var(--ar);">القطع والصيانة</span></span>
-        <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Genuine parts, made for your vehicle.</span><span style="display: var(--ar);">قطع أصلية مصممة لسيارتك.</span></p>
+        <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Genuine parts, made for your vehicle.</span><span style="display: var(--ar);">قطع أصلية مصممة لسيارتك.</span></p>
       </div>
     </div>
     <div role="group" aria-label="Brand" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 0 var(--px, 28px);">
@@ -143,7 +143,7 @@
             </div>
             <div style="display: flex; flex-direction: column; gap: 4px;">
               <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px;">{{ sm.name }}</h3>
-              <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);">{{ sm.brand }}</span>
+              <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);">{{ sm.brand }}</span>
             </div>
             <button type="button" onClick="{{ sm.pick }}" aria-pressed="{{ sm.on }}" class="{{ sm.btnClass }}" style="height: 52px; border-radius: 8px; background-color: {{ sm.btnBg }}; box-shadow: {{ sm.btnRing }}; display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: {{ sm.btnColor }};">
               <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">{{ sm.ben }}</span><span style="display: var(--ar);">{{ sm.bar }}</span></span>
@@ -156,7 +156,7 @@
     <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
     <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 var(--px, 28px);">
       <h3 aria-live="polite" style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">{{ schedTitleEn }}</span><span style="display: var(--ar);">{{ schedTitleAr }}</span></h3>
-      <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Every 10,000 km or 12 months.</span><span style="display: var(--ar);">كل 10,000 كم أو 12 شهراً.</span></span>
+      <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Every 10,000 km or 12 months.</span><span style="display: var(--ar);">كل 10,000 كم أو 12 شهراً.</span></span>
     </div>
     <div role="tablist" aria-label="Service milestones" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 var(--px, 28px); padding: 4px; border-radius: 100px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
       <sc-for list="{{ milestones }}" as="m" hint-placeholder-count="4">
@@ -169,11 +169,11 @@
     <div role="tabpanel" style="margin: 0 var(--px, 28px); border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); display: flex; flex-direction: column; padding: 8px 20px; box-sizing: border-box;">
       <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="6">
         <div style="min-height: 52px; display: flex; flex-direction: row; gap: 12px; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(var(--fg-rgb),0.07);">
-          <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ t.en }}</span><span style="display: var(--ar);">{{ t.ar }}</span></span>
+          <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ t.en }}</span><span style="display: var(--ar);">{{ t.ar }}</span></span>
           <span style="flex-shrink: 0; padding: 2px 10px; border-radius: 100px; background-color: {{ t.bg }}; box-shadow: {{ t.ring }}; font-weight: 700; font-size: 10px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: {{ t.color }};"><span style="display: var(--en);">{{ t.tagEn }}</span><span style="display: var(--ar);">{{ t.tagAr }}</span></span>
         </div>
       </sc-for>
-      <span style="padding: 12px 0 8px 0; font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ taskNoteEn }}</span><span style="display: var(--ar);">{{ taskNoteAr }}</span></span>
+      <span style="padding: 12px 0 8px 0; font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ taskNoteEn }}</span><span style="display: var(--ar);">{{ taskNoteAr }}</span></span>
     </div>
   </section>
 
@@ -192,7 +192,7 @@
         </div>
       </sc-for>
     </div>
-    <p style="margin: 0; font-weight: 400; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Hot, dusty conditions count as severe use: filters and fluids may need changing sooner. Your owner's manual has the exact schedule for your model.</span><span style="display: var(--ar);">تُعد الظروف الحارة والمغبرة استخداماً شاقاً، وقد تحتاج الفلاتر والسوائل إلى تغيير أبكر. يتضمن دليل المالك الجدول الدقيق لطرازك.</span></p>
+    <p style="margin: 0; font-weight: 500; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Hot, dusty conditions count as severe use: filters and fluids may need changing sooner. Your owner's manual has the exact schedule for your model.</span><span style="display: var(--ar);">تُعد الظروف الحارة والمغبرة استخداماً شاقاً، وقد تحتاج الفلاتر والسوائل إلى تغيير أبكر. يتضمن دليل المالك الجدول الدقيق لطرازك.</span></p>
   </section>
 
   <!-- Routine inspections + genuine parts selection -->
@@ -215,7 +215,7 @@
     <a href="#parts" style="display: flex; flex-direction: row; gap: 14px; align-items: center; padding: 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); color: var(--fg);">
       <span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 4px;">
         <span style="font-weight: 600; font-size: 16px; line-height: 22px;"><span style="display: var(--en);">Choosing genuine parts</span><span style="display: var(--ar);">اختيار القطع الأصلية</span></span>
-        <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Match to your VIN, buy from authorised dealers.</span><span style="display: var(--ar);">طابقها مع رقم الهيكل واشترِ من الوكلاء المعتمدين.</span></span>
+        <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Match to your VIN, buy from authorised dealers.</span><span style="display: var(--ar);">طابقها مع رقم الهيكل واشترِ من الوكلاء المعتمدين.</span></span>
       </span>
       <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
     </a>
@@ -225,7 +225,7 @@
   <section data-sub="warranty" id="warranty" data-name="Warranty" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 32px 0; box-sizing: border-box;">
     <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Warranty</span><span style="display: var(--ar);">الضمان</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Comprehensive cover, backed by authorised GWM dealers.</span><span style="display: var(--ar);">تغطية شاملة بدعم من وكلاء GWM المعتمدين.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Comprehensive cover, backed by authorised GWM dealers.</span><span style="display: var(--ar);">تغطية شاملة بدعم من وكلاء GWM المعتمدين.</span></p>
     </div>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 var(--px, 28px);">
       <sc-for list="{{ warrantyStats }}" as="w" hint-placeholder-count="4">
@@ -241,7 +241,7 @@
     <div data-name="Warranty by model" style="display: flex; flex-direction: column; gap: 12px;">
       <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 var(--px, 28px);">
         <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Warranty by model</span><span style="display: var(--ar);">الضمان حسب الطراز</span></h3>
-        <span style="font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Whichever comes first. Terms vary by market.*</span><span style="display: var(--ar);">أيهما أسبق. تختلف الشروط حسب السوق.*</span></span>
+        <span style="font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Whichever comes first. Terms vary by market.*</span><span style="display: var(--ar);">أيهما أسبق. تختلف الشروط حسب السوق.*</span></span>
       </div>
       <div role="group" aria-label="Filter by brand" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 4px var(--px, 28px);">
         <sc-for list="{{ warrBrands }}" as="wb" hint-placeholder-count="7">
@@ -260,7 +260,7 @@
               <dl style="margin: 0; display: flex; flex-direction: column;">
                 <sc-for list="{{ mw.lines }}" as="wl" hint-placeholder-count="3">
                   <div style="min-height: 48px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid rgba(var(--fg-rgb),0.08); visibility: {{ wl.vis }};">
-                    <dt style="font-weight: 400; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ wl.en }}</span><span style="display: var(--ar);">{{ wl.ar }}</span></dt>
+                    <dt style="font-weight: 500; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ wl.en }}</span><span style="display: var(--ar);">{{ wl.ar }}</span></dt>
                     <dd style="margin: 0; font-weight: 600; font-size: 14px; line-height: 20px; text-align: end; white-space: nowrap;"><span style="display: var(--en);">{{ wl.ven }}</span><span style="display: var(--ar);">{{ wl.var }}</span></dd>
                   </div>
                 </sc-for>
@@ -305,7 +305,7 @@
                   </span>
                   <span style="display: flex; flex-direction: column; gap: 2px; padding-top: 5px;">
                     <span style="font-weight: 600; font-size: 15px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span>
-                    <span style="display: {{ it.descDisp }}; font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ it.den }}</span><span style="display: var(--ar);">{{ it.dar }}</span></span>
+                    <span style="display: {{ it.descDisp }}; font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ it.den }}</span><span style="display: var(--ar);">{{ it.dar }}</span></span>
                   </span>
                 </li>
               </sc-for>
@@ -322,7 +322,7 @@
     <div data-name="Roadside card" class="gwm-block" style="position: relative; margin: 0 calc(-1 * var(--px, 28px)); display: flex; flex-direction: column; gap: 20px; padding: 40px var(--bpx, 28px); box-sizing: border-box; color: var(--fg);">
       <div style="display: flex; flex-direction: column; gap: 8px;">
         <span style="font-weight: 600; font-size: 20px; line-height: 26px;"><span style="display: var(--en);">24/7 Roadside Assistance</span><span style="display: var(--ar);">المساعدة على الطريق 24/7</span></span>
-        <span style="font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Help across the region, day or night.</span><span style="display: var(--ar);">مساعدة في أنحاء المنطقة، ليلاً أو نهاراً.</span></span>
+        <span style="font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Help across the region, day or night.</span><span style="display: var(--ar);">مساعدة في أنحاء المنطقة، ليلاً أو نهاراً.</span></span>
       </div>
       <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
         <sc-for list="{{ roadsideChips }}" as="rc" hint-placeholder-count="3">
@@ -333,7 +333,7 @@
         <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Roadside assistance</span><span style="display: var(--ar);">المساعدة على الطريق</span></span>
         <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
       </a>
-      <span style="font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Opens your local GWM dealer website.</span><span style="display: var(--ar);">يفتح موقع وكيل GWM المحلي.</span></span>
+      <span style="font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Opens your local GWM dealer website.</span><span style="display: var(--ar);">يفتح موقع وكيل GWM المحلي.</span></span>
     </div>
     <div style="display: flex; flex-direction: column; gap: 16px;">
       <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">What to do in case of</span><span style="display: var(--ar);">ماذا تفعل في حالة</span></span>
@@ -349,7 +349,7 @@
         <sc-for list="{{ emergSteps }}" as="s" hint-placeholder-count="4">
           <li style="display: flex; flex-direction: row; gap: 14px; align-items: flex-start;">
             <span style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; font-weight: 600; font-size: 13px; color: var(--fg);">{{ s.n }}</span>
-            <span style="padding-top: 3px; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span>
+            <span style="padding-top: 3px; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span>
           </li>
         </sc-for>
       </ol>
@@ -360,7 +360,7 @@
   <section data-sub="parts" id="parts" data-name="Genuine parts &amp; accessories" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 64px 0 32px 0; box-sizing: border-box;">
     <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Genuine parts &amp; accessories</span><span style="display: var(--ar);">قطع الغيار والإكسسوارات الأصلية</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Perfect fit, lasting quality and protected value.</span><span style="display: var(--ar);">ملاءمة مثالية وجودة تدوم وقيمة محفوظة.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Perfect fit, lasting quality and protected value.</span><span style="display: var(--ar);">ملاءمة مثالية وجودة تدوم وقيمة محفوظة.</span></p>
     </div>
     <div class="gwm-hscroll gwm-carousel" aria-label="Parts and accessories categories — scroll to see more" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
       <div style="display: flex; flex-direction: row; gap: 16px; padding: 0 var(--px, 28px); width: max-content;">
@@ -370,7 +370,7 @@
             <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0.05) 34%, rgba(19,18,26,0.8) 58%, rgba(19,18,26,0.97) 100%);"></div>
             <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 6px; padding: 20px; box-sizing: border-box;">
               <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px;"><span style="display: var(--en);">{{ pc.en }}</span><span style="display: var(--ar);">{{ pc.ar }}</span></h3>
-              <p style="margin: 0; font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ pc.den }}</span><span style="display: var(--ar);">{{ pc.dar }}</span></p>
+              <p style="margin: 0; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ pc.den }}</span><span style="display: var(--ar);">{{ pc.dar }}</span></p>
             </div>
           </article>
         </sc-for>
@@ -381,7 +381,7 @@
     <div data-name="Compatibility" style="display: flex; flex-direction: column; gap: 16px; margin: 0 var(--px, 28px); padding: 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
       <div style="display: flex; flex-direction: column; gap: 4px;">
         <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Check compatibility</span><span style="display: var(--ar);">تحقق من التوافق</span></h3>
-        <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Select your model to see which accessories fit.</span><span style="display: var(--ar);">اختر طرازك لمعرفة الإكسسوارات المناسبة.</span></span>
+        <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Select your model to see which accessories fit.</span><span style="display: var(--ar);">اختر طرازك لمعرفة الإكسسوارات المناسبة.</span></span>
       </div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
         <sc-for list="{{ fitDropdowns }}" as="dd" hint-placeholder-count="2">
@@ -409,7 +409,7 @@
       <ul aria-live="polite" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
         <sc-for list="{{ fitList }}" as="f" hint-placeholder-count="5">
           <li style="min-height: 48px; display: flex; flex-direction: row; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid rgba(var(--fg-rgb),0.07);">
-            <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></span>
+            <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></span>
             <span style="flex-shrink: 0; display: flex; flex-direction: row; gap: 6px; align-items: center; font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: {{ f.color }};">
               <span style="display: {{ f.showChk }}; width: 14px; height: 14px; background-color: var(--accent-check); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
               <span><span style="display: var(--en);">{{ f.sen }}</span><span style="display: var(--ar);">{{ f.sar }}</span></span>
@@ -429,7 +429,7 @@
         </div>
         <sc-for list="{{ versus }}" as="vs" hint-placeholder-count="5">
           <div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 10px 0; border-top: 1px solid rgba(var(--fg-rgb),0.07); align-items: center;">
-            <span role="rowheader" style="font-weight: 400; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ vs.en }}</span><span style="display: var(--ar);">{{ vs.ar }}</span></span>
+            <span role="rowheader" style="font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ vs.en }}</span><span style="display: var(--ar);">{{ vs.ar }}</span></span>
             <span role="cell" aria-label="Yes" style="min-height: 40px; border-radius: 12px; background-color: var(--surface); display: flex; justify-content: center; align-items: center;"><span style="width: 18px; height: 18px; background-color: var(--accent-check); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span></span>
             <span role="cell" style="min-height: 40px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); display: flex; justify-content: center; align-items: center; padding: 4px; text-align: center; font-weight: 600; font-size: 11px; line-height: 15px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ vs.aen }}</span><span style="display: var(--ar);">{{ vs.aar }}</span></span>
           </div>
@@ -440,11 +440,11 @@
     <div data-name="Parts warranty &amp; purchase" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px var(--px, 28px) 0 var(--px, 28px);">
       <div style="border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; gap: 8px; padding: 20px 16px; box-sizing: border-box;">
         <span style="font-weight: 300; font-size: 36px; line-height: 40px; color: var(--fg);"><span style="display: var(--en);">12 mo</span><span style="display: var(--ar);">12 شهراً</span></span>
-        <span style="font-weight: 400; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Parts warranty when dealer-fitted</span><span style="display: var(--ar);">ضمان القطع عند التركيب لدى الوكيل</span></span>
+        <span style="font-weight: 500; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Parts warranty when dealer-fitted</span><span style="display: var(--ar);">ضمان القطع عند التركيب لدى الوكيل</span></span>
       </div>
       <div style="border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; gap: 8px; padding: 20px 16px; box-sizing: border-box;">
         <span style="font-weight: 300; font-size: 36px; line-height: 40px; color: var(--fg);"><span style="display: var(--en);">Fitted</span><span style="display: var(--ar);">التركيب</span></span>
-        <span style="font-weight: 400; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">By GWM-trained technicians</span><span style="display: var(--ar);">بواسطة فنيين مدربين من GWM</span></span>
+        <span style="font-weight: 500; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">By GWM-trained technicians</span><span style="display: var(--ar);">بواسطة فنيين مدربين من GWM</span></span>
       </div>
     </div>
     <a class="gwm-btn-ghost" href="Dealers.dc.html" style="margin: 0 var(--px, 28px); height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 16px 0; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
@@ -458,12 +458,12 @@
   <section data-sub="recalls" id="recalls" data-name="Recall information" hidden="" style="display: none; position: relative; z-index: 1; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box">
     <div style="display: flex; flex-direction: column; gap: 12px;">
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Recall information</span><span style="display: var(--ar);">معلومات الاستدعاء</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Check your VIN for open recalls. Recall repairs are always free.</span><span style="display: var(--ar);">تحقق من رقم الهيكل لمعرفة الاستدعاءات المفتوحة. إصلاحات الاستدعاء مجانية دائماً.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Check your VIN for open recalls. Recall repairs are always free.</span><span style="display: var(--ar);">تحقق من رقم الهيكل لمعرفة الاستدعاءات المفتوحة. إصلاحات الاستدعاء مجانية دائماً.</span></p>
     </div>
     <form onSubmit="{{ checkVin }}" style="display: flex; flex-direction: column; gap: 10px;">
       <label for="vin" style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Vehicle identification number (VIN)</span><span style="display: var(--ar);">رقم هيكل المركبة (VIN)</span></label>
       <input id="vin" name="vin" type="text" inputmode="text" autocomplete="off" maxlength="17" placeholder="LGWEF6A5XNH000000" value="{{ vin }}" onChange="{{ onVin }}" aria-describedby="vin-hint" aria-invalid="{{ vinInvalid }}" dir="ltr" style="height: 52px; border-radius: 16px; border: 0; outline-offset: 2px; background-color: var(--surface); box-shadow: {{ vinRing }}; padding: 0 18px; font-family: var(--font); font-weight: 600; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg);">
-      <span id="vin-hint" style="font-weight: 400; font-size: 12px; line-height: 18px; color: {{ vinHintColor }};"><span style="display: var(--en);">{{ vinHintEn }}</span><span style="display: var(--ar);">{{ vinHintAr }}</span></span>
+      <span id="vin-hint" style="font-weight: 500; font-size: 12px; line-height: 18px; color: {{ vinHintColor }};"><span style="display: var(--en);">{{ vinHintEn }}</span><span style="display: var(--ar);">{{ vinHintAr }}</span></span>
       <button class="gwm-btn" type="submit" style="margin-top: 6px; height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--bg);">
         <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/search.svg) center / contain no-repeat;"></span>
         <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Check recalls</span><span style="display: var(--ar);">تحقق من الاستدعاءات</span></span>
@@ -474,11 +474,11 @@
         <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 16px; height: 16px; background-color: var(--accent-check); mask: url(assets/icons/check.svg) center / contain no-repeat;"></span></span>
         <span style="display: flex; flex-direction: column; gap: 4px;">
           <span style="font-weight: 700; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">No open recalls</span><span style="display: var(--ar);">لا توجد استدعاءات مفتوحة</span></span>
-          <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">VIN {{ vinShown }} has no outstanding recalls or service campaigns.</span><span style="display: var(--ar);">لا توجد حملات استدعاء أو خدمة معلّقة للرقم {{ vinShown }}.</span></span>
+          <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">VIN {{ vinShown }} has no outstanding recalls or service campaigns.</span><span style="display: var(--ar);">لا توجد حملات استدعاء أو خدمة معلّقة للرقم {{ vinShown }}.</span></span>
         </span>
       </div>
     </sc-if>
-    <p style="margin: 0; font-weight: 400; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Find your VIN on the registration card or at the base of the windscreen.</span><span style="display: var(--ar);">تجد رقم الهيكل في استمارة المركبة أو أسفل الزجاج الأمامي.</span></p>
+    <p style="margin: 0; font-weight: 500; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Find your VIN on the registration card or at the base of the windscreen.</span><span style="display: var(--ar);">تجد رقم الهيكل في استمارة المركبة أو أسفل الزجاج الأمامي.</span></p>
   </section>
 
   <!-- US-5.6 OWNER'S MANUALS -->
@@ -486,7 +486,7 @@
   <section data-sub="manuals" id="manuals" data-name="Owner's manuals" hidden="" style="display: none; position: relative; z-index: 1; flex-direction: column; gap: 20px; padding: 32px 0; box-sizing: border-box">
     <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Owner's manuals</span><span style="display: var(--ar);">أدلة المالك</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Download the manual for your model in English or Arabic.</span><span style="display: var(--ar);">حمّل دليل طرازك باللغة الإنجليزية أو العربية.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Download the manual for your model in English or Arabic.</span><span style="display: var(--ar);">حمّل دليل طرازك باللغة الإنجليزية أو العربية.</span></p>
     </div>
     <div role="group" aria-label="Brand" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 0 var(--px, 28px);">
       <sc-for list="{{ manualBrands }}" as="mb" hint-placeholder-count="7">
@@ -519,14 +519,14 @@
   <section data-sub="enquiry" id="enquiry" data-name="Service enquiry" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 24px; margin-top: 32px; padding: 40px 20px; box-sizing: border-box; scroll-margin-top: 80px;">
     <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 8px;">
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Service booking &amp; enquiry</span><span style="display: var(--ar);">حجز الخدمة والاستفسارات</span></h2>
-      <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">For service complaints or enquiries, please write to </span><span style="display: var(--ar);">للشكاوى أو الاستفسارات المتعلقة بالخدمة، يرجى مراسلتنا على </span><a href="mailto:gwm@gwm.cn" style="color: var(--fg); font-weight: 700; text-decoration: underline;">gwm@gwm.cn</a><span style="display: var(--en);"> or submit your request through the form below.</span><span style="display: var(--ar);"> أو إرسال طلبك عبر النموذج أدناه.</span></p>
+      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">For service complaints or enquiries, please write to </span><span style="display: var(--ar);">للشكاوى أو الاستفسارات المتعلقة بالخدمة، يرجى مراسلتنا على </span><a href="mailto:gwm@gwm.cn" style="color: var(--fg); font-weight: 700; text-decoration: underline;">gwm@gwm.cn</a><span style="display: var(--en);"> or submit your request through the form below.</span><span style="display: var(--ar);"> أو إرسال طلبك عبر النموذج أدناه.</span></p>
     </div>
     <sc-if value="{{ enqSent }}" hint-placeholder-val="{{ false }}">
       <div role="status" style="display: flex; flex-direction: row; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 16px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.08);">
         <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 16px; height: 16px; background-color: var(--accent-check); mask: url(assets/icons/check.svg) center / contain no-repeat;"></span></span>
         <span style="display: flex; flex-direction: column; gap: 4px;">
           <span style="font-weight: 700; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Request sent</span><span style="display: var(--ar);">تم إرسال الطلب</span></span>
-          <span style="font-weight: 400; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Thank you. Our team will contact you shortly.</span><span style="display: var(--ar);">شكراً لك. سيتواصل معك فريقنا قريباً.</span></span>
+          <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Thank you. Our team will contact you shortly.</span><span style="display: var(--ar);">شكراً لك. سيتواصل معك فريقنا قريباً.</span></span>
         </span>
       </div>
     </sc-if>
@@ -575,20 +575,20 @@
       <div style="display: flex; flex-direction: column; gap: 6px;">
         <label for="enq-vin" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">VIN (vehicle identification number) *</span><span style="display: var(--ar);">رقم هيكل المركبة (VIN) *</span></label>
         <input id="enq-vin" name="vin" type="text" required="" minlength="17" maxlength="17" placeholder="17 CHARACTERS" aria-describedby="enq-vin-hint" dir="ltr" autocomplete="off" style="height: 48px; border-radius: 12px; border: 0; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 0 14px; font-family: var(--font); font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg);">
-        <span id="enq-vin-hint" style="font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Found on your registration card or at the bottom of the windscreen.</span><span style="display: var(--ar);">تجده في استمارة المركبة أو أسفل الزجاج الأمامي.</span></span>
+        <span id="enq-vin-hint" style="font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Found on your registration card or at the bottom of the windscreen.</span><span style="display: var(--ar);">تجده في استمارة المركبة أو أسفل الزجاج الأمامي.</span></span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 6px;">
         <label for="enq-msg" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Message *</span><span style="display: var(--ar);">الرسالة *</span></label>
-        <textarea id="enq-msg" name="message" required="" rows="5" style="border-radius: 12px; border: 0; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 12px 14px; font-family: var(--font); font-weight: 400; font-size: 14px; line-height: 21px; color: var(--fg); resize: vertical;"></textarea>
+        <textarea id="enq-msg" name="message" required="" rows="5" style="border-radius: 12px; border: 0; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 12px 14px; font-family: var(--font); font-weight: 500; font-size: 14px; line-height: 21px; color: var(--fg); resize: vertical;"></textarea>
       </div>
-      <span style="font-weight: 400; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">* Required field</span><span style="display: var(--ar);">* حقل مطلوب</span></span>
+      <span style="font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">* Required field</span><span style="display: var(--ar);">* حقل مطلوب</span></span>
       <button class="gwm-btn" type="submit" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
         <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Submit request</span><span style="display: var(--ar);">إرسال الطلب</span></span>
         <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
       </button>
     </form>
   </section>
-  <p style="position: relative; z-index: 1; margin: 0; padding: 24px var(--px, 28px) 0 var(--px, 28px); font-weight: 400; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7); display: none"><span style="display: var(--en);">Terms vary by model and country. See your warranty booklet or dealer.</span><span style="display: var(--ar);">تختلف الشروط حسب الطراز والدولة. راجع كتيّب الضمان أو الوكيل.</span></p>
+  <p style="position: relative; z-index: 1; margin: 0; padding: 24px var(--px, 28px) 0 var(--px, 28px); font-weight: 500; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7); display: none"><span style="display: var(--en);">Terms vary by model and country. See your warranty booklet or dealer.</span><span style="display: var(--ar);">تختلف الشروط حسب الطراز والدولة. راجع كتيّب الضمان أو الوكيل.</span></p>
 
   <div style="position: relative; z-index: 1;">
     <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,415px"></dc-import>
