@@ -7,7 +7,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=68"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=70"></helmet>
 <header data-name="Header" class="gwm-hdr" style="position: relative; height: 68px; display: flex; flex-direction: column; justify-content: center; width: 100%;">
   <sc-if value="{{ gradient }}" hint-placeholder-val="{{ true }}">
     <div data-name="Header gradient" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 132px; pointer-events: none; background: linear-gradient(180deg, rgba(var(--bg-rgb),0.92) 0%, rgba(var(--bg-rgb),0.65) 40%, rgba(var(--bg-rgb),0.25) 72%, rgba(var(--bg-rgb),0) 100%);"></div>
@@ -16,17 +16,54 @@
     <a href="Home.dc.html" aria-label="GWM home" style="display: block; width: 122px; height: 26px; margin: 1px 0; background-color: rgb(255,255,255); mask: url(assets/icons/gwm-logo.svg) left center / contain no-repeat; flex-shrink: 0;"></a>
     <nav class="gwm-dnav" aria-label="Main navigation">
       <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
-        <div class="gwm-dnav-item">
+        <div class="gwm-dnav-item" data-mega="{{ n.group }}">
           <sc-if value="{{ n.link }}" hint-placeholder-val="{{ true }}">
             <a href="{{ n.href }}" class="gwm-dnav-link" aria-current="{{ n.cur }}"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span></a>
           </sc-if>
           <sc-if value="{{ n.group }}" hint-placeholder-val="{{ false }}">
             <button type="button" class="gwm-dnav-link" aria-haspopup="true"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span><span class="gwm-chev" aria-hidden="true"></span></button>
-            <div class="gwm-dd">
-              <sc-for list="{{ n.sub }}" as="sb" hint-placeholder-count="6">
-                <a href="{{ sb.href }}" class="gwm-dd-link"><span style="display: var(--en);">{{ sb.en }}</span><span style="display: var(--ar);">{{ sb.ar }}</span></a>
-              </sc-for>
-            </div>
+            <sc-if value="{{ n.isBrands }}" hint-placeholder-val="{{ false }}">
+              <div class="gwm-dd gwm-mm gwm-mm-brands">
+                <div class="gwm-mm-rail">
+                  <sc-for list="{{ mmBrands }}" as="b" hint-placeholder-count="6">
+                    <a href="{{ b.href }}" class="gwm-mm-b" data-on="{{ b.on }}" onMouseEnter="{{ b.pick }}" onFocus="{{ b.pick }}" aria-label="{{ b.name }}">
+                      <span aria-hidden="true" class="gwm-mm-logo" style="width: {{ b.lw }}px; height: {{ b.lh }}px; -webkit-mask: {{ b.mask }}; mask: {{ b.mask }};"></span>
+                      <span class="gwm-mm-n"><span style="display: var(--en);">{{ b.countEn }}</span><span style="display: var(--ar);">{{ b.countAr }}</span></span>
+                    </a>
+                  </sc-for>
+                  <a href="Brands.dc.html" class="gwm-mm-all"><span style="display: var(--en);">All brands</span><span style="display: var(--ar);">جميع العلامات</span><span aria-hidden="true" class="gwm-mm-arr"></span></a>
+                </div>
+                <div class="gwm-mm-main">
+                  <div class="gwm-mm-head">
+                    <p class="gwm-mm-tag"><span style="display: var(--en);">{{ mmCur.en }}</span><span style="display: var(--ar);">{{ mmCur.ar }}</span></p>
+                    <a href="{{ mmCur.href }}" class="gwm-mm-more"><span style="display: var(--en);">{{ mmCur.moreEn }}</span><span style="display: var(--ar);">{{ mmCur.moreAr }}</span><span aria-hidden="true" class="gwm-mm-arr"></span></a>
+                  </div>
+                  <div class="gwm-mm-grid">
+                    <sc-for list="{{ mmCur.models }}" as="m" hint-placeholder-count="7">
+                      <a href="{{ m.href }}" class="gwm-mm-car">
+                        <span aria-hidden="true" class="gwm-mm-pic"><span style="width: {{ m.cw }}; height: {{ m.ch }}; background: {{ m.ci }} {{ m.cp }} / {{ m.cs }} no-repeat;"></span></span>
+                        <span class="gwm-mm-name">{{ m.name }}</span>
+                        <span class="gwm-mm-meta"><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span><span class="gwm-mm-pt">{{ m.pt }}</span></span>
+                      </a>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ n.isDiscover }}" hint-placeholder-val="{{ false }}">
+              <div class="gwm-dd gwm-mm gwm-mm-disc">
+                <sc-for list="{{ n.sub }}" as="sb" hint-placeholder-count="3">
+                  <a href="{{ sb.href }}" class="gwm-mm-card">
+                    <span aria-hidden="true" class="gwm-mm-ph" style="background-image: url({{ sb.img }});"></span>
+                    <span class="gwm-mm-cap">
+                      <span class="gwm-mm-ct"><span style="display: var(--en);">{{ sb.en }}</span><span style="display: var(--ar);">{{ sb.ar }}</span></span>
+                      <span class="gwm-mm-cd"><span style="display: var(--en);">{{ sb.den }}</span><span style="display: var(--ar);">{{ sb.dar }}</span></span>
+                    </span>
+                    <span aria-hidden="true" class="gwm-mm-go"></span>
+                  </a>
+                </sc-for>
+              </div>
+            </sc-if>
           </sc-if>
         </div>
       </sc-for>
@@ -168,22 +205,76 @@ class Component extends DCLogic {
       barBlur: gradient ? 'blur(10px)' : 'blur(16px)',
       onMenu: this.props.onMenu, onLanguage: this.props.onLanguage, onSearch: this.props.onSearch,
       nav: this.nav(),
+      ...this.mega(),
       hasTheme: !!this.props.onTheme,
       themeLabel: theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme',
       themeIcon: `url(assets/icons/${theme === 'light' ? 'bedtime' : 'clear_day'}.svg) center / contain no-repeat`,
       flipTheme: () => this.props.onTheme && this.props.onTheme(theme === 'light' ? 'dark' : 'light'),
     };
   }
+  // Brands mega menu: brand rail on the start side, the hovered brand's line-up (cut-out cars) on the end side.
+  // Same model data and cut-out crops as the Brands catalogue (Brands.dc.html).
+  mega() {
+    const BR = [
+      { id: 'haval', name: 'HAVAL', en: 'Smart family SUVs for everyday life', ar: 'سيارات SUV عائلية ذكية للحياة اليومية', lw: 104, lh: 13, mask: 'url(assets/img/bd77a8b02e4c1f8e.png) center / cover no-repeat', href: 'Haval.dc.html' },
+      { id: 'tank', name: 'TANK', en: 'Luxury off-roaders built to go anywhere', ar: 'سيارات دفع رباعي فاخرة تصل إلى أي مكان', lw: 91, lh: 13, mask: 'url(assets/img/2439a505f52f3cc0.png) 98.408% 40.991% / 191.650% 120% no-repeat' },
+      { id: 'wey', name: 'WEY', en: 'Premium new-energy SUVs', ar: 'سيارات SUV فاخرة بالطاقة الجديدة', lw: 102, lh: 13, mask: 'url(assets/icons/wey.svg) center / contain no-repeat' },
+      { id: 'poer', name: 'POER', en: 'High-performance pickups', ar: 'بيك أب عالية الأداء', lw: 79, lh: 13, mask: 'url(assets/img/86637ee9748608b6.webp) 41.176% 42.308% / 115.315% 533.333% no-repeat' },
+      { id: 'ora', name: 'ORA', en: 'Electric cars with character', ar: 'سيارات كهربائية بشخصية مميزة', lw: 73, lh: 13, mask: 'url(assets/icons/ora.svg) center / contain no-repeat' },
+      { id: 'wingle', name: 'WINGLE', en: 'Tough, dependable work pickups', ar: 'بيك أب عملية قوية يُعتمد عليها', lw: 94, lh: 12, mask: 'url(assets/img/d4f2bd2a33c00a92.png) 10.685% 52.724% / 124.031% 318.846% no-repeat' },
+    ];
+    const BODY = { city: ['City SUV', 'SUV للمدينة'], offroad: ['Offroad SUV', 'SUV للطرق الوعرة'], crossover: ['Cross-over', 'كروس أوفر'], pickup: ['Pickup', 'بيك أب'] };
+    const PT = { ice: 'ICE', hev: 'HEV', phev: 'PHEV', bev: 'BEV' };
+    const TK = [0.82, 0.09, 0.82, 0.09];
+    const M = [
+      ['haval', 'HAVAL V7', ['ice'], 'offroad', '07ad7ad72b70f63c.webp', [297, 126], [0.7399, 0.1351, 0.5586, 0.2432], 'Product.dc.html'],
+      ['haval', 'H6', ['ice', 'hev', 'phev'], 'city', '056f4768b2869a39.png', [352, 118], [1, 0, 0.6689, 0.2266]],
+      ['haval', 'H6 GT', ['ice'], 'crossover', '421fadd44e6ac3a5.png', [352, 103], [0.9982, 0.0009, 0.5211, 0.2324]],
+      ['haval', 'JOLION', ['ice', 'hev'], 'crossover', 'fig/car-jolion.png', [480, 126], [1, 0, 0.4662, 0.2618]],
+      ['haval', 'JOLION MAX', ['ice'], 'city', 'fig/car-jolion-max.png', [467, 126], [0.9996, 0.0002, 0.3377, 0.4199]],
+      ['haval', 'H7', ['ice', 'hev'], 'city', 'fig/car-h7.png', [520, 126], [0.9971, 0.0015, 0.4402, 0.3098]],
+      ['haval', 'H9', ['ice'], 'offroad', '96bdf839c6ffb46f.png', [352, 118], [1, 0, 0.6348, 0.2504]],
+      ['tank', 'TANK 300', ['ice', 'hev'], 'offroad', '81a31f8cfe25e09c.png', [224, 126], TK],
+      ['tank', 'TANK 500', ['ice', 'hev'], 'offroad', '95dcb6268d0ef963.png', [224, 126], TK],
+      ['tank', 'TANK 700', ['hev', 'phev'], 'offroad', 'fig/car-tank700.webp', [218, 126], null],
+      ['wey', 'WEY V9X', ['phev'], 'city', 'fig/car-wey-v9x.png', [352, 126], [1.5043, -0.2521, 0.8077, 0.0962]],
+      ['poer', 'GWM POER', ['ice'], 'pickup', 'd586264d14101ec9.png', [224, 126], TK],
+      ['ora', 'ORA 5', ['bev'], 'crossover', 'fig/car-ora5.png', [252, 126], [0.7763, 0.0758, 0.7763, 0.1675]],
+      ['wingle', 'WINGLE 7', ['ice'], 'pickup', 'fig/car-wingle7.png', [239, 126], [0.8595, 0.0704, 0.859, 0.0705]],
+      ['wingle', 'WINGLE 5', ['ice'], 'pickup', 'fig/car-wingle5.png', [342, 126], [0.9524, 0.0238, 0.6238, 0.1782]],
+    ];
+    const pos = (t, k) => (Math.abs(1 - k) < 1e-3 ? 0 : t / (1 - k) * 100).toFixed(2) + '%';
+    const car = ([, name, pt, body, f, c, cr, href]) => ({
+      name, href: href || 'Brands.dc.html', bodyEn: BODY[body][0], bodyAr: BODY[body][1], pt: pt.map(p => PT[p]).join(' · '),
+      ci: `url(assets/img/${f})`, cw: `${(c[0] / 352 * 100).toFixed(2)}%`, ch: `${(c[1] / 126 * 100).toFixed(2)}%`,
+      cs: cr ? `${(100 / cr[0]).toFixed(2)}% ${(100 / cr[2]).toFixed(2)}%` : 'contain',
+      cp: cr ? `${pos(cr[1], cr[0])} ${pos(cr[3], cr[2])}` : 'center',
+    });
+    const curId = (this.state && this.state.mm) || 'haval';
+    const mmBrands = BR.map(b => {
+      const n = M.filter(m => m[0] === b.id).length;
+      return { ...b, href: b.href || 'Brands.dc.html', on: b.id === curId, countEn: `${n} ${n === 1 ? 'model' : 'models'}`, countAr: `${n} طراز`, pick: () => { if (!this.state || this.state.mm !== b.id) this.setState({ mm: b.id }); } };
+    });
+    const cb = BR.find(b => b.id === curId);
+    return { mmBrands, mmCur: { id: cb.id, en: cb.en, ar: cb.ar, href: cb.href || 'Brands.dc.html', moreEn: `All ${cb.name} models`, moreAr: `جميع طرازات ${cb.name}`, models: M.filter(m => m[0] === cb.id).map(car) } };
+  }
   // Desktop navigation (≥1024px; the burger menu is used below that). Same structure as the mobile menu.
   nav() {
     const page = (typeof location !== 'undefined' && (location.pathname.split('/').pop() || '')) || '';
     const L = (en, ar, href) => ({ link: true, group: false, en, ar, href, cur: page && href.split('#')[0] === page ? 'page' : undefined });
-    const G = (en, ar, sub) => ({ link: false, group: true, en, ar, sub });
+    const G = (en, ar, sub, kind) => ({ link: false, group: true, en, ar, sub, isBrands: kind === 'brands', isDiscover: kind === 'discover' });
     const S = (en, ar, href) => ({ en, ar, href });
     return [
-      G('Brands', 'العلامات', [S('All brands', 'جميع العلامات', 'Brands.dc.html'), S('HAVAL', 'HAVAL', 'Brands.dc.html'), S('TANK', 'TANK', 'Brands.dc.html'), S('WEY', 'WEY', 'Brands.dc.html'), S('POER', 'POER', 'Brands.dc.html'), S('ORA', 'ORA', 'Brands.dc.html'), S('WINGLE', 'WINGLE', 'Brands.dc.html')]),
+      G('Brands', 'العلامات', [], 'brands'),
       L('Owners', 'الملاك', 'Owners-Aftersales.dc.html'),
-      G('Discover GWM', 'اكتشف GWM', [S('About GWM', 'عن GWM', 'About.dc.html'), S('Technology & Innovation', 'التقنية والابتكار', 'Innovations.dc.html'), S('Motorsport & Lifestyle', 'رياضة السيارات وأسلوب الحياة', 'Motorsport.dc.html')]),
+      G('Discover GWM', 'اكتشف GWM', [
+        { en: 'About GWM', ar: 'عن GWM', href: 'About.dc.html', img: 'assets/img/fig/hero-3-v9x-studio.webp',
+          den: 'Six brands covering SUVs, pickups, new energy vehicles and premium off-road vehicles.', dar: 'ست علامات تغطي سيارات SUV والبيك أب ومركبات الطاقة الجديدة ومركبات الطرق الوعرة الفاخرة.' },
+        { en: 'Technology & Innovation', ar: 'التقنية والابتكار', href: 'Innovations.dc.html', img: 'assets/img/fig/tech-v8.jpg',
+          den: 'One set of core technologies, developed in-house and shared by every GWM brand.', dar: 'مجموعة واحدة من التقنيات الأساسية المطوّرة داخلياً، تتشاركها جميع علامات GWM.' },
+        { en: 'Motorsport & Lifestyle', ar: 'رياضة السيارات وأسلوب الحياة', href: 'Motorsport.dc.html', img: 'assets/img/fig/hero-2-tank-ridge.webp',
+          den: 'Proven in the world’s toughest desert. Shared with a community of explorers.', dar: 'مُختبرة في أقسى صحارى العالم. ومشتركة مع مجتمع من المستكشفين.' },
+      ], 'discover'),
       L('News', 'الأخبار', 'News.dc.html'),
       L('Fleet Business', 'الأساطيل والأعمال', 'Fleet-Business.dc.html'),
       L('Contact Us', 'اتصل بنا', 'Contact.dc.html'),

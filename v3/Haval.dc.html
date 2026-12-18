@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="./gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js?v=2"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css?v=70"><title>GWM — HAVAL</title><style>
+.hv { font-family: var(--font); color: var(--fg); }
+.hv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Hero: cinematic brand photo, logo and one line, the line-up in numbers */
+.hv-hero { position: relative; z-index: 1; isolation: isolate; overflow: hidden; min-height: 600px; height: 86svh; max-height: 860px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--px, 20px) 40px; box-sizing: border-box; color: #fff; background-color: rgb(8,8,10); }
+.hv-hero-img { position: absolute; inset: 0; z-index: -2; background: url(assets/img/fig/hero-2-h9.webp) 62% 50% / cover no-repeat; animation: hv-kb 14s ease-out both; }
+.hv-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,8,10,0.55) 0%, rgba(8,8,10,0) 26%, rgba(8,8,10,0) 45%, rgba(8,8,10,0.92) 100%); }
+@keyframes hv-kb { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hv-logo { display: block; width: min(320px, 72vw); aspect-ratio: 130 / 16; background-color: #fff; -webkit-mask: url(assets/img/bd77a8b02e4c1f8e.png) center / cover no-repeat; mask: url(assets/img/bd77a8b02e4c1f8e.png) center / cover no-repeat; }
+.hv-hero h1 { margin: 0; }
+.hv-lead { margin: 18px 0 0; max-width: 520px; font-size: 20px; line-height: 28px; font-weight: 500; color: rgba(255,255,255,0.88); }
+.hv-facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 28px 0 0; padding: 20px 0 0; border-top: 1px solid rgba(255,255,255,0.16); }
+.hv-fact { display: flex; flex-direction: column; gap: 2px; }
+.hv-fact b { font-weight: 600; font-size: 28px; line-height: 32px; color: #fff; }
+.hv-fact > span { font-size: 13px; line-height: 18px; color: rgba(255,255,255,0.65); }
+/* Filter bar: sticky under the header */
+.hv-bar { position: sticky; top: 76px; z-index: 30; margin: 20px var(--px, 20px) 0; padding: 6px; border-radius: 16px; background-color: var(--header-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.08); display: flex; flex-direction: column; gap: 6px; }
+.hv-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.hv-row::-webkit-scrollbar { display: none; }
+.hv-chip { flex-shrink: 0; height: 40px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.8); background-color: transparent; transition: background-color .2s, color .2s; }
+.hv-chip:hover { background-color: rgba(var(--fg-rgb),0.06); color: var(--fg); }
+.hv-chip[aria-pressed="true"] { background-color: var(--fg); color: var(--bg); }
+.hv-chip i { font-style: normal; font-size: 11px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background-color: rgba(var(--fg-rgb),0.1); }
+.hv-chip[aria-pressed="true"] i { background-color: rgba(var(--bg-rgb),0.18); }
+.hv-sep { flex-shrink: 0; width: 1px; margin: 8px 4px; background-color: rgba(var(--fg-rgb),0.14); }
+.hv-lineup { position: relative; z-index: 1; padding: 32px var(--px, 20px) calc(48px * var(--sp, 1)); display: flex; flex-direction: column; gap: 20px; }
+.hv-lineup h2 { margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; }
+.hv-count { margin: -12px 0 0; font-size: 14px; color: rgba(var(--fg-rgb),0.65); }
+/* Featured (flagship) card */
+.hv-feat { position: relative; isolation: isolate; overflow: hidden; border-radius: 24px; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 14px; background: radial-gradient(ellipse 60% 60% at 70% 75%, rgba(var(--fg-rgb),0.10) 0%, rgba(var(--fg-rgb),0) 70%), linear-gradient(165deg, rgba(var(--fg-rgb),0.08) 0%, rgba(var(--fg-rgb),0.025) 60%, rgba(var(--fg-rgb),0.015) 100%), var(--surface); box-shadow: inset 0 1px 0 rgba(var(--fg-rgb),0.07); }
+.hv-eyebrow { font-size: 13px; font-weight: 500; color: rgba(var(--fg-rgb),0.65); }
+.hv-feat h3 { margin: 0; font-weight: 600; font-size: 34px; line-height: 38px; }
+.hv-feat p { margin: 0; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75); }
+.hv-feat-pic { position: relative; display: flex; justify-content: center; aspect-ratio: 352 / 126; margin: 6px -8px; }
+.hv-feat-pic > span { display: block; align-self: center; filter: drop-shadow(0 24px 24px rgba(0,0,0,0.45)); }
+.hv-specs { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.hv-spec b { display: block; font-weight: 600; font-size: 22px; line-height: 28px; }
+.hv-spec b small { font-size: 13px; font-weight: 500; margin-inline-start: 3px; color: rgba(var(--fg-rgb),0.7); }
+.hv-spec > span { font-size: 12px; line-height: 16px; color: rgba(var(--fg-rgb),0.6); }
+.hv-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.hv-btn { height: 48px; padding: 0 22px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 14px; font-weight: 600; white-space: nowrap; transition: opacity .2s, background-color .2s; }
+.hv-btn-p { background-color: var(--fg); color: var(--bg) !important; }
+.hv-btn-p:hover { opacity: .88; }
+.hv-btn-g { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); color: var(--fg); }
+.hv-btn-g:hover { background-color: rgba(var(--fg-rgb),0.06); }
+.hv-ico { width: 16px; height: 16px; background-color: currentColor; -webkit-mask: url(assets/icons/arrow.svg) center / contain no-repeat; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip)); }
+/* Model cards: the car breaks out of the top edge */
+.hv-grid { display: grid; grid-template-columns: 1fr; gap: 72px 16px; padding-top: 64px; }
+.hv-card { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 0 20px 20px; border-radius: 20px; background: linear-gradient(165deg, rgba(var(--fg-rgb),0.07) 0%, rgba(var(--fg-rgb),0.025) 60%, rgba(var(--fg-rgb),0.015) 100%), var(--surface); box-shadow: inset 0 1px 0 rgba(var(--fg-rgb),0.07); transition: box-shadow .3s, transform .4s cubic-bezier(.16,1,.3,1); }
+.hv-card:hover { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.16); transform: translateY(-4px); }
+.hv-card-pic { display: flex; justify-content: center; aspect-ratio: 352 / 126; margin: -64px -28px 8px; }
+.hv-card-pic > span { display: block; align-self: center; filter: drop-shadow(0 18px 18px rgba(0,0,0,0.4)); transition: transform .6s cubic-bezier(.16,1,.3,1); }
+.hv-card:hover .hv-card-pic > span { transform: translateX(calc(-8px * var(--flip))) scale(1.04); }
+.hv-card h3 { margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; }
+.hv-card-body { font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.65); }
+.hv-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; }
+.hv-pill { height: 26px; padding: 0 10px; border-radius: 13px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; color: rgba(var(--fg-rgb),0.8); background-color: rgba(var(--fg-rgb),0.07); }
+.hv-card-go { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; height: 40px; font-size: 14px; font-weight: 600; color: var(--fg); }
+.hv-card-go::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+.hv-card:hover .hv-ico { translate: calc(4px * var(--flip)) 0; }
+.hv-ico { transition: translate .3s; }
+.hv-empty { padding: 40px 0; text-align: center; color: rgba(var(--fg-rgb),0.65); }
+/* Closing links */
+.hv-next { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 12px; padding: 0 var(--px, 20px) calc(56px * var(--sp, 1)); }
+.hv-next a { position: relative; isolation: isolate; overflow: hidden; min-height: 200px; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; color: #fff; background-color: rgb(12,13,16); }
+.hv-next-img { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; transition: transform 1s cubic-bezier(.16,1,.3,1); }
+.hv-next a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,8,10,0.1) 0%, rgba(8,8,10,0.85) 100%); }
+.hv-next a:hover .hv-next-img { transform: scale(1.05); }
+.hv-next b { font-weight: 600; font-size: 22px; line-height: 28px; display: inline-flex; align-items: center; gap: 10px; }
+.hv-next a > span:not(.hv-next-img) { font-size: 14px; line-height: 20px; color: rgba(255,255,255,0.75); }
+@media (min-width: 768px) {
+  .hv-hero { padding-bottom: 56px; }
+  .hv-bar { flex-direction: row; align-items: center; width: fit-content; max-width: calc(100% - 2 * var(--px, 20px)); box-sizing: border-box; }
+  .hv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hv-feat { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "txt pic" "specs pic" "acts pic"; align-items: center; padding: 40px; gap: 16px 24px; }
+  .hv-feat-txt { grid-area: txt; display: flex; flex-direction: column; gap: 12px; }
+  .hv-feat-pic { grid-area: pic; margin: 0; }
+  .hv-specs { grid-area: specs; }
+  .hv-feat .hv-acts { grid-area: acts; }
+  .hv-feat h3 { font-size: 48px; line-height: 52px; }
+  .hv-next { grid-template-columns: 1fr 1fr; }
+  .hv-next a { min-height: 260px; padding: 32px; }
+}
+@media (min-width: 1024px) {
+  .hv-hero { padding-inline: var(--gut); padding-bottom: 64px; }
+  .hv-logo { width: 420px; }
+  .hv-lead { font-size: 22px; line-height: 30px; }
+  .hv-bar { margin-inline: var(--gut); }
+  .hv-lineup, .hv-next { padding-inline: var(--gut); }
+  .hv-lineup h2 { font-size: 32px; line-height: 38px; }
+  .hv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style></helmet>
+<div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
+<div class="gwm-rsp gwm-dsk gwm-haval hv" data-screen-label="HAVAL" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
+
+  <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
+    <dc-import name="GWM Header" theme="{{ theme }}" on-theme="{{ setTheme }}" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+  </div>
+
+  <section data-name="Hero" class="hv-hero">
+    <div aria-hidden="true" class="hv-hero-img"></div>
+    <h1><span aria-hidden="true" class="hv-logo"></span><span class="hv-sr">HAVAL</span></h1>
+    <p class="hv-lead"><span style="display: var(--en);">Smart family SUVs for everyday life</span><span style="display: var(--ar);">سيارات SUV عائلية ذكية للحياة اليومية</span></p>
+    <div class="hv-facts">
+      <div class="hv-fact"><b>{{ total }}</b><span><span style="display: var(--en);">Models</span><span style="display: var(--ar);">طرازات</span></span></div>
+      <div class="hv-fact"><b>3</b><span><span style="display: var(--en);">Body types</span><span style="display: var(--ar);">أنواع الهيكل</span></span></div>
+      <div class="hv-fact"><b>ICE · HEV · PHEV</b><span><span style="display: var(--en);">Powertrains</span><span style="display: var(--ar);">أنظمة الدفع</span></span></div>
+    </div>
+  </section>
+
+  <div class="hv-bar" role="group" aria-label="Filter models">
+    <div class="hv-row">
+      <sc-for list="{{ bodyChips }}" as="c" hint-placeholder-count="4">
+        <button type="button" class="hv-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span><i>{{ c.n }}</i></button>
+      </sc-for>
+    </div>
+    <span aria-hidden="true" class="hv-sep"></span>
+    <div class="hv-row">
+      <sc-for list="{{ ptChips }}" as="c" hint-placeholder-count="4">
+        <button type="button" class="hv-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span><i>{{ c.n }}</i></button>
+      </sc-for>
+    </div>
+  </div>
+
+  <section data-name="Line-up" class="hv-lineup" aria-live="polite">
+    <h2><span style="display: var(--en);">The HAVAL line-up</span><span style="display: var(--ar);">تشكيلة HAVAL</span></h2>
+    <p class="hv-count"><span style="display: var(--en);">{{ countEn }}</span><span style="display: var(--ar);">{{ countAr }}</span></p>
+
+    <sc-if value="{{ showFeat }}" hint-placeholder-val="{{ true }}">
+      <article class="hv-feat">
+        <div class="hv-feat-txt">
+          <span class="hv-eyebrow"><span style="display: var(--en);">Featured model</span><span style="display: var(--ar);">طراز مميز</span></span>
+          <h3>HAVAL V7</h3>
+          <p><span style="display: var(--en);">A new perspective on every day.</span><span style="display: var(--ar);">منظور جديد لكل يوم.</span></p>
+        </div>
+        <div aria-hidden="true" class="hv-feat-pic"><span style="width: {{ feat.cw }}; height: {{ feat.ch }}; background: {{ feat.ci }} {{ feat.cp }} / {{ feat.cs }} no-repeat;"></span></div>
+        <div class="hv-specs">
+          <div class="hv-spec"><b>2.0<small>T</small></b><span><span style="display: var(--en);">Engine</span><span style="display: var(--ar);">المحرك</span></span></div>
+          <div class="hv-spec"><b>228<small>HP</small></b><span><span style="display: var(--en);">Max power</span><span style="display: var(--ar);">القوة القصوى</span></span></div>
+          <div class="hv-spec"><b>380<small>N·m</small></b><span><span style="display: var(--en);">Max torque</span><span style="display: var(--ar);">عزم الدوران الأقصى</span></span></div>
+        </div>
+        <div class="hv-acts">
+          <a href="Product.dc.html" class="hv-btn hv-btn-p"><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span><span aria-hidden="true" class="hv-ico"></span></a>
+          <a href="Compare.dc.html" class="hv-btn hv-btn-g"><span style="display: var(--en);">Compare</span><span style="display: var(--ar);">قارن</span></a>
+        </div>
+      </article>
+    </sc-if>
+
+    <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}">
+      <p class="hv-empty"><span style="display: var(--en);">No HAVAL models match these filters.</span><span style="display: var(--ar);">لا توجد طرازات HAVAL تطابق هذه الفلاتر.</span></p>
+    </sc-if>
+
+    <div class="hv-grid">
+      <sc-for list="{{ cards }}" as="m" hint-placeholder-count="6">
+        <article class="hv-card">
+          <div aria-hidden="true" class="hv-card-pic"><span style="width: {{ m.cw }}; height: {{ m.ch }}; background: {{ m.ci }} {{ m.cp }} / {{ m.cs }} no-repeat;"></span></div>
+          <h3>{{ m.name }}</h3>
+          <span class="hv-card-body"><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span></span>
+          <div class="hv-pills"><sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2"><span class="hv-pill">{{ p }}</span></sc-for></div>
+          <a href="{{ m.href }}" class="hv-card-go" aria-label="{{ m.label }}"><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span><span aria-hidden="true" class="hv-ico"></span></a>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-name="Next steps" class="hv-next">
+    <a href="Compare.dc.html"><span aria-hidden="true" class="hv-next-img" style="background-image: url(assets/img/11c340ed55c279ee.webp);"></span><b><span style="display: var(--en);">Compare models</span><span style="display: var(--ar);">قارن الطرازات</span><span aria-hidden="true" class="hv-ico"></span></b><span><span style="display: var(--en);">Up to 3 models side by side.</span><span style="display: var(--ar);">حتى 3 طرازات جنباً إلى جنب.</span></span></a>
+    <a href="Dealers.dc.html"><span aria-hidden="true" class="hv-next-img" style="background-image: url(assets/img/d32dd88afa3a02ed.webp);"></span><b><span style="display: var(--en);">Find a Dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span><span aria-hidden="true" class="hv-ico"></span></b><span><span style="display: var(--en);">Find showrooms, service centres and parts locations near you.</span><span style="display: var(--ar);">اعثر على المعارض ومراكز الخدمة ومواقع قطع الغيار القريبة منك.</span></span></a>
+  </section>
+
+  <div style="position: relative; z-index: 1;">
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,415px"></dc-import>
+  </div>
+  <div style="position: sticky; bottom: 0; z-index: 40;">
+    <dc-import name="GWM Quick Nav" hint-size="100%,70px"></dc-import>
+  </div>
+</div>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Main navigation menu" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 414px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Menu" theme="{{ theme }}" on-theme="{{ setTheme }}" on-close="{{ closeMenu }}" on-language="{{ toggleLang }}" hint-size="100%,100%"></dc-import>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ sitemapOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Sitemap" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
+    <div style="max-width: 480px; min-height: 100%; margin: 0 auto;">
+      <dc-import name="GWM Sitemap" on-close="{{ closeSitemap }}" hint-size="100%,876px"></dc-import>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
+class Component extends DCLogic {
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, body: '', pt: '' };
+  componentDidMount() {
+    let theme = this.props.theme, lang = this.props.lang;
+    try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
+    this.setState({ theme: theme || 'dark', lang: lang || 'en' });
+  }
+  componentDidUpdate(prev) {
+    if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
+    if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
+    const d = document.documentElement;
+    d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
+    d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+  }
+  renderVals() {
+    const { theme, lang, body, pt } = this.state;
+    const ar = lang === 'ar';
+    // HAVAL line-up: same models, powertrains, body types and cut-out crops as the Brands catalogue
+    const BODIES = [['city', 'City SUV', 'SUV للمدينة'], ['offroad', 'Offroad SUV', 'SUV للطرق الوعرة'], ['crossover', 'Cross-over', 'كروس أوفر']];
+    const PTS = [['ice', 'ICE', 'محرك احتراق'], ['hev', 'HEV', 'هجين'], ['phev', 'PHEV', 'هجين قابل للشحن']];
+    const MODELS = [
+      { name: 'HAVAL V7', pt: ['ice'], body: 'offroad', f: '07ad7ad72b70f63c.webp', c: [297, 126], cr: [0.7399, 0.1351, 0.5586, 0.2432], href: 'Product.dc.html', feat: true },
+      { name: 'H6', pt: ['ice', 'hev', 'phev'], body: 'city', f: '056f4768b2869a39.png', c: [352, 118], cr: [1, 0, 0.6689, 0.2266] },
+      { name: 'H6 GT', pt: ['ice'], body: 'crossover', f: '421fadd44e6ac3a5.png', c: [352, 103], cr: [0.9982, 0.0009, 0.5211, 0.2324] },
+      { name: 'JOLION', pt: ['ice', 'hev'], body: 'crossover', f: 'fig/car-jolion.png', c: [480, 126], cr: [1, 0, 0.4662, 0.2618] },
+      { name: 'JOLION MAX', pt: ['ice'], body: 'city', f: 'fig/car-jolion-max.png', c: [467, 126], cr: [0.9996, 0.0002, 0.3377, 0.4199] },
+      { name: 'H7', pt: ['ice', 'hev'], body: 'city', f: 'fig/car-h7.png', c: [520, 126], cr: [0.9971, 0.0015, 0.4402, 0.3098] },
+      { name: 'H9', pt: ['ice'], body: 'offroad', f: '96bdf839c6ffb46f.png', c: [352, 118], cr: [1, 0, 0.6348, 0.2504] },
+    ];
+    const pos = (t, k) => (Math.abs(1 - k) < 1e-3 ? 0 : t / (1 - k) * 100).toFixed(2) + '%';
+    const pic = (m) => ({
+      ci: `url(assets/img/${m.f})`, cw: `${(m.c[0] / 352 * 100).toFixed(2)}%`, ch: `${(m.c[1] / 126 * 100).toFixed(2)}%`,
+      cs: m.cr ? `${(100 / m.cr[0]).toFixed(2)}% ${(100 / m.cr[2]).toFixed(2)}%` : 'contain',
+      cp: m.cr ? `${pos(m.cr[1], m.cr[0])} ${pos(m.cr[3], m.cr[2])}` : 'center',
+    });
+    const match = (m, b, p) => (!b || m.body === b) && (!p || m.pt.includes(p));
+    const shown = MODELS.filter(m => match(m, body, pt));
+    const all = !body && !pt;
+    const chips = (list, key, cur, other) => [['', 'All', 'الكل']].concat(list).map(([id, en, a]) => ({
+      en, ar: a, on: id === cur,
+      n: MODELS.filter(m => key === 'body' ? match(m, id, other) : match(m, other, id)).length,
+      pick: () => this.setState({ [key]: id }),
+    }));
+    const bodyName = (id) => BODIES.find(b => b[0] === id);
+    const n = shown.length;
+    return {
+      theme, lang, dir: ar ? 'rtl' : 'ltr',
+      menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,
+      toggleLang: () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' })),
+      setTheme: (t) => this.setState({ theme: t }),
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      openSitemap: () => this.setState({ sitemapOpen: true }),
+      closeSitemap: () => this.setState({ sitemapOpen: false }),
+      total: MODELS.length,
+      bodyChips: chips(BODIES, 'body', body, pt),
+      ptChips: chips(PTS, 'pt', pt, body),
+      countEn: `${n} ${n === 1 ? 'model' : 'models'}`, countAr: `${n} طراز`,
+      // The flagship gets the wide card when nothing is filtered; otherwise it joins the grid like any model
+      showFeat: all, feat: pic(MODELS[0]), noMatch: n === 0,
+      cards: shown.filter(m => !(all && m.feat)).map(m => ({ name: m.name, href: m.href || 'Brands.dc.html', label: `Explore ${m.name}`,
+        bodyEn: bodyName(m.body)[1], bodyAr: bodyName(m.body)[2], pts: m.pt.map(p => PTS.find(x => x[0] === p)[1]), ...pic(m) })),
+    };
+  }
+}
+</script>
+</body>
+</html>
