@@ -12,7 +12,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=74"><title>GWM — Home</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=76"><title>GWM — Home</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font); opacity: 1">
 
 
@@ -120,7 +120,7 @@
         </div>
       </div>
       <div id="brand-panel" role="tabpanel" aria-label="{{ brand.name }}" onPointerDown="{{ bpDown }}" onPointerUp="{{ bpUp }}" style="padding: 0 28px; touch-action: pan-y;">
-        <a href="Brands.dc.html" class="gwm-on-photo" draggable="false" onClick="{{ bpClick }}" aria-label="Explore {{ brand.name }}" style="position: relative; display: block; height: 240px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); color: rgb(255,255,255)">
+        <a href="{{ brandHref }}" class="gwm-on-photo" draggable="false" onClick="{{ bpClick }}" aria-label="Explore {{ brand.name }}" style="position: relative; display: block; height: 240px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); color: rgb(255,255,255)">
           <div class="gwm-bstrip" style="transform: translateX({{ brandShift }});">
             <sc-for list="{{ brandMedia }}" as="bm" hint-placeholder-count="6">
               <div role="presentation" class="gwm-bmedia" style="flex: 0 0 100%; height: 100%; background: {{ bm.bg }}; --bgd: {{ bm.bgd }};"></div>
@@ -150,7 +150,7 @@
       </div>
       <div class="gwm-stage-actions">
         <sc-if value="{{ modelOne }}" hint-placeholder-val="{{ false }}">
-          <a href="Product.dc.html" class="gwm-btn-ghost gwm-btn-glass gwm-stage-explore" aria-label="Explore {{ model.name }}">
+          <a href="{{ model.href }}" class="gwm-btn-ghost gwm-btn-glass gwm-stage-explore" aria-label="Explore {{ model.name }}">
             <span><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span></span>
             <span class="gwm-arrow"></span>
           </a>
@@ -172,7 +172,7 @@
               <span class="gwm-stage-thumb-name">{{ m.name }}</span>
               <span class="gwm-stage-thumb-sub"><span style="display: var(--en);">{{ m.en }}</span><span style="display: var(--ar);">{{ m.ar }}</span></span>
             </button>
-            <a href="Product.dc.html" class="gwm-stage-more" aria-label="Explore {{ m.name }}"><span><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span></span><span class="gwm-arrow"></span></a>
+            <a href="{{ m.href }}" class="gwm-stage-more" aria-label="Explore {{ m.name }}"><span><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span></span><span class="gwm-arrow"></span></a>
           </div>
         </sc-for>
       </div>
@@ -374,7 +374,11 @@ class Component extends DCLogic {
         { name: 'WINGLE 5', ...car('fig/car-wingle5.png', [342, 126], [0.9524, 0.0238, 0.6238, 0.1782], ...PICK) },
       ],
     };
-    const models = M[B[brandIdx].name] || [];
+    // brand and model pages (ids as in models.js)
+    const MID = { 'HAVAL V7': 'v7', 'HAVAL H6': 'h6', 'HAVAL H6 GT': 'h6gt', 'HAVAL JOLION': 'jolion', 'HAVAL JOLION MAX': 'jolion-max', 'HAVAL H7': 'h7', 'HAVAL H9': 'h9',
+      'TANK 300': 'tank300', 'TANK 500': 'tank500', 'TANK 700': 'tank700', 'WEY V9X': 'v9x', 'GWM POER': 'poer', 'ORA 5': 'ora5', 'WINGLE 7': 'wingle7', 'WINGLE 5': 'wingle5' };
+    const models = (M[B[brandIdx].name] || []).map(m => ({ ...m, href: m.name === 'HAVAL V7' ? 'Product.dc.html' : 'Model.dc.html?m=' + MID[m.name] }));
+    const bName = B[brandIdx].name;
     // hero slides (assets already in the project); copy is placeholder pending client content
     const H = [
       { tag: 'HAVAL H9', en: 'Designed for\nEvery Journey', ar: 'مصممة\nلكل رحلة', ledeEn: 'A full-size seven-seat SUV with real off-road ability and the comfort your family expects.', ledeAr: 'SUV كاملة الحجم بسبعة مقاعد، بقدرات حقيقية على الطرق الوعرة وراحة تليق بعائلتك.', href: 'Product.dc.html', alt: 'HAVAL H9 on a desert ridge', x: '-230px', y: '-63px', w: '874px', h: '825px', bg: img('fig/hero-2-h9.webp', '58% center / cover'), bgd: img('fig/hero-2-h9.webp', 'center / cover') },
@@ -411,6 +415,7 @@ class Component extends DCLogic {
       bpClick: (e) => { if (this._bSwiped) { e.preventDefault(); this._bSwiped = false; } },
       heroUp: (e) => { if (this._hx == null) return; const dx = e.clientX - this._hx; this._hx = null; if (Math.abs(dx) < 40) return; heroGo(heroIdx + ((dx < 0) === (lang !== 'ar') ? 1 : -1)); },
       brand: B[brandIdx],
+      brandHref: bName === 'HAVAL' ? 'Haval.dc.html' : 'Brand.dc.html?b=' + bName.toLowerCase(),
       // brand pictures sit side by side; the strip slides to the selected brand (mirrored in Arabic)
       brandMedia: B.map(b => ({ bg: b.bg, bgd: b.bgd })),
       brandShift: `${(lang === 'ar' ? 1 : -1) * brandIdx * 100}%`,

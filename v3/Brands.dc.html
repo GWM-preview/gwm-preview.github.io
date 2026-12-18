@@ -6,116 +6,79 @@
 <script src="./gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
+<script src="./models.js?v=1"></script>
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=74"><title>GWM — Brands</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=76"><title>GWM — Brands</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
-<div data-screen-label="Brands" class="gwm-rsp gwm-brands" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
-
-  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
-    <sc-for list="{{ blobs }}" as="b" hint-placeholder-count="0">
-      <div style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; border-radius: 50%; background-color: {{ b.c }}; filter: blur(60px);"></div>
-    </sc-for>
-  </div>
+<div class="gwm-rsp gx" data-screen-label="Brands" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
   <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
     <dc-import name="GWM Header" theme="{{ theme }}" on-theme="{{ setTheme }}" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
   </div>
 
-  <section data-name="Intro" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; padding: 108px 28px 24px 28px; box-sizing: border-box;">
-    <span style="font-weight: 600; font-size: 12px; line-height: 18px; letter-spacing: calc(3px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase; display: none"><span style="display: var(--en);">GWM Brands</span><span style="display: var(--ar);">علامات GWM</span></span>
-    <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 40px; color: var(--fg);"><span style="display: var(--en)">Brands</span><span style="display: var(--ar)">جميع الطرازات</span></h1>
-    <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en)">Find the GWM that fits your life.</span><span style="display: var(--ar)">اعثر على سيارة GWM التي تناسب حياتك. صفِّ حسب العلامة ونظام الدفع ونوع الهيكل.</span></p>
+  <section data-name="Intro" class="gx-intro">
+    <h1><span style="display: var(--en)">Brands</span><span style="display: var(--ar)">جميع الطرازات</span></h1>
+    <p class="gx-lead"><span style="display: var(--en)">Find the GWM that fits your life.</span><span style="display: var(--ar)">اعثر على سيارة GWM التي تناسب حياتك. صفِّ حسب العلامة ونظام الدفع ونوع الهيكل.</span></p>
+    <nav class="gx-brands" aria-label="Brands">
+      <sc-for list="{{ strip }}" as="o" hint-placeholder-count="6">
+        <a href="{{ o.anchor }}" class="gx-brand gx-plate" aria-label="{{ o.name }}">
+          <span aria-hidden="true" class="gx-logo" style="--logo: {{ o.logo }}; --ratio: {{ o.ratio }};"></span>
+          <span><span style="display: var(--en);">{{ o.countEn }}</span><span style="display: var(--ar);">{{ o.countAr }}</span><span aria-hidden="true" class="gx-ico gx-arr"></span></span>
+        </a>
+      </sc-for>
+    </nav>
   </section>
 
-  <section data-name="Filters" aria-label="Filter models" style="position: relative; z-index: 1; display: flex; flex-direction: column; padding: 8px 28px 16px 28px; box-sizing: border-box; padding-top: 0px; padding-bottom: 0px">
-    <button type="button" onClick="{{ toggleFilters }}" aria-haspopup="dialog" aria-expanded="{{ filtersOpen }}" style="height: 48px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; flex-direction: row; justify-content: center; gap: 8px; align-items: center; padding: 0 20px; box-sizing: border-box; color: var(--fg);">
-      <span style="display: flex; flex-direction: row; gap: 10px; align-items: center;">
-        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Filters</span><span style="display: var(--ar);">التصفية</span></span>
-        <sc-if value="{{ anyFilter }}" hint-placeholder-val="{{ false }}">
-          <span style="min-width: 22px; height: 22px; border-radius: 100px; background-color: var(--accent-strong); display: flex; justify-content: center; align-items: center; padding: 0 6px; box-sizing: border-box; font-weight: 700; font-size: 12px; line-height: 18px; color: rgb(255,255,255);">{{ activeCount }}</span>
-        </sc-if>
-      </span>
-      <span aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; background-color: {{ filterIconColor }}; mask: url(assets/icons/filter.svg) center / contain no-repeat;"></span>
-    </button>
-  </section>
-
-  <div data-name="Results bar" aria-live="polite" style="position: relative; z-index: 1; height: 56px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; padding: 0 28px; box-sizing: border-box;">
-    <span style="font-weight: 600; font-size: 14px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ countEn }}</span><span style="display: var(--ar);">{{ countAr }}</span></span>
-    <div style="display: flex; flex-direction: row; gap: 8px; align-items: center;">
-      <sc-if value="{{ anyFilter }}" hint-placeholder-val="{{ false }}">
-        <button type="button" onClick="{{ clearAll }}" class="gwm-link" style="min-height: 44px; display: flex; flex-direction: row; gap: 6px; align-items: center; color: var(--fg);">
-          <span aria-hidden="true" style="width: 12px; height: 12px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat;"></span>
-          <span style="font-weight: 700; font-size: 12px; white-space: nowrap; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Clear all</span><span style="display: var(--ar);">مسح الكل</span></span>
-        </button>
-      </sc-if>
-      <button type="button" onClick="{{ toggleView }}" aria-label="{{ viewLabel }}" class="gwm-link" style="width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; color: var(--fg);">
-        <sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}">
-          <span aria-hidden="true" class="gwm-ico" style="--ico: url(assets/icons/view-list.svg); width: 22px; height: 22px;"></span>
-        </sc-if>
-        <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
-          <span aria-hidden="true" class="gwm-ico" style="--ico: url(assets/icons/view-grid.svg); width: 22px; height: 22px;"></span>
-        </sc-if>
-      </button>
+  <section data-name="Line-up" class="gx-sec" style="padding-top: 48px;" aria-live="polite">
+    <div class="gx-filters">
+      <div class="gx-bar" role="group" aria-label="Body type">
+        <sc-for list="{{ bodyChips }}" as="c" hint-placeholder-count="5">
+          <button type="button" class="gx-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span><i>{{ c.n }}</i></button>
+        </sc-for>
+      </div>
+      <div class="gx-bar" role="group" aria-label="Powertrain">
+        <sc-for list="{{ ptChips }}" as="c" hint-placeholder-count="4">
+          <button type="button" class="gx-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span><i>{{ c.n }}</i></button>
+        </sc-for>
+      </div>
     </div>
-  </div>
-
-  <div data-name="Catalogue" class="gwm-catalogue" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 72px; padding: 8px 0 64px 0; box-sizing: border-box;">
-    <sc-for list="{{ blocks }}" as="bl" hint-placeholder-count="3">
-      <section style="display: flex; flex-direction: column; gap: 20px;">
-        <div style="display: flex; flex-direction: row; gap: 16px; justify-content: space-between; align-items: flex-end; padding: 0 28px;">
-          <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
-            <h2 style="position: relative; margin: 0; height: 20px; display: flex; align-items: center;">
-              <span aria-hidden="true" style="display: block; width: {{ bl.lw }}px; height: {{ bl.lh }}px; background-color: var(--fg); mask: {{ bl.mask }};"></span>
-              <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">{{ bl.name }}</span>
-            </h2>
-            <p style="margin: 0; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ bl.en }}</span><span style="display: var(--ar);">{{ bl.ar }}</span></p>
+    <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}">
+      <p class="gx-empty"><span style="display: var(--en);">No models match</span><span style="display: var(--ar);">لا توجد طرازات مطابقة</span></p>
+    </sc-if>
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="6">
+      <section class="gx-bsec" id="{{ g.id }}" aria-label="{{ g.name }}">
+        <div class="gx-bhead">
+          <div>
+            <h2><span aria-hidden="true" class="gx-logo" style="--logo: {{ g.logo }}; --ratio: {{ g.ratio }};"></span><span class="gx-sr">{{ g.name }}</span></h2>
+            <p><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></p>
           </div>
-          <a href="#" style="height: 22px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-shrink: 0; color: var(--fg);">
-            <span style="font-weight: 700; font-size: 12px; white-space: nowrap; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">{{ bl.countEn }}</span><span style="display: var(--ar);">{{ bl.countAr }}</span></span>
-            <span style="width: 12px; height: 12px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip)); display: none"></span>
-          </a>
+          <a href="{{ g.href }}" class="gx-link"><span style="display: var(--en);">Discover {{ g.name }}</span><span style="display: var(--ar);">اكتشف {{ g.name }}</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
         </div>
-        <div class="gwm-cat-grid" data-view="{{ gridView }}" style="display: grid; grid-template-columns: {{ gridCols }}; gap: {{ gridGap }}; padding: 0 28px;">
-          <sc-for list="{{ bl.models }}" as="m" hint-placeholder-count="4">
-            <article class="gwm-card-b" style="display: flex; flex-direction: column; gap: 16px; padding-top: {{ m.padTop }}; min-width: 0; color: var(--fg);">
-              <div style="display: flex; flex-direction: column; gap: 2px; text-align: start;">
-                <h3 style="margin: 0; font-weight: 600; font-size: {{ m.nameSize }}; line-height: 1.2; letter-spacing: calc(-0.2px * var(--ls));">{{ m.name }}</h3>
-                <span style="font-weight: 500; font-size: 13px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span></span>
-              </div>
-              <div style="display: flex; align-items: center; min-height: {{ m.imgH }};"><div class="gwm-car" role="img" aria-label="{{ m.name }}"><span style="width: {{ m.cw }}; height: {{ m.ch }}; background-image: {{ m.ci }}; background-size: {{ m.cs }}; background-position: {{ m.cp }}; border-radius: {{ m.r }};"></span></div></div>
-              <div class="gwm-card-actions">
-                <label class="gwm-pt-select" style="--h: {{ m.btnH }}; flex: 0 0 auto;">
-                  <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">Powertrain</span>
-                  <select aria-label="{{ m.ptLabel }}" value="{{ m.ptVal }}" onChange="{{ m.setPt }}">
-                    <sc-for list="{{ m.pts }}" as="o" hint-placeholder-count="2">
-                      <option value="{{ o.id }}">{{ o.label }}</option>
-                    </sc-for>
-                  </select>
-                </label>
-                <a href="Product.dc.html" class="gwm-btn-ghost" aria-label="Explore {{ m.name }}" style="flex: 1 1 auto; min-width: 0; height: {{ m.btnH }}; padding: 0 10px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; gap: 8px; justify-content: center; align-items: center; color: var(--fg);">
-                  <span style="font-weight: 600; font-size: 13px; white-space: nowrap; line-height: 20px;"><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span></span>
-                  <span class="gwm-arrow" style="width: 12px; height: 12px;"></span>
-                </a>
-              </div>
-            </article>
+        <div class="gx-grid gx-grid-s">
+          <sc-for list="{{ g.cards }}" as="m" hint-placeholder-count="3">
+            <a href="{{ m.href }}" class="gx-card gx-plate" aria-label="{{ m.label }}">
+              <span aria-hidden="true" class="gx-pic"><span style="background-image: url({{ m.img }});"></span></span>
+              <span class="gx-card-row"><span class="gx-card-t"><b>{{ m.name }}</b><span><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span></span></span></span>
+              <span class="gx-tags"><sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2"><span class="gx-tag">{{ p }}</span></sc-for></span>
+            </a>
           </sc-for>
         </div>
       </section>
     </sc-for>
+  </section>
 
-    <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
-      <div data-name="Empty state" style="margin: 0 28px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); display: flex; flex-direction: column; gap: 12px; padding: 32px 24px; align-items: center; text-align: center; box-sizing: border-box;">
-        <span style="width: 28px; height: 28px; background-color: rgba(var(--fg-rgb),0.7); mask: url(assets/icons/search.svg) center / contain no-repeat;"></span>
-        <h2 style="margin: 0; font-weight: 600; font-size: 22px; line-height: 28px; color: var(--fg);"><span style="display: var(--en);">No models match</span><span style="display: var(--ar);">لا توجد طرازات مطابقة</span></h2>
-        <p style="margin: 0; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Try removing a filter to see more of the GWM range.</span><span style="display: var(--ar);">جرّب إزالة أحد عوامل التصفية لعرض المزيد من طرازات GWM.</span></p>
-        <button class="gwm-btn" type="button" onClick="{{ clearAll }}" style="margin-top: 8px; height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 0 28px; justify-content: center; align-items: center; color: var(--bg);">
-          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Clear filters</span><span style="display: var(--ar);">مسح عوامل التصفية</span></span>
-        </button>
-      </div>
-    </sc-if>
-  </div>
+  <section data-name="Next steps" class="gx-sec gx-end">
+    <a href="Compare.dc.html" class="gx-tile gx-plate">
+      <span aria-hidden="true" class="gx-duo" dir="ltr"><span style="--car: url(assets/img/own/compare-b.webp); --ar: 800 / 403;"></span><span style="--car: url(assets/img/own/compare-a.webp); --ar: 762 / 434;"></span></span>
+      <span class="gx-tile-row"><span><b><span style="display: var(--en);">Compare models</span><span style="display: var(--ar);">قارن الطرازات</span></b><span><span style="display: var(--en);">Up to 3 models side by side.</span><span style="display: var(--ar);">حتى 3 طرازات جنباً إلى جنب.</span></span></span><span aria-hidden="true" class="gx-go"></span></span>
+    </a>
+    <a href="Dealers.dc.html" class="gx-tile gx-plate">
+      <span aria-hidden="true" class="gx-flags"><sc-for list="{{ flags }}" as="fl" hint-placeholder-count="10"><span class="gx-flag" style="background-image: url(assets/flags/{{ fl }}.svg);"></span></sc-for></span>
+      <span class="gx-tile-row"><span><b><span style="display: var(--en);">Find a Dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></b><span><span style="display: var(--en);">Find showrooms, service centres and parts locations near you.</span><span style="display: var(--ar);">اعثر على المعارض ومراكز الخدمة ومواقع قطع الغيار القريبة منك.</span></span></span><span aria-hidden="true" class="gx-go"></span></span>
+    </a>
+  </section>
 
   <div style="position: relative; z-index: 1;">
     <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,415px"></dc-import>
@@ -125,58 +88,16 @@
   </div>
 </div>
 
-<!-- Full-screen filters (US-2.2–2.4): choices are drafts until Apply -->
-<sc-if value="{{ filtersOpen }}" hint-placeholder-val="{{ false }}">
-  <div role="dialog" aria-modal="true" aria-labelledby="filters-title" class="gwm-filters-overlay" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
-    <button type="button" class="gwm-filters-scrim" onClick="{{ closeFilters }}" aria-label="Close filters" tabindex="-1"></button>
-    <div class="gwm-filters-panel" style="position: relative; max-width: 414px; min-height: 100%; margin: 0 auto; display: flex; flex-direction: column; padding: 32px 28px; box-sizing: border-box; overflow: hidden;">
-      <div aria-hidden="true" style="position: absolute; left: 290px; top: 117px; width: 330px; height: 152px; border-radius: 50%; background-color: var(--blob); filter: blur(50px); pointer-events: none;"></div>
-      <div aria-hidden="true" style="position: absolute; left: -225px; top: 418px; width: 330px; height: 152px; border-radius: 50%; background-color: var(--blob); filter: blur(50px); pointer-events: none;"></div>
-      <div style="position: relative; height: 32px; display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
-        <h2 id="filters-title" style="margin: 0; font-weight: 600; font-size: 22px; line-height: 28px; color: var(--fg);"><span style="display: var(--en);">Filters</span><span style="display: var(--ar);">التصفية</span></h2>
-        <button type="button" onClick="{{ closeFilters }}" aria-label="Close filters" style="width: 44px; height: 44px; margin-inline-end: -6px; display: flex; justify-content: center; align-items: center; color: var(--fg);">
-          <span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat;"></span>
-        </button>
-      </div>
-      <div style="position: relative; display: flex; flex-direction: column; gap: 20px; padding-top: 20px;">
-        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
-          <div role="group" aria-label="{{ g.label }}" style="display: flex; flex-direction: column; gap: 10px;">
-            <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></span>
-            <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
-              <sc-for list="{{ g.chips }}" as="c" hint-placeholder-count="5">
-                <button type="button" onClick="{{ c.toggle }}" aria-pressed="{{ c.on }}" aria-label="{{ c.label }}" style="height: 40px; border-radius: 8px; display: flex; flex-direction: row; padding: 0 16px; align-items: center; box-sizing: border-box; flex-shrink: 0; background-color: {{ c.bg }}; box-shadow: {{ c.ring }}; color: {{ c.color }}; transition: background-color .2s;">
-                  <span style="display: {{ c.textDisp }}; font-weight: 700; font-size: 13px; white-space: nowrap; line-height: 20px;"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></span>
-                  <span aria-hidden="true" style="display: {{ c.logoDisp }}; width: {{ c.lw }}px; height: {{ c.lh }}px; background-color: currentColor; mask: {{ c.mask }};"></span>
-                </button>
-              </sc-for>
-            </div>
-          </div>
-        </sc-for>
-        <span aria-live="polite" style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: var(--fg); text-transform: uppercase;"><span style="display: var(--en);">{{ draftCountEn }}</span><span style="display: var(--ar);">{{ draftCountAr }}</span></span>
-      </div>
-      <div style="position: relative; margin-top: auto; display: flex; flex-direction: column; gap: 12px; padding-top: 24px;">
-        <button class="gwm-btn-ghost" type="button" onClick="{{ clearDraft }}" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--fg);">
-          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Clear</span><span style="display: var(--ar);">مسح</span></span>
-          <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat;"></span>
-        </button>
-        <button class="gwm-btn" type="button" onClick="{{ applyFilters }}" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--bg);">
-          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Apply filters</span><span style="display: var(--ar);">تطبيق التصفية</span></span>
-          <span style="width: 15px; height: 15px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
-        </button>
-      </div>
-    </div>
-  </div>
-</sc-if>
 <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
   <div role="dialog" aria-label="Main navigation menu" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
-    <div class="gwm-dlg" style="max-width: 414px; min-height: 100%; margin: 0 auto;">
+    <div style="max-width: 414px; min-height: 100%; margin: 0 auto;">
       <dc-import name="GWM Menu" theme="{{ theme }}" on-theme="{{ setTheme }}" on-close="{{ closeMenu }}" on-language="{{ toggleLang }}" hint-size="100%,100%"></dc-import>
     </div>
   </div>
 </sc-if>
 <sc-if value="{{ sitemapOpen }}" hint-placeholder-val="{{ false }}">
   <div role="dialog" aria-label="Sitemap" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
-    <div class="gwm-dlg" style="max-width: 480px; min-height: 100%; margin: 0 auto;">
+    <div style="max-width: 480px; min-height: 100%; margin: 0 auto;">
       <dc-import name="GWM Sitemap" on-close="{{ closeSitemap }}" hint-size="100%,876px"></dc-import>
     </div>
   </div>
@@ -185,7 +106,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
 class Component extends DCLogic {
-  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, filtersOpen: false, brand: [], pt: [], body: [] };
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, body: '', pt: '' };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
@@ -200,116 +121,20 @@ class Component extends DCLogic {
     try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
   }
   renderVals() {
-    const { theme, lang } = this.state;
-    const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
-
-    // US-2.2 / US-2.3 / US-2.4 filter options
-    const BRANDS = [
-      { id: 'haval', name: 'HAVAL', en: 'Smart family SUVs for everyday life', ar: 'سيارات SUV عائلية ذكية للحياة اليومية', lw: 130, lh: 16, mask: 'url(assets/img/bd77a8b02e4c1f8e.png) center / cover no-repeat' },
-      { id: 'tank', name: 'TANK', en: 'Luxury off-roaders built to go anywhere', ar: 'سيارات دفع رباعي فاخرة تصل إلى أي مكان', lw: 114, lh: 16, mask: 'url(assets/img/2439a505f52f3cc0.png) 98.408% 40.991% / 191.650% 120% no-repeat' },
-      { id: 'wey', name: 'WEY', en: 'Premium new-energy SUVs', ar: 'سيارات SUV فاخرة بالطاقة الجديدة', lw: 128, lh: 16, mask: 'url(assets/icons/wey.svg) center / contain no-repeat' },
-      { id: 'poer', name: 'POER', en: 'High-performance pickups', ar: 'بيك أب عالية الأداء', lw: 99, lh: 16, mask: 'url(assets/img/86637ee9748608b6.webp) 41.176% 42.308% / 115.315% 533.333% no-repeat' },
-      { id: 'ora', name: 'ORA', en: 'Electric cars with character', ar: 'سيارات كهربائية بشخصية مميزة', lw: 91, lh: 16, mask: 'url(assets/icons/ora.svg) center / contain no-repeat' },
-      { id: 'wingle', name: 'WINGLE', en: 'Tough, dependable work pickups', ar: 'بيك أب عملية قوية يُعتمد عليها', lw: 118, lh: 15, mask: 'url(assets/img/d4f2bd2a33c00a92.png) 10.685% 52.724% / 124.031% 318.846% no-repeat' },
-    ];
-    const PTS = [
-      { id: 'ice', short: 'ICE', en: 'ICE', ar: 'محرك احتراق (ICE)' },
-      { id: 'hev', short: 'HEV', en: 'Hybrid (HEV)', ar: 'هجين (HEV)' },
-      { id: 'phev', short: 'PHEV', en: 'Plug-in Hybrid (PHEV)', ar: 'هجين قابل للشحن (PHEV)' },
-      { id: 'bev', short: 'BEV', en: 'Battery EV (BEV)', ar: 'كهربائية بالكامل (BEV)' },
-    ];
-    const BODIES = [
-      { id: 'city', en: 'City SUV', ar: 'SUV للمدينة' },
-      { id: 'offroad', en: 'Offroad SUV', ar: 'SUV للطرق الوعرة' },
-      { id: 'sedan', en: 'Sedan', ar: 'سيدان' },
-      { id: 'crossover', en: 'Cross-over', ar: 'كروس أوفر' },
-      { id: 'mpv', en: 'MPV', ar: 'متعددة الأغراض (MPV)' },
-      { id: 'pickup', en: 'Pickup', ar: 'بيك أب' },
-    ];
-
-    // US-2.1 catalogue — powertrain / body assignments to be confirmed with GWM ME
-    // Figma cut-outs: c = [w, h] of the Figma image box and [a, tx, d, ty] crop (null = whole picture, contained)
-    const TK = [0.82, 0.09, 0.82, 0.09];
-    const MODELS = [
-      { brand: 'haval', name: 'H6', pt: ['ice', 'hev', 'phev'], body: 'city', f: '056f4768b2869a39.png', c: [352, 118], cr: [1, 0, 0.6689, 0.2266] },
-      { brand: 'haval', name: 'HAVAL V7', pt: ['ice'], body: 'offroad', f: '07ad7ad72b70f63c.webp', c: [297, 126], cr: [0.7399, 0.1351, 0.5586, 0.2432] },
-      { brand: 'haval', name: 'H6 GT', pt: ['ice'], body: 'crossover', f: '421fadd44e6ac3a5.png', c: [352, 103], cr: [0.9982, 0.0009, 0.5211, 0.2324] },
-      { brand: 'haval', name: 'JOLION', pt: ['ice', 'hev'], body: 'crossover', f: 'fig/car-jolion.png', c: [480, 126], cr: [1, 0, 0.4662, 0.2618] },
-      { brand: 'haval', name: 'JOLION MAX', pt: ['ice'], body: 'city', f: 'fig/car-jolion-max.png', c: [467, 126], cr: [0.9996, 0.0002, 0.3377, 0.4199] },
-      { brand: 'haval', name: 'H7', pt: ['ice', 'hev'], body: 'city', f: 'fig/car-h7.png', c: [520, 126], cr: [0.9971, 0.0015, 0.4402, 0.3098] },
-      { brand: 'haval', name: 'H9', pt: ['ice'], body: 'offroad', f: '96bdf839c6ffb46f.png', c: [352, 118], cr: [1, 0, 0.6348, 0.2504] },
-      { brand: 'tank', name: 'TANK 300', pt: ['ice', 'hev'], body: 'offroad', f: '81a31f8cfe25e09c.png', c: [224, 126], cr: TK },
-      { brand: 'tank', name: 'TANK 500', pt: ['ice', 'hev'], body: 'offroad', f: '95dcb6268d0ef963.png', c: [224, 126], cr: TK },
-      { brand: 'tank', name: 'TANK 700', pt: ['hev', 'phev'], body: 'offroad', f: 'fig/car-tank700.webp', c: [218, 126], cr: null },
-      { brand: 'wey', name: 'WEY V9X', pt: ['phev'], body: 'city', f: 'fig/car-wey-v9x.png', c: [352, 126], cr: [1.5043, -0.2521, 0.8077, 0.0962], rad: 12 },
-      { brand: 'poer', name: 'GWM POER', pt: ['ice'], body: 'pickup', f: 'd586264d14101ec9.png', c: [224, 126], cr: TK },
-      { brand: 'ora', name: 'ORA 5', pt: ['bev'], body: 'crossover', f: 'fig/car-ora5.png', c: [252, 126], cr: [0.7763, 0.0758, 0.7763, 0.1675] },
-      { brand: 'wingle', name: 'WINGLE 7', pt: ['ice'], body: 'pickup', f: 'fig/car-wingle7.png', c: [239, 126], cr: [0.8595, 0.0704, 0.859, 0.0705] },
-      { brand: 'wingle', name: 'WINGLE 5', pt: ['ice'], body: 'pickup', f: 'fig/car-wingle5.png', c: [342, 126], cr: [0.9524, 0.0238, 0.6238, 0.1782] },
-    ];
-
-    // Applied filters drive the list; the popup edits a draft until "Apply filters"
-    const sel = { brand: this.state.brand, pt: this.state.pt, body: this.state.body };
-    const draft = { brand: this.state.dBrand || [], pt: this.state.dPt || [], body: this.state.dBody || [] };
-    const DK = { brand: 'dBrand', pt: 'dPt', body: 'dBody' };
-    const toggle = (key, id) => () => this.setState(s => {
-      const cur = s[DK[key]] || [];
-      return { [DK[key]]: cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id] };
-    });
-    const chip = (key, o) => {
-      const on = draft[key].includes(o.id);
-      const logo = key === 'brand';
-      return {
-        en: logo ? o.name : o.en, ar: logo ? o.name : o.ar, on, label: logo ? o.name : o.en,
-        textDisp: logo ? 'none' : 'inline', logoDisp: logo ? 'block' : 'none',
-        lw: logo ? Math.round(o.lw * 10 / 16) : 0, lh: logo ? Math.round(o.lh * 10 / 16) : 0, mask: logo ? o.mask : 'none',
-        toggle: toggle(key, o.id),
-        bg: on ? 'var(--fg)' : 'transparent',
-        ring: on ? 'none' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.25)',
-        color: on ? 'var(--bg)' : 'var(--fg)',
-      };
-    };
-    const groups = [
-      { en: 'Brand', ar: 'العلامة', label: 'Brand', chips: BRANDS.map(b => chip('brand', b)) },
-      { en: 'Powertrain', ar: 'نظام الدفع', label: 'Powertrain', chips: PTS.map(p => chip('pt', p)) },
-      { en: 'Body type', ar: 'نوع الهيكل', label: 'Body type', chips: BODIES.map(b => chip('body', b)) },
-    ];
-
-    // OR within a filter, AND across filters
-    const matchWith = (f) => (m) =>
-      (!f.brand.length || f.brand.includes(m.brand)) &&
-      (!f.pt.length || m.pt.some(p => f.pt.includes(p))) &&
-      (!f.body.length || f.body.includes(m.body));
-    const shown = MODELS.filter(matchWith(sel));
-    const dn = MODELS.filter(matchWith(draft)).length;
-    const bodyOf = (id) => BODIES.find(b => b.id === id);
-    const list = this.state.view === 'list';
-    const pos = (t, k) => (Math.abs(1 - k) < 1e-3 ? 0 : t / (1 - k) * 100).toFixed(2) + '%';
-    const card = (m) => ({
-      name: m.name,
-      ci: `url(assets/img/${m.f})`, cw: `${(m.c[0] / 352 * 100).toFixed(2)}%`, ch: `${(m.c[1] / 126 * 100).toFixed(2)}%`,
-      cs: m.cr === 'photo' ? 'cover' : m.cr ? `${(100 / m.cr[0]).toFixed(2)}% ${(100 / m.cr[2]).toFixed(2)}%` : 'contain',
-      cp: m.cr && m.cr !== 'photo' ? `${pos(m.cr[1], m.cr[0])} ${pos(m.cr[3], m.cr[2])}` : 'center', r: m.rad ? m.rad + 'px' : m.cr === 'photo' ? '12px' : '0', imgH: list ? '126px' : '64px', padTop: list ? '24px' : '16px', btnH: list ? '52px' : '40px', nameSize: list ? '22px' : '17px',
-      bodyEn: bodyOf(m.body).en, bodyAr: bodyOf(m.body).ar,
-      pt: m.pt.map(p => PTS.find(x => x.id === p).short).join(' · '),
-      // card layout B: powertrain select on the left, Explore on the right (arrow-only in the narrow grid)
-      wide: list || (typeof window !== 'undefined' && window.innerWidth >= 768),
-      btnPad: (list || (typeof window !== 'undefined' && window.innerWidth >= 768)) ? '20px' : '0',
-      ptVal: (this.state.ptSel || {})[m.name] || m.pt[0],
-      ptLabel: `Powertrain for ${m.name}`,
-      pts: m.pt.map(p => ({ id: p, label: PTS.find(x => x.id === p).short })),
-      setPt: (e) => { const v = e.target.value; this.setState(s => ({ ptSel: { ...(s.ptSel || {}), [m.name]: v } })); },
-    });
-    const blocks = BRANDS.map(b => {
-      const models = shown.filter(m => m.brand === b.id).map(card);
-      const n = models.length;
-      return { ...b, models, countEn: `${n} ${n === 1 ? 'model' : 'models'}`, countAr: `${n} طراز` };
-    }).filter(b => b.models.length);
-
-    const n = shown.length;
-    const anyFilter = sel.brand.length + sel.pt.length + sel.body.length > 0;
+    const { theme, lang, body, pt } = this.state;
+    const ar = lang === 'ar';
+    const G = window.GWM;
+    // All brands: a strip of the six brands (jumps to each brand), one filter row, then the line-up grouped by brand.
+    // Data from models.js (same as the brand and model pages).
+    const match = (m, bd, p) => (!bd || m.body === bd) && (!p || m.pt.includes(p));
+    const count = (bd, p) => G.MODELS.filter(m => match(m, bd, p)).length;
+    const word = (k, one, many) => (k === 1 ? one : many);
+    const card = m => ({ name: m.name, img: m.img, href: m.href, label: `Explore ${m.full}`,
+      bodyEn: G.BODIES[m.body][0], bodyAr: G.BODIES[m.body][1], pts: m.pt.map(p => G.PTS[p][0]) });
+    const groups = G.BRANDS.map(b => ({ id: b.id, name: b.name, en: b.en, ar: b.ar, logo: b.logo, ratio: b.ratio, href: b.href,
+      cards: b.models.filter(m => match(m, body, pt)).map(card) })).filter(g => g.cards.length);
     return {
-      theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
+      theme, lang, dir: ar ? 'rtl' : 'ltr',
       menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,
       toggleLang: () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' })),
       setTheme: (t) => this.setState({ theme: t }),
@@ -317,23 +142,14 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       openSitemap: () => this.setState({ sitemapOpen: true }),
       closeSitemap: () => this.setState({ sitemapOpen: false }),
-      blobs: [],   // background glow retired (Dec 2026 review)
-      groups, blocks,
-      isGrid: !list, isList: list,
-      gridView: list ? 'list' : 'grid', gridCols: list ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))', gridGap: list ? '40px' : '24px 16px',
-      viewLabel: list ? 'Show as grid' : 'Show as list',
-      toggleView: () => this.setState(s => ({ view: s.view === 'list' ? 'grid' : 'list' })),
-      countEn: `${n} ${n === 1 ? 'model' : 'models'}`, countAr: `${n} طراز`,
-      anyFilter, noResults: n === 0,
-      activeCount: sel.brand.length + sel.pt.length + sel.body.length,
-      filtersOpen: this.state.filtersOpen,
-      toggleFilters: () => this.setState(s => ({ filtersOpen: true, dBrand: [...s.brand], dPt: [...s.pt], dBody: [...s.body] })),
-      closeFilters: () => this.setState({ filtersOpen: false }),
-      clearDraft: () => this.setState({ dBrand: [], dPt: [], dBody: [] }),
-      applyFilters: () => this.setState(s => ({ filtersOpen: false, brand: s.dBrand || [], pt: s.dPt || [], body: s.dBody || [] })),
-      draftCountEn: `${dn} ${dn === 1 ? 'model' : 'models'}`, draftCountAr: `${dn} طراز`,
-      filterIconColor: 'var(--fg)',
-      clearAll: () => this.setState({ brand: [], pt: [], body: [] }),
+      strip: G.BRANDS.map(b => ({ name: b.name, anchor: '#' + b.id, logo: b.logo, ratio: b.ratio,
+        countEn: `${b.models.length} ${word(b.models.length, 'model', 'models')}`, countAr: `${b.models.length} طراز` })),
+      // Body type: "All" + one choice. Powertrain: a toggle (press again to show every powertrain).
+      bodyChips: [['', 'All', 'الكل']].concat(Object.keys(G.BODIES).map(id => [id, G.BODIES[id][0], G.BODIES[id][1]]))
+        .map(([id, en, a]) => ({ en, ar: a, on: id === body, n: count(id, pt), pick: () => this.setState({ body: id }) })),
+      ptChips: Object.keys(G.PTS).map(id => ({ en: G.PTS[id][0], ar: G.PTS[id][1], on: id === pt, n: count(body, id), pick: () => this.setState({ pt: id === pt ? '' : id }) })),
+      groups, noMatch: groups.length === 0,
+      flags: ['ae', 'sa', 'kw', 'qa', 'bh', 'om', 'jo', 'lb', 'iq', 'sy'],
     };
   }
 }

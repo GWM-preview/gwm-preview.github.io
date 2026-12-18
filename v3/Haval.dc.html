@@ -6,17 +6,20 @@
 <script src="./gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
+<script src="./models.js?v=1"></script>
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=74"><title>GWM — HAVAL</title><style>
+<helmet><link rel="stylesheet" href="styles.css?v=76"><title>GWM — HAVAL</title><style>
 .hv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Hero: brand photo, logo, one line and the line-up in numbers, all on the page grid */
-.hv-hero { position: relative; z-index: 1; isolation: isolate; overflow: hidden; min-height: 600px; height: 100svh; max-height: 900px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--px) 36px; box-sizing: border-box; background-color: rgb(8,8,10); }
+.hv-hero { position: relative; z-index: 1; isolation: isolate; overflow: hidden; min-height: 600px; height: 86svh; max-height: 860px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--px) 36px; box-sizing: border-box; background-color: rgb(8,8,10); }
 .hv-hero-img { position: absolute; inset: 0; z-index: -2; background: url(assets/img/fig/hero-2-h9.webp) 62% 50% / cover no-repeat; animation: hv-kb 14s ease-out both; }
 .hv-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,8,10,0.5) 0%, rgba(8,8,10,0) 24%, rgba(8,8,10,0) 42%, rgba(8,8,10,0.9) 100%); }
 @keyframes hv-kb { from { transform: scale(1.08); } to { transform: scale(1); } }
 .hv-hero h1 { margin: 0; }
+/* the line-up starts close under the hero, so its title shows in the first screen */
+.hv-hero + .gx-sec { padding-top: 48px; }
 @media (max-width: 767px) {
   /* phone: photo on top, copy below it; nothing sits under the quick nav */
   .hv-hero { height: auto; max-height: none; min-height: 0; padding-top: calc(min(58svh, 480px) - 110px); padding-bottom: 40px; }
@@ -30,7 +33,7 @@
 .hv-hero .gx-figs { margin-top: 32px; }
 .hv-hero .gx-fig dd { font-size: 30px; line-height: 34px; }
 /* Line-up */
-.hv-filters { position: sticky; top: 76px; z-index: 30; display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.hv-filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
 .hv-bar { display: flex; align-items: center; gap: 4px; width: fit-content; max-width: 100%; box-sizing: border-box; padding: 4px; border-radius: 14px; overflow-x: auto; scrollbar-width: none; background-color: var(--header-bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.1), 0 12px 32px -16px rgba(0,0,0,0.5); }
 .hv-bar::-webkit-scrollbar { display: none; }
 .hv-chip { flex-shrink: 0; height: 40px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font); font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.75); transition: background-color .2s, color .2s; }
@@ -134,7 +137,7 @@
 
   <section data-name="Line-up" class="gx-sec" id="lineup" aria-live="polite">
     <div class="gx-head">
-      <h2 class="gx-h2"><span style="display: var(--en);">The HAVAL line‑up</span><span style="display: var(--ar);">تشكيلة HAVAL</span><sup><span style="display: var(--en);">{{ countEn }}</span><span style="display: var(--ar);">{{ countAr }}</span></sup></h2>
+      <h2 class="gx-h2"><span style="display: var(--en);">The HAVAL line‑up</span><span style="display: var(--ar);">تشكيلة HAVAL</span></h2>
     </div>
     <div class="hv-filters">
     <div class="hv-bar" role="group" aria-label="Body type">
@@ -181,6 +184,21 @@
         <a href="Product.dc.html" class="gx-btn gx-btn-p"><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
         <a href="Compare.dc.html" class="gx-btn gx-btn-g"><span style="display: var(--en);">Compare</span><span style="display: var(--ar);">قارن</span></a>
       </div>
+    </div>
+  </section>
+
+  <section data-name="Other brands" class="gx-sec">
+    <div class="gx-head" style="margin-bottom: 0;">
+      <h2 class="gx-h2"><span style="display: var(--en);">More GWM brands</span><span style="display: var(--ar);">المزيد من علامات GWM</span></h2>
+      <a href="Brands.dc.html" class="gx-link"><span style="display: var(--en);">All brands</span><span style="display: var(--ar);">جميع العلامات</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
+    </div>
+    <div class="gx-brands">
+      <sc-for list="{{ others }}" as="o" hint-placeholder-count="5">
+        <a href="{{ o.href }}" class="gx-brand gx-plate" aria-label="{{ o.name }}">
+          <span aria-hidden="true" class="gx-logo" style="--logo: {{ o.logo }}; --ratio: {{ o.ratio }};"></span>
+          <span><span style="display: var(--en);">{{ o.countEn }}</span><span style="display: var(--ar);">{{ o.countAr }}</span><span aria-hidden="true" class="gx-ico gx-arr" style="transform: scaleX(var(--flip));"></span></span>
+        </a>
+      </sc-for>
     </div>
   </section>
 
@@ -272,9 +290,12 @@ class Component extends DCLogic {
       noMatch: n === 0, isAll: n === MODELS.length,
       cards: shown.map(m => {
         const b = BODIES.find(x => x[0] === m.body);
-        return { name: m.name, f: m.f, href: m.href || 'Brands.dc.html', label: `Explore HAVAL ${m.name}`, bodyEn: b[1], bodyAr: b[2],
+        return { name: m.name, f: m.f, href: m.href || 'Model.dc.html?m=' + m.f, label: `Explore HAVAL ${m.name}`, bodyEn: b[1], bodyAr: b[2],
           pts: m.pt.map(p => PTS.find(x => x[0] === p)[1]) };
       }),
+      // other GWM brands, same strip as on the other brand pages (models.js)
+      others: window.GWM.BRANDS.filter(o => o.id !== 'haval').map(o => ({ name: o.name, href: o.href, logo: o.logo, ratio: o.ratio,
+        countEn: `${o.models.length} ${o.models.length === 1 ? 'model' : 'models'}`, countAr: `${o.models.length} طراز` })),
       flags: ['ae', 'sa', 'kw', 'qa', 'bh', 'om', 'jo', 'lb', 'iq', 'sy'],
     };
   }

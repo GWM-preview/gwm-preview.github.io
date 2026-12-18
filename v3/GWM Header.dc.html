@@ -7,7 +7,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=74"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=76"></helmet>
 <header data-name="Header" class="gwm-hdr" style="position: relative; height: 68px; display: flex; flex-direction: column; justify-content: center; width: 100%;">
   <sc-if value="{{ gradient }}" hint-placeholder-val="{{ true }}">
     <div data-name="Header gradient" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 132px; pointer-events: none; background: linear-gradient(180deg, rgba(var(--bg-rgb),0.92) 0%, rgba(var(--bg-rgb),0.65) 40%, rgba(var(--bg-rgb),0.25) 72%, rgba(var(--bg-rgb),0) 100%);"></div>
@@ -21,14 +21,20 @@
             <a href="{{ n.href }}" class="gwm-dnav-link" aria-current="{{ n.cur }}"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span></a>
           </sc-if>
           <sc-if value="{{ n.group }}" hint-placeholder-val="{{ false }}">
-            <button type="button" class="gwm-dnav-link" aria-haspopup="true"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span><span class="gwm-chev" aria-hidden="true"></span></button>
+            <sc-if value="{{ n.isBrands }}" hint-placeholder-val="{{ false }}">
+              <!-- Brands: hover shows the mega menu, a click opens All brands -->
+              <a href="Brands.dc.html" class="gwm-dnav-link" aria-haspopup="true" aria-current="{{ n.cur }}"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span><span class="gwm-chev" aria-hidden="true"></span></a>
+            </sc-if>
+            <sc-if value="{{ n.isDiscover }}" hint-placeholder-val="{{ false }}">
+              <button type="button" class="gwm-dnav-link" aria-haspopup="true"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span><span class="gwm-chev" aria-hidden="true"></span></button>
+            </sc-if>
             <sc-if value="{{ n.isBrands }}" hint-placeholder-val="{{ false }}">
               <div class="gwm-dd gwm-mm gwm-mm-brands">
                 <div class="gwm-mm-rail">
                   <sc-for list="{{ mmBrands }}" as="b" hint-placeholder-count="6">
                     <a href="{{ b.href }}" class="gwm-mm-b" data-on="{{ b.on }}" onMouseEnter="{{ b.pick }}" onFocus="{{ b.pick }}" aria-label="{{ b.name }}">
                       <span aria-hidden="true" class="gwm-mm-logo" style="width: {{ b.lw }}px; height: {{ b.lh }}px; -webkit-mask: {{ b.mask }}; mask: {{ b.mask }};"></span>
-                      <span class="gwm-mm-n"><span style="display: var(--en);">{{ b.countEn }}</span><span style="display: var(--ar);">{{ b.countAr }}</span></span>
+                      <span aria-hidden="true" class="gwm-mm-chev"></span>
                     </a>
                   </sc-for>
                   <a href="Brands.dc.html" class="gwm-mm-all"><span style="display: var(--en);">All brands</span><span style="display: var(--ar);">جميع العلامات</span><span aria-hidden="true" class="gwm-mm-arr"></span></a>
@@ -213,7 +219,7 @@ class Component extends DCLogic {
     };
   }
   // Brands mega menu: brand rail on the start side, the hovered brand's line-up (cut-out cars) on the end side.
-  // Same model data and cut-out crops as the Brands catalogue (Brands.dc.html).
+  // Same model data as models.js (Brands, brand and model pages).
   mega() {
     const BR = [
       { id: 'haval', name: 'HAVAL', en: 'Smart family SUVs for everyday life', ar: 'سيارات SUV عائلية ذكية للحياة اليومية', lw: 104, lh: 13, mask: 'url(assets/img/bd77a8b02e4c1f8e.png) center / cover no-repeat', href: 'Haval.dc.html' },
@@ -244,22 +250,19 @@ class Component extends DCLogic {
       ['wingle', 'WINGLE 5', ['ice'], 'pickup', 'wingle5'],
     ];
     const car = ([, name, pt, body, f, href]) => ({
-      name, href: href || 'Brands.dc.html', bodyEn: BODY[body][0], bodyAr: BODY[body][1], pt: pt.map(p => PT[p]).join(' · '),
+      name, href: href || 'Model.dc.html?m=' + f, bodyEn: BODY[body][0], bodyAr: BODY[body][1], pt: pt.map(p => PT[p]).join(' · '),
       ci: `url(assets/img/own/${f}.png)`,
     });
     const curId = (this.state && this.state.mm) || 'haval';
-    const mmBrands = BR.map(b => {
-      const n = M.filter(m => m[0] === b.id).length;
-      return { ...b, href: b.href || 'Brands.dc.html', on: b.id === curId, countEn: `${n} ${n === 1 ? 'model' : 'models'}`, countAr: `${n} طراز`, pick: () => { if (!this.state || this.state.mm !== b.id) this.setState({ mm: b.id }); } };
-    });
+    const mmBrands = BR.map(b => ({ ...b, href: b.href || 'Brand.dc.html?b=' + b.id, on: b.id === curId, pick: () => { if (!this.state || this.state.mm !== b.id) this.setState({ mm: b.id }); } }));
     const cb = BR.find(b => b.id === curId);
-    return { mmBrands, mmCur: { id: cb.id, en: cb.en, ar: cb.ar, href: cb.href || 'Brands.dc.html', moreEn: `All ${cb.name} models`, moreAr: `جميع طرازات ${cb.name}`, models: M.filter(m => m[0] === cb.id).map(car) } };
+    return { mmBrands, mmCur: { id: cb.id, en: cb.en, ar: cb.ar, href: cb.href || 'Brand.dc.html?b=' + cb.id, moreEn: `All ${cb.name} models`, moreAr: `جميع طرازات ${cb.name}`, models: M.filter(m => m[0] === cb.id).map(car) } };
   }
   // Desktop navigation (≥1024px; the burger menu is used below that). Same structure as the mobile menu.
   nav() {
     const page = (typeof location !== 'undefined' && (location.pathname.split('/').pop() || '')) || '';
     const L = (en, ar, href) => ({ link: true, group: false, en, ar, href, cur: page && href.split('#')[0] === page ? 'page' : undefined });
-    const G = (en, ar, sub, kind) => ({ link: false, group: true, en, ar, sub, isBrands: kind === 'brands', isDiscover: kind === 'discover' });
+    const G = (en, ar, sub, kind) => ({ link: false, group: true, en, ar, sub, isBrands: kind === 'brands', isDiscover: kind === 'discover', cur: kind === 'brands' && page === 'Brands.dc.html' ? 'page' : undefined });
     const S = (en, ar, href) => ({ en, ar, href });
     return [
       G('Brands', 'العلامات', [], 'brands'),

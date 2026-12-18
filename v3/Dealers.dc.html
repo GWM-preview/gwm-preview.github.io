@@ -12,7 +12,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=74"><title>GWM — Dealers</title><style>
+<helmet><link rel="stylesheet" href="styles.css?v=76"><title>GWM — Dealers</title><style>
 .dl-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .dl-input { width: 100%; border: 0; border-radius: 16px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 14px 16px; font-family: var(--font); font-size: 15px; color: var(--fg); box-sizing: border-box; }
 .dl-input::placeholder { color: rgba(var(--fg-rgb),0.45); }
@@ -58,14 +58,14 @@
 .dl-site .dl-ico, .dl-gh-site .dl-ico { rotate: -45deg; }
 [dir="rtl"] .dl-site .dl-ico, [dir="rtl"] .dl-gh-site .dl-ico { transform: scaleX(-1); rotate: 45deg; }
 /* Country group headers in the full list */
-.dl-gh { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 4px 4px; }
+.dl-gh { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 4px 4px; }
 .dl-group + .dl-group { margin-top: 24px; }
 .dl-gh-b { display: flex; align-items: center; gap: 12px; min-height: 40px; font-weight: 600; font-size: 22px; line-height: 28px; }
 .dl-gh-b .dl-flag { width: 44px; height: 33px; border-radius: 5px; }
 .dl-gh-b:hover .dl-gh-t { text-decoration: underline; text-underline-offset: 3px; }
 .dl-gh-n { padding: 2px 9px; border-radius: 6px; font-size: 13px; font-weight: 600; background-color: rgba(var(--fg-rgb),0.08); }
-.dl-gh-site { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-size: 13px; font-weight: 600; color: rgba(var(--fg-rgb),0.75); text-decoration: none; }
-.dl-gh-site:hover { color: var(--fg); }
+.dl-gh-site { flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background-color: rgba(var(--fg-rgb),0.08); color: var(--fg) !important; font-size: 13px; font-weight: 600; white-space: nowrap; text-decoration: none; transition: background-color .2s; }
+.dl-gh-site:hover { background-color: rgba(var(--fg-rgb),0.15); }
 
 
 
@@ -77,22 +77,23 @@
 .dl-card:hover { background: linear-gradient(165deg, rgba(var(--fg-rgb),calc(0.12 * var(--dl-k))) 0%, rgba(var(--fg-rgb),calc(0.05 * var(--dl-k))) 55%, rgba(var(--fg-rgb),calc(0.03 * var(--dl-k))) 100%), var(--surface); }
 .dl-card[data-on="true"] { box-shadow: inset 0 0 0 1.5px var(--fg); }
 .dl-card[data-soon="true"] { opacity: .7; }
-.dl-card-hit { width: 100%; padding: 18px 18px 10px; display: flex; flex-direction: column; gap: 4px; text-align: start; border-radius: 12px; }
-.dl-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dl-card-hit { width: 100%; padding: 18px 18px 0; display: flex; flex-direction: column; gap: 4px; text-align: start; border-radius: 12px; }
 .dl-card-t { font-weight: 600; font-size: 17px; line-height: 23px; }
 .dl-card-s { font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.62); }
-.dl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.dl-tag { padding: 3px 9px; border-radius: 6px; font-weight: 600; font-size: 11px; line-height: 16px; background-color: rgba(var(--bg-rgb),0.35); color: rgba(var(--fg-rgb),0.8); }
-.dl-acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 18px 18px; }
+.dl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 6px; }
+.dl-tag { padding: 3px 9px; border-radius: 6px; font-weight: 600; font-size: 11px; line-height: 16px; background-color: rgba(var(--fg-rgb),0.07); color: rgba(var(--fg-rgb),0.8); }
+[data-theme="light"] .dl-tag { background-color: rgba(var(--bg-rgb),0.7); }
+.dl-info { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 4px 18px 0; }
+.dl-info:empty { display: none; }
+.dl-info a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.dl-info a.dl-mail, .dl-info .dl-apps a { color: rgba(var(--fg-rgb),0.62); text-decoration: none; transition: color .2s; }
+.dl-info a.dl-mail:hover, .dl-info .dl-apps a:hover { color: var(--fg); }
+.dl-apps { display: flex; align-items: center; gap: 14px; height: 32px; }
+.dl-info .dl-apps a { height: 24px; display: inline-flex; align-items: center; text-decoration: none; }
+.dl-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding: 14px 18px 18px; }
 .dl-act { flex: 1 1 auto; justify-content: center; white-space: nowrap; height: 36px; padding: 0 8px; border-radius: 8px; background-color: rgba(var(--fg-rgb),0.08); display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; color: var(--fg); transition: background-color .2s; }
 .dl-act:hover { background-color: rgba(var(--fg-rgb),0.15); }
-.dl-det { margin: 0; padding: 14px 18px 18px; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px 12px; border-top: 1px solid rgba(var(--fg-rgb),0.08); }
-.dl-det dt { font-weight: 500; font-size: 11px; line-height: 20px; color: rgba(var(--fg-rgb),0.75); }
-.dl-det dd { margin: 0; font-size: 14px; line-height: 20px; }
-.dl-det a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
-.dl-det .dl-apps { display: flex; align-items: center; gap: 14px; height: 20px; }
-.dl-det .dl-apps a { height: 20px; display: inline-flex; align-items: center; text-decoration: none; }
-.dl-det .dl-det-site { grid-column: 1 / -1; padding-top: 4px; }
+.dl-act-ico { flex: 0 0 44px; padding: 0; }
 .dl-link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-weight: 600; font-size: 12px; color: var(--fg); text-decoration: none !important; }
 .dl-link:hover { text-decoration: underline !important; text-underline-offset: 4px; }
 .dl-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 20px; border-radius: 12px; text-align: center; border: 1px dashed rgba(var(--fg-rgb),0.2); }
@@ -110,8 +111,6 @@
 .dl-chip:hover { background-color: rgba(var(--fg-rgb),0.12); }
 .dl-chip[aria-pressed="true"] { background-color: var(--fg); color: var(--bg); }
 .dl-chip[aria-pressed="true"] .dl-flag { box-shadow: 0 0 0 1px rgba(var(--bg-rgb),0.3); }
-.dl-chip-n { min-width: 22px; height: 20px; padding: 0 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; background-color: rgba(var(--fg-rgb),0.08); }
-.dl-chip[aria-pressed="true"] .dl-chip-n { background-color: rgba(var(--bg-rgb),0.14); }
 .dl-chip-logo { min-width: 56px; justify-content: center; padding: 0 10px; }
 .dl-chip[data-all="true"] { width: 80px; padding: 0; justify-content: center; }
 
@@ -131,15 +130,13 @@
 
 /* All addresses as tiles below */
 .dl-tiles { margin-top: 40px; }
-.dl-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 20px 0; }
+.dl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 0 4px 20px 0; }
 .dl-count { margin: 0; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 20px; line-height: 26px; }
 .dl-count-flag { width: 44px; height: 33px; border-radius: 5px; }
 .dl-list { display: flex; flex-direction: column; gap: 12px; }
 .dl-group { display: flex; flex-direction: column; gap: 10px; }
 .dl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .dl-grid > .dl-card { display: flex; flex-direction: column; }
-.dl-grid > .dl-card > .dl-card-hit { flex: 1 1 auto; justify-content: flex-start; }
-.dl-grid:has(.dl-card[data-on="true"]) > .dl-card { align-self: start; }
 
 /* Map (colour street map, same in both themes; markers stay dark for contrast) */
 .dl-mapbox { position: relative; height: min(60svh, 440px); min-height: 340px; overflow: hidden; border-radius: 12px; background-color: rgb(232,230,224); isolation: isolate; }
@@ -278,7 +275,6 @@ html.gwm-reveal-on .dl-join-card[data-play] .dl-join-cars::after { opacity: 1; }
               <button type="button" class="dl-chip" onClick="{{ cc.pick }}" aria-pressed="{{ cc.on }}" data-all="{{ cc.isAll }}">
                 <span aria-hidden="true" class="dl-flag" style="{{ cc.flag }}"></span>
                 <span style="display: var(--en);">{{ cc.en }}</span><span style="display: var(--ar);">{{ cc.ar }}</span>
-                <span class="dl-chip-n">{{ cc.n }}</span>
               </button>
             </sc-for>
           </div>
@@ -343,7 +339,7 @@ html.gwm-reveal-on .dl-join-card[data-play] .dl-join-cars::after { opacity: 1; }
           <sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="dl-flag dl-count-flag" style="{{ ctyFlag }}"></span></sc-if>
           <span style="display: var(--en);">{{ countEn }}</span><span style="display: var(--ar);">{{ countAr }}</span></h2>
         <sc-if value="{{ hasCountry }}" hint-placeholder-val="{{ false }}">
-          <a href="{{ globalHref }}" target="_blank" rel="noopener" class="dl-gh-site"><span style="display: var(--en);">Website</span><span style="display: var(--ar);">الموقع</span><span aria-hidden="true" class="dl-ico dl-ico-xs" style="mask-image: url(assets/icons/arrow.svg); -webkit-mask-image: url(assets/icons/arrow.svg);"></span></a>
+          <a href="{{ globalHref }}" target="_blank" rel="noopener" class="dl-gh-site"><span style="display: var(--en);">Website</span><span style="display: var(--ar);">الموقع</span><span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/arrow.svg); -webkit-mask-image: url(assets/icons/arrow.svg);"></span></a>
         </sc-if>
       </div>
       <div class="dl-list" id="dl-list">
@@ -363,59 +359,48 @@ html.gwm-reveal-on .dl-join-card[data-play] .dl-join-cars::after { opacity: 1; }
                 <span class="dl-gh-t"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></span>
                 <span class="dl-gh-n">{{ g.n }}</span>
               </button>
-              <a href="{{ g.site }}" target="_blank" rel="noopener" class="dl-gh-site"><span style="display: var(--en);">Website</span><span style="display: var(--ar);">الموقع</span><span aria-hidden="true" class="dl-ico dl-ico-xs" style="mask-image: url(assets/icons/arrow.svg); -webkit-mask-image: url(assets/icons/arrow.svg);"></span></a>
+              <a href="{{ g.site }}" target="_blank" rel="noopener" class="dl-gh-site"><span style="display: var(--en);">Website</span><span style="display: var(--ar);">الموقع</span><span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/arrow.svg); -webkit-mask-image: url(assets/icons/arrow.svg);"></span></a>
             </div>
           </sc-if>
           <div class="dl-grid">
           <sc-for list="{{ g.dealers }}" as="d" hint-placeholder-count="3">
             <article id="{{ d.id }}" class="dl-card" data-on="{{ d.on }}" data-soon="{{ d.soon }}">
-              <button type="button" class="dl-card-hit" onClick="{{ d.select }}" aria-expanded="{{ d.on }}" aria-controls="{{ d.detId }}">
-                <span class="dl-card-head">
-                  <span class="dl-card-t"><span style="display: var(--en);">{{ d.en }}</span><span style="display: var(--ar);">{{ d.ar }}</span></span>
-                </span>
-                <span class="dl-card-s"><span style="display: var(--en);">{{ d.subEn }}</span><span style="display: var(--ar);">{{ d.subAr }}</span></span>
+              <button type="button" class="dl-card-hit" onClick="{{ d.select }}" aria-pressed="{{ d.on }}">
+                <span class="dl-card-t"><span style="display: var(--en);">{{ d.en }}</span><span style="display: var(--ar);">{{ d.ar }}</span></span>
                 <span class="dl-tags">
                   <sc-for list="{{ d.svcs }}" as="s" hint-placeholder-count="3"><span class="dl-tag"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span></sc-for>
                 </span>
+                <span class="dl-card-s"><span style="display: var(--en);">{{ d.subEn }}</span><span style="display: var(--ar);">{{ d.subAr }}</span></span>
+                <sc-if value="{{ d.hasHours }}" hint-placeholder-val="{{ true }}">
+                  <span class="dl-card-s"><span style="display: var(--en);">{{ d.hoursLineEn }}</span><span style="display: var(--ar);">{{ d.hoursLineAr }}</span></span>
+                </sc-if>
               </button>
+              <div class="dl-info">
+                <sc-if value="{{ d.hasPhone2 }}" hint-placeholder-val="{{ false }}">
+                  <span class="dl-card-s"><span style="display: var(--en);">Direct</span><span style="display: var(--ar);">مباشر</span> <a href="{{ d.tel2 }}" dir="ltr">{{ d.phone2 }}</a></span>
+                </sc-if>
+                <sc-if value="{{ d.hasToll }}" hint-placeholder-val="{{ false }}">
+                  <span class="dl-card-s"><span style="display: var(--en);">Toll-free</span><span style="display: var(--ar);">مجاني</span> <a href="{{ d.telToll }}" dir="ltr">{{ d.toll }}</a></span>
+                </sc-if>
+                <sc-if value="{{ d.hasEmail }}" hint-placeholder-val="{{ false }}">
+                  <span class="dl-card-s" style="overflow-wrap: anywhere;"><a href="{{ d.mailto }}" dir="ltr" class="dl-mail">{{ d.email }}</a></span>
+                </sc-if>
+                <sc-if value="{{ d.hasDist }}" hint-placeholder-val="{{ false }}">
+                  <span class="dl-card-s"><span style="display: var(--en);">Distributor: {{ d.distEn }}</span><span style="display: var(--ar);">الموزّع: {{ d.distAr }}</span></span>
+                </sc-if>
+                <sc-if value="{{ d.hasApps }}" hint-placeholder-val="{{ false }}">
+                  <span class="dl-apps">
+                    <sc-for list="{{ d.apps }}" as="ap" hint-placeholder-count="1">
+                      <a href="{{ ap.href }}" target="_blank" rel="noopener" aria-label="{{ ap.label }}" class="gwm-link"><span aria-hidden="true" class="dl-ico" style="mask-image: url(assets/icons/{{ ap.icon }}.svg); -webkit-mask-image: url(assets/icons/{{ ap.icon }}.svg);"></span></a>
+                    </sc-for>
+                  </span>
+                </sc-if>
+              </div>
               <div class="dl-acts">
                 <a href="{{ d.tel }}" class="dl-act"><span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/ic-smartphone.svg); -webkit-mask-image: url(assets/icons/ic-smartphone.svg);"></span><span dir="ltr">{{ d.phone }}</span></a>
                 <a href="{{ d.directions }}" target="_blank" rel="noopener" class="dl-act"><span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/ic-route.svg); -webkit-mask-image: url(assets/icons/ic-route.svg);"></span><span style="display: var(--en);">Directions</span><span style="display: var(--ar);">الاتجاهات</span></a>
-                <button type="button" onClick="{{ d.showOnMap }}" class="dl-act"><span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/pin.svg); -webkit-mask-image: url(assets/icons/pin.svg);"></span><span style="display: var(--en);">Map</span><span style="display: var(--ar);">الخريطة</span></button>
+                <button type="button" onClick="{{ d.showOnMap }}" class="dl-act dl-act-ico" aria-label="{{ d.mapAria }}" title="{{ d.mapAria }}"><span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/pin.svg); -webkit-mask-image: url(assets/icons/pin.svg);"></span></button>
               </div>
-              <sc-if value="{{ d.on }}" hint-placeholder-val="{{ false }}">
-                <dl id="{{ d.detId }}" class="dl-det">
-                  <dt><span style="display: var(--en);">Address</span><span style="display: var(--ar);">العنوان</span></dt>
-                  <dd><span style="display: var(--en);">{{ d.addrEn }}</span><span style="display: var(--ar);">{{ d.addrAr }}</span></dd>
-                  <dt><span style="display: var(--en);">Hours</span><span style="display: var(--ar);">الساعات</span></dt>
-                  <dd style="white-space: pre-line;"><span style="display: var(--en);">{{ d.hoursEn }}</span><span style="display: var(--ar);">{{ d.hoursAr }}</span></dd>
-                  <sc-if value="{{ d.hasPhone2 }}" hint-placeholder-val="{{ false }}">
-                    <dt><span style="display: var(--en);">Direct</span><span style="display: var(--ar);">مباشر</span></dt>
-                    <dd><a href="{{ d.tel2 }}" dir="ltr">{{ d.phone2 }}</a></dd>
-                  </sc-if>
-                  <sc-if value="{{ d.hasToll }}" hint-placeholder-val="{{ false }}">
-                    <dt><span style="display: var(--en);">Toll-free</span><span style="display: var(--ar);">مجاني</span></dt>
-                    <dd><a href="{{ d.telToll }}" dir="ltr">{{ d.toll }}</a></dd>
-                  </sc-if>
-                  <sc-if value="{{ d.hasEmail }}" hint-placeholder-val="{{ false }}">
-                    <dt><span style="display: var(--en);">Email</span><span style="display: var(--ar);">البريد</span></dt>
-                    <dd style="overflow-wrap: anywhere;"><a href="{{ d.mailto }}" dir="ltr">{{ d.email }}</a></dd>
-                  </sc-if>
-                  <sc-if value="{{ d.hasDist }}" hint-placeholder-val="{{ false }}">
-                    <dt><span style="display: var(--en);">Distributor</span><span style="display: var(--ar);">الموزّع</span></dt>
-                    <dd><span style="display: var(--en);">{{ d.distEn }}</span><span style="display: var(--ar);">{{ d.distAr }}</span></dd>
-                  </sc-if>
-                  <sc-if value="{{ d.hasApps }}" hint-placeholder-val="{{ false }}">
-                    <dt><span style="display: var(--en);">Message</span><span style="display: var(--ar);">مراسلة</span></dt>
-                    <dd class="dl-apps">
-                      <sc-for list="{{ d.apps }}" as="ap" hint-placeholder-count="1">
-                        <a href="{{ ap.href }}" target="_blank" rel="noopener" aria-label="{{ ap.label }}" class="gwm-link"><span aria-hidden="true" class="dl-ico" style="mask-image: url(assets/icons/{{ ap.icon }}.svg); -webkit-mask-image: url(assets/icons/{{ ap.icon }}.svg);"></span></a>
-                      </sc-for>
-                  </dd>
-                </sc-if>
-                <dd class="dl-det-site"><a href="{{ d.site }}" target="_blank" rel="noopener" class="dl-link"><span style="display: var(--en);">Website</span><span style="display: var(--ar);">الموقع الإلكتروني</span><span aria-hidden="true" class="dl-ico dl-ico-xs" style="mask-image: url(assets/icons/arrow.svg); -webkit-mask-image: url(assets/icons/arrow.svg); transform: scaleX(var(--flip)) rotate(-45deg);"></span></a></dd>
-              </dl>
-            </sc-if>
           </article>
           </sc-for>
           </div>
@@ -562,7 +547,7 @@ class Component extends DCLogic {
     this.syncMap();
   }
 
-  // ---------- Data: real network for SA, KW, LB, IQ, JO, BH, OM, SY (distributor sheets); UAE and Qatar are still samples ----------
+  // ---------- Data: real network for SA, KW, QA, LB, IQ, JO, BH, OM, SY (distributor sheets); UAE is still a sample ----------
   data() {
     if (this._d) return this._d;
     const SERVICES = { S: ['Showroom', 'معرض'], T: ['Test drive', 'تجربة قيادة'], C: ['Service center', 'مركز خدمة'], P: ['Spare parts', 'قطع غيار'], F: ['Commercial / Fleet', 'تجاري / أساطيل'] };
@@ -611,31 +596,31 @@ class Component extends DCLogic {
     // Real network (Master network sheets from the distributors: Saudi Arabia, Kuwait, Lebanon, Iraq, Jordan).
     // city: [id, en, ar, lat, lon, map view (null = use the country map), locations]
     // location: [nameEn, nameAr, addrEn, addrAr, services, lat, lon, phone, hoursEn, hoursAr, map link]
-    // Coordinates come from the sheet where it has them (Kuwait links, Iraq/Jordan DMS); short links (goo.gl, g.co) carry none,
-    // so those pins are placed approximately on the street named — Directions always opens the sheet's own map link.
+    // Coordinates come from the sheets' map links (DMS, full Google Maps links, and the places their short links open);
+    // Directions always opens the sheet's own map link.
     const REAL = {
       sa: { dist: ["Automotive Distribution & Marketing Company (ADMC)", "شركة توزيع وتسويق السيارات المحدودة"], site: "https://www.haval.com.sa/", cities: [
         ["riyadh", "Riyadh", "الرياض", 24.71, 46.68, "riyadh", [
-          ["North Ring Showroom", "صالة عرض الدائري الشمالي", "North Ring Road", "طريق الدائري الشمالي", "SCP", 24.795, 46.66, "800 124 2223", "Showroom: 8:30 AM - 12:30 PM / 4:30 - 8:30\nService & Spare parts: 8:30 AM - 6:00 PM", "المعرض: 8:30 AM - 12:30 PM / 4:30 - 8:30\nالخدمة وقطع الغيار: 8:30 AM - 6:00 PM", "https://g.co/kgs/DP1ndcc"],
-          ["Khurais Showroom", "صالة عرض طريق خريص", "Khurais Road- Al Rawdah", "طريق خريص- الروضة", "S", 24.725, 46.775, "800 124 2223", "8:30 AM - 12:30 PM / 4:30 - 8:30", "8:30 AM - 12:30 PM / 4:30 - 8:30", "https://g.co/kgs/KBxu4fd"],
-          ["Riyadh Al Qirawan Service Center", "مركز صيانة القيروان", "Al Qirwan Industrial Area", "المنطقة الصناعية القيروان", "CP", 24.83, 46.575, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/xeoQYwi"],
-          ["Riyadh Exit 17 Service Center", "مركز صيانة مخرج 17", "Exit 17", "مخرج 17", "CP", 24.665, 46.8, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/UoYy3Pq"],
-          ["Riyadh Exit 28 Service Center", "مركز صيانة مخرج 28", "Exit 28", "مخرج 28", "CP", 24.575, 46.765, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/sPqtBLV"]]],
+          ["North Ring Showroom", "صالة عرض الدائري الشمالي", "North Ring Road", "طريق الدائري الشمالي", "SCP", 24.7806309, 46.6964699, "800 124 2223", "Showroom: 8:30 AM - 12:30 PM / 4:30 - 8:30\nService & Spare parts: 8:30 AM - 6:00 PM", "المعرض: 8:30 AM - 12:30 PM / 4:30 - 8:30\nالخدمة وقطع الغيار: 8:30 AM - 6:00 PM", "https://g.co/kgs/DP1ndcc"],
+          ["Khurais Showroom", "صالة عرض طريق خريص", "Khurais Road- Al Rawdah", "طريق خريص- الروضة", "S", 24.7196145, 46.7692518, "800 124 2223", "8:30 AM - 12:30 PM / 4:30 - 8:30", "8:30 AM - 12:30 PM / 4:30 - 8:30", "https://g.co/kgs/KBxu4fd"],
+          ["Riyadh Al Qirawan Service Center", "مركز صيانة القيروان", "Al Qirwan Industrial Area", "المنطقة الصناعية القيروان", "CP", 24.8536801, 46.5753516, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/xeoQYwi"],
+          ["Riyadh Exit 17 Service Center", "مركز صيانة مخرج 17", "Exit 17", "مخرج 17", "CP", 24.6489375, 46.7923125, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/UoYy3Pq"],
+          ["Riyadh Exit 28 Service Center", "مركز صيانة مخرج 28", "Exit 28", "مخرج 28", "CP", 24.5672637, 46.6191811, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/sPqtBLV"]]],
         ["jeddah", "Jeddah", "جدة", 21.54, 39.17, "jeddah", [
-          ["Auto Mall Showroom", "صالة عرض اوتو مول", "King Abdul Aziz Road- Auto Mall", "طريق الملك عبد العزيز - أوتو مول", "SCP", 21.585, 39.165, "800 124 2223", "Showroom: 8:30 AM - 12:30 PM / 4:30 - 8:30\nService & Spare parts: 8:30 AM - 6:00 PM", "المعرض: 8:30 AM - 12:30 PM / 4:30 - 8:30\nالخدمة وقطع الغيار: 8:30 AM - 6:00 PM", "https://maps.app.goo.gl/BEhZyWE4C7jAy1Pb9?g_st=ipc"],
-          ["The Pearl Showroom", "صالة عرض اللؤلؤة", "Al Madinah Al Munawwara Road", "طريق المدينة المنورة", "S", 21.625, 39.205, "800 124 2223", "8:30 AM - 12:30 PM / 4:30 - 8:30", "8:30 AM - 12:30 PM / 4:30 - 8:30", "https://maps.app.goo.gl/tq2CX4qAQxtQ1yEg9?g_st=ic"],
-          ["Asfan Service Center", "مركز الصيانة عسفان", "Asfan Industrial Area", "المنطقة الصناعية عسفان", "CP", 21.76, 39.22, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/WkS3aGV"],
-          ["Palestine Service Center", "مركز صيانة طريق فلسطين", "Palestine Road", "طريق فلسطين", "CP", 21.52, 39.19, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/qVFTkd6"]]],
-        ["makkah", "Makkah", "مكة المكرمة", 21.39, 39.86, null, [
-          ["Makkah Showroom", "صالة عرض مكة", "Al Lith Road", "طريق الليث", "SCP", 21.36, 39.8, "800 124 2223", "Showroom: 8:30 AM - 12:30 PM / 4:30 - 8:30\nService & Spare parts: 8:30 AM - 6:00 PM", "المعرض: 8:30 AM - 12:30 PM / 4:30 - 8:30\nالخدمة وقطع الغيار: 8:30 AM - 6:00 PM", "https://g.co/kgs/RhCxvGV"]]],
-        ["dammam", "Dammam", "الدمام", 26.42, 50.09, "dammam", [
-          ["Al Dammam Service Center", "مركز صيانة الدمام", "King Abdul Aziz Road", "طريق الملك عبد العزيز", "CP", 26.43, 50.1, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/RjmU3sw"]]],
-        ["khobar", "Al Khobar", "الخبر", 26.28, 50.21, "dammam", [
-          ["Al Fanar Showroom", "صالة عرض الفنار", "King Fahd Road, Al Rakah Al Janubiyah", "طريق الملك فهد الراكة الجنوبية", "SCP", 26.255, 50.205, "800 124 2223", "Showroom: 8:30 AM - 12:30 PM / 4:30 - 8:30\nService & Spare parts: 8:30 AM - 6:00 PM", "المعرض: 8:30 AM - 12:30 PM / 4:30 - 8:30\nالخدمة وقطع الغيار: 8:30 AM - 6:00 PM", "https://g.co/kgs/1hSpKPp"]]],
-        ["hassa", "Al Hassa", "الأحساء", 25.38, 49.59, null, [
-          ["Al Hassa Showroom", "صالة عرض الأحساء", "king Abdullah Road", "طريق الملك عبد الله", "S", 25.365, 49.585, "800 124 2223", "8:30 AM - 12:30 PM / 4:30 - 8:30", "8:30 AM - 12:30 PM / 4:30 - 8:30", "https://maps.app.goo.gl/WhkZ6hoHPvrC3Z258"]]],
-        ["abha", "Abha", "أبها", 18.22, 42.5, null, [
-          ["Abha Showroom", "صالة عرض أبها", "King Fahad Road", "طريق الملك فهد", "S", 18.225, 42.51, "800 124 2223", "8:30 AM - 12:30 PM / 4:30 - 8:30", "8:30 AM - 12:30 PM / 4:30 - 8:30", "https://g.co/kgs/M9M6cyC"]]]
+          ["Auto Mall Showroom", "صالة عرض اوتو مول", "King Abdul Aziz Road- Auto Mall", "طريق الملك عبد العزيز - أوتو مول", "SCP", 21.648048, 39.112842, "800 124 2223", "Showroom: 8:30 AM - 12:30 PM / 4:30 - 8:30\nService & Spare parts: 8:30 AM - 6:00 PM", "المعرض: 8:30 AM - 12:30 PM / 4:30 - 8:30\nالخدمة وقطع الغيار: 8:30 AM - 6:00 PM", "https://maps.app.goo.gl/BEhZyWE4C7jAy1Pb9?g_st=ipc"],
+          ["The Pearl Showroom", "صالة عرض اللؤلؤة", "Al Madinah Al Munawwara Road", "طريق المدينة المنورة", "S", 21.5752034, 39.1677107, "800 124 2223", "8:30 AM - 12:30 PM / 4:30 - 8:30", "8:30 AM - 12:30 PM / 4:30 - 8:30", "https://maps.app.goo.gl/tq2CX4qAQxtQ1yEg9?g_st=ic"],
+          ["Asfan Service Center", "مركز الصيانة عسفان", "Asfan Industrial Area", "المنطقة الصناعية عسفان", "CP", 21.9224281, 39.3069748, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/WkS3aGV"],
+          ["Palestine Service Center", "مركز صيانة طريق فلسطين", "Palestine Road", "طريق فلسطين", "CP", 21.538476, 39.2212042, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/qVFTkd6"]]],
+        ["makkah", "Makkah", "مكة المكرمة", 21.36, 39.8, null, [
+          ["Makkah Showroom", "صالة عرض مكة", "Al Lith Road", "طريق الليث", "SCP", 21.3635845, 39.7955392, "800 124 2223", "Showroom: 8:30 AM - 12:30 PM / 4:30 - 8:30\nService & Spare parts: 8:30 AM - 6:00 PM", "المعرض: 8:30 AM - 12:30 PM / 4:30 - 8:30\nالخدمة وقطع الغيار: 8:30 AM - 6:00 PM", "https://g.co/kgs/RhCxvGV"]]],
+        ["dammam", "Dammam", "الدمام", 26.39, 50.15, "dammam", [
+          ["Al Dammam Service Center", "مركز صيانة الدمام", "King Abdul Aziz Road", "طريق الملك عبد العزيز", "CP", 26.3852272, 50.1467005, "800 124 2223", "8:30 AM - 6:00 PM", "8:30 AM - 6:00 PM", "https://g.co/kgs/RjmU3sw"]]],
+        ["khobar", "Al Khobar", "الخبر", 26.35, 50.19, "dammam", [
+          ["Al Fanar Showroom", "صالة عرض الفنار", "King Fahd Road, Al Rakah Al Janubiyah", "طريق الملك فهد الراكة الجنوبية", "SCP", 26.3523915, 50.1920667, "800 124 2223", "Showroom: 8:30 AM - 12:30 PM / 4:30 - 8:30\nService & Spare parts: 8:30 AM - 6:00 PM", "المعرض: 8:30 AM - 12:30 PM / 4:30 - 8:30\nالخدمة وقطع الغيار: 8:30 AM - 6:00 PM", "https://g.co/kgs/1hSpKPp"]]],
+        ["hassa", "Al Hassa", "الأحساء", 25.34, 49.61, null, [
+          ["Al Hassa Showroom", "صالة عرض الأحساء", "king Abdullah Road", "طريق الملك عبد الله", "S", 25.3395252, 49.6144485, "800 124 2223", "8:30 AM - 12:30 PM / 4:30 - 8:30", "8:30 AM - 12:30 PM / 4:30 - 8:30", "https://maps.app.goo.gl/WhkZ6hoHPvrC3Z258"]]],
+        ["abha", "Abha", "أبها", 18.25, 42.63, null, [
+          ["Abha Showroom", "صالة عرض أبها", "King Fahad Road", "طريق الملك فهد", "S", 18.2545857, 42.6304906, "800 124 2223", "8:30 AM - 12:30 PM / 4:30 - 8:30", "8:30 AM - 12:30 PM / 4:30 - 8:30", "https://g.co/kgs/M9M6cyC"]]]
       ] },
       kw: { dist: ["MAKFM Automotive Company", "شركة ماكفم للسيارات"], site: "https://www.gwm.com.kw/", cities: [
         ["kuwaitcity", "Kuwait City", "مدينة الكويت", 29.37, 47.98, "kuwaitcity", [
@@ -651,23 +636,23 @@ class Component extends DCLogic {
       ] },
       lb: { dist: ["Dabboussi Group", "مجموعة دبوسي"], site: "https://gwm-lebanon.com/", cities: [
         ["jaleldib", "Jal El Dib", "جل الديب", 33.91, 35.58, "beirut", [
-          ["Jal El Dib Showroom", "صالة عرض جل الديب", "Jal el dib, Sea Side Road", "جل الديب، الطريق البحري", "S", 33.91, 35.585, "+961 4 715 666", "Monday-Friday: 08:30 AM - 18:00 PM\nSaturday: 08:30 AM - 13:00 PM", "Monday-Friday: 08:30 AM - 18:00 PM\nSaturday: 08:30 AM - 13:00 PM", "https://maps.app.goo.gl/vEaVRSR2Wpy3ZVSB6"]]],
+          ["Jal El Dib Showroom", "صالة عرض جل الديب", "Jal el dib, Sea Side Road", "جل الديب، الطريق البحري", "S", 33.9067309, 35.5757066, "+961 4 715 666", "Monday-Friday: 08:30 AM - 18:00 PM\nSaturday: 08:30 AM - 13:00 PM", "Monday-Friday: 08:30 AM - 18:00 PM\nSaturday: 08:30 AM - 13:00 PM", "https://maps.app.goo.gl/vEaVRSR2Wpy3ZVSB6"]]],
         ["tripoli", "Tripoli", "طرابلس", 34.43, 35.84, null, [
-          ["Tripoli Showroom", "صالة عرض طرابلس", "Tripoli, South Tripoli Boulevard", "طرابلس، شارع طرابلس الجنوبي", "S", 34.42, 35.83, "+961 6 410 555", "Monday-Friday: 08:30 AM - 18:00 PM\nSaturday: 08:30 AM - 13:00 PM", "Monday-Friday: 08:30 AM - 18:00 PM\nSaturday: 08:30 AM - 13:00 PM", "https://maps.app.goo.gl/t8XVfFFa4WrJcPsr5"]]]
+          ["Tripoli Showroom", "صالة عرض طرابلس", "Tripoli, South Tripoli Boulevard", "طرابلس، شارع طرابلس الجنوبي", "S", 34.4273291, 35.8335259, "+961 6 410 555", "Monday-Friday: 08:30 AM - 18:00 PM\nSaturday: 08:30 AM - 13:00 PM", "Monday-Friday: 08:30 AM - 18:00 PM\nSaturday: 08:30 AM - 13:00 PM", "https://maps.app.goo.gl/t8XVfFFa4WrJcPsr5"]]]
       ] },
       iq: { dist: ["Nahj Al-Iraq", "نهج العراق"], site: "https://gwm.iq/", cities: [
         ["baghdad", "Baghdad", "بغداد", 33.31, 44.37, "baghdad", [
           ["Rasafa Showroom", "معرض الرصافة", "Al Nahdha, Close Mohammed Al Qasim Bridge, Baghdad", "النهضة، قرب جسر محمد القاسم، بغداد", "SCP", 33.3367, 44.419, "6955", "Showroom: Sat - Thu: 9:00-21:00 · Fri: 15:00-21:00\nService & parts: Sat - Wed: 8:30-16:30 · Thu: 8:30-15:00", "المعرض: السبت - الخميس: 9:00-21:00 · الجمعة: 15:00-21:00\nالخدمة وقطع الغيار: السبت - الأربعاء: 8:30-16:30 · الخميس: 8:30-15:00", "", {"phone2": "+964 782 900 3000"}],
-          ["Karkh Showroom", "معرض الكرخ", "Nafaq Al-Shurta intersection, Baghdad", "تقاطع نفق الشرطة، بغداد", "S", 33.305, 44.315, "6955", "Sat - Thu: 9:00-21:00\nFri: 15:00-21:00", "السبت - الخميس: 9:00-21:00\nالجمعة: 15:00-21:00", "", {"phone2": "+964 782 783 6157"}],
+          ["Karkh Showroom", "معرض الكرخ", "Nafaq Al-Shurta intersection, Baghdad", "تقاطع نفق الشرطة، بغداد", "S", 33.3064375, 44.3243125, "6955", "Sat - Thu: 9:00-21:00\nFri: 15:00-21:00", "السبت - الخميس: 9:00-21:00\nالجمعة: 15:00-21:00", "", {"phone2": "+964 782 783 6157"}],
           ["Karkh Aftersales Center", "مركز الكرخ لخدمات ما بعد البيع", "Karkh, Police Tunnel, Biscolata Factory Street, Baghdad", "الكرخ، نفق الشرطة، شارع معمل بسكولاتة، بغداد", "CP", 33.3082, 44.3104, "6955", "Sat - Wed: 8:30-16:30\nThu: 8:30-15:00", "السبت - الأربعاء: 8:30-16:30\nالخميس: 8:30-15:00", ""]]],
         ["erbil", "Erbil", "أربيل", 36.19, 44.01, "erbil", [
           ["Erbil Showroom", "معرض أربيل", "Near Rozhawa Emergency Hospital, 100m Street, Erbil", "قرب مستشفى روجاوا للطوارئ، شارع 100 متر، أربيل", "SCP", 36.1625, 43.9667, "6955", "Showroom: Sat - Thu: 9:00-21:00\nService & parts: Sat - Wed: 8:30-16:30 · Thu: 8:30-15:00", "المعرض: السبت - الخميس: 9:00-21:00 · الجمعة: 15:00-21:00\nالخدمة وقطع الغيار: السبت - الأربعاء: 8:30-16:30 · الخميس: 8:30-15:00", "", {"phone2": "+964 750 466 3400"}]]],
         ["basra", "Basra", "البصرة", 30.51, 47.81, null, [
           ["Basra Wufood Showroom", "معرض الوفود - البصرة", "Wufood Street, Close to Qibla Square, Basra", "شارع الوفود، قرب ساحة القبلة، البصرة", "SCP", 30.4805, 47.8176, "6955", "Showroom: Sat - Thu: 9:00-21:00 · Fri: 15:00-21:00\nService & parts: Sat - Wed: 8:30-16:30 · Thu: 8:30-15:00", "المعرض: السبت - الخميس: 9:00-21:00 · الجمعة: 15:00-21:00\nالخدمة وقطع الغيار: السبت - الأربعاء: 8:30-16:30 · الخميس: 8:30-15:00", "", {"phone2": "+964 783 577 6709"}]]],
         ["sulaymaniyah", "Sulaymaniyah", "السليمانية", 35.56, 45.43, null, [
-          ["Chwar Chira Showroom", "معرض جوارجرا", "60m Street, Chwar Chira Halabja Group Building, Sulaymaniyah", "شارع 60 متر، جوارجرا، بناية مجموعة حلبجة، السليمانية", "S", 35.565, 45.43, "6955", "Sat - Thu: 9:00-21:00\nFri: 15:00-21:00", "السبت - الخميس: 9:00-21:00\nالجمعة: 15:00-21:00", "", {"phone2": "+964 770 833 0004"}],
+          ["Chwar Chira Showroom", "معرض جوارجرا", "60m Street, Chwar Chira Halabja Group Building, Sulaymaniyah", "شارع 60 متر، جوارجرا، بناية مجموعة حلبجة، السليمانية", "S", 35.5501316, 45.4090986, "6955", "Sat - Thu: 9:00-21:00\nFri: 15:00-21:00", "السبت - الخميس: 9:00-21:00\nالجمعة: 15:00-21:00", "", {"phone2": "+964 770 833 0004"}],
           ["Industrial Area Showroom", "معرض المنطقة الصناعية", "New Exhibition Street, Next to Haval Service Center , Industrial Area, Sulaymaniyah", "شارع المعارض الجديد، بجانب مركز صيانة هافال، المنطقة الصناعية، السليمانية", "S", 35.5563, 45.3957, "6955", "Sat - Thu: 9:00-21:00\nFri: 15:00-21:00", "السبت - الخميس: 9:00-21:00\nالجمعة: 15:00-21:00", "", {"phone2": "+964 770 833 0004"}],
-          ["Sulaymaniyah Aftersales Center", "مركز السليمانية لخدمات ما بعد البيع", "Industry District 1, Near Kajin Center, Sulaymaniyah", "المنطقة الصناعية 1، قرب مركز كاجين، السليمانية", "CP", 35.553, 45.39, "6955", "Sat - Wed: 8:30-16:30\nThu: 8:30-15:00", "السبت - الأربعاء: 8:30-16:30\nالخميس: 8:30-15:00", ""]]],
+          ["Sulaymaniyah Aftersales Center", "مركز السليمانية لخدمات ما بعد البيع", "Industry District 1, Near Kajin Center, Sulaymaniyah", "المنطقة الصناعية 1، قرب مركز كاجين، السليمانية", "CP", 35.5565625, 45.3961875, "6955", "Sat - Wed: 8:30-16:30\nThu: 8:30-15:00", "السبت - الأربعاء: 8:30-16:30\nالخميس: 8:30-15:00", ""]]],
         ["duhok", "Duhok", "دهوك", 36.87, 42.95, null, [
           ["Duhok Showroom", "معرض دهوك", "Close to Evro City, Zakho Way, Duhok, Iraq", "قرب مدينة إيفرو، طريق زاخو، دهوك، العراق", "SCP", 36.8525, 42.9126, "6955", "Showroom: Sat - Thu: 9:00-21:00\nService & parts: Sat - Wed: 8:30-16:30 · Thu: 8:30-15:00", "المعرض: السبت - الخميس: 9:00-21:00\nالخدمة وقطع الغيار: السبت - الأربعاء: 8:30-16:30 · الخميس: 8:30-15:00", "", {"phone2": "+964 750 577 7797"}]]],
         ["karbala", "Karbala", "كربلاء", 32.62, 44.02, null, [
@@ -677,12 +662,20 @@ class Component extends DCLogic {
       ] },
       jo: { dist: ["Nahj Al-Manar", "نهج المنار"], site: "https://gwmjordan.com/", cities: [
         ["amman", "Amman", "عمّان", 31.95, 35.93, "amman", [
-          ["Nahj Al Manar Showroom", "معرض نهج المنار", "Bldg. No. 123, Mecca Street, Amman, Jordan", "مبنى رقم 123، شارع مكة، عمّان، الأردن", "S", 31.96, 35.905, "+962 6 577 7757", "Sun - Thu: 9:00-21:00\nFri: 16:00-20:00\nSat: 9:00-21:00", "الأحد - الخميس: 9:00-21:00\nالجمعة: 16:00-20:00\nالسبت: 9:00-21:00", ""],
+          ["Nahj Al Manar Showroom", "معرض نهج المنار", "Bldg. No. 123, Mecca Street, Amman, Jordan", "مبنى رقم 123، شارع مكة، عمّان، الأردن", "S", 31.9740533, 35.8670277, "+962 6 577 7757", "Sun - Thu: 9:00-21:00\nFri: 16:00-20:00\nSat: 9:00-21:00", "الأحد - الخميس: 9:00-21:00\nالجمعة: 16:00-20:00\nالسبت: 9:00-21:00", ""],
           ["Nahj Al Manar Service Center & Spare Parts", "مركز نهج المنار للصيانة وقطع الغيار", "Al-Ayoubiyeen St, Abu ‘Alanda - Al Raqeem Industrial Zone, Amman, Jordan", "شارع الأيوبيين، أبو علندا - منطقة الرقيم الصناعية، عمّان، الأردن", "CP", 31.8891, 35.9621, "+962 77 010 1048", "Sun - Wed: 8:00-16:00\nThu: 8:00-15:00\nSat: 8:00-16:00", "الأحد - الأربعاء: 8:00-16:00\nالخميس: 8:00-15:00\nالسبت: 8:00-16:00", ""]]]
+      ] },
+      qa: { dist: ["Teyseer Motors", "شركة التيسير للسيارات"], site: "https://www.gwmqatar.com/", cities: [
+        ["doha", "Doha", "الدوحة", 25.26, 51.55, "doha", [
+          ["GWM Showroom, Teyseer Motors", "صالة عرض GWM", "Teyseer Complex, Airport Road, Doha, Qatar", "مجمع التيسير، شارع المطار، الدوحة، قطر", "S", 25.2642792, 51.5548092, "+974 5188 0001", "8:30 AM – 8:30 PM\nFriday: closed", "من 8:30 صباحاً إلى 8:30 مساءً\nالجمعة: مغلق", "https://maps.app.goo.gl/zZkC3U6b8NPLPhoR7", {"toll": "800 9999"}],
+          ["GWM Quick Service Center", "مركز الصيانة السريعة لـ GWM", "Teyseer Complex, Airport Road, Doha, Qatar", "مجمع التيسير، شارع المطار، الدوحة، قطر", "C", 25.2634719, 51.5539561, "+974 5571 0429", "8 AM – 8 PM\nFriday: closed", "من 8:00 صباحاً إلى 8:00 مساءً\nالجمعة: مغلق", "https://maps.app.goo.gl/JwHWZjwGGso1vpPo7", {"toll": "800 9999"}],
+          ["Parts & Accessories – Teyseer Motors", "قطع غيار GWM", "Teyseer Complex, Airport Road, Doha, Qatar", "مجمع التيسير، شارع المطار، الدوحة، قطر", "P", 25.26354, 51.5544994, "+974 4490 0835", "8 AM – 8 PM\nFriday: closed", "من 8:00 صباحاً إلى 8:00 مساءً\nالجمعة: مغلق", "https://maps.app.goo.gl/DDheKDHj82ixCPXS9", {"toll": "800 9999"}]]],
+        ["industrial", "Industrial Area", "المنطقة الصناعية", 25.18, 51.46, null, [
+          ["GWM Main Service Center", "مركز الصيانة الرئيسي لـ GWM", "Industrial Area - Street 47, Doha, Qatar", "المنطقة الصناعية - شارع 47، الدوحة، قطر", "C", 25.1758338, 51.4604672, "+974 4490 0936", "7 AM – 5 PM\nFriday: closed", "من 7:00 صباحاً إلى 5:00 مساءً\nالجمعة: مغلق", "https://maps.app.goo.gl/G9bzzRbK3pTpLmpf8", {"toll": "800 9999"}]]]
       ] },
       bh: {"dist": ["Tas’heelat Automotive Company", "شركة التسهيلات للسيارات"], "site": "https://gwmbh.com/", "cities": [["sitra", "Sitra", "سترة", 26.155, 50.62, "manama", [["GWM Showroom", "معرض GWM", "Building 1471, Road 2630, Block 626, Al Akr Al Gharbi, Sitra 1175, Bahrain", "مبنى 1471، طريق 2630، مجمع 626، العكر الغربي، سترة 1175، مملكة البحرين", "S", 26.155, 50.62, "+973 1773 4040", "Saturday – Thursday: 8 AM – 7 PM", "السبت إلى الخميس: 8 صباحاً – 7 مساءً", "https://share.google/ZGa1LosCwVlbwZjaI"]]]]},
       om: {"dist": ["", ""], "site": "https://www.gwmoman.com/", "cities": [["muscat", "Muscat", "مسقط", 23.59, 58.45, "muscat", [["GWM - Wattayah", "GWM - الوطية", "PB.175, PC.117, Wattayah, Muscat", "ص.ب 175، الرمز البريدي 117، الوطية، مسقط", "S", 23.594507, 58.524072, "+968 9536 0088", "Saturday – Thursday: 8 am – 1 pm & 4 pm – 7 pm\nFriday: closed", "من السبت إلى الخميس: من 8 صباحاً إلى 1 ظهراً ومن 4 عصراً إلى 7 مساءً\nالجمعة: مغلق", "https://www.google.com/maps?ll=23.594507,58.524072&z=16", {"toll": "800 50004"}], ["Wadi Kabir Service Center", "مركز خدمة الوادي الكبير", "HHR4+C45 Muscat, Oman", "HHR4+C45 مسقط، عُمان", "C", 23.591002, 58.552784, "+968 9560 2979", "Sunday – Thursday: 8:00 am – 1:00 pm, 3:00 pm – 6:00 pm\nSaturday: 8:00 am – 1:00 pm, 2:00 pm – 5:00 pm", "من الأحد إلى الخميس: 8:00 صباحاً – 1:00 ظهراً، ومن 3:00 عصراً – 6:00 مساءً\nالسبت: 8:00 صباحاً – 1:00 ظهراً، ومن 2:00 ظهراً – 5:00 مساءً", "https://www.google.com/maps?ll=23.591002,58.552784&z=16", {"toll": "800 50004"}], ["Ghala Service Center", "مركز خدمة غلا", "H9MH+MJW Muscat, Oman", "H9MH+MJW مسقط، عُمان", "C", 23.584249, 58.376507, "+968 9679 1608", "Sunday – Thursday: 8:00 am – 1:00 pm, 2:00 pm – 6:00 pm\nSaturday: 8:00 am – 1:00 pm, 2:00 pm – 5:00 pm", "من الأحد إلى الخميس: 8:00 صباحاً – 1:00 ظهراً، ومن 2:00 ظهراً – 6:00 مساءً\nالسبت: 8:00 صباحاً – 1:00 ظهراً، ومن 2:00 ظهراً – 5:00 مساءً", "https://www.google.com/maps?ll=23.584249,58.376507&z=16", {"toll": "800 50004"}]]], ["mabellah", "Mabellah", "المعبيلة", 23.66, 58.1, null, [["GWM - Mabellah", "GWM - المعبيلة", "Mabellah Saniayah, Muscat", "المعبيلة الصناعية، مسقط", "S", 23.660896, 58.104076, "+968 7905 7084", "Saturday – Thursday: 8 am – 1 pm & 4 pm – 7 pm\nFriday: closed", "من السبت إلى الخميس: من 8 صباحاً إلى 1 ظهراً ومن 4 عصراً إلى 7 مساءً\nالجمعة: مغلق", "https://www.google.com/maps?ll=23.660896,58.104076&z=16", {"toll": "800 50004"}], ["Mabellah Service Center", "مركز خدمة المعبيلة", "M463+9GX Seeb, Oman", "M463+9GX السيب، عُمان", "C", 23.6612, 58.1045, "+968 9550 1071", "Sunday – Thursday: 8:00 am – 1:00 pm, 3:00 pm – 6:00 pm\nSaturday: 8:00 am – 1:00 pm, 2:00 pm – 5:00 pm", "من الأحد إلى الخميس: 8:00 صباحاً – 1:00 ظهراً، ومن 3:00 عصراً – 6:00 مساءً\nالسبت: 8:00 صباحاً – 1:00 ظهراً، ومن 2:00 ظهراً – 5:00 مساءً", "https://www.google.com/maps?ll=23.660896,58.104076&z=16", {"toll": "800 50004"}]]], ["sohar", "Sohar", "صحار", 24.32, 56.75, null, [["GWM - Sohar", "GWM - صحار", "PB.205, PC.321, Ghail Al Shiboul, Al Bahja Street, Sohar", "ص.ب 205، الرمز البريدي 321، غيل الشبول، شارع البهجة، صحار", "S", 24.321667, 56.751111, "+968 9767 9458", "Saturday – Thursday: 8 am – 1 pm & 4 pm – 7 pm\nFriday: closed", "من السبت إلى الخميس: من 8 صباحاً إلى 1 ظهراً ومن 4 عصراً إلى 7 مساءً\nالجمعة: مغلق", "https://www.google.com/maps?ll=24.321667,56.751111&z=16", {"toll": "800 50004"}], ["Sohar Service Center", "مركز خدمة صحار", "8QC2+CP2, Sohar", "8QC2+CP2، صحار", "C", 24.321902, 56.751314, "+968 9937 9134", "Sunday – Thursday: 8:00 am – 1:00 pm, 3:00 pm – 6:00 pm\nSaturday: 8:00 am – 1:00 pm, 2:00 pm – 5:00 pm", "من الأحد إلى الخميس: 8:00 صباحاً – 1:00 ظهراً، ومن 3:00 عصراً – 6:00 مساءً\nالسبت: 8:00 صباحاً – 1:00 ظهراً، ومن 2:00 ظهراً – 5:00 مساءً", "https://www.google.com/maps?ll=24.321902,56.751314&z=16", {"toll": "800 50004"}]]], ["salalah", "Salalah", "صلالة", 17.02, 54.04, null, [["GWM - Salalah", "GWM - صلالة", "P.O. Box 2823, P.C. 211, Salalah (beside Hyundai Showroom)", "ص.ب 2823، الرمز البريدي 211، صلالة (بجانب معرض هيونداي)", "S", 17.016631, 54.044678, "+968 9550 3934", "Saturday – Thursday: 8 am – 1 pm & 4 pm – 7 pm\nFriday: closed", "من السبت إلى الخميس: من 8 صباحاً إلى 1 ظهراً ومن 4 عصراً إلى 7 مساءً\nالجمعة: مغلق", "https://www.google.com/maps?ll=17.016631,54.044678&z=17", {"toll": "800 50004"}], ["Salalah Service Center", "مركز خدمة صلالة", "228V+JQC Salalah, Oman", "228V+JQC صلالة، عُمان", "C", 17.016558, 54.041801, "+968 9436 1114", "Sunday – Thursday: 8:00 am – 1:00 pm, 3:00 pm – 6:00 pm\nSaturday: 8:00 am – 1:00 pm, 2:00 pm – 5:00 pm", "من الأحد إلى الخميس: 8:00 صباحاً – 1:00 ظهراً، ومن 3:00 عصراً – 6:00 مساءً\nالسبت: 8:00 صباحاً – 1:00 ظهراً، ومن 2:00 ظهراً – 5:00 مساءً", "https://www.google.com/maps?ll=17.016558,54.041801&z=16", {"toll": "800 50004"}]]]]},
-      sy: {"dist": ["Ghassan Aboud Automotive", "شركة غسان عبود للسيارات"], "site": "https://gwm.sy/en/", "cities": [["damascusrural", "Damascus Rural", "ريف دمشق", 33.51, 36.32, "damascus", [["Ghassan Aboud Automotive – Harasta", "غسان عبود للسيارات – حرستا", "Harasta Highway, opposite the Ministry of Water Resources", "اوتستراد حرستا، مقابل وزارة الموارد المائية", "S", 33.5504, 36.3534, "+963 011 9414", "Daily: 09:30 – 22:00", "يومياً: 09:30 – 22:00", "https://www.google.com/maps/search/?api=1&query=33.5504,36.3534"], ["Nahhas Sub-dealer", "شركة النحاس – وكيل فرعي", "Sahnaya Bridge", "جسر صحنايا", "S", 33.4340439, 36.2654951, "+963 943 333 014", "Daily: 09:30 – 17:30", "يومياً: 09:30 – 17:30", "https://maps.google.com/maps?q=33.4340439%2C36.2654951&z=17&hl=en", {"dist": ["Nahhas Co. (sub-dealer)", "شركة النحاس (وكيل فرعي)"]}]]], ["aleppo", "Aleppo", "حلب", 36.2, 37.15, null, [["Ghassan Aboud Automotive – Aleppo", "غسان عبود للسيارات – حلب", "Furqan, opposite Martini junction", "الفرقان، مقابل مفرق المارتيني", "S", 36.225, 37.115, "+963 011 9414", "Daily: 09:30 – 20:30", "يومياً: 09:30 – 20:30", "https://maps.app.goo.gl/fUCkFy5uVZ2CB8DY6"], ["Specialized Technical Center for Modern Chinese Car Maintenance", "المركز الفني التخصصي لصيانة السيارات الصينية الحديثة", "Bustan Al Zahra, opposite Huzaifa Ibn Al Yaman Mosque", "بستان الزهرة، مقابل جامع حذيفة بن اليمان", "C", 36.21, 37.13, "+963 932 842 547", "Daily: 09:00 – 17:00", "يومياً: 09:00 – 17:00", "https://maps.app.goo.gl/i6AEWVodYpNmgjtY9?g_st=awb", {"dist": ["Hassan Issano", "حسن عيسانو"]}]]], ["lattakia", "Lattakia", "اللاذقية", 35.53, 35.79, null, [["Mayya Sub-dealer", "شركة ميا التجارية – وكيل فرعي", "Haroun Square", "ساحة هارون", "S", 35.5263443, 35.7916908, "+963 933 477 878", "Daily: 10:00 – 20:00", "يومياً: 10:00 – 20:00", "https://maps.google.com/maps?q=35.526344299316406%2C35.791690826416016&z=17&hl=en", {"dist": ["Mayya Co. (sub-dealer)", "شركة ميا التجارية (وكيل فرعي)"]}]]]]},
+      sy: {"dist": ["Ghassan Aboud Automotive", "شركة غسان عبود للسيارات"], "site": "https://gwm.sy/en/", "cities": [["damascusrural", "Damascus Rural", "ريف دمشق", 33.51, 36.32, "damascus", [["Ghassan Aboud Automotive – Harasta", "غسان عبود للسيارات – حرستا", "Harasta Highway, opposite the Ministry of Water Resources", "اوتستراد حرستا، مقابل وزارة الموارد المائية", "S", 33.5504, 36.3534, "+963 011 9414", "Daily: 09:30 – 22:00", "يومياً: 09:30 – 22:00", "https://www.google.com/maps/search/?api=1&query=33.5504,36.3534"], ["Nahhas Sub-dealer", "شركة النحاس – وكيل فرعي", "Sahnaya Bridge", "جسر صحنايا", "S", 33.4340439, 36.2654951, "+963 943 333 014", "Daily: 09:30 – 17:30", "يومياً: 09:30 – 17:30", "https://maps.google.com/maps?q=33.4340439%2C36.2654951&z=17&hl=en", {"dist": ["Nahhas Co. (sub-dealer)", "شركة النحاس (وكيل فرعي)"]}]]], ["aleppo", "Aleppo", "حلب", 36.2, 37.13, null, [["Ghassan Aboud Automotive – Aleppo", "غسان عبود للسيارات – حلب", "Furqan, opposite Martini junction", "الفرقان، مقابل مفرق المارتيني", "S", 36.2030534, 37.1238583, "+963 011 9414", "Daily: 09:30 – 20:30", "يومياً: 09:30 – 20:30", "https://maps.app.goo.gl/fUCkFy5uVZ2CB8DY6"], ["Specialized Technical Center for Modern Chinese Car Maintenance", "المركز الفني التخصصي لصيانة السيارات الصينية الحديثة", "Bustan Al Zahra, opposite Huzaifa Ibn Al Yaman Mosque", "بستان الزهرة، مقابل جامع حذيفة بن اليمان", "C", 36.1986875, 37.1388125, "+963 932 842 547", "Daily: 09:00 – 17:00", "يومياً: 09:00 – 17:00", "https://maps.app.goo.gl/i6AEWVodYpNmgjtY9?g_st=awb", {"dist": ["Hassan Issano", "حسن عيسانو"]}]]], ["lattakia", "Lattakia", "اللاذقية", 35.53, 35.79, null, [["Mayya Sub-dealer", "شركة ميا التجارية – وكيل فرعي", "Haroun Square", "ساحة هارون", "S", 35.5263443, 35.7916908, "+963 933 477 878", "Daily: 10:00 – 20:00", "يومياً: 10:00 – 20:00", "https://maps.google.com/maps?q=35.526344299316406%2C35.791690826416016&z=17&hl=en", {"dist": ["Mayya Co. (sub-dealer)", "شركة ميا التجارية (وكيل فرعي)"]}]]]]},
     };
     let n = 0;
     const real = (id, en, ar, flag, dial, bbox, R) => ({
@@ -812,7 +805,6 @@ class Component extends DCLogic {
 
     const SVC_OPTS = [['', 'All', 'الكل', 'view-grid'], ['S', 'Showrooms', 'المعارض', 'nav-brands'], ['C', 'Service', 'الخدمة', 'ic-wrench'], ['P', 'Spare parts', 'قطع الغيار', 'ic-gear'], ['T', 'Test drive', 'تجربة قيادة', 'ic-route'], ['F', 'Fleet', 'الأساطيل', 'ic-truck']];
     const svcName = service ? SERVICES[service] : null;
-    const hoursLine = (s) => String(s || '').split('\n')[0];
 
     return {
       theme, lang, dir: ar ? 'rtl' : 'ltr',
@@ -824,7 +816,7 @@ class Component extends DCLogic {
       openSitemap: () => this.setState({ sitemapOpen: true }),
       closeSitemap: () => this.setState({ sitemapOpen: false }),
       blobs: [[100,180,330,152],[-71,760,330,152],[146,1400,330,154],[-89,2100,194,182],[211,2900,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,20,271,208],[370,700,271,208],[-230,1600,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
-      countryChips: [{ id: '', en: 'All', ar: 'الكل', n: total }].concat(countries.map(c => ({ id: c.id, en: c.en, ar: c.ar, n: c.cities.reduce((s2, x) => s2 + x.dealers.length, 0) })))
+      countryChips: [{ id: '', en: 'All', ar: 'الكل' }].concat(countries.map(c => ({ id: c.id, en: c.en, ar: c.ar })))
         .map(c => ({ ...c, isAll: !c.id, flag: c.id ? flag(c.id) : 'display: none;', on: c.id === country, pick: () => pickCountry(c.id) })),
       brandChips: [['', 'All brands']].concat(BRANDS).map(([v, nm, lw, lh, m]) => ({ isAll: !v, isLogo: !!v, label: nm, on: v === brand,
         logo: v ? `width: ${Math.round(lw * 0.62)}px; height: ${Math.round(lh * 0.62)}px; mask: ${m}; -webkit-mask: ${m};` : '',
@@ -876,9 +868,11 @@ class Component extends DCLogic {
       groups: (C ? [C] : countries).map(c => ({ c, ds: C ? shown : shown.filter(d => d.country === c.id) })).filter(x => x.ds.length).map(({ c, ds }) => ({
         head: !C, en: c.en, ar: c.ar, n: ds.length, flag: flag(c.id), site: c.global, aria: ar ? `اختر ${c.ar}` : `Select ${c.en}`,
         pick: () => pickCountry(c.id),
-        dealers: ds.map(d => { const on = pin === d.id;
-        return { ...d, on, detId: `${d.id}-details`, soon: /opening soon/i.test(d.addrEn),
-          subEn: `${C ? d.cityEn.split(',')[0] : d.cityEn} · ${hoursLine(d.hoursEn)}`, subAr: `${C ? d.cityAr.split('،')[0] : d.cityAr} · ${hoursLine(d.hoursAr)}`,
+        dealers: ds.map(d => { const on = pin === d.id, soon = /opening soon/i.test(d.addrEn);
+        return { ...d, on, soon,
+          subEn: soon ? `${d.cityEn.split(',')[0]} · ${d.addrEn}` : d.addrEn, subAr: soon ? `${d.cityAr.split('،')[0]} · ${d.addrAr}` : d.addrAr,
+          hasHours: !soon, hoursLineEn: d.hoursEn.split('\n').join(' · '), hoursLineAr: d.hoursAr.split('\n').join(' · '),
+          mapAria: ar ? `${d.ar} على الخريطة` : `Show ${d.en} on the map`,
           select: () => this.setState({ pin: on ? null : d.id }),
           showOnMap: () => this.setState({ pin: d.id }, () => this.revealMap()),
           apps: [{ name: 'WhatsApp', icon: 'whatsapp', href: `https://wa.me/${d.phone.replace(/\D/g, '')}`, label: `WhatsApp ${d.en}` },
