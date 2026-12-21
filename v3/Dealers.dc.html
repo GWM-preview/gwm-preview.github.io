@@ -12,7 +12,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=85"><title>GWM — Dealers</title><style>
+<helmet><link rel="stylesheet" href="styles.css?v=88"><title>GWM — Dealers</title><style>
 .dl-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .dl-input { width: 100%; border: 0; border-radius: 16px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 14px 16px; font-family: var(--font); font-size: 15px; color: var(--fg); box-sizing: border-box; }
 .dl-input::placeholder { color: rgba(var(--fg-rgb),0.45); }
@@ -36,7 +36,7 @@
 .dl-dd[data-open="true"] { z-index: 40; }
 .dl-dd-btn { width: 100%; height: 52px; padding: 0 12px 0 14px; border-radius: 8px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 8px; align-content: center; text-align: start; background-color: var(--surface); transition: background-color .2s; }
 .dl-dd-btn:hover, .dl-dd[data-open="true"] .dl-dd-btn { background-color: rgba(var(--fg-rgb),0.1); }
-.dl-dd-k { font-weight: 500; font-size: 10px; line-height: 14px; color: rgba(var(--fg-rgb),0.75); }
+.dl-dd-k { font-weight: 500; font-size: 12px; line-height: 16px; color: rgba(var(--fg-rgb),0.75); }
 .dl-dd-v { grid-row: 2; min-width: 0; display: flex; align-items: center; gap: 8px; height: 20px; font-weight: 600; font-size: 14px; }
 .dl-dd-v > .dl-ico { color: rgba(var(--fg-rgb),0.7); }
 .dl-dd-vt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -81,7 +81,7 @@
 .dl-card-t { font-weight: 600; font-size: 17px; line-height: 23px; }
 .dl-card-s { font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.62); }
 .dl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 6px; }
-.dl-tag { padding: 3px 9px; border-radius: 6px; font-weight: 600; font-size: 11px; line-height: 16px; background-color: rgba(var(--fg-rgb),0.07); color: rgba(var(--fg-rgb),0.8); }
+.dl-tag { padding: 3px 9px; border-radius: 6px; font-weight: 600; font-size: 12px; line-height: 16px; background-color: rgba(var(--fg-rgb),0.07); color: rgba(var(--fg-rgb),0.8); }
 [data-theme="light"] .dl-tag { background-color: rgba(var(--bg-rgb),0.7); }
 .dl-info { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 4px 18px 0; }
 .dl-info:empty { display: none; }
@@ -137,6 +137,20 @@
 .dl-group { display: flex; flex-direction: column; gap: 10px; }
 .dl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .dl-grid > .dl-card { display: flex; flex-direction: column; }
+.dl-info .dl-card-s a { display: inline-block; padding: 14px 0; margin: -14px 0; }
+.dl-info .dl-apps a { padding: 10px; margin: -10px; }
+@media (max-width: 767px) {
+  /* phones: each country's dealers sit on a sideways rail, so 59 cards don't make a 20,000px page */
+  .dl-grid { display: flex; gap: 10px; margin: 0 calc(var(--px, 20px) * -1); padding: 2px var(--px, 20px) 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 20px); overscroll-behavior-x: contain; }
+  .dl-grid::-webkit-scrollbar { display: none; }
+  .dl-grid > .dl-card { flex: 0 0 86%; scroll-snap-align: start; }
+  .dl-grid > .dl-card:only-child { flex-basis: 100%; }
+  /* call and directions share one row on every card; "show on map" moves to the card's corner */
+  .dl-card-hit { padding-inline-end: 64px; }
+  .dl-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .dl-acts .dl-act-ico { position: absolute; top: 12px; inset-inline-end: 12px; width: 44px; height: 44px; }
+  .dl-act, .dl-gh-site { height: 44px; }
+}
 
 /* Map (colour street map, same in both themes; markers stay dark for contrast) */
 .dl-mapbox { position: relative; height: min(60svh, 440px); min-height: 340px; overflow: hidden; border-radius: 12px; background-color: rgb(232,230,224); isolation: isolate; }
@@ -543,7 +557,8 @@ class Component extends DCLogic {
     const d = document.documentElement;
     d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
     d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
-    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+    const saved = this.state.theme + '|' + this.state.lang;
+    if (this._saved !== saved) { this._saved = saved; try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {} }
     this.syncMap();
   }
 

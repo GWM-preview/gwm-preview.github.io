@@ -10,7 +10,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=85"><title>GWM — Model page</title><style>
+<helmet><link rel="stylesheet" href="styles.css?v=88"><title>GWM — Model page</title><style>
 /* ---- HAVAL V7 model page. One grid: every block starts at var(--px) (= var(--gut) on desktop). ---- */
 [id^="v7-"] { scroll-margin-top: 150px; }
 .v7-seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; width: fit-content; max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; background-color: rgba(var(--fg-rgb),0.08); }
@@ -19,7 +19,7 @@
 .v7-seg { background-color: rgba(var(--bg-rgb), .3); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .1), inset 0 1px 0 rgba(var(--fg-rgb), .06), 0 10px 30px rgba(0, 0, 0, .18); }
 [data-theme="light"] .v7-seg { background-color: rgba(255, 255, 255, .78); backdrop-filter: blur(24px) saturate(180%) brightness(1.08); -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.08); box-shadow: inset 0 0 0 1px rgba(15, 16, 20, .08), 0 1px 2px rgba(15, 16, 20, .06), 0 10px 28px rgba(15, 16, 20, .1); }
 .v7-seg button[aria-selected="true"] { box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
-.v7-seg button { flex-shrink: 0; height: 38px; padding: 0 16px; border-radius: 8px; font-family: var(--font); font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.78); transition: background-color .2s, color .2s; }
+.v7-seg button { flex-shrink: 0; height: 44px; padding: 0 16px; border-radius: 8px; font-family: var(--font); font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.78); transition: background-color .2s, color .2s; }
 .v7-seg button:hover { color: var(--fg); }
 .v7-seg button[aria-selected="true"] { background-color: var(--fg); color: var(--bg); }
 .v7-ctrl { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--fg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.22); transition: background-color .2s; }
@@ -53,10 +53,10 @@
 [data-theme="light"] .v7-sub { background-color: rgba(255, 255, 255, .78); backdrop-filter: blur(24px) saturate(180%) brightness(1.08); -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 1px 2px rgba(15, 16, 20, .06), 0 12px 32px rgba(15, 16, 20, .12); }
 .v7-sub-links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 .v7-sub-links::-webkit-scrollbar { display: none; }
-.v7-sub-links a { flex-shrink: 0; height: 34px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.68); transition: background-color .25s, color .25s; }
+.v7-sub-links a { flex-shrink: 0; height: 40px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.68); transition: background-color .25s, color .25s; }
 .v7-sub-links a:hover { color: var(--fg); }
 .v7-sub-links a[aria-current="true"] { background-color: rgba(var(--fg-rgb),0.1); color: var(--fg); }
-@media (min-width: 768px) { .v7-sub { top: 63px; } .v7-sub-links a { height: 34px; } }
+@media (min-width: 768px) { .v7-sub { top: 63px; } }
 @media (min-width: 1360px) { .v7-sub { top: 64px; } }
 @media (prefers-reduced-motion: reduce) { .v7-sub, .v7-sub[data-on="true"] { transition: none; } }
 /* Highlights: one large chapter, then two side by side */
@@ -122,7 +122,7 @@
 .v7-list li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(var(--fg-rgb),0.08); font-size: 15px; line-height: 22px; color: rgba(var(--fg-rgb),0.88); }
 .v7-chk { width: 16px; height: 16px; margin-top: 3px; flex-shrink: 0; background-color: rgba(var(--fg-rgb),0.55); -webkit-mask: url(assets/icons/check-sm.svg) center / contain no-repeat; mask: url(assets/icons/check-sm.svg) center / contain no-repeat; }
 .v7-list li > span:nth-child(2) { flex: 1 1 0; }
-.v7-opt { flex-shrink: 0; height: 22px; padding: 0 8px; border-radius: 6px; align-items: center; font-size: 11px; font-weight: 600; color: rgba(var(--fg-rgb),0.7); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.22); }
+.v7-opt { flex-shrink: 0; height: 22px; padding: 0 8px; border-radius: 6px; align-items: center; font-size: 12px; font-weight: 600; color: rgba(var(--fg-rgb),0.7); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.22); }
 .v7-kv { margin: 0; display: flex; flex-direction: column; }
 .v7-kv > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(var(--fg-rgb),0.08); }
 .v7-kv dt { font-size: 14px; line-height: 22px; color: rgba(var(--fg-rgb),0.6); }
@@ -217,7 +217,7 @@
         <h1><span role="img" aria-label="{{ b.name }}" class="v7-brand md-brand" style="--logo: {{ b.logo }}; --ratio: {{ b.ratio }};"></span><span class="v7-name md-name">{{ heroName }}</span></h1>
         <p class="v7-tag"><span style="display: var(--en);">{{ bodyEn }}</span><span style="display: var(--ar);">{{ bodyAr }}</span></p>
         <div class="v7-ctas">
-          <a href="#" class="gx-btn gx-btn-p"><span style="display: var(--en);">Test Drive</span><span style="display: var(--ar);">تجربة قيادة</span></a>
+          <a href="Dealers.dc.html" class="gx-btn gx-btn-p"><span style="display: var(--en);">Test Drive</span><span style="display: var(--ar);">تجربة قيادة</span></a>
           <a href="Compare.dc.html" class="gx-btn gx-btn-g"><span aria-hidden="true" class="gx-ico" style="--i: url(assets/icons/plus.svg);"></span><span style="display: var(--en);">Compare</span><span style="display: var(--ar);">قارن</span></a>
         </div>
       </div>
@@ -418,7 +418,8 @@ class Component extends DCLogic {
     const d = document.documentElement;
     d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
     d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
-    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+    const saved = this.state.theme + '|' + this.state.lang;
+    if (this._saved !== saved) { this._saved = saved; try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {} }
     const m = this.model();
     if (m) document.title = 'GWM — Model page · ' + m.full;
   }

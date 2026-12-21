@@ -10,225 +10,219 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=85"><title>GWM — Innovation &amp; Technology</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=88"><style>
+/* technology explorer: the chip bar sticks under the header, one technology at a time below it */
+.in-sec { padding-top: 32px; }
+.in-panel { display: flex; flex-direction: column; scroll-margin-top: 150px; }
+.in-intro { margin-top: 4px; }
+.in-media { order: -1; }
+@media (min-width: 1024px) { .dv-pic.in-media { order: 0; aspect-ratio: 5 / 4; } }
+.in-intro .gx-h2 { margin-top: 2px; }
+.in-figs { margin-top: 28px; }
+.in-more { margin-top: 16px; }
+.in-block { margin-top: 48px; }
+.in-head { margin-bottom: 20px; max-width: 760px; }
+.in-em { color: var(--fg) !important; font-weight: 500; }
+.in-found { display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 767px) {
+  .in-figs .gx-fig dd { font-size: 26px; line-height: 32px; }
+  /* cards swipe sideways on phones */
+  .dv-cards.in-rail { display: flex; gap: 10px; margin-inline: calc(var(--px) * -1); padding: 0 var(--px) 4px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); }
+  .dv-cards.in-rail::-webkit-scrollbar { display: none; }
+  .dv-cards.in-rail > li { flex: 0 0 82%; scroll-snap-align: start; }
+}
+@media (min-width: 768px) {
+  .in-sec { padding-top: 48px; }
+  .in-intro { margin-top: 8px; }
+  .in-block { margin-top: 64px; }
+  .in-figs[data-n="6"] .gx-figs { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
+  .in-figs[data-n="6"] .gx-fig:nth-child(4) { padding-inline-start: 0; border-inline-start: 0; }
+  .dv-cards.in-rail[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* technology picker: once the hero scrolls away, the glass tab hangs from the header (as on Owners and Fleet Business) */
+.in-tabbar { position: fixed; z-index: 45; top: 62px; left: 50%; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 18px 4px 4px; border-radius: 0 0 14px 14px; display: flex; font-family: var(--font);
+  background-color: rgba(var(--bg-rgb), .3); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .1), 0 10px 40px rgba(0, 0, 0, .18);
+  transform: translate(-50%, -100%); opacity: 0; visibility: hidden; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s, visibility 0s .45s; }
+.in-tabbar[data-on="true"] { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s, visibility 0s; }
+[data-theme="light"] .in-tabbar { background-color: rgba(255, 255, 255, .78); backdrop-filter: blur(24px) saturate(180%) brightness(1.08); -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 1px 2px rgba(15, 16, 20, .06), 0 12px 32px rgba(15, 16, 20, .12); }
+.in-tabbar-links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.in-tabbar-links::-webkit-scrollbar { display: none; }
+.in-tabbar-links button { flex-shrink: 0; height: 34px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-family: var(--font); font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.68); cursor: pointer; transition: background-color .25s, color .25s; }
+.in-tabbar-links button:hover { color: var(--fg); }
+.in-tabbar-links button[aria-pressed="true"] { background-color: rgba(var(--fg-rgb),0.1); color: var(--fg); }
+@media (min-width: 768px) { .in-tabbar { top: 63px; } @media (min-width: 1360px) { .in-tabbar { top: 64px; } }
+@media (prefers-reduced-motion: reduce) { .in-tabbar, .in-tabbar[data-on="true"] { transition: none; } }
+</style><title>GWM — Innovation &amp; Technology</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
-<div class="gwm-rsp gwm-dsk gwm-innov" data-screen-label="Innovation &amp; Technology" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
-
-  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
-    <sc-for list="{{ blobs }}" as="b" hint-placeholder-count="0">
-      <div style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; border-radius: 50%; background-color: {{ b.c }}; filter: blur(60px);"></div>
-    </sc-for>
-  </div>
+<div class="gwm-rsp dv-innov gx dv" data-screen-label="Innovation &amp; Technology" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
   <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
     <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
   </div>
 
-  <!-- US-8.1 Innovations & Technologies -->
-  <section class="gwm-phero" data-name="Hero" style="position: relative; z-index: 1; height: calc(100svh - 70px); min-height: 640px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;">
-    <div style="position: absolute; inset: 0; background: url(assets/img/c23696c3407f8e5e.webp) 50% 30% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
-    <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 44%, rgba(var(--bg-rgb),0.7) 62%, rgba(var(--bg-rgb),0.45) 88%, rgba(var(--bg-rgb),0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);"></div>
-    <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px);">
-      <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Innovation &amp;<br>Technology</span><span style="display: var(--ar);">الابتكار<br>والتقنية</span></h1>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">One set of core technologies, developed in-house and shared by HAVAL, TANK, WEY, ORA, POER and WINGLE.</span><span style="display: var(--ar);">مجموعة واحدة من التقنيات الأساسية المطوّرة داخلياً، تتشاركها HAVAL وTANK وWEY وORA وPOER وWINGLE.</span></p>
-    </div>
-  </section>
-
-  <nav class="gwm-subnav" aria-label="Technologies" style="position: sticky; top: 68px; z-index: 30; overflow-x: auto; scrollbar-width: none;">
-    <div style="display: flex; flex-direction: row; gap: 8px; padding: 12px var(--px, 28px); width: max-content;">
-      <sc-for list="{{ techs }}" as="t" hint-placeholder-count="6">
-        <a href="#{{ t.id }}" style="height: 36px; border-radius: 8px; padding: 0 14px; display: flex; align-items: center; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap; color: var(--fg);">{{ t.name }}</a>
+  <nav class="in-tabbar" data-on="{{ barOn }}" aria-label="Technologies">
+    <div class="in-tabbar-links" id="in-bar">
+      <sc-for list="{{ techs }}" as="t" hint-placeholder-count="7">
+        <button type="button" aria-pressed="{{ t.on }}" aria-controls="in-panel" onClick="{{ t.pick }}">{{ t.name }}</button>
       </sc-for>
     </div>
   </nav>
 
-  <div style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 56px; padding: 32px 0 64px 0;">
-    <sc-for list="{{ techs }}" as="t" hint-placeholder-count="6">
-      <article id="{{ t.id }}" style="display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 130px;">
-        <div style="position: relative; margin: 0 var(--px, 28px); height: 220px; overflow: hidden; border-radius: 20px; background-color: rgb(15,16,20);">
-          <div style="position: absolute; inset: 0; background: {{ t.bg }}"></div>
-          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0) 55%, rgba(19,18,26,0.55) 100%);"></div>
-          <span style="position: absolute; top: 16px; inset-inline-start: 16px; padding: 4px 12px; border-radius: 100px; background-color: rgba(8,8,8,0.7); font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: rgb(255,255,255);"><span style="display: var(--en);">{{ t.tagEn }}</span><span style="display: var(--ar);">{{ t.tagAr }}</span></span>
-          <sc-if value="{{ t.video }}" hint-placeholder-val="{{ true }}">
-            <button type="button" onClick="{{ t.play }}" aria-label="{{ t.videoLabel }}" style="position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; justify-content: center; align-items: center; color: rgb(255,255,255);">
-              <span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 100px; background-color: rgba(255,255,255,0.14); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center;"><span style="width: 32px; height: 32px; background-color: rgb(255,255,255); mask: url(assets/icons/ic-play.svg) center / contain no-repeat;"></span></span>
-              <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">{{ t.videoEn }}</span><span style="display: var(--ar);">{{ t.videoAr }}</span></span>
-            </button>
-          </sc-if>
-          <span style="position: absolute; bottom: 14px; inset-inline-end: 18px; font-weight: 600; font-size: 13px; line-height: 18px; color: rgba(255,255,255,0.85);">{{ t.num }}</span>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
-          <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);">{{ t.name }}</h2>
-          <p style="margin: 0; font-weight: 600; font-size: 16px; line-height: 24px; color: var(--fg);"><span style="display: var(--en);">{{ t.leadEn }}</span><span style="display: var(--ar);">{{ t.leadAr }}</span></p>
-          <sc-for list="{{ t.body }}" as="bp" hint-placeholder-count="2">
-            <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ bp.en }}</span><span style="display: var(--ar);">{{ bp.ar }}</span></p>
-          </sc-for>
-        </div>
-        <sc-for list="{{ t.moreVideos }}" as="mv" hint-placeholder-count="0">
-          <button type="button" onClick="{{ mv.play }}" aria-label="Play video: {{ mv.en }}" style="position: relative; margin: 0 var(--px, 28px); height: 180px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); color: rgb(255,255,255); text-align: start;">
-            <span aria-hidden="true" style="position: absolute; inset: 0; background: {{ mv.bg }};"></span>
-            <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,16,20,0.88) 0%, rgba(15,16,20,0.4) 40%, rgba(15,16,20,0.1) 100%);"></span>
-            <span aria-hidden="true" style="position: absolute; top: 50%; left: 50%; translate: -50% -60%; width: 56px; height: 56px; border-radius: 100px; background-color: rgba(255,255,255,0.14); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center;"><span style="width: 28px; height: 28px; background-color: rgb(255,255,255); mask: url(assets/icons/ic-play.svg) center / contain no-repeat;"></span></span>
-            <span style="position: absolute; left: 16px; right: 16px; bottom: 14px; font-weight: 600; font-size: 15px; line-height: 20px;"><span style="display: var(--en);">{{ mv.en }}</span><span style="display: var(--ar);">{{ mv.ar }}</span></span>
-          </button>
-        </sc-for>
-        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 var(--px, 28px);">
-          <sc-for list="{{ t.stats }}" as="s" hint-placeholder-count="3">
-            <div style="height: 104px; border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 14px 6px; box-sizing: border-box; text-align: center;">
-              <span style="font-weight: 300; font-size: 22px; line-height: 26px; color: var(--fg); white-space: nowrap; letter-spacing: -0.2px;">{{ s.v }}</span>
-              <span style="min-height: 28px; display: flex; align-items: flex-start; font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span>
-            </div>
-          </sc-for>
-        </div>
-        <sc-if value="{{ t.hasPower }}" hint-placeholder-val="{{ false }}">
-          <div data-name="Power details" style="display: flex; flex-direction: column; gap: 24px;">
-            <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 var(--px, 28px);">
-              <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">{{ t.powerEn }}</span><span style="display: var(--ar);">{{ t.powerAr }}</span></h3>
-              <span style="font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ t.powerSen }}</span><span style="display: var(--ar);">{{ t.powerSar }}</span></span>
-            </div>
-            <sc-for list="{{ t.power }}" as="pw" hint-placeholder-count="4">
-              <article style="display: flex; flex-direction: column; gap: 20px;">
-                <div class="gwm-feature-img" style="position: relative; height: 240px; overflow: hidden; border-radius: 20px; background-color: rgb(15,16,20);">
-                  <div role="img" aria-label="{{ pw.en }}" style="position: absolute; inset: 0; background: {{ pw.bg }};"></div>
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 var(--px, 28px);">
-                  <h4 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.4; color: var(--fg);"><span style="display: var(--en);">{{ pw.en }}</span><span style="display: var(--ar);">{{ pw.ar }}</span></h4>
-                  <span style="font-weight: 600; font-size: 16px; line-height: 24px; color: var(--fg);"><span style="display: var(--en);">{{ pw.sen }}</span><span style="display: var(--ar);">{{ pw.sar }}</span></span>
-                  <p style="display: {{ pw.dDisp }}; margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ pw.den }}</span><span style="display: var(--ar);">{{ pw.dar }}</span></p>
-                  <dl style="display: {{ pw.specDisp }}; margin: 8px 0 0 0; flex-direction: column;">
-                    <sc-for list="{{ pw.specs }}" as="ps" hint-placeholder-count="2">
-                      <div style="min-height: 48px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid rgba(var(--fg-rgb),0.08);">
-                        <dt style="font-weight: 500; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ ps.en }}</span><span style="display: var(--ar);">{{ ps.ar }}</span></dt>
-                        <dd style="margin: 0; font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg); white-space: nowrap;">{{ ps.v }}</dd>
-                      </div>
-                    </sc-for>
-                  </dl>
-                </div>
-              </article>
-            </sc-for>
-          </div>
-        </sc-if>
-        <sc-for list="{{ t.groups }}" as="g" hint-placeholder-count="1">
-          <div data-name="Feature cards" style="display: flex; flex-direction: column; gap: 12px;">
-            <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 var(--px, 28px);">
-              <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3>
-              <span style="display: {{ g.subDisp }}; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ g.sen }}</span><span style="display: var(--ar);">{{ g.sar }}</span></span>
-            </div>
-            <div class="gwm-hscroll gwm-carousel" aria-label="{{ g.label }}" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
-              <div style="display: flex; flex-direction: row; gap: 12px; padding: 0 var(--px, 28px); width: max-content; align-items: stretch;">
-                <sc-for list="{{ g.items }}" as="fc" hint-placeholder-count="3">
-                  <div style="width: 230px; flex-shrink: 0; scroll-snap-align: start; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); display: flex; flex-direction: column; color: rgb(255,255,255);">
-                    <div aria-hidden="true" style="position: relative; height: 120px; background: {{ fc.bg }};">
-                      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,16,20,0) 30%, rgb(15,16,20) 100%);"></div>
-                      <span style="position: absolute; bottom: 4px; inset-inline-start: 16px; width: 44px; height: 44px; border-radius: 12px; background-color: rgba(15,16,20,0.75); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: var(--accent); mask: url(assets/icons/{{ fc.icon }}.svg) center / contain no-repeat;"></span></span>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 18px 16px;">
-                      <span style="font-weight: 700; font-size: 15px; line-height: 21px;"><span style="display: var(--en);">{{ fc.en }}</span><span style="display: var(--ar);">{{ fc.ar }}</span></span>
-                      <span style="font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ fc.den }}</span><span style="display: var(--ar);">{{ fc.dar }}</span></span>
-                    </div>
-                  </div>
-                </sc-for>
-              </div>
-            </div>
-            <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
-          </div>
-        </sc-for>
-        <sc-for list="{{ t.chipGroups }}" as="cg" hint-placeholder-count="0">
-          <div style="display: flex; flex-direction: column; gap: 10px; padding: 0 var(--px, 28px);">
-            <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ cg.en }}</span><span style="display: var(--ar);">{{ cg.ar }}</span></span>
-            <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
-              <sc-for list="{{ cg.items }}" as="ci" hint-placeholder-count="4">
-                <span style="padding: 7px 12px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.2); font-weight: 600; font-size: 13px; line-height: 18px; color: var(--fg);"><span style="display: var(--en);">{{ ci.en }}</span><span style="display: var(--ar);">{{ ci.ar }}</span></span>
-              </sc-for>
-            </div>
-          </div>
-        </sc-for>
-        <sc-if value="{{ t.hasSpecs }}" hint-placeholder-val="{{ true }}">
-          <div data-name="Technical details" style="display: flex; flex-direction: column; gap: 4px;">
-            <span style="padding: 0 var(--px, 28px) 8px var(--px, 28px); font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ t.specsEn }}</span><span style="display: var(--ar);">{{ t.specsAr }}</span></span>
-            <div style="display: flex; flex-direction: column; border-top: 1px solid var(--line-strong);">
-              <sc-for list="{{ t.specs }}" as="sp" hint-placeholder-count="3">
-                <div style="border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column;">
-                  <button type="button" onClick="{{ sp.toggle }}" aria-expanded="{{ sp.open }}" style="min-height: 60px; display: flex; flex-direction: row; gap: 12px; padding: 14px var(--px, 28px); justify-content: space-between; align-items: center; box-sizing: border-box; color: var(--fg); text-align: start;">
-                    <span style="display: flex; flex-direction: row; gap: 12px; align-items: center;">
-                      <span aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/{{ sp.icon }}.svg) center / contain no-repeat;"></span>
-                      <span style="display: flex; flex-direction: column; gap: 2px;">
-                        <span style="font-family: var(--font); font-weight: 600; font-size: 16px; line-height: 21px;"><span style="display: var(--en);">{{ sp.en }}</span><span style="display: var(--ar);">{{ sp.ar }}</span></span>
-                        <span style="display: {{ sp.subDisp }}; font-weight: 500; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ sp.sen }}</span><span style="display: var(--ar);">{{ sp.sar }}</span></span>
-                      </span>
-                    </span>
-                    <span aria-hidden="true" style="width: 22px; height: 22px; flex-shrink: 0; background-color: {{ sp.iconColor }}; mask: {{ sp.toggleIcon }} center / contain no-repeat;"></span>
-                  </button>
-                  <sc-if value="{{ sp.open }}" hint-placeholder-val="{{ false }}">
-                    <ul style="margin: 0; padding: 0 var(--px, 28px) 20px var(--px, 28px); list-style: none; display: flex; flex-direction: column; gap: 10px;">
-                      <sc-for list="{{ sp.items }}" as="b" hint-placeholder-count="3">
-                        <li style="display: flex; flex-direction: row; gap: 12px; align-items: flex-start;">
-                          <span aria-hidden="true" style="width: 6px; height: 6px; margin-top: 8px; flex-shrink: 0; border-radius: 100px; background-color: var(--accent);"></span>
-                          <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ b.en }}</span><span style="display: var(--ar);">{{ b.ar }}</span></span>
-                        </li>
-                      </sc-for>
-                    </ul>
-                  </sc-if>
-                </div>
-              </sc-for>
-            </div>
-          </div>
-        </sc-if>
-        <sc-for list="{{ t.groupsAfter }}" as="g" hint-placeholder-count="0">
-          <div data-name="Feature cards" style="display: flex; flex-direction: column; gap: 12px;">
-            <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 var(--px, 28px);">
-              <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3>
-              <span style="display: {{ g.subDisp }}; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ g.sen }}</span><span style="display: var(--ar);">{{ g.sar }}</span></span>
-            </div>
-            <div class="gwm-hscroll gwm-carousel" aria-label="{{ g.label }}" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
-              <div style="display: flex; flex-direction: row; gap: 12px; padding: 0 var(--px, 28px); width: max-content; align-items: stretch;">
-                <sc-for list="{{ g.items }}" as="fc" hint-placeholder-count="3">
-                  <div style="width: 230px; flex-shrink: 0; scroll-snap-align: start; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); display: flex; flex-direction: column; color: rgb(255,255,255);">
-                    <div aria-hidden="true" style="position: relative; height: 120px; background: {{ fc.bg }};">
-                      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,16,20,0) 30%, rgb(15,16,20) 100%);"></div>
-                      <span style="position: absolute; bottom: 4px; inset-inline-start: 16px; width: 44px; height: 44px; border-radius: 12px; background-color: rgba(15,16,20,0.75); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: var(--accent); mask: url(assets/icons/{{ fc.icon }}.svg) center / contain no-repeat;"></span></span>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 18px 16px;">
-                      <span style="font-weight: 700; font-size: 15px; line-height: 21px;"><span style="display: var(--en);">{{ fc.en }}</span><span style="display: var(--ar);">{{ fc.ar }}</span></span>
-                      <span style="font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ fc.den }}</span><span style="display: var(--ar);">{{ fc.dar }}</span></span>
-                    </div>
-                  </div>
-                </sc-for>
-              </div>
-            </div>
-            <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
-          </div>
-        </sc-for>
-        <div style="display: flex; flex-direction: column; gap: 10px; padding: 0 var(--px, 28px);">
-          <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Found in</span><span style="display: var(--ar);">متوفرة في</span></span>
-          <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
-            <sc-for list="{{ t.models }}" as="m" hint-placeholder-count="3">
-              <a href="Product.dc.html" style="height: 34px; border-radius: 100px; padding: 0 14px; display: flex; align-items: center; background-color: rgba(var(--fg-rgb),0.06); font-weight: 600; font-size: 13px; line-height: 18px; color: var(--fg);">{{ m.name }}</a>
-            </sc-for>
-          </div>
-        </div>
-      </article>
-    </sc-for>
-  </div>
-
-  <section data-name="Next step" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 24px; padding: 28px;">
-    <div style="display: flex; flex-direction: column; gap: 12px;">
-      <h2 style="margin: 0; font-weight: 600; font-size: 28px; line-height: 35px; color: var(--fg);"><span style="display: var(--en);">Feel it on the road</span><span style="display: var(--ar);">اختبرها على الطريق</span></h2>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Every technology on this page is available in today’s GWM line-up.</span><span style="display: var(--ar);">كل تقنية في هذه الصفحة متوفرة في تشكيلة GWM الحالية.</span></p>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 16px;">
-      <a class="gwm-btn" href="Brands.dc.html" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--bg);">
-        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Explore all models</span><span style="display: var(--ar);">استكشف جميع الطرازات</span></span>
-        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
-      </a>
-      <a class="gwm-btn-ghost" href="Dealers.dc.html" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--fg);">
-        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Book a test drive</span><span style="display: var(--ar);">احجز تجربة قيادة</span></span>
-      </a>
-    </div>
+  <!-- US-8.1 Innovations & Technologies: compact photo hero -->
+  <section data-name="Hero" class="gx-hero gx-photo dv-hero" style="--img: url(assets/img/c23696c3407f8e5e.webp); --pos: 50% 30%;">
+    <div aria-hidden="true" class="gx-hero-img"></div>
+    <h1><span style="display: var(--en);">Innovation &amp;<br>Technology</span><span style="display: var(--ar);">الابتكار<br>والتقنية</span></h1>
+    <p class="gx-hero-lead"><span style="display: var(--en);">One set of core technologies, developed in-house and shared by HAVAL, TANK, WEY, ORA, POER and WINGLE.</span><span style="display: var(--ar);">مجموعة واحدة من التقنيات الأساسية المطوّرة داخلياً، تتشاركها HAVAL وTANK وWEY وORA وPOER وWINGLE.</span></p>
   </section>
 
+  <!-- Technology explorer: the chip bar picks one technology, its story shows right below -->
+  <section id="technologies" data-name="Technologies" class="gx-sec in-sec">
+    <article id="in-panel" class="in-panel" aria-label="{{ cur.name }}">
+      <div class="dv-two in-intro">
+        <div class="dv-copy">
+          <span class="dv-label">{{ cur.num }} / {{ count }} · <span style="display: var(--en);">{{ cur.tagEn }}</span><span style="display: var(--ar);">{{ cur.tagAr }}</span></span>
+          <h2 class="gx-h2">{{ cur.name }}</h2>
+          <p class="dv-strong"><span style="display: var(--en);">{{ cur.leadEn }}</span><span style="display: var(--ar);">{{ cur.leadAr }}</span></p>
+          <sc-for list="{{ cur.body }}" as="bp" hint-placeholder-count="2">
+            <p><span style="display: var(--en);">{{ bp.en }}</span><span style="display: var(--ar);">{{ bp.ar }}</span></p>
+          </sc-for>
+        </div>
+        <div class="dv-pic in-media" style="--img: {{ cur.img }}; --pos: {{ cur.pos }};">
+          <sc-if value="{{ cur.video }}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="dv-play" onClick="{{ cur.play }}" aria-label="{{ cur.videoLabel }}"><span aria-hidden="true"></span><span><span style="display: var(--en);">{{ cur.videoEn }}</span><span style="display: var(--ar);">{{ cur.videoAr }}</span></span></button>
+          </sc-if>
+        </div>
+      </div>
+
+      <div class="dv-figs gx-plate in-figs" data-n="{{ cur.statN }}">
+        <dl class="gx-figs">
+          <sc-for list="{{ cur.stats }}" as="s" hint-placeholder-count="3">
+            <div class="gx-fig"><dt><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></dt><dd>{{ s.v }}</dd></div>
+          </sc-for>
+        </dl>
+      </div>
+
+      <sc-for list="{{ cur.moreVideos }}" as="mv" hint-placeholder-count="0">
+        <div class="dv-pic in-more" data-wide="true" style="--img: {{ mv.img }}; --pos: {{ mv.pos }};">
+          <button type="button" class="dv-play" onClick="{{ mv.play }}" aria-label="Play video: {{ mv.en }}"><span aria-hidden="true"></span><span><span style="display: var(--en);">{{ mv.en }}</span><span style="display: var(--ar);">{{ mv.ar }}</span></span></button>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{ cur.hasPower }}" hint-placeholder-val="{{ false }}">
+        <div class="in-block" data-name="Power details">
+          <div class="in-head"><h3 class="dv-h3"><span style="display: var(--en);">{{ cur.powerEn }}</span><span style="display: var(--ar);">{{ cur.powerAr }}</span></h3><p class="dv-sub"><span style="display: var(--en);">{{ cur.powerSen }}</span><span style="display: var(--ar);">{{ cur.powerSar }}</span></p></div>
+          <ul class="dv-cards in-rail">
+            <sc-for list="{{ cur.power }}" as="pw" hint-placeholder-count="4">
+              <li><article class="dv-card gx-plate">
+                <span role="img" aria-label="{{ pw.en }}" class="dv-card-pic"><span style="--img: {{ pw.img }}; --pos: {{ pw.pos }};"></span></span>
+                <span class="dv-card-t">
+                  <b><span style="display: var(--en);">{{ pw.en }}</span><span style="display: var(--ar);">{{ pw.ar }}</span></b>
+                  <span class="in-em"><span style="display: var(--en);">{{ pw.sen }}</span><span style="display: var(--ar);">{{ pw.sar }}</span></span>
+                  <sc-if value="{{ pw.hasD }}" hint-placeholder-val="{{ false }}"><span><span style="display: var(--en);">{{ pw.den }}</span><span style="display: var(--ar);">{{ pw.dar }}</span></span></sc-if>
+                </span>
+                <sc-if value="{{ pw.hasSpecs }}" hint-placeholder-val="{{ true }}">
+                  <dl>
+                    <sc-for list="{{ pw.specs }}" as="ps" hint-placeholder-count="2">
+                      <div><dt><span style="display: var(--en);">{{ ps.en }}</span><span style="display: var(--ar);">{{ ps.ar }}</span></dt><dd>{{ ps.v }}</dd></div>
+                    </sc-for>
+                  </dl>
+                </sc-if>
+              </article></li>
+            </sc-for>
+          </ul>
+        </div>
+      </sc-if>
+
+      <sc-for list="{{ cur.groups }}" as="g" hint-placeholder-count="1">
+        <div class="in-block" data-name="Feature cards">
+          <div class="in-head"><h3 class="dv-h3"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3><sc-if value="{{ g.hasSub }}" hint-placeholder-val="{{ false }}"><p class="dv-sub"><span style="display: var(--en);">{{ g.sen }}</span><span style="display: var(--ar);">{{ g.sar }}</span></p></sc-if></div>
+          <ul class="dv-cards in-rail" data-cols="{{ g.cols }}">
+            <sc-for list="{{ g.items }}" as="fc" hint-placeholder-count="3">
+              <li><article class="dv-card gx-plate">
+                <span aria-hidden="true" class="dv-card-pic"><span style="--img: {{ fc.img }};"></span><span class="dv-ic"><span class="dv-i" style="--i: url(assets/icons/{{ fc.icon }}.svg);"></span></span></span>
+                <span class="dv-card-t"><b><span style="display: var(--en);">{{ fc.en }}</span><span style="display: var(--ar);">{{ fc.ar }}</span></b><span><span style="display: var(--en);">{{ fc.den }}</span><span style="display: var(--ar);">{{ fc.dar }}</span></span></span>
+              </article></li>
+            </sc-for>
+          </ul>
+        </div>
+      </sc-for>
+
+      <sc-for list="{{ cur.chipGroups }}" as="cg" hint-placeholder-count="0">
+        <div class="in-block dv-panel gx-plate">
+          <span class="dv-label"><span style="display: var(--en);">{{ cg.en }}</span><span style="display: var(--ar);">{{ cg.ar }}</span></span>
+          <ul class="dv-tags">
+            <sc-for list="{{ cg.items }}" as="ci" hint-placeholder-count="4">
+              <li class="dv-tag"><span style="display: var(--en);">{{ ci.en }}</span><span style="display: var(--ar);">{{ ci.ar }}</span></li>
+            </sc-for>
+          </ul>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{ cur.hasSpecs }}" hint-placeholder-val="{{ true }}">
+        <div class="in-block" data-name="Technical details">
+          <div class="in-head"><h3 class="dv-h3"><span style="display: var(--en);">{{ cur.specsEn }}</span><span style="display: var(--ar);">{{ cur.specsAr }}</span></h3></div>
+          <div class="dv-acc">
+            <sc-for list="{{ cur.specs }}" as="sp" hint-placeholder-count="3">
+              <div class="dv-acc-item gx-plate">
+                <button type="button" class="dv-acc-btn" onClick="{{ sp.toggle }}" aria-expanded="{{ sp.open }}">
+                  <span class="dv-acc-h"><span aria-hidden="true" class="dv-ic"><span class="dv-i" style="--i: url(assets/icons/{{ sp.icon }}.svg);"></span></span><span><b><span style="display: var(--en);">{{ sp.en }}</span><span style="display: var(--ar);">{{ sp.ar }}</span></b></span></span>
+                  <span aria-hidden="true" class="dv-pm"></span>
+                </button>
+                <sc-if value="{{ sp.open }}" hint-placeholder-val="{{ false }}">
+                  <ul class="dv-acc-list">
+                    <sc-for list="{{ sp.items }}" as="b" hint-placeholder-count="3">
+                      <li><span><span style="display: var(--en);">{{ b.en }}</span><span style="display: var(--ar);">{{ b.ar }}</span></span></li>
+                    </sc-for>
+                  </ul>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-for list="{{ cur.groupsAfter }}" as="g" hint-placeholder-count="0">
+        <div class="in-block" data-name="Feature cards">
+          <div class="in-head"><h3 class="dv-h3"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3></div>
+          <ul class="dv-cards in-rail" data-cols="{{ g.cols }}">
+            <sc-for list="{{ g.items }}" as="fc" hint-placeholder-count="3">
+              <li><article class="dv-card gx-plate">
+                <span aria-hidden="true" class="dv-card-pic"><span style="--img: {{ fc.img }};"></span><span class="dv-ic"><span class="dv-i" style="--i: url(assets/icons/{{ fc.icon }}.svg);"></span></span></span>
+                <span class="dv-card-t"><b><span style="display: var(--en);">{{ fc.en }}</span><span style="display: var(--ar);">{{ fc.ar }}</span></b><span><span style="display: var(--en);">{{ fc.den }}</span><span style="display: var(--ar);">{{ fc.dar }}</span></span></span>
+              </article></li>
+            </sc-for>
+          </ul>
+        </div>
+      </sc-for>
+
+      <div class="in-block in-found">
+        <span class="dv-label"><span style="display: var(--en);">Found in</span><span style="display: var(--ar);">متوفرة في</span></span>
+        <ul class="dv-tags">
+          <sc-for list="{{ cur.models }}" as="m" hint-placeholder-count="3">
+            <li><a class="dv-tag" href="Product.dc.html">{{ m.name }}<span aria-hidden="true" class="gx-ico gx-arr"></span></a></li>
+          </sc-for>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- Next step -->
+  <section data-name="Next step" class="gx-sec">
+    <div class="dv-cta gx-plate">
+      <div class="dv-cta-t">
+        <h2 class="gx-h2"><span style="display: var(--en);">Feel it on the road</span><span style="display: var(--ar);">اختبرها على الطريق</span></h2>
+        <p class="gx-lead"><span style="display: var(--en);">Every technology on this page is available in today’s GWM line-up.</span><span style="display: var(--ar);">كل تقنية في هذه الصفحة متوفرة في تشكيلة GWM الحالية.</span></p>
+      </div>
+      <div class="gx-acts">
+        <a class="gx-btn gx-btn-p" href="Brands.dc.html"><span style="display: var(--en);">Explore all models</span><span style="display: var(--ar);">استكشف جميع الطرازات</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
+        <a class="gx-btn gx-btn-g" href="Dealers.dc.html"><span style="display: var(--en);">Book a test drive</span><span style="display: var(--ar);">احجز تجربة قيادة</span></a>
+      </div>
+    </div>
+  </section>
+  <div class="dv-end" aria-hidden="true"></div>
   <div style="position: relative; z-index: 1;">
-    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 0 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
   </div>
   <div style="position: sticky; bottom: 0; z-index: 40;">
     <dc-import name="GWM Quick Nav" hint-size="100%,70px"></dc-import>
@@ -246,7 +240,7 @@
   <div role="dialog" aria-label="Video player" style="position: fixed; inset: 0; z-index: 120; background-color: rgba(0,0,0,0.92); display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 24px 16px; box-sizing: border-box; color: rgb(255,255,255);">
     <button type="button" onClick="{{ vClose }}" aria-label="Close video" style="position: absolute; top: 16px; inset-inline-end: 16px; width: 44px; height: 44px; border-radius: 100px; background-color: rgba(255,255,255,0.12); display: flex; justify-content: center; align-items: center; color: rgb(255,255,255);"><span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat;"></span></button>
     <span style="font-weight: 600; font-size: 18px; line-height: 24px;"><span style="display: var(--en);">{{ vTitleEn }}</span><span style="display: var(--ar);">{{ vTitleAr }}</span></span>
-    <video src="{{ vSrc }}" poster="{{ vPoster }}" controls autoplay playsinline onError="{{ vErr }}" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background-color: rgb(15,16,20);"></video>
+    <video id="in-video" controls playsinline preload="none" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background-color: rgb(15,16,20);"></video>
     <span style="display: {{ vMsgDisp }}; font-weight: 500; font-size: 14px; line-height: 20px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ vMsgEn }}</span><span style="display: var(--ar);">{{ vMsgAr }}</span></span>
     <a href="{{ vPage }}" target="_blank" rel="noopener" style="display: {{ vPageDisp }}; align-self: flex-start; height: 44px; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 20px; color: rgb(255,255,255);"><span><span style="display: var(--en);">Watch on gwm-global.com</span><span style="display: var(--ar);">شاهد على gwm-global.com</span></span><span class="gwm-arrow" style="width: 13px; height: 13px;"></span></a>
   </div>
@@ -267,21 +261,43 @@ class Component extends DCLogic {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
     this.setState({ theme: theme || 'dark', lang: lang || 'en' });
-    // Sticky tab bar: transparent in place, frosted like the header once it sticks under it
-    this._onStick = () => { const n = document.querySelector('.gwm-subnav'); if (!n) return; const stuck = n.getBoundingClientRect().top <= 68.5 && window.scrollY > 0; if ((n.dataset.stuck === '1') !== stuck) n.dataset.stuck = stuck ? '1' : '0'; };
-    window.addEventListener('scroll', this._onStick, { passive: true }); setTimeout(this._onStick, 0);
+    // a link to Innovations.dc.html#hi4-t opens that technology
+    const ids = ['hi4', 'hi4-t', 'tank-platform', 'coffee-ai', 'gwm-one', 'v8', 'safety'];
+    const h = (location.hash || '').slice(1); const i = ids.indexOf(h);
+    if (i > 0) { this.setState({ techTab: i }); setTimeout(() => { const p = document.getElementById('technologies'); if (p) p.scrollIntoView(); }, 300); }
+    // the glass tab shows once the hero has scrolled away, while the story is on screen
+    this._onScroll = () => { const g = document.getElementById('technologies'), p = document.getElementById('in-panel'); if (!g || !p) return;
+      const on = g.getBoundingClientRect().top < 160 && p.getBoundingClientRect().bottom > 220; if (on !== !!this.state.barOn) this.setState({ barOn: on }); };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
   }
-  componentWillUnmount() { window.removeEventListener('scroll', this._onStick); }
+  componentWillUnmount() {
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+  }
   componentDidUpdate(prev) {
     if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
     if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
     const d = document.documentElement;
     d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
     d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
-    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+    const saved = this.state.theme + '|' + this.state.lang;
+    if (this._saved !== saved) { this._saved = saved; try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {} }
+    // the video dialog gets its file once it is open
+    const v = this.state.video, el = document.getElementById('in-video');
+    if (v && v.src && el && el.dataset.src !== v.src) {
+      el.dataset.src = v.src;
+      el.onerror = () => this.setState({ videoErr: true });
+      if (v.poster) el.poster = v.poster;
+      el.src = v.src;
+      el.play().catch(() => {});
+    }
   }
+
   renderVals() {
     const { theme, lang, openSpec } = this.state;
+    const techTab = this.state.techTab || 0;
+    const url = (bg) => bg.split(' ')[0];
+    const posOf = (bg) => { const m = bg.match(/\) ([^/]+) \//); return m ? m[1] : '50% 50%'; };
+    const colsOf = (n) => (n === 2 || n === 4 ? '2' : '3');
     const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
     const S = (v, en, ar) => ({ v, en, ar });
     const M = (...names) => names.map(name => ({ name }));
@@ -290,7 +306,7 @@ class Component extends DCLogic {
     const G = (en, ar, items, sen, sar) => ({ en, ar, items, sen: sen || '', sar: sar || '', subDisp: sen ? 'block' : 'none', label: en + ' — scroll to see more' });
     const SP = (id, icon, en, ar, items, sen, sar) => ({ id, icon, en, ar, items, sen: sen || '', sar: sar || '', subDisp: sen ? 'block' : 'none' });
     // Copy from GWM Website Content 2027 (client). Imagery: project placeholders until the client supplies final assets.
-    const T = [
+    const T0 = [
       { id: 'hi4', name: 'Hi4', tagEn: 'Hybrid · Intelligent · 4WD', tagAr: 'هجين · ذكي · دفع رباعي', bg: img('28af50b8ba203c57.png', '50% 80% / cover'),
         video: true, videoEn: 'Watch: Hi4', videoAr: 'شاهد: Hi4', vsrc: 'https://res.gwm.com.cn/GwmGlobal/media/hi4/section2-video2-20250528-pc.mp4', vposter: 'https://res.gwm.com.cn/GwmGlobal/media/hi4/section2-video2-20250528-pc-cover.jpg', vpage: 'https://www.gwm-global.com/innovation/nev.html',
         leadEn: 'The performance of 4WD with the efficiency of 2WD.', leadAr: 'أداء الدفع الرباعي بكفاءة الدفع الثنائي.',
@@ -358,7 +374,7 @@ class Component extends DCLogic {
         ],
         models: M('Tank 500', 'Tank 700 Hi4T') },
 
-      { id: 'tank-platform', name: 'Tank Platform', tagEn: 'Off-road platform', tagAr: 'منصة الطرق الوعرة', bg: img('74bc4a455d8261d0.webp', '50% 55% / cover'),
+      { id: 'tank-platform', name: 'Tank Platform', tagEn: 'Off-road platform', tagAr: 'منصة الطرق الوعرة', bg: img('fig/tech-tank-platform.jpg', '50% 60% / cover'),
         video: true, videoEn: 'Watch: TANK 700 in the desert', videoAr: 'شاهد: TANK 700 في الصحراء', vsrc: 'https://www.gwm-global.com/dist/images/other-page/pox/video01.mp4', vpage: 'https://www.gwm-global.com/innovation/tankplatform.html',
         leadEn: 'Powerful, highly reliable, intelligent off-road.', leadAr: 'قوية وموثوقة للغاية وذكية على الطرق الوعرة.',
         body: [
@@ -437,7 +453,7 @@ class Component extends DCLogic {
         specs: [],
         models: M('H6', 'Jolion', 'Tank 500') },
 
-      { id: 'v8', name: '4.0L Twin-Turbo V8', tagEn: 'Engine', tagAr: 'محرك', bg: img('733a6947091b59ba.webp'),
+      { id: 'v8', name: '4.0L Twin-Turbo V8', tagEn: 'Engine', tagAr: 'محرك', bg: img('fig/tech-v8.jpg'),
         leadEn: 'Performance, capability, refinement and reliability in equal measure.', leadAr: 'أداء وقدرة ورقي وموثوقية بالقدر نفسه.',
         body: [
           P('A 90° V-angle delivers smooth power, natural balance and reduced vibration. Twin turbochargers sit inside the V for a compact, efficient layout and strong, consistent power across driving conditions.', 'تمنح زاوية V بمقدار 90° قوة سلسة وتوازناً طبيعياً واهتزازاً أقل. ويقع الشاحنان التوربينيان داخل حرف V لتصميم مدمج وكفء وقوة قوية وثابتة في مختلف ظروف القيادة.'),
@@ -464,12 +480,16 @@ class Component extends DCLogic {
         stats: [S('28,000+', 'R&D professionals', 'متخصص بحث وتطوير'), S('€1.3bn+', 'R&D per year', 'بحث وتطوير سنوياً'), S('€67M+', 'Safety lab investment', 'استثمار مختبر السلامة'), S('57,000 m²', 'Safety lab area', 'مساحة مختبر السلامة'), S('360°', 'Before, during, after', 'قبل وأثناء وبعد'), S('All', 'GWM models', 'طرازات GWM')],
         specs: [],
         models: M('HAVAL', 'TANK', 'WEY', 'ORA', 'POER') },
-    ].map((t, i) => ({ ...t, num: String(i + 1).padStart(2, '0'), video: !!t.video,
+    ];
+    const T = T0.map((t, i) => ({ ...t, num: String(i + 1).padStart(2, '0'), video: !!t.video, img: url(t.bg), pos: posOf(t.bg), statN: String(t.stats.length),
+      on: i === techTab, pick: () => { this.setState({ techTab: i }); try { history.replaceState(null, '', '#' + t.id); } catch (e) {}
+        setTimeout(() => { const p = document.getElementById('in-panel'); if (p && p.getBoundingClientRect().top < 130) window.scrollTo(0, p.getBoundingClientRect().top + window.scrollY - 130); ['in-bar'].forEach((id) => { const b = document.getElementById(id); const c = b && b.children[i]; if (c) b.scrollLeft += (c.getBoundingClientRect().left + c.offsetWidth / 2) - (b.getBoundingClientRect().left + b.clientWidth / 2); }); }, 60); },
       play: () => this.setState({ video: { src: t.vsrc || '', poster: t.vposter || '', page: t.vpage || '', en: t.videoEn || t.name, ar: t.videoAr || t.name }, videoErr: false }),
-      moreVideos: (t.moreVideos || []).map(v => ({ ...v, play: () => this.setState({ video: { src: v.src, poster: '', page: v.page || '', en: v.en, ar: v.ar }, videoErr: false }) })), videoEn: t.videoEn || '', videoAr: t.videoAr || '', videoLabel: 'Play video: ' + t.name,
+      moreVideos: (t.moreVideos || []).map(v => ({ ...v, img: url(v.bg), pos: posOf(v.bg), play: () => this.setState({ video: { src: v.src, poster: '', page: v.page || '', en: v.en, ar: v.ar }, videoErr: false }) })), videoEn: t.videoEn || '', videoAr: t.videoAr || '', videoLabel: 'Play video: ' + t.name,
       hasPower: (t.power || []).length > 0, powerEn: t.powerEn || '', powerAr: t.powerAr || '', powerSen: t.powerSen || '', powerSar: t.powerSar || '',
-      power: (t.power || []).map(pw => ({ ...pw, dDisp: pw.den ? 'block' : 'none', specDisp: pw.specs.length ? 'flex' : 'none' })),
-      groups: t.groups || [], groupsAfter: t.groupsAfter || [], chipGroups: t.chipGroups || [], hasSpecs: (t.specs || []).length > 0, specsEn: t.specsEn || '', specsAr: t.specsAr || '',
+      power: (t.power || []).map(pw => ({ ...pw, img: url(pw.bg), pos: posOf(pw.bg), hasD: !!pw.den, hasSpecs: pw.specs.length > 0 })),
+      groups: (t.groups || []).map(g => ({ ...g, hasSub: !!g.sen, cols: colsOf(g.items.length), items: g.items.map(fc => ({ ...fc, img: url(fc.bg) })) })),
+      groupsAfter: (t.groupsAfter || []).map(g => ({ ...g, cols: colsOf(g.items.length), items: g.items.map(fc => ({ ...fc, img: url(fc.bg) })) })), chipGroups: t.chipGroups || [], hasSpecs: (t.specs || []).length > 0, specsEn: t.specsEn || '', specsAr: t.specsAr || '',
       specs: (t.specs || []).map(sp => { const open = !!openSpec[sp.id]; return { ...sp, open,
         toggle: () => this.setState(s => ({ openSpec: { ...s.openSpec, [sp.id]: !s.openSpec[sp.id] } })),
         toggleIcon: open ? 'url(assets/icons/minus.svg)' : 'url(assets/icons/add.svg)', iconColor: open ? 'var(--accent)' : 'var(--icon-muted)' }; }) }));
@@ -482,14 +502,13 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       openSitemap: () => this.setState({ sitemapOpen: true }),
       closeSitemap: () => this.setState({ sitemapOpen: false }),
-      techs: T,
+      barOn: !!this.state.barOn, techs: T, cur: T[techTab] || T[0], count: String(T.length).padStart(2, '0'),
       ...(() => { const v = this.state.video; const err = !!this.state.videoErr || (v && !v.src);
-        return { vOpen: !!v, vSrc: v ? v.src : '', vPoster: v ? v.poster : '', vPage: v ? v.page : '', vTitleEn: v ? v.en : '', vTitleAr: v ? v.ar : '',
+        return { vOpen: !!v, vPage: v ? v.page : '', vTitleEn: v ? v.en : '', vTitleAr: v ? v.ar : '',
           vPageDisp: v && v.page ? 'inline-flex' : 'none', vMsgDisp: err ? 'block' : 'none',
           vMsgEn: v && !v.src ? 'Video coming soon: the client will supply this file.' : 'This prototype can’t stream the video from GWM’s site. It will play once the file is added to the project.',
           vMsgAr: v && !v.src ? 'الفيديو قريباً.' : 'لا يمكن تشغيل الفيديو من موقع GWM في هذا النموذج. سيعمل بعد إضافة الملف إلى المشروع.',
-          vClose: () => this.setState({ video: null, videoErr: false }), vErr: () => this.setState({ videoErr: true }) }; })(),
-      blobs: [[100,700,330,152],[-71,1500,330,152],[146,2400,330,154],[-89,3300,194,182],[211,4200,287,103],[-28,5100,287,103],[160,6000,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,20,271,208],[370,900,271,208],[-230,1900,271,208],[370,2900,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
+          vClose: () => this.setState({ video: null, videoErr: false }) }; })(),
     };
   }
 }

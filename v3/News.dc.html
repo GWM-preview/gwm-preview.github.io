@@ -6,19 +6,140 @@
 <script src="./gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
-<script src="./carousel.js"></script>
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=85"><title>GWM — News</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=88"><style>
+/* ---------- News list: the Brands intro, glass filter bars, one lead story, equal cards ---------- */
+.nw-intro p { margin: 16px 0 0; max-width: 560px; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.65); }
+.nw-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 32px; }
+.nw-tools .gx-filters { margin-bottom: 0; min-width: 0; max-width: 100%; }
+.nw-tools .gx-chip .gx-flag { width: 20px; height: 15px; border-radius: 3px; }
+.nw-globe { width: 16px; height: 16px; flex-shrink: 0; background-color: currentColor; -webkit-mask: url(assets/icons/language.svg) center / contain no-repeat; mask: url(assets/icons/language.svg) center / contain no-repeat; opacity: .8; }
+.nw-count { display: flex; align-items: center; gap: 16px; min-height: 44px; font-size: 14px; font-weight: 500; color: rgba(var(--fg-rgb),0.65); }
+.nw-clear { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--fg); cursor: pointer; }
+.nw-clear::before { content: ""; width: 12px; height: 12px; background-color: currentColor; -webkit-mask: url(assets/icons/close.svg) center / contain no-repeat; mask: url(assets/icons/close.svg) center / contain no-repeat; }
+.nw-list { padding-top: 24px; }
+/* shared bits: type tag, meta line, small flag, play badge */
+.nw-tag { height: 24px; padding: 0 9px; border-radius: 6px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; color: rgba(var(--fg-rgb),0.8); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.16); white-space: nowrap; }
+.nw-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(var(--fg-rgb),0.62); }
+.nw-place { display: inline-flex; align-items: center; gap: 8px; }
+.nw-place .gx-flag { width: 20px; height: 15px; border-radius: 3px; }
+.nw-play { position: absolute; top: 14px; inset-inline-end: 14px; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background-color: rgba(8,8,10,0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2); }
+.nw-play::after { content: ""; width: 14px; height: 14px; margin-inline-start: 2px; background-color: #fff; -webkit-mask: url(assets/icons/ic-play.svg) center / contain no-repeat; mask: url(assets/icons/ic-play.svg) center / contain no-repeat; }
+.nw-ph { position: relative; display: block; overflow: hidden; border-radius: 14px; background-color: rgb(15,16,20); }
+.nw-ph > span:first-child { position: absolute; inset: 0; background: var(--img) var(--pos, 50% 50%) / cover no-repeat; transition: transform .8s cubic-bezier(.16,1,.3,1); }
+/* lead story: photo inside the plate, text beside it on desktop */
+.nw-lead { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px; border: 0; border-radius: 24px; box-sizing: border-box; text-align: start; font-family: var(--font); color: var(--fg); cursor: pointer; transition: box-shadow .3s; }
+.nw-lead:hover, .nw-lead:focus-visible { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.18); }
+.nw-lead .nw-ph { aspect-ratio: 16 / 10; border-radius: 18px; }
+.nw-lead:hover .nw-ph > span:first-child { transform: scale(1.03); }
+.nw-lead-t { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 20px 12px 12px; min-width: 0; }
+.nw-lead-t b { display: block; margin-top: 16px; font-weight: 500; font-size: 26px; line-height: 32px; }
+.nw-lead-t p { margin: 12px 0 0; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.68); }
+.nw-lead-f { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.nw-lead:hover .gx-go, .nw-card:hover .gx-go { background-color: rgba(var(--fg-rgb),0.16); }
+/* story cards: equal size, photo on top, text below it */
+.nw-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.nw-card { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 8px 8px 16px; border: 0; border-radius: 20px; box-sizing: border-box; text-align: start; font-family: var(--font); color: var(--fg); cursor: pointer; transition: box-shadow .3s; }
+.nw-card:hover, .nw-card:focus-visible { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.18); }
+.nw-card .nw-ph { aspect-ratio: 16 / 10; }
+.nw-card:hover .nw-ph > span:first-child { transform: scale(1.04); }
+.nw-card-t { flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; padding: 0 10px; min-width: 0; }
+.nw-card-t b { font-weight: 500; font-size: 19px; line-height: 25px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nw-sum { font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.62); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nw-card-f { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; }
+.nw-card .gx-go { width: 36px; height: 36px; }
+.nw-card .gx-go::after { inset: 11px; }
+.nw-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 28px; border-radius: 20px; }
+.nw-empty b { font-weight: 500; font-size: 20px; line-height: 26px; }
+/* ---------- Media kit: copy and press contact beside four download tiles ---------- */
+.nw-kit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px; border-radius: 24px; scroll-margin-top: 96px; }
+.nw-eyebrow { display: block; margin-bottom: 12px; font-size: 14px; line-height: 20px; font-weight: 500; color: rgba(var(--fg-rgb),0.62); }
+.nw-kit .gx-lead { max-width: 440px; }
+.nw-kit-acts { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 28px; }
+.nw-mail { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; line-height: 20px; font-weight: 500; color: rgba(var(--fg-rgb),0.7); }
+.nw-mail::before { content: ""; width: 16px; height: 16px; flex-shrink: 0; background-color: currentColor; -webkit-mask: url(assets/icons/ic-mail.svg) center / contain no-repeat; mask: url(assets/icons/ic-mail.svg) center / contain no-repeat; }
+.nw-files { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.nw-file { height: 100%; display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 16px; box-sizing: border-box; color: var(--fg); background-color: rgba(var(--fg-rgb),0.04); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.06); transition: box-shadow .25s, background-color .25s; }
+.nw-file:hover, .nw-file:focus-visible { background-color: rgba(var(--fg-rgb),0.07); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.18); }
+.nw-ic-tile { width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 120% at 25% 15%, rgba(var(--fg-rgb),0.16) 0%, rgba(var(--fg-rgb),0.05) 55%, rgba(var(--fg-rgb),0.02) 100%);
+  box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.1), inset 0 1px 0 rgba(var(--fg-rgb),0.14); }
+.nw-ic { width: 22px; height: 22px; background-color: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.nw-file-t { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.nw-file-t b { font-weight: 500; font-size: 15px; line-height: 21px; }
+.nw-file-t > span { font-size: 13px; line-height: 18px; color: rgba(var(--fg-rgb),0.6); }
+.nw-dl { position: relative; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.08); }
+.nw-dl::after { content: ""; position: absolute; inset: 10px; background-color: var(--fg); -webkit-mask: url(assets/icons/download.svg) center / contain no-repeat; mask: url(assets/icons/download.svg) center / contain no-repeat; }
+.nw-end { height: var(--sec); }
+/* ---------- Article: headline, meta, wide photo, reading column with a sticky action plate ---------- */
+.nw-art-top { padding-top: 104px; }
+.nw-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--fg); cursor: pointer; }
+.nw-back .gx-arr { width: 14px; height: 14px; transform: scaleX(calc(-1 * var(--flip))); }
+.nw-back:hover .gx-arr { translate: calc(-3px * var(--flip)) 0; }
+.nw-art-top .nw-meta { margin-top: 20px; }
+.nw-art-top h1 { margin: 16px 0 0; max-width: 960px; font-weight: 500; font-size: 34px; line-height: 40px; color: var(--fg); }
+.nw-art-lead { margin: 16px 0 0; max-width: 760px; font-size: 18px; line-height: 27px; font-weight: 500; color: rgba(var(--fg-rgb),0.75); }
+.nw-hero { position: relative; z-index: 1; padding: 32px var(--px) 0; }
+.nw-hero .nw-ph { aspect-ratio: 4 / 3; border-radius: 20px; }
+.nw-hero .nw-ph > span:first-child { animation: gx-kb 14s ease-out both; }
+.nw-video { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border: 0; background: rgba(8,8,10,0.15); cursor: pointer; }
+.nw-video > span { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background-color: rgba(8,8,10,0.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3); transition: transform .3s, background-color .3s; }
+.nw-video > span::after { content: ""; width: 24px; height: 24px; margin-inline-start: 3px; background-color: #fff; -webkit-mask: url(assets/icons/ic-play.svg) center / contain no-repeat; mask: url(assets/icons/ic-play.svg) center / contain no-repeat; }
+.nw-video:hover > span { transform: scale(1.06); background-color: rgba(8,8,10,0.65); }
+.nw-read { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 40px; }
+.nw-body { display: flex; flex-direction: column; gap: 20px; max-width: 720px; }
+.nw-body p { margin: 0; font-size: 17px; line-height: 28px; font-weight: 500; color: rgba(var(--fg-rgb),0.8); }
+.nw-body p:first-child { font-size: 19px; line-height: 30px; color: var(--fg); }
+.nw-aside { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 20px; align-self: start; }
+.nw-aside .gx-btn { width: 100%; box-sizing: border-box; }
+.nw-rel { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(272px, 82%); gap: 12px; margin: 0 calc(var(--px) * -1); padding: 0 var(--px) 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); scrollbar-width: none; }
+.nw-rel::-webkit-scrollbar { display: none; }
+.nw-rel > * { scroll-snap-align: start; }
+@media (min-width: 768px) {
+  .nw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  .nw-grid > [data-t="full"] { grid-column: 1 / -1; }
+  .nw-grid > [data-t="full"] .nw-ph { aspect-ratio: 21 / 9; }
+  .nw-lead-t { padding: 28px 24px 20px; }
+  .nw-lead-t b { font-size: 32px; line-height: 38px; }
+  .nw-kit { padding: 40px; }
+  .nw-files { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nw-file { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 32px; min-height: 176px; padding: 20px; position: relative; }
+  .nw-file .nw-dl { position: absolute; top: 20px; inset-inline-end: 20px; }
+  .nw-kit-acts { flex-direction: row; align-items: center; gap: 24px; }
+  .nw-art-top h1 { font-size: 48px; line-height: 54px; }
+  .nw-art-lead { font-size: 20px; line-height: 30px; }
+  .nw-hero .nw-ph { aspect-ratio: 16 / 9; border-radius: 24px; }
+  .nw-rel { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; margin: 0; padding: 0; overflow: visible; gap: 16px; }
+  .nw-rel > :nth-child(n+4) { display: none; }
+}
+@media (min-width: 1024px) {
+  .nw-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .nw-grid > li[data-d] { grid-column: span 2; }
+  .nw-grid > li[data-d] .nw-ph { aspect-ratio: 16 / 10; }
+  .nw-grid > li[data-d="wide"] { grid-column: span 3; }
+  .nw-grid > li[data-d="wide"] .nw-ph { aspect-ratio: 16 / 8; }
+  .nw-grid > li[data-d="full"] { grid-column: 1 / -1; }
+  .nw-grid > li[data-d="full"] .nw-ph { aspect-ratio: 21 / 8; }
+  .nw-lead { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 480px; }
+  .nw-lead .nw-ph { aspect-ratio: auto; min-height: 100%; }
+  .nw-lead-t { padding: 36px 32px 28px; }
+  .nw-lead-t b { font-size: 40px; line-height: 46px; }
+  .nw-lead-t p { font-size: 17px; line-height: 26px; }
+  .nw-kit { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding: 48px; }
+  .nw-kit .nw-kit-acts { flex-direction: column; align-items: flex-start; }
+  .nw-art-top h1 { font-size: 64px; line-height: 70px; }
+  .nw-hero .nw-ph { aspect-ratio: 21 / 9; }
+  .nw-read { grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; padding-top: 56px; }
+  .nw-body p { font-size: 18px; line-height: 30px; }
+  .nw-body p:first-child { font-size: 21px; line-height: 32px; }
+  .nw-aside { position: sticky; top: 96px; padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .nw-hero .nw-ph > span:first-child { animation: none; } .nw-ph > span:first-child { transition: none; } }
+</style><title>GWM — News</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
-<div class="gwm-rsp gwm-dsk gwm-news" data-screen-label="News" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
-
-  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
-    <sc-for list="{{ blobs }}" as="b" hint-placeholder-count="0">
-      <div style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; border-radius: 50%; background-color: {{ b.c }}; filter: blur(60px);"></div>
-    </sc-for>
-  </div>
+<div class="gwm-rsp gwm-news gx" data-screen-label="News" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
   <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
     <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
@@ -26,66 +147,68 @@
 
   <!-- US-10.1 News -->
   <sc-if value="{{ listView }}" hint-placeholder-val="{{ true }}">
-  <section data-name="Intro" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; padding: calc(108px * var(--sp, 1)) var(--px, 28px) calc(20px * var(--sp, 1)) var(--px, 28px);">
-    <h1 style="margin: 0; font-weight: 600; font-size: 44px; line-height: 44px; color: var(--fg);"><span style="display: var(--en);">News</span><span style="display: var(--ar);">الأخبار</span></h1>
-    <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Press releases, events and stories from GWM in the Middle East and around the world.</span><span style="display: var(--ar);">بيانات صحفية وفعاليات وقصص من GWM في الشرق الأوسط وحول العالم.</span></p>
-  </section>
-
-  <section data-name="Filters" aria-label="Filter news" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 8px var(--px, 28px);">
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
-      <sc-for list="{{ dropdowns }}" as="dd" hint-placeholder-count="2">
-        <div style="position: relative; display: flex; flex-direction: column; gap: 6px; z-index: {{ dd.z }}; min-width: 0;">
-          <span id="{{ dd.labelId }}" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ dd.en }}</span><span style="display: var(--ar);">{{ dd.ar }}</span></span>
-          <button type="button" onClick="{{ dd.toggle }}" aria-haspopup="listbox" aria-expanded="{{ dd.open }}" aria-labelledby="{{ dd.labelId }}" style="height: 48px; border-radius: 8px; background-color: transparent; box-shadow: {{ dd.ring }}; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; padding: 0 14px; color: var(--fg); text-align: start;">
-            <span style="font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="display: var(--en);">{{ dd.valueEn }}</span><span style="display: var(--ar);">{{ dd.valueAr }}</span></span>
-            <span aria-hidden="true" style="width: 12px; height: 12px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: rotate({{ dd.rot }}deg); transition: transform .2s;"></span>
-          </button>
-          <sc-if value="{{ dd.open }}" hint-placeholder-val="{{ false }}">
-            <ul role="listbox" aria-labelledby="{{ dd.labelId }}" style="position: absolute; top: 76px; left: 0; right: 0; margin: 0; padding: 6px; list-style: none; max-height: 280px; overflow-y: auto; border-radius: 12px; background-color: var(--surface); box-shadow: 0 12px 32px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(var(--fg-rgb),0.12);">
-              <sc-for list="{{ dd.options }}" as="o" hint-placeholder-count="5">
-                <li role="option" aria-selected="{{ o.on }}">
-                  <button type="button" onClick="{{ o.pick }}" style="width: 100%; min-height: 44px; border-radius: 8px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; padding: 0 10px; background-color: {{ o.bg }}; color: var(--fg); text-align: start; font-weight: {{ o.weight }}; font-size: 14px; line-height: 20px;">
-                    <span><span style="display: var(--en);">{{ o.en }}</span><span style="display: var(--ar);">{{ o.ar }}</span></span>
-                    <span aria-hidden="true" style="display: {{ o.chk }}; width: 14px; height: 14px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
-                  </button>
-                </li>
-              </sc-for>
-            </ul>
-          </sc-if>
+  <section data-name="Intro" class="gx-intro nw-intro">
+    <h1><span style="display: var(--en);">News</span><span style="display: var(--ar);">الأخبار</span></h1>
+    <p><span style="display: var(--en);">Press releases, events and stories from GWM in the Middle East and around the world.</span><span style="display: var(--ar);">بيانات صحفية وفعاليات وقصص من GWM في الشرق الأوسط وحول العالم.</span></p>
+    <div class="nw-tools" aria-label="Filter news" role="group">
+      <div class="gx-filters">
+        <div class="gx-bar" role="group" aria-label="Year">
+          <sc-for list="{{ years }}" as="c" hint-placeholder-count="4">
+            <button type="button" class="gx-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span><i>{{ c.n }}</i></button>
+          </sc-for>
         </div>
-      </sc-for>
-    </div>
-    <div aria-live="polite" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; min-height: 44px;">
-      <span style="font-weight: 600; font-size: 14px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ countEn }}</span><span style="display: var(--ar);">{{ countAr }}</span></span>
-      <sc-if value="{{ anyFilter }}" hint-placeholder-val="{{ false }}">
-        <button type="button" onClick="{{ clearFilters }}" style="min-height: 44px; display: flex; flex-direction: row; gap: 6px; align-items: center; color: var(--fg);">
-          <span style="width: 12px; height: 12px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat;"></span>
-          <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Clear</span><span style="display: var(--ar);">مسح</span></span>
-        </button>
-      </sc-if>
+        <div class="gx-bar" role="group" aria-label="Country">
+          <sc-for list="{{ countries }}" as="c" hint-placeholder-count="7">
+            <button type="button" class="gx-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><span aria-hidden="true" class="gx-flag" style="display: {{ c.flagDisp }}; background-image: url(assets/flags/{{ c.v }}.svg);"></span><span aria-hidden="true" class="nw-globe" style="display: {{ c.globeDisp }};"></span><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span><i>{{ c.n }}</i></button>
+          </sc-for>
+        </div>
+      </div>
+      <div class="nw-count" aria-live="polite">
+        <span><span style="display: var(--en);">{{ countEn }}</span><span style="display: var(--ar);">{{ countAr }}</span></span>
+        <sc-if value="{{ anyFilter }}" hint-placeholder-val="{{ false }}">
+          <button type="button" class="nw-clear" onClick="{{ clearFilters }}"><span style="display: var(--en);">Clear</span><span style="display: var(--ar);">مسح</span></button>
+        </sc-if>
+      </div>
     </div>
   </section>
 
-  <section class="gwm-dgrid gwm-dg-many" data-name="News list" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 8px var(--px, 28px) calc(32px * var(--sp, 1)) var(--px, 28px);">
-    <sc-for list="{{ items }}" as="n" hint-placeholder-count="4">
-      <button class="gwm-dcard" type="button" onClick="{{ n.open }}" style="position: relative; display: block; width: 100%; height: {{ n.h }}px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); color: rgb(255,255,255); text-align: start;">
-        <div style="position: absolute; inset: 0; background: {{ n.bg }}"></div>
-        <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,16,20,0.88) 0%, rgba(15,16,20,0.55) 25%, rgba(15,16,20,0) 50%);"></div>
-        <span aria-hidden="true" style="display: {{ n.playDisp }}; position: absolute; top: 14px; inset-inline-end: 14px; width: 36px; height: 36px; border-radius: 100px; background-color: rgba(8,8,8,0.7); justify-content: center; align-items: center;"><span style="width: 0; height: 0; margin-inline-start: 3px; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent rgb(255,255,255);"></span></span>
-        <span style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 6px; padding: 20px;">
-          <span class="gwm-news-title" style="display: block; min-width: 0; font-weight: 600; font-size: 15px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span></span>
-          <span style="display: flex; flex-direction: row; gap: 8px; align-items: center; font-weight: 600; font-size: 12px; line-height: 18px; color: rgba(255,255,255,0.6);">
-            <span><span style="display: var(--en);">{{ n.dEn }}</span><span style="display: var(--ar);">{{ n.dAr }}</span></span>
-            <span style="width: 2px; height: 2px; border-radius: 50%; background-color: rgba(255,255,255,0.6);"></span>
-            <span><span style="display: var(--en);">{{ n.cEn }}</span><span style="display: var(--ar);">{{ n.cAr }}</span></span>
+  <section data-name="News list" class="gx-sec nw-list">
+    <sc-for list="{{ lead }}" as="n" hint-placeholder-count="1">
+      <button type="button" class="nw-lead gx-plate" onClick="{{ n.open }}">
+        <span class="nw-ph" style="--img: url(assets/img/{{ n.f }}); --pos: {{ n.pos }};"><span aria-hidden="true"></span><span aria-hidden="true" class="nw-play" style="display: {{ n.playDisp }};"></span></span>
+        <span class="nw-lead-t">
+          <span>
+            <span class="nw-meta"><span class="nw-tag"><span style="display: var(--en);">{{ n.typeEn }}</span><span style="display: var(--ar);">{{ n.typeAr }}</span></span><span><span style="display: var(--en);">{{ n.dEn }}</span><span style="display: var(--ar);">{{ n.dAr }}</span></span></span>
+            <b><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span></b>
+            <p><span style="display: var(--en);">{{ n.sumEn }}</span><span style="display: var(--ar);">{{ n.sumAr }}</span></p>
+          </span>
+          <span class="nw-lead-f">
+            <span class="nw-meta nw-place"><span aria-hidden="true" class="gx-flag" style="display: {{ n.flagDisp }}; background-image: url(assets/flags/{{ n.c }}.svg);"></span><span aria-hidden="true" class="nw-globe" style="display: {{ n.globeDisp }};"></span><span><span style="display: var(--en);">{{ n.cEn }}</span><span style="display: var(--ar);">{{ n.cAr }}</span></span></span>
+            <span aria-hidden="true" class="gx-go"></span>
           </span>
         </span>
       </button>
     </sc-for>
+    <ul class="nw-grid" style="list-style: none; padding: 0; margin-bottom: 0; display: {{ gridDisp }};">
+      <sc-for list="{{ items }}" as="n" hint-placeholder-count="6">
+        <li data-t="{{ n.t }}" data-d="{{ n.dw }}"><button type="button" class="nw-card gx-plate" onClick="{{ n.open }}">
+          <span class="nw-ph" style="--img: url(assets/img/{{ n.f }}); --pos: {{ n.pos }};"><span aria-hidden="true"></span><span aria-hidden="true" class="nw-play" style="display: {{ n.playDisp }};"></span></span>
+          <span class="nw-card-t">
+            <span class="nw-meta"><span class="nw-tag"><span style="display: var(--en);">{{ n.typeEn }}</span><span style="display: var(--ar);">{{ n.typeAr }}</span></span><span><span style="display: var(--en);">{{ n.dEn }}</span><span style="display: var(--ar);">{{ n.dAr }}</span></span></span>
+            <b><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span></b>
+            <span class="nw-sum"><span style="display: var(--en);">{{ n.sumEn }}</span><span style="display: var(--ar);">{{ n.sumAr }}</span></span>
+            <span class="nw-card-f">
+              <span class="nw-meta nw-place"><span aria-hidden="true" class="gx-flag" style="display: {{ n.flagDisp }}; background-image: url(assets/flags/{{ n.c }}.svg);"></span><span aria-hidden="true" class="nw-globe" style="display: {{ n.globeDisp }};"></span><span><span style="display: var(--en);">{{ n.cEn }}</span><span style="display: var(--ar);">{{ n.cAr }}</span></span></span>
+              <span aria-hidden="true" class="gx-go"></span>
+            </span>
+          </span>
+        </button></li>
+      </sc-for>
+    </ul>
     <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
-      <div style="display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; padding: 32px 24px; border-radius: 16px; background-color: var(--surface);">
-        <span style="font-weight: 700; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">No news for these filters</span><span style="display: var(--ar);">لا توجد أخبار لهذه الخيارات</span></span>
-        <button type="button" onClick="{{ clearFilters }}" style="min-height: 44px; font-weight: 700; font-size: 12px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase; color: var(--fg); text-decoration: underline;"><span style="display: var(--en);">Show all news</span><span style="display: var(--ar);">عرض كل الأخبار</span></button>
+      <div class="nw-empty gx-plate">
+        <b><span style="display: var(--en);">No news for these filters</span><span style="display: var(--ar);">لا توجد أخبار لهذه الخيارات</span></b>
+        <button type="button" class="gx-link" onClick="{{ clearFilters }}" style="padding: 0; border: 0; background: none; font-family: var(--font); cursor: pointer;"><span style="display: var(--en);">Show all news</span><span style="display: var(--ar);">عرض كل الأخبار</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
       </div>
     </sc-if>
   </section>
@@ -93,93 +216,82 @@
 
   <!-- Article view: headline → date & category → summary → hero image/video → body → related links/CTA → related news -->
   <sc-if value="{{ articleView }}" hint-placeholder-val="{{ false }}">
-  <article data-name="Article" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 92px 0 32px 0;">
-    <div style="padding: 0 var(--px, 28px);">
-      <button type="button" onClick="{{ back }}" style="min-height: 44px; display: flex; flex-direction: row; gap: 8px; align-items: center; color: var(--fg);">
-        <span style="width: 12px; height: 12px; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(calc(-1 * var(--flip)));"></span>
-        <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">All news</span><span style="display: var(--ar);">كل الأخبار</span></span>
-      </button>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 14px; padding: 0 var(--px, 28px);">
-      <h1 style="margin: 0; font-weight: 600; font-size: 32px; line-height: 38px; color: var(--fg);"><span style="display: var(--en);">{{ a.en }}</span><span style="display: var(--ar);">{{ a.ar }}</span></h1>
-      <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; align-items: center;">
-        <span style="padding: 3px 10px; border-radius: 100px; background-color: var(--accent-strong); font-weight: 700; font-size: 10px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: rgb(255,255,255);"><span style="display: var(--en);">{{ a.typeEn }}</span><span style="display: var(--ar);">{{ a.typeAr }}</span></span>
-        <span style="font-weight: 600; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ a.dEn }} · {{ a.cEn }}</span><span style="display: var(--ar);">{{ a.dAr }} · {{ a.cAr }}</span></span>
+  <article data-name="Article">
+    <header class="gx-sec nw-art-top">
+      <button type="button" class="nw-back" onClick="{{ back }}"><span aria-hidden="true" class="gx-ico gx-arr"></span><span style="display: var(--en);">All news</span><span style="display: var(--ar);">كل الأخبار</span></button>
+      <div class="nw-meta">
+        <span class="nw-tag"><span style="display: var(--en);">{{ a.typeEn }}</span><span style="display: var(--ar);">{{ a.typeAr }}</span></span>
+        <span><span style="display: var(--en);">{{ a.dEn }}</span><span style="display: var(--ar);">{{ a.dAr }}</span></span>
+        <span class="nw-place"><span aria-hidden="true" class="gx-flag" style="display: {{ a.flagDisp }}; background-image: url(assets/flags/{{ a.c }}.svg);"></span><span aria-hidden="true" class="nw-globe" style="display: {{ a.globeDisp }};"></span><span><span style="display: var(--en);">{{ a.cEn }}</span><span style="display: var(--ar);">{{ a.cAr }}</span></span></span>
       </div>
-      <p style="margin: 0; font-weight: 600; font-size: 17px; line-height: 26px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ a.sumEn }}</span><span style="display: var(--ar);">{{ a.sumAr }}</span></p>
+      <h1><span style="display: var(--en);">{{ a.en }}</span><span style="display: var(--ar);">{{ a.ar }}</span></h1>
+      <p class="nw-art-lead"><span style="display: var(--en);">{{ a.sumEn }}</span><span style="display: var(--ar);">{{ a.sumAr }}</span></p>
+    </header>
+    <div class="nw-hero">
+      <div class="nw-ph" style="--img: url(assets/img/{{ a.f }}); --pos: {{ a.pos }};">
+        <span aria-hidden="true"></span>
+        <sc-if value="{{ a.video }}" hint-placeholder-val="{{ false }}">
+          <button type="button" class="nw-video" aria-label="Play video"><span aria-hidden="true"></span></button>
+        </sc-if>
+      </div>
     </div>
-    <div style="position: relative; margin: 0 8px; height: 260px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20);">
-      <div style="position: absolute; inset: 0; background: {{ a.bg }}"></div>
-      <sc-if value="{{ a.video }}" hint-placeholder-val="{{ false }}">
-        <button type="button" aria-label="Play video" style="position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.2);">
-          <span style="width: 64px; height: 64px; border-radius: 100px; background-color: var(--accent-strong); display: flex; justify-content: center; align-items: center;"><span style="width: 0; height: 0; margin-inline-start: 5px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent rgb(255,255,255);"></span></span>
-        </button>
-      </sc-if>
+    <div class="gx-sec nw-read">
+      <div class="nw-body">
+        <sc-for list="{{ a.body }}" as="p" hint-placeholder-count="3">
+          <p><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></p>
+        </sc-for>
+      </div>
+      <aside data-name="Related links" class="nw-aside gx-plate">
+        <a class="gx-btn gx-btn-p" href="{{ a.ctaHref }}"><span style="display: var(--en);">{{ a.ctaEn }}</span><span style="display: var(--ar);">{{ a.ctaAr }}</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
+        <a class="gx-btn gx-btn-g" href="#media-kit"><span aria-hidden="true" class="gx-ico" style="--i: url(assets/icons/download.svg);"></span><span style="display: var(--en);">Media kit</span><span style="display: var(--ar);">الحقيبة الإعلامية</span></a>
+      </aside>
     </div>
-    <div style="display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px);">
-      <sc-for list="{{ a.body }}" as="p" hint-placeholder-count="3">
-        <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 26px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></p>
-      </sc-for>
-    </div>
-    <div data-name="Related links" style="display: flex; flex-direction: column; gap: 12px; padding: 8px var(--px, 28px) 0 var(--px, 28px);">
-      <a class="gwm-btn" href="{{ a.ctaHref }}" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--bg);">
-        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">{{ a.ctaEn }}</span><span style="display: var(--ar);">{{ a.ctaAr }}</span></span>
-        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
-      </a>
-      <a class="gwm-btn-ghost" href="#media-kit" onClick="{{ back }}" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--fg);">
-        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
-        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Media kit</span><span style="display: var(--ar);">الحقيبة الإعلامية</span></span>
-      </a>
-    </div>
-    <div data-name="Related news" style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px;">
-      <h2 style="margin: 0; padding: 0 var(--px, 28px); font-weight: 600; font-size: 22px; line-height: 28px; color: var(--fg);"><span style="display: var(--en);">Related news</span><span style="display: var(--ar);">أخبار ذات صلة</span></h2>
-      <div class="gwm-hscroll gwm-carousel" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
-        <div style="display: flex; flex-direction: row; gap: 12px; padding: 0 var(--px, 28px); width: max-content;">
-          <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
-            <button type="button" onClick="{{ r.open }}" style="position: relative; width: 240px; height: 200px; flex-shrink: 0; scroll-snap-align: start; overflow: hidden; border-radius: 20px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); color: rgb(255,255,255); text-align: start;">
-              <div style="position: absolute; inset: 0; background: {{ r.bg }}"></div>
-              <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0.05) 30%, rgba(19,18,26,0.85) 62%, rgba(19,18,26,0.97) 100%);"></div>
-              <span style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 6px; padding: 16px;">
-                <span style="font-weight: 600; font-size: 16px; line-height: 20px;"><span style="display: var(--en);">{{ r.en }}</span><span style="display: var(--ar);">{{ r.ar }}</span></span>
-                <span style="font-weight: 600; font-size: 11px; line-height: 16px; color: rgba(255,255,255,0.6); text-transform: uppercase;"><span style="display: var(--en);">{{ r.dEn }}</span><span style="display: var(--ar);">{{ r.dAr }}</span></span>
+    <section data-name="Related news" class="gx-sec">
+      <div class="gx-head"><h2 class="gx-h2"><span style="display: var(--en);">Related news</span><span style="display: var(--ar);">أخبار ذات صلة</span></h2></div>
+      <ul class="nw-rel" style="list-style: none;">
+        <sc-for list="{{ related }}" as="n" hint-placeholder-count="3">
+          <li><button type="button" class="nw-card gx-plate" onClick="{{ n.open }}">
+            <span class="nw-ph" style="--img: url(assets/img/{{ n.f }}); --pos: {{ n.pos }};"><span aria-hidden="true"></span><span aria-hidden="true" class="nw-play" style="display: {{ n.playDisp }};"></span></span>
+            <span class="nw-card-t">
+              <span class="nw-meta"><span class="nw-tag"><span style="display: var(--en);">{{ n.typeEn }}</span><span style="display: var(--ar);">{{ n.typeAr }}</span></span><span><span style="display: var(--en);">{{ n.dEn }}</span><span style="display: var(--ar);">{{ n.dAr }}</span></span></span>
+              <b><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span></b>
+              <span class="nw-sum"><span style="display: var(--en);">{{ n.sumEn }}</span><span style="display: var(--ar);">{{ n.sumAr }}</span></span>
+              <span class="nw-card-f">
+                <span class="nw-meta nw-place"><span aria-hidden="true" class="gx-flag" style="display: {{ n.flagDisp }}; background-image: url(assets/flags/{{ n.c }}.svg);"></span><span aria-hidden="true" class="nw-globe" style="display: {{ n.globeDisp }};"></span><span><span style="display: var(--en);">{{ n.cEn }}</span><span style="display: var(--ar);">{{ n.cAr }}</span></span></span>
+                <span aria-hidden="true" class="gx-go"></span>
               </span>
-            </button>
-          </sc-for>
-        </div>
-      </div>
-      <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
-    </div>
+            </span>
+          </button></li>
+        </sc-for>
+      </ul>
+    </section>
   </article>
   </sc-if>
 
   <!-- US-10.2 Media kit -->
-  <section id="media-kit" data-name="Media kit" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 20px; padding: 28px; scroll-margin-top: 80px;">
-    <div aria-hidden="true" style="position: absolute; inset-inline-end: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.14); filter: blur(60px); pointer-events: none;"></div>
-    <div style="position: relative; display: flex; flex-direction: column; gap: 12px;">
-      <span style="font-weight: 600; font-size: 12px; line-height: 18px; letter-spacing: calc(3px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">For media</span><span style="display: var(--ar);">للإعلام</span></span>
-      <h2 style="margin: 0; font-weight: 600; font-size: 28px; line-height: 35px; color: var(--fg);"><span style="display: var(--en);">Media kit</span><span style="display: var(--ar);">الحقيبة الإعلامية</span></h2>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Logos, approved photography and fact sheets for editorial use.</span><span style="display: var(--ar);">الشعارات والصور المعتمدة والنشرات التعريفية للاستخدام التحريري.</span></p>
+  <section data-name="Media kit" class="gx-sec">
+    <div id="media-kit" class="nw-kit gx-plate">
+      <div>
+        <span class="nw-eyebrow"><span style="display: var(--en);">For media</span><span style="display: var(--ar);">للإعلام</span></span>
+        <h2 class="gx-h2"><span style="display: var(--en);">Media kit</span><span style="display: var(--ar);">الحقيبة الإعلامية</span></h2>
+        <p class="gx-lead"><span style="display: var(--en);">Logos, approved photography and fact sheets for editorial use.</span><span style="display: var(--ar);">الشعارات والصور المعتمدة والنشرات التعريفية للاستخدام التحريري.</span></p>
+        <div class="nw-kit-acts">
+          <a class="gx-btn gx-btn-p" href="#" download><span aria-hidden="true" class="gx-ico" style="--i: url(assets/icons/download.svg);"></span><span style="display: var(--en);">Download media kit</span><span style="display: var(--ar);">تنزيل الحقيبة الإعلامية</span></a>
+          <span class="nw-mail"><span><span style="display: var(--en);">Media enquiries: </span><span style="display: var(--ar);">الاستفسارات الإعلامية: </span><bdi style="white-space: nowrap;">press@gwm-me.example</bdi></span></span>
+        </div>
+      </div>
+      <ul class="nw-files">
+        <sc-for list="{{ kit }}" as="k" hint-placeholder-count="4">
+          <li><a class="nw-file" href="#" download>
+            <span aria-hidden="true" class="nw-ic-tile"><span class="nw-ic" style="--i: url(assets/icons/{{ k.icon }}.svg);"></span></span>
+            <span class="nw-file-t"><b><span style="display: var(--en);">{{ k.en }}</span><span style="display: var(--ar);">{{ k.ar }}</span></b><span>{{ k.meta }}</span></span>
+            <span aria-hidden="true" class="nw-dl"></span>
+          </a></li>
+        </sc-for>
+      </ul>
     </div>
-    <ul style="position: relative; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px;">
-      <sc-for list="{{ kit }}" as="k" hint-placeholder-count="4">
-        <li>
-          <a href="#" download style="display: flex; flex-direction: row; gap: 14px; align-items: center; padding: 12px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.04); color: var(--fg);">
-            <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.06); display: flex; justify-content: center; align-items: center;"><span style="width: 20px; height: 20px; background-color: var(--fg); mask: url(assets/icons/{{ k.icon }}.svg) center / contain no-repeat;"></span></span>
-            <span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 2px;">
-              <span style="font-weight: 600; font-size: 14px; line-height: 21px;"><span style="display: var(--en);">{{ k.en }}</span><span style="display: var(--ar);">{{ k.ar }}</span></span>
-              <span style="font-weight: 500; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.7);">{{ k.meta }}</span>
-            </span>
-            <span aria-hidden="true" style="width: 16px; height: 16px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
-          </a>
-        </li>
-      </sc-for>
-    </ul>
-    <a class="gwm-btn-ghost" href="#" download style="position: relative; height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--fg);">
-      <span style="width: 15px; height: 15px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
-      <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Download media kit</span><span style="display: var(--ar);">تنزيل الحقيبة الإعلامية</span></span>
-    </a>
-    <span style="position: relative; font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Media enquiries: press@gwm-me.example</span><span style="display: var(--ar);">الاستفسارات الإعلامية: press@gwm-me.example</span></span>
   </section>
+  <div class="nw-end" aria-hidden="true"></div>
 
   <div style="position: relative; z-index: 1;">
     <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
@@ -207,31 +319,37 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
 class Component extends DCLogic {
-  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, year: 'all', country: 'all', type: 'all', openDd: null, article: null };
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, year: 'all', country: 'all', article: null };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
-    this.setState({ theme: theme || 'dark', lang: lang || 'en' });
+    this.setState({ theme: theme || 'dark', lang: lang || 'en', article: this._fromHash() });
+    // Each article has its own address (#news-4): links can open it and the browser back button returns to the list
+    this._onHash = () => { const h = location.hash; if (h && !/^#news-\d+$/.test(h)) return; this.setState({ article: this._fromHash() }, () => window.scrollTo({ top: 0 })); };
+    window.addEventListener('hashchange', this._onHash);
   }
+  componentWillUnmount() { window.removeEventListener('hashchange', this._onHash); }
+  _fromHash() { const m = /^#news-(\d+)$/.exec(location.hash || ''); return m ? Number(m[1]) : null; }
   componentDidUpdate(prev) {
     if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
     if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
     const d = document.documentElement;
     d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
     d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
-    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+    const saved = this.state.theme + '|' + this.state.lang;
+    if (this._saved !== saved) { this._saved = saved; try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {} }
   }
   renderVals() {
     const { theme, lang } = this.state;
-    const { year = 'all', country: ctry = 'all', type = 'all', openDd = null, article = null } = this.state;
-    const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
+    const { year = 'all', country: ctry = 'all', article = null } = this.state;
     const TYPES = { press: ['Press release', 'بيان صحفي'], event: ['Event', 'فعالية'], news: ['News', 'خبر'] };
     const CTRY = { region: ['Middle East', 'الشرق الأوسط'], ae: ['UAE', 'الإمارات'], sa: ['Saudi Arabia', 'السعودية'], kw: ['Kuwait', 'الكويت'], qa: ['Qatar', 'قطر'], global: ['Global', 'عالمي'] };
+    const FLAG = { ae: 1, sa: 1, kw: 1, qa: 1 };
     const MON = [['Jan','يناير'],['Feb','فبراير'],['Mar','مارس'],['Apr','أبريل'],['May','مايو'],['Jun','يونيو'],['Jul','يوليو'],['Aug','أغسطس'],['Sep','سبتمبر'],['Oct','أكتوبر'],['Nov','نوفمبر'],['Dec','ديسمبر']];
     const P = (en, ar) => ({ en, ar });
     // Sample articles for the design — real content comes from the CMS.
     const NEWS = [
-      { id: 1, type: 'press', c: 'region', y: 2026, m: 7, d: 1, f: '875531a9ba3e9921.webp', pos: '50% 63% / 100% 130%', en: 'The New Hybrid Standard', ar: 'معيار هجين جديد',
+      { id: 1, type: 'press', c: 'region', y: 2026, m: 7, d: 1, f: '875531a9ba3e9921.webp', pos: '50% 63%', en: 'The New Hybrid Standard', ar: 'معيار هجين جديد',
         sumEn: 'GWM brings its Hi4 intelligent hybrid to the Middle East across HAVAL and TANK.', sumAr: 'تقدم GWM نظام Hi4 الهجين الذكي إلى الشرق الأوسط عبر HAVAL وTANK.', cta: ['Explore Hi4', 'استكشف Hi4', 'Innovations.dc.html'] },
       { id: 2, type: 'news', c: 'global', y: 2026, m: 6, d: 31, f: '6c6e218a0f134d63.jpg', en: 'Designed for Every Journey', ar: 'مصممة لكل رحلة',
         sumEn: 'Inside the design studios shaping the next generation of GWM SUVs.', sumAr: 'داخل استوديوهات التصميم التي تشكّل الجيل القادم من سيارات GWM.', cta: ['Explore all models', 'استكشف جميع الطرازات', 'Brands.dc.html'] },
@@ -241,7 +359,7 @@ class Component extends DCLogic {
         sumEn: 'Regional premieres from HAVAL, TANK and WEY, plus a first look at the next TANK flagship.', sumAr: 'عروض إقليمية أولى من HAVAL وTANK وWEY، ونظرة أولى على طراز TANK الرائد القادم.', cta: ['Find a dealer', 'ابحث عن وكيل', 'Dealers.dc.html'] },
       { id: 5, type: 'press', c: 'sa', y: 2025, m: 8, d: 5, f: 'fc5e71a0ad182f05.webp', en: 'New Flagship Showroom Opens in Riyadh', ar: 'افتتاح صالة عرض رئيسية جديدة في الرياض',
         sumEn: 'The new GWM showroom brings all six brands under one roof.', sumAr: 'تجمع صالة عرض GWM الجديدة العلامات الست تحت سقف واحد.', cta: ['Find a dealer', 'ابحث عن وكيل', 'Dealers.dc.html'] },
-      { id: 6, type: 'event', c: 'sa', y: 2026, m: 0, d: 18, f: 'bcc84221b2da4292.webp', pos: '60% 70% / cover', video: true, en: 'TANK Finishes the Dakar Rally', ar: 'TANK تنهي رالي داكار',
+      { id: 6, type: 'event', c: 'sa', y: 2026, m: 0, d: 18, f: 'bcc84221b2da4292.webp', pos: '60% 70%', video: true, en: 'TANK Finishes the Dakar Rally', ar: 'TANK تنهي رالي داكار',
         sumEn: 'Two weeks across the Saudi desert with Hi4-T hybrid technology.', sumAr: 'أسبوعان عبر الصحراء السعودية بتقنية Hi4-T الهجينة.', cta: ['Motorsport & Lifestyle', 'رياضة السيارات', 'Motorsport.dc.html'] },
       { id: 7, type: 'news', c: 'kw', y: 2025, m: 3, d: 22, f: 'd32dd88afa3a02ed.webp', en: 'Owners’ Desert Drive in Kuwait', ar: 'رحلة صحراوية للملاك في الكويت',
         sumEn: 'More than 100 GWM owners joined a guided off-road day.', sumAr: 'أكثر من 100 مالك لسيارات GWM شاركوا في يوم قيادة على الطرق الوعرة.', cta: ['Owners & Aftersales', 'الملاك وما بعد البيع', 'Owners-Aftersales.dc.html'] },
@@ -254,35 +372,33 @@ class Component extends DCLogic {
       P('Customers can find out more at their nearest authorised GWM dealer.', 'يمكن للعملاء معرفة المزيد لدى أقرب وكيل GWM معتمد.'),
     ];
     const fmt = (n) => ({ dEn: `${MON[n.m][0]} ${String(n.d).padStart(2, '0')}, ${n.y}`, dAr: `${n.d} ${MON[n.m][1]} ${n.y}` });
-    const card = (n) => ({ ...n, ...fmt(n), bg: img(n.f, n.pos), typeEn: TYPES[n.type][0], typeAr: TYPES[n.type][1], cEn: CTRY[n.c][0], cAr: CTRY[n.c][1],
-      playDisp: n.video ? 'flex' : 'none', open: () => { this.setState({ article: n.id, openDd: null }); try { window.scrollTo({ top: 0 }); } catch (e) {} } });
-
-    const shown = NEWS.filter(n => (type === 'all' || n.type === type) && (year === 'all' || String(n.y) === year) && (ctry === 'all' || n.c === ctry))
-      .sort((a, b) => (b.y - a.y) || (b.m - a.m) || (b.d - a.d)).map(card);
+    const card = (n) => ({ ...n, ...fmt(n), pos: n.pos || '50% 50%', typeEn: TYPES[n.type][0], typeAr: TYPES[n.type][1], cEn: CTRY[n.c][0], cAr: CTRY[n.c][1],
+      flagDisp: FLAG[n.c] ? 'block' : 'none', globeDisp: FLAG[n.c] ? 'none' : 'block',
+      playDisp: n.video ? 'flex' : 'none', open: () => { location.hash = 'news-' + n.id; } });
+    const byDate = (a, b) => (b.y - a.y) || (b.m - a.m) || (b.d - a.d);
+    const okY = (n, y) => y === 'all' || String(n.y) === y;
+    const okC = (n, c) => c === 'all' || n.c === c;
+    const shown = NEWS.filter(n => okY(n, year) && okC(n, ctry)).sort(byDate).map(card);
     const A = NEWS.find(n => n.id === article);
-    const dd = (id, en, ar, opts, value, set, i) => {
-      const open = openDd === id; const cur = opts.find(o => o.v === value) || opts[0];
-      return { en, ar, labelId: `news-${id}`, open, z: open ? 20 : 3 - i, valueEn: cur.en, valueAr: cur.ar, rot: open ? -90 : 90,
-        ring: open ? 'inset 0 0 0 2px var(--accent)' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.15)',
-        toggle: () => this.setState({ openDd: open ? null : id }),
-        options: opts.map(o => { const on = o.v === value; return { ...o, on, chk: on ? 'block' : 'none', weight: on ? 700 : 400, bg: on ? 'rgba(var(--fg-rgb),0.06)' : 'transparent', pick: () => this.setState({ [set]: o.v, openDd: null }) }; }) };
-    };
+    const chip = (v, en, ar, on, n, pick) => ({ v, en, ar, on, n, pick });
     const n = shown.length;
     return {
       listView: !A, articleView: !!A,
-      typeTabs: [['all', 'All', 'الكل'], ['press', 'Press releases', 'البيانات الصحفية'], ['event', 'Events', 'الفعاليات'], ['news', 'News', 'الأخبار']].map(([v, en, ar]) => ({ en, ar, on: type === v,
-        pick: () => this.setState({ type: v }), color: type === v ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.7)', line: type === v ? 'var(--accent)' : 'transparent' })),
-      dropdowns: [
-        dd('year', 'Year', 'السنة', [{ v: 'all', en: 'All years', ar: 'كل السنوات' }, ...['2026', '2025', '2024'].map(v => ({ v, en: v, ar: v }))], year, 'year', 0),
-        dd('country', 'Country', 'الدولة', [{ v: 'all', en: 'All countries', ar: 'كل الدول' }, ...Object.entries(CTRY).map(([v, [en, ar]]) => ({ v, en, ar }))], ctry, 'country', 1),
-      ],
-      items: shown.map((x, i) => ({ ...x, h: 220 })),
+      years: [['all', 'All years', 'كل السنوات'], ['2026', '2026', '2026'], ['2025', '2025', '2025'], ['2024', '2024', '2024']].map(([v, en, ar]) =>
+        chip(v, en, ar, year === v, NEWS.filter(x => okY(x, v) && okC(x, ctry)).length, () => this.setState({ year: v }))),
+      countries: [['all', 'All countries', 'كل الدول'], ...Object.entries(CTRY).map(([v, [en, ar]]) => [v, en, ar])].map(([v, en, ar]) => ({
+        ...chip(v, en, ar, ctry === v, NEWS.filter(x => okY(x, year) && okC(x, v)).length, () => this.setState({ country: v })),
+        flagDisp: FLAG[v] ? 'block' : 'none', globeDisp: v === 'region' || v === 'global' ? 'block' : 'none' })),
+      lead: shown.slice(0, 1),
+      // equal rows: a short last row gets wider cards (2 per row on desktop; a single card fills the row)
+      items: shown.slice(1).map((x, i, all) => { const k = all.length, tail = k === 1 ? 1 : k % 3 === 1 ? 4 : k % 3;
+        return { ...x, dw: k === 1 ? 'full' : i >= k - tail ? 'wide' : 'n', t: k % 2 === 1 && i === k - 1 ? 'full' : 'n' }; }), gridDisp: n > 1 ? 'grid' : 'none',
       countEn: `${n} ${n === 1 ? 'article' : 'articles'}`, countAr: `${n} مقال`,
-      anyFilter: type !== 'all' || year !== 'all' || ctry !== 'all', noResults: n === 0,
-      clearFilters: () => this.setState({ type: 'all', year: 'all', country: 'all' }),
-      a: A ? { ...card(A), sumEn: A.sumEn, sumAr: A.sumAr, video: !!A.video, body: BODY(A), ctaEn: A.cta[0], ctaAr: A.cta[1], ctaHref: A.cta[2] } : { body: [] },
-      related: A ? NEWS.filter(x => x.id !== A.id).sort((p, q) => (q.type === A.type) - (p.type === A.type)).slice(0, 3).map(card) : [],
-      back: () => this.setState({ article: null }),
+      anyFilter: year !== 'all' || ctry !== 'all', noResults: n === 0,
+      clearFilters: () => this.setState({ year: 'all', country: 'all' }),
+      a: A ? { ...card(A), video: !!A.video, body: BODY(A), ctaEn: A.cta[0], ctaAr: A.cta[1], ctaHref: A.cta[2] } : { body: [] },
+      related: A ? NEWS.filter(x => x.id !== A.id).sort((p, q) => ((q.type === A.type) - (p.type === A.type)) || byDate(p, q)).slice(0, 3).map(card) : [],
+      back: () => { try { history.pushState(null, '', location.pathname); } catch (e) {} this.setState({ article: null }, () => window.scrollTo({ top: 0 })); },
       kit: [
         { icon: 'ic-gear', en: 'Brand logos', ar: 'شعارات العلامات', meta: 'ZIP · SVG, PNG · 12 MB' },
         { icon: 'ic-document', en: 'Press photography', ar: 'صور صحفية', meta: 'ZIP · JPG · 240 MB' },
@@ -297,7 +413,6 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       openSitemap: () => this.setState({ sitemapOpen: true }),
       closeSitemap: () => this.setState({ sitemapOpen: false }),
-      blobs: [[100,180,330,152],[-71,800,330,152],[146,1500,330,154],[-89,2300,194,182],[211,3100,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,20,271,208],[370,660,271,208],[-230,1220,271,208],[370,1960,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
     };
   }
 }

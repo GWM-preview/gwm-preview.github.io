@@ -9,7 +9,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=85"><style>
+<helmet><link rel="stylesheet" href="styles.css?v=88"><style>
 /* Hero: the Owners hub hero, compact so the route cards show below it */
 .ct-hero { height: 70svh; min-height: 520px; max-height: 660px; }
 .ct-hero h1 { font-weight: 500; font-size: 56px; line-height: 60px; }
@@ -67,8 +67,8 @@ textarea.ct-input { height: auto; min-height: 88px; padding: 11px 16px; line-hei
 #contact-form :is(.ct-input, .ct-num, .ct-code select) { min-height: 0; }
 .ct-submit { display: flex; flex-direction: column; align-items: stretch; gap: 16px; margin-top: 4px; }
 .ct-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 19px; font-weight: 500; color: rgba(var(--fg-rgb),0.75); cursor: pointer; }
-.ct-consent input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--fg); cursor: pointer; }
-.ct-consent a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
+.ct-consent input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--fg); cursor: pointer; }
+.ct-consent a { padding-block: 12px; color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
 .ct-ok { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 18px; }
 .ct-ok b { display: block; font-size: 16px; line-height: 22px; font-weight: 600; }
 .ct-ok-t > span { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.68); }
@@ -205,7 +205,8 @@ class Component extends DCLogic {
     const d = document.documentElement;
     d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
     d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
-    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+    const saved = this.state.theme + '|' + this.state.lang;
+    if (this._saved !== saved) { this._saved = saved; try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {} }
   }
   renderVals() {
     const { theme, lang } = this.state;

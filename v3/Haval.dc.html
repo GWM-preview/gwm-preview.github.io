@@ -10,7 +10,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=85"><title>GWM — HAVAL</title><style>
+<helmet><link rel="stylesheet" href="styles.css?v=88"><title>GWM — HAVAL</title><style>
 .hv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Hero: brand photo, logo, one line and the line-up in numbers, all on the page grid */
 .hv-hero { position: relative; z-index: 1; isolation: isolate; overflow: hidden; min-height: 600px; height: 86svh; max-height: 860px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--px) 36px; box-sizing: border-box; background-color: rgb(8,8,10); }
@@ -39,7 +39,7 @@
 .hv-chip { flex-shrink: 0; height: 40px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font); font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.75); transition: background-color .2s, color .2s; }
 .hv-chip:hover { background-color: rgba(var(--fg-rgb),0.07); color: var(--fg); }
 .hv-chip[aria-pressed="true"] { background-color: var(--fg); color: var(--bg); }
-.hv-chip i { font-style: normal; font-size: 11px; font-weight: 600; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background-color: rgba(var(--fg-rgb),0.1); }
+.hv-chip i { font-style: normal; font-size: 12px; font-weight: 600; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background-color: rgba(var(--fg-rgb),0.1); }
 .hv-chip[aria-pressed="true"] i { background-color: rgba(var(--bg-rgb),0.16); }
 .hv-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .hv-card { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 8px 8px 20px; border-radius: 20px; color: var(--fg); transition: box-shadow .3s; }
@@ -248,7 +248,8 @@ class Component extends DCLogic {
     const d = document.documentElement;
     d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
     d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
-    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+    const saved = this.state.theme + '|' + this.state.lang;
+    if (this._saved !== saved) { this._saved = saved; try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {} }
   }
   renderVals() {
     const { theme, lang, body, pt } = this.state;

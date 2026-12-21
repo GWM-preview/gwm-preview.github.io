@@ -32,7 +32,7 @@ html.pm[dir="rtl"] .gwm-home [data-name="Section - GWM featured vehicles"] > [da
 html.pm .gwm-home .gwm-hero-content { justify-content: flex-end !important; gap: 28px !important; padding: 96px 20px 20px !important; }
 html.pm .gwm-home .gwm-hero-content > [aria-live] { margin: 0 !important; gap: 28px !important; }
 html.pm .gwm-home .gwm-hero-content > [aria-live] > div { gap: 14px !important; }
-html.pm .gwm-hero-tag { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font); font-weight: 600; font-size: 12px; line-height: 1; letter-spacing: .28em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
+html.pm .gwm-hero-tag { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font); font-weight: 600; font-size: 13px; line-height: 1; color: rgba(255, 255, 255, .85); }
 html.pm .gwm-hero-tag::before { content: ""; width: 36px; height: 1px; background-color: currentColor; }
 html.pm .gwm-hero-h1 { font-weight: 500 !important; font-size: clamp(46px, 13vw, 64px) !important; line-height: .98 !important; letter-spacing: -.02em; color: #fff !important; text-shadow: 0 2px 30px rgba(0, 0, 0, .25); }
 html.pm[data-lang="ar"] .gwm-hero-h1 { letter-spacing: 0; line-height: 1.2 !important; }
@@ -53,10 +53,10 @@ html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass:is(:hover, :focus-visible) {
 html.pm .gwm-home .gwm-hero-content .gwm-ctrls { height: auto !important; align-items: flex-end !important; gap: 24px !important; color: #fff !important; }
 html.pm .gwm-home .gwm-hero-content .gwm-count { display: none !important; }
 html.pm .gwm-chaps { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 760px; }
-html.pm .gwm-chap { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; row-gap: 12px; padding: 4px 0; text-align: start; color: rgba(255, 255, 255, .55); font-family: var(--font); cursor: pointer; transition: color .4s ease; }
+html.pm .gwm-chap { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; row-gap: 12px; padding: 8px 0; text-align: start; color: rgba(255, 255, 255, .55); font-family: var(--font); cursor: pointer; transition: color .4s ease; }
 html.pm .gwm-chap[aria-selected="true"], html.pm .gwm-chap:hover { color: #fff; }
 html.pm .gwm-chap-n { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
-html.pm .gwm-chap-t { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.pm .gwm-chap-t { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html.pm[data-lang="ar"] .gwm-chap-t { letter-spacing: 0; }
 html.pm .gwm-chap-bar { grid-column: 1 / -1; position: relative; height: 2px; border-radius: 2px; background-color: rgba(255, 255, 255, .2); overflow: hidden; }
 html.pm .gwm-chap-fill { position: absolute; inset: 0; background-color: #fff; transform-origin: left center; transform: scaleX(0); }
@@ -142,10 +142,10 @@ html.pm .gwm-nums { display: grid; grid-template-columns: minmax(0, 1fr); paddin
 html.pm .gwm-num { position: relative; min-width: 0; display: flex; flex-direction: column; padding: 22px 0 40px; container-type: inline-size; }
 html.pm .gwm-num::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, rgba(var(--fg-rgb), .4), rgba(var(--fg-rgb), .06)); transform-origin: left center; }
 html.pm[dir="rtl"] .gwm-num::before { background: linear-gradient(270deg, rgba(var(--fg-rgb), .4), rgba(var(--fg-rgb), .06)); transform-origin: right center; }
-html.pm .gwm-num-i { font-family: var(--font); font-weight: 600; font-size: 11px; line-height: 1; letter-spacing: .2em; color: rgba(var(--fg-rgb), .4); font-variant-numeric: tabular-nums; }
-html.pm .gwm-num-v { display: flex; align-items: flex-start; margin-top: calc(26px - .1em); padding: .1em 0 .05em; overflow: hidden; font-family: var(--font); font-weight: 200; font-size: min(112px, 36cqw); line-height: .8; letter-spacing: -.05em; color: var(--fg); font-variant-numeric: tabular-nums; }
-html.pm .gwm-num-s { margin-top: .06em; margin-inline-start: .06em; font-size: .4em; font-weight: 300; letter-spacing: -.02em; color: rgba(var(--fg-rgb), .45); }
-html.pm .gwm-num-l { margin-top: 22px; font-family: var(--font); font-weight: 700; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: rgba(var(--fg-rgb), .6); }
+html.pm .gwm-num-i { font-family: var(--font); font-weight: 600; font-size: 12px; line-height: 1; color: rgba(var(--fg-rgb), .4); font-variant-numeric: tabular-nums; }
+html.pm .gwm-num-v { display: flex; align-items: flex-start; margin-top: calc(26px - .1em); padding: .1em 0 .05em; overflow: hidden; font-family: var(--font); font-weight: 500; font-size: min(112px, 36cqw); line-height: .8; letter-spacing: -.05em; color: var(--fg); font-variant-numeric: tabular-nums; }
+html.pm .gwm-num-s { margin-top: .06em; margin-inline-start: .06em; font-size: .4em; font-weight: 500; letter-spacing: -.02em; color: rgba(var(--fg-rgb), .45); }
+html.pm .gwm-num-l { margin-top: 22px; font-family: var(--font); font-weight: 600; font-size: 13px; color: rgba(var(--fg-rgb), .6); }
 html.pm[data-lang="ar"] .gwm-num-l { letter-spacing: 0; font-size: 13px; }
 html.pm .gwm-num-d { margin-top: 10px; font-family: var(--font); font-size: 15px; line-height: 1.5; color: rgba(var(--fg-rgb), .62); max-width: 30ch; }
 html.pm[dir="rtl"] .gwm-num-v { direction: ltr; justify-content: flex-end; }
@@ -166,7 +166,7 @@ html.pm .gwm-stage { display: flex; flex-direction: column; gap: 28px; padding: 
 html.pm .gwm-stage-main { position: relative; height: 240px; display: flex; align-items: center; justify-content: center; touch-action: pan-y; user-select: none; }
 html.pm .gwm-stage-ghost {
   position: absolute; inset-inline: 0; top: 50%; translate: 0 -62%; text-align: center; white-space: nowrap; pointer-events: none;
-  font-family: var(--font); font-weight: 800; font-size: clamp(56px, 14vw, 220px); line-height: 1; letter-spacing: -.03em; text-transform: uppercase;
+  font-family: var(--font); font-weight: 600; font-size: clamp(56px, 14vw, 220px); line-height: 1; letter-spacing: -.03em;
   /* solid letters fading downward (an outline would show the crossing strokes inside the font's letters) */
   color: transparent; background: linear-gradient(180deg, rgba(var(--fg-rgb), .3), rgba(var(--fg-rgb), .02) 90%); -webkit-background-clip: text; background-clip: text;
 }
@@ -275,7 +275,7 @@ html.pm .gwm-home [data-name="About GWM"] > .pm-about-c { z-index: 1; gap: 0 !im
 html.pm .gwm-home .pm-about-t { overflow: hidden; padding-bottom: .08em; }
 html.pm .gwm-home .pm-about-side { display: flex; flex-direction: column; }
 html.pm .gwm-home .pm-about-logo { width: 96px; aspect-ratio: 138 / 29; margin-top: 28px; background-color: #fff; -webkit-mask: url(assets/icons/gwm-logo.svg) center / contain no-repeat; mask: url(assets/icons/gwm-logo.svg) center / contain no-repeat; }
-html.pm .gwm-home [data-name="About GWM"] h2 { font-weight: 300 !important; font-size: clamp(48px, 15vw, 64px) !important; line-height: .92 !important; letter-spacing: -.04em; color: #fff !important; }
+html.pm .gwm-home [data-name="About GWM"] h2 { font-weight: 500 !important; font-size: clamp(48px, 15vw, 64px) !important; line-height: .92 !important; letter-spacing: -.04em; color: #fff !important; }
 html.pm[data-lang="ar"] .gwm-home [data-name="About GWM"] h2 { letter-spacing: 0; line-height: 1.15 !important; font-weight: 500 !important; }
 html.pm .gwm-home [data-name="About GWM"] p { position: relative; margin: 22px 0 0 !important; padding-top: 22px; font-size: 15px !important; line-height: 1.6 !important; color: rgba(255, 255, 255, .72) !important; max-width: 36ch; }
 html.pm .gwm-home [data-name="About GWM"] p::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .06)); transform-origin: left; }
@@ -339,7 +339,7 @@ html.pm .gwm-home #brand-panel > a { height: 260px !important; }
 
 /* ================= Brand panel: CTA text slides out of the arrow on hover ================= */
 html.pm .gwm-home #brand-panel .pm-bcta { display: inline-flex; align-items: center; gap: 16px; }
-html.pm .gwm-home #brand-panel .pm-bcta-t { font-family: var(--font); font-weight: 600; font-size: 13px; line-height: 1; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: #fff; }
+html.pm .gwm-home #brand-panel .pm-bcta-t { font-family: var(--font); font-weight: 600; font-size: 13px; line-height: 1; white-space: nowrap; color: #fff; }
 html.pm [dir="rtl"] #brand-panel .pm-bcta-t { letter-spacing: 0; font-size: 15px; }
 @media (hover: hover) {
   html.pm .gwm-home #brand-panel .pm-bcta-t { opacity: 0; translate: 24px 0; clip-path: inset(0 0 0 100%); transition: opacity .5s ease, translate .8s var(--pm-expo), clip-path .8s var(--pm-expo); }
@@ -354,7 +354,7 @@ html.pm [dir="rtl"] #brand-panel .pm-bcta-t { letter-spacing: 0; font-size: 15px
 html.pm .gwm-stage-card { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
 html.pm .gwm-stage-thumb-sub { max-width: 100%; margin-top: -6px; font-family: var(--font); font-weight: 500; font-size: 12px; line-height: 1.3; text-wrap: balance; color: rgba(var(--fg-rgb), .5); transition: color .35s; }
 html.pm .gwm-stage-thumb[aria-selected="true"] .gwm-stage-thumb-sub { color: rgba(var(--fg-rgb), .72); }
-html.pm .gwm-stage-more { align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 6px; font-family: var(--font); font-weight: 600; font-size: 13px; letter-spacing: 0; color: rgba(var(--fg-rgb), .45); transition: color .35s ease; }
+html.pm .gwm-stage-more { align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; font-family: var(--font); font-weight: 600; font-size: 13px; letter-spacing: 0; color: rgba(var(--fg-rgb), .45); transition: color .35s ease; }
 html.pm [dir="rtl"] .gwm-stage-more { font-size: 14px; }
 html.pm .gwm-stage-more > span:first-child { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 3px; transition: background-size .5s var(--pm-expo); }
 html.pm [dir="rtl"] .gwm-stage-more > span:first-child { background-position: 100% 100%; }

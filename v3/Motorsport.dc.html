@@ -10,172 +10,161 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=85"><title>GWM — Motorsport &amp; Lifestyle</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=88"><style>
+.ms-anchor { scroll-margin-top: 88px; }
+.ms-perks { margin-top: 32px; }
+.ms-block { margin-top: 56px; }
+.ms-block > .dv-h3 { margin-bottom: 20px; }
+/* perks: swipe on phones */
+@media (max-width: 767px) {
+  .dv-cards.ms-perks { display: flex; gap: 10px; margin-inline: calc(var(--px) * -1); padding: 0 var(--px) 4px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); }
+  .dv-cards.ms-perks::-webkit-scrollbar { display: none; }
+  .dv-cards.ms-perks > li { flex: 0 0 82%; scroll-snap-align: start; }
+}
+/* results: compact tiles, category above the result */
+.ms-res .dv-tile { min-height: 0; justify-content: flex-start; gap: 10px; padding: 18px 20px; }
+.ms-res .dv-tile b { font-weight: 500; font-size: 17px; line-height: 24px; }
+@media (max-width: 767px) { .dv-tiles.ms-res { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .ms-res .dv-tile { gap: 8px; padding: 14px; border-radius: 16px; } .ms-res .dv-label { font-size: 12px; line-height: 16px; } .ms-res .dv-tile b { font-size: 15px; line-height: 21px; } }
+@media (min-width: 768px) { .ms-block { margin-top: 72px; } .ms-res .dv-tile { min-height: 150px; padding: 22px 24px; } .ms-res .dv-tile b { font-size: 18px; line-height: 25px; } }
+@media (min-width: 1024px) {
+  .dv-pic.ms-pic { aspect-ratio: 5 / 4; }
+  /* four milestones fit in one row: no swipe, no controls */
+  .ms-tl .dv-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: auto; }
+  .ms-tl .dv-tl-i { width: auto; }
+  .ms-tl + .gwm-ctrls { display: none; }
+}
+</style><title>GWM — Motorsport &amp; Lifestyle</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
-<div class="gwm-rsp gwm-dsk gwm-motor" data-screen-label="Motorsport &amp; Lifestyle" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
-
-  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
-    <sc-for list="{{ blobs }}" as="b" hint-placeholder-count="0">
-      <div style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; border-radius: 50%; background-color: {{ b.c }}; filter: blur(60px);"></div>
-    </sc-for>
-  </div>
+<div class="gwm-rsp dv-motor gx dv" data-screen-label="Motorsport &amp; Lifestyle" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
   <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
     <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
   </div>
 
-  <!-- US-9.1 Motorsport & Lifestyle -->
-  <section class="gwm-phero" data-name="Hero" style="position: relative; z-index: 1; height: calc(100svh - 70px); min-height: 640px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;">
-    <div style="position: absolute; inset: 0; background: url(assets/img/bcc84221b2da4292.webp) 62% 70% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
-    <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 44%, rgba(var(--bg-rgb),0.7) 62%, rgba(var(--bg-rgb),0.45) 88%, rgba(var(--bg-rgb),0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);"></div>
-    <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px);">
-      <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Motorsport &amp;<br>Lifestyle</span><span style="display: var(--ar);">رياضة السيارات<br>وأسلوب الحياة</span></h1>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">Proven in the world’s toughest desert. Shared with a community of explorers.</span><span style="display: var(--ar);">مُختبرة في أقسى صحارى العالم. ومشتركة مع مجتمع من المستكشفين.</span></p>
-      <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 8px;">
-        <a class="gwm-btn" href="#taklimakan" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
-          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Taklimakan Rally</span><span style="display: var(--ar);">رالي تكلامكان</span></span>
-          <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
-        </a>
-        <a class="gwm-btn-ghost" href="#adventure-club" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
-          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">GWM Adventure Club</span><span style="display: var(--ar);">نادي GWM للمغامرات</span></span>
-        </a>
-      </div>
+  <!-- US-9.1 Motorsport & Lifestyle: compact photo hero, two jumps -->
+  <section data-name="Hero" class="gx-hero gx-photo dv-hero" style="--img: url(assets/img/fig/hero-2-tank-ridge.webp); --pos: 72% 50%;">
+    <div aria-hidden="true" class="gx-hero-img"></div>
+    <h1><span style="display: var(--en);">Motorsport &amp; Lifestyle</span><span style="display: var(--ar);">رياضة السيارات وأسلوب الحياة</span></h1>
+    <p class="gx-hero-lead"><span style="display: var(--en);">Proven in the world’s toughest desert. Shared with a community of explorers.</span><span style="display: var(--ar);">مُختبرة في أقسى صحارى العالم. ومشتركة مع مجتمع من المستكشفين.</span></p>
+    <div class="gx-acts">
+      <a class="gx-btn gx-btn-p" href="#taklimakan"><span style="display: var(--en);">Taklimakan Rally</span><span style="display: var(--ar);">رالي تكلامكان</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
+      <a class="gx-btn gx-btn-g" href="#adventure-club"><span style="display: var(--en);">GWM Adventure Club</span><span style="display: var(--ar);">نادي GWM للمغامرات</span></a>
     </div>
   </section>
 
-
-  <!-- GWM Adventure Club (2027 content) -->
-  <section id="adventure-club" data-name="GWM Adventure Club" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 48px 0 32px 0; scroll-margin-top: 80px;">
-    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
-      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">GWM Adventure Club</span><span style="display: var(--ar);">نادي GWM للمغامرات</span></h2>
-      <p style="margin: 0; font-weight: 600; font-size: 16px; line-height: 24px; color: var(--fg);"><span style="display: var(--en);">Drive further. Discover more. Together.</span><span style="display: var(--ar);">قُد أبعد. اكتشف أكثر. معاً.</span></p>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">A community for GWM owners, from first-time explorers to experienced off-roaders, to connect, learn and explore the region’s most remarkable destinations.</span><span style="display: var(--ar);">مجتمع لملاك GWM، من المستكشفين الجدد إلى محترفي الطرق الوعرة، للتواصل والتعلم واستكشاف أروع وجهات المنطقة.</span></p>
+  <!-- GWM Adventure Club (2027 content): intro with values, four perks, join plate -->
+  <section id="adventure-club" data-name="GWM Adventure Club" class="gx-sec ms-anchor">
+    <div class="dv-two ms-intro" data-top="true">
+      <div class="dv-copy">
+        <h2 class="gx-h2"><span style="display: var(--en);">GWM Adventure Club</span><span style="display: var(--ar);">نادي GWM للمغامرات</span></h2>
+        <p class="dv-strong"><span style="display: var(--en);">Drive further. Discover more. Together.</span><span style="display: var(--ar);">قُد أبعد. اكتشف أكثر. معاً.</span></p>
+      </div>
+      <div class="dv-copy">
+        <p><span style="display: var(--en);">A community for GWM owners, from first-time explorers to experienced off-roaders, to connect, learn and explore the region’s most remarkable destinations.</span><span style="display: var(--ar);">مجتمع لملاك GWM، من المستكشفين الجدد إلى محترفي الطرق الوعرة، للتواصل والتعلم واستكشاف أروع وجهات المنطقة.</span></p>
+        <ul class="dv-tags">
+          <sc-for list="{{ clubValues }}" as="cv" hint-placeholder-count="5">
+            <li class="dv-tag"><span style="display: var(--en);">{{ cv.en }}</span><span style="display: var(--ar);">{{ cv.ar }}</span></li>
+          </sc-for>
+        </ul>
+      </div>
     </div>
-    <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 0 var(--px, 28px);">
-      <sc-for list="{{ clubValues }}" as="cv" hint-placeholder-count="5">
-        <span style="height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); font-weight: 600; font-size: 13px; line-height: 18px; color: var(--fg);"><span style="display: var(--en);">{{ cv.en }}</span><span style="display: var(--ar);">{{ cv.ar }}</span></span>
-      </sc-for>
-    </div>
-    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 40px;">
+    <ul class="dv-cards ms-perks" data-cols="4">
       <sc-for list="{{ clubPerks }}" as="ck" hint-placeholder-count="4">
-        <li style="display: flex; flex-direction: column; gap: 24px;">
-          <div class="gwm-feature-img" style="position: relative; height: 260px; overflow: hidden; border-radius: 20px;">
-            <div aria-hidden="true" style="position: absolute; inset: 0; background: {{ ck.bg }};"></div>
-            <span aria-hidden="true" style="position: absolute; top: 12px; inset-inline-start: 12px; width: 40px; height: 40px; border-radius: 12px; background-color: rgba(15,16,20,0.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: rgb(255,255,255); mask: url(assets/icons/{{ ck.icon }}.svg) center / contain no-repeat; -webkit-mask: url(assets/icons/{{ ck.icon }}.svg) center / contain no-repeat;"></span></span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
-            <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.5; color: var(--fg);"><span style="display: var(--en);">{{ ck.en }}</span><span style="display: var(--ar);">{{ ck.ar }}</span></h3>
-            <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ ck.den }}</span><span style="display: var(--ar);">{{ ck.dar }}</span></p>
-          </div>
-        </li>
+        <li><article class="dv-card gx-plate">
+          <span aria-hidden="true" class="dv-card-pic"><span style="--img: {{ ck.img }}; --pos: {{ ck.pos }};"></span><span class="dv-ic"><span class="dv-i" style="--i: url(assets/icons/{{ ck.icon }}.svg);"></span></span></span>
+          <span class="dv-card-t"><b><span style="display: var(--en);">{{ ck.en }}</span><span style="display: var(--ar);">{{ ck.ar }}</span></b><span><span style="display: var(--en);">{{ ck.den }}</span><span style="display: var(--ar);">{{ ck.dar }}</span></span></span>
+        </article></li>
       </sc-for>
     </ul>
-    <div class="gwm-block" style="margin: 8px 0 0 0; display: flex; flex-direction: column; gap: 20px; padding: 40px var(--bpx, 28px); box-sizing: border-box;">
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <span style="font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Every adventure is better when shared</span><span style="display: var(--ar);">كل مغامرة أجمل حين نتشاركها</span></span>
-        <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">As you progress, unlock new challenges, certifications and experiences, and join a growing network of explorers across the region.</span><span style="display: var(--ar);">مع تقدمك، تفتح تحديات وشهادات وتجارب جديدة، وتنضم إلى شبكة متنامية من المستكشفين في أنحاء المنطقة.</span></p>
+    <div class="dv-cta gx-plate dv-gap">
+      <div class="dv-cta-t">
+        <h3 class="dv-h3"><span style="display: var(--en);">Every adventure is better when shared</span><span style="display: var(--ar);">كل مغامرة أجمل حين نتشاركها</span></h3>
+        <p class="gx-lead"><span style="display: var(--en);">As you progress, unlock new challenges, certifications and experiences, and join a growing network of explorers across the region.</span><span style="display: var(--ar);">مع تقدمك، تفتح تحديات وشهادات وتجارب جديدة، وتنضم إلى شبكة متنامية من المستكشفين في أنحاء المنطقة.</span></p>
       </div>
-      <a class="gwm-btn" href="Contact.dc.html" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
-        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Join the Adventure Club</span><span style="display: var(--ar);">انضم إلى نادي المغامرات</span></span>
-        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
-      </a>
+      <div class="gx-acts">
+        <a class="gx-btn gx-btn-p" href="Contact.dc.html"><span style="display: var(--en);">Join the Adventure Club</span><span style="display: var(--ar);">انضم إلى نادي المغامرات</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
+      </div>
     </div>
   </section>
 
-  <!-- Taklimakan Rally (2027 content) -->
-  <section id="taklimakan" data-name="Taklimakan Rally" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 48px 0 32px 0; scroll-margin-top: 80px;">
-    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
-      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Taklimakan Rally</span><span style="display: var(--ar);">رالي تكلامكان</span></h2>
-      <p style="margin: 0; font-weight: 600; font-size: 16px; line-height: 24px; color: var(--fg);"><span style="display: var(--en);">Proven in the world’s toughest desert</span><span style="display: var(--ar);">مُختبرة في أقسى صحارى العالم</span></p>
-    </div>
-    <div class="gwm-feature-img" style="position: relative; height: 260px; overflow: hidden; border-radius: 20px;">
-      <div role="img" aria-label="TANK 700 Hi4-T in the desert" style="position: absolute; inset: 0; background: url(assets/img/74bc4a455d8261d0.webp) center 60% / cover no-repeat;"></div>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">In 2026, the TANK line-up took on six punishing stages of desert crossings, technical dune fields, dry riverbeds and extreme temperatures in one of the world’s most demanding off-road endurance events.</span><span style="display: var(--ar);">في عام 2026، خاضت تشكيلة TANK ست مراحل قاسية من عبور الصحارى وحقول الكثبان التقنية والأودية الجافة ودرجات الحرارة القصوى، في واحد من أصعب سباقات التحمل على الطرق الوعرة في العالم.</span></p>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">The TANK 700 Hi4-T raced with the production-based 3.0T V6, Hi4-T hybrid, transmission and 4WD system: the same technology customers drive.</span><span style="display: var(--ar);">تسابقت TANK 700 Hi4-T بمحرك V6 سعة 3.0T المأخوذ من الإنتاج ونظام Hi4-T الهجين وناقل الحركة ونظام الدفع الرباعي: التقنية نفسها التي يقودها العملاء.</span></p>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 var(--px, 28px);">
-      <sc-for list="{{ rallyStats }}" as="rs" hint-placeholder-count="3">
-        <div style="height: 104px; border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 14px 6px; box-sizing: border-box; text-align: center;">
-          <span style="font-weight: 300; font-size: 22px; line-height: 26px; color: var(--fg); white-space: nowrap;">{{ rs.v }}</span>
-          <span style="min-height: 28px; font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ rs.en }}</span><span style="display: var(--ar);">{{ rs.ar }}</span></span>
+  <!-- Taklimakan Rally (2027 content): story beside the photo, figures, results grid -->
+  <section id="taklimakan" data-name="Taklimakan Rally" class="gx-sec ms-anchor">
+    <div class="dv-two" data-top="true">
+      <div class="dv-copy">
+        <h2 class="gx-h2"><span style="display: var(--en);">Taklimakan Rally</span><span style="display: var(--ar);">رالي تكلامكان</span></h2>
+        <p class="dv-strong"><span style="display: var(--en);">Proven in the world’s toughest desert</span><span style="display: var(--ar);">مُختبرة في أقسى صحارى العالم</span></p>
+        <p><span style="display: var(--en);">In 2026, the TANK line-up took on six punishing stages of desert crossings, technical dune fields, dry riverbeds and extreme temperatures in one of the world’s most demanding off-road endurance events.</span><span style="display: var(--ar);">في عام 2026، خاضت تشكيلة TANK ست مراحل قاسية من عبور الصحارى وحقول الكثبان التقنية والأودية الجافة ودرجات الحرارة القصوى، في واحد من أصعب سباقات التحمل على الطرق الوعرة في العالم.</span></p>
+        <p><span style="display: var(--en);">The TANK 700 Hi4-T raced with the production-based 3.0T V6, Hi4-T hybrid, transmission and 4WD system: the same technology customers drive.</span><span style="display: var(--ar);">تسابقت TANK 700 Hi4-T بمحرك V6 سعة 3.0T المأخوذ من الإنتاج ونظام Hi4-T الهجين وناقل الحركة ونظام الدفع الرباعي: التقنية نفسها التي يقودها العملاء.</span></p>
+        <div class="dv-figs gx-plate">
+          <dl class="gx-figs" data-n="3">
+            <sc-for list="{{ rallyStats }}" as="rs" hint-placeholder-count="3">
+              <div class="gx-fig"><dt><span style="display: var(--en);">{{ rs.en }}</span><span style="display: var(--ar);">{{ rs.ar }}</span></dt><dd>{{ rs.v }}</dd></div>
+            </sc-for>
+          </dl>
         </div>
-      </sc-for>
+      </div>
+      <div role="img" aria-label="TANK 700 Hi4-T in the desert" class="dv-pic ms-pic" style="--img: url(assets/img/74bc4a455d8261d0.webp); --pos: 50% 60%;"></div>
     </div>
-    <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 var(--px, 28px);">
-      <span style="font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg); padding-bottom: 8px;"><span style="display: var(--en);">Rally highlights &amp; results</span><span style="display: var(--ar);">أبرز محطات الرالي ونتائجه</span></span>
-      <dl style="margin: 0; display: flex; flex-direction: column;">
+    <div class="ms-block">
+      <h3 class="dv-h3"><span style="display: var(--en);">Rally highlights &amp; results</span><span style="display: var(--ar);">أبرز محطات الرالي ونتائجه</span></h3>
+      <ul class="dv-tiles ms-res" data-cols="4">
         <sc-for list="{{ rallyResults }}" as="rr" hint-placeholder-count="8">
-          <div style="display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-top: 1px solid rgba(var(--fg-rgb),0.08);">
-            <dt style="font-weight: 600; font-size: 12px; line-height: 18px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.6); text-transform: uppercase;"><span style="display: var(--en);">{{ rr.en }}</span><span style="display: var(--ar);">{{ rr.ar }}</span></dt>
-            <dd style="margin: 0; font-weight: 600; font-size: 15px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">{{ rr.ven }}</span><span style="display: var(--ar);">{{ rr.var }}</span></dd>
-          </div>
+          <li><div class="dv-tile gx-plate">
+            <span class="dv-label"><span style="display: var(--en);">{{ rr.en }}</span><span style="display: var(--ar);">{{ rr.ar }}</span></span>
+            <b><span style="display: var(--en);">{{ rr.ven }}</span><span style="display: var(--ar);">{{ rr.var }}</span></b>
+          </div></li>
         </sc-for>
-      </dl>
+      </ul>
     </div>
   </section>
 
-  <!-- GWM in the Middle East (regional milestones, network, CSR) -->
-  <section data-name="GWM in the Middle East" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 32px 0 64px 0;">
-    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
-      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">GWM in the Middle East</span><span style="display: var(--ar);">GWM في الشرق الأوسط</span></h2>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">More than 90 sales outlets across 10 countries and 93 service workshops, backed by our regional parts centre in the UAE. In 2026 GWM opened its largest overseas showroom in Dubai.</span><span style="display: var(--ar);">أكثر من 90 منفذ بيع في 10 دول و93 ورشة خدمة، يدعمها مركز قطع الغيار الإقليمي في الإمارات. وفي عام 2026 افتتحت GWM أكبر صالة عرض خارجية لها في دبي.</span></p>
-    </div>
-
-    <div class="gwm-dgrid gwm-dg-many" data-name="Regional milestones" style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
-      <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Regional milestones</span><span style="display: var(--ar);">المحطات الإقليمية</span></span>
-      <sc-for list="{{ meMilestones }}" as="m" hint-placeholder-count="4">
-        <div class="gwm-dcard" style="display: flex; flex-direction: row; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
-          <span style="flex-shrink: 0; min-width: 48px; font-weight: 600; font-size: 16px; line-height: 22px; color: var(--accent);">{{ m.y }}</span>
-          <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ m.en }}</span><span style="display: var(--ar);">{{ m.ar }}</span></span>
+  <!-- GWM in the Middle East: network beside workshops, milestones, CSR -->
+  <section data-name="GWM in the Middle East" class="gx-sec">
+    <div class="dv-two" data-even="true" data-top="true">
+      <div class="dv-copy">
+        <h2 class="gx-h2"><span style="display: var(--en);">GWM in the Middle East</span><span style="display: var(--ar);">GWM في الشرق الأوسط</span></h2>
+        <p><span style="display: var(--en);">More than 90 sales outlets across 10 countries and 93 service workshops, backed by our regional parts centre in the UAE. In 2026 GWM opened its largest overseas showroom in Dubai.</span><span style="display: var(--ar);">أكثر من 90 منفذ بيع في 10 دول و93 ورشة خدمة، يدعمها مركز قطع الغيار الإقليمي في الإمارات. وفي عام 2026 افتتحت GWM أكبر صالة عرض خارجية لها في دبي.</span></p>
+        <div class="dv-figs gx-plate">
+          <dl class="gx-figs" data-n="3">
+            <sc-for list="{{ meNetwork }}" as="n" hint-placeholder-count="3">
+              <div class="gx-fig"><dt><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span></dt><dd>{{ n.v }}</dd></div>
+            </sc-for>
+          </dl>
         </div>
-      </sc-for>
-    </div>
-
-    <div data-name="Network" style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
-        <sc-for list="{{ meNetwork }}" as="n" hint-placeholder-count="4">
-          <div style="min-height: 104px; border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 14px 8px; text-align: center;">
-            <span style="font-weight: 300; font-size: 32px; line-height: 32px; color: var(--fg);">{{ n.v }}</span>
-            <span style="font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span></span>
-          </div>
-        </sc-for>
+        <div class="gx-acts"><a class="gx-btn gx-btn-g" href="Dealers.dc.html"><span aria-hidden="true" class="gx-ico" style="--i: url(assets/icons/pin.svg);"></span><span style="display: var(--en);">Find a dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></a></div>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 12px;">
-        <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Service workshops by country</span><span style="display: var(--ar);">ورش الخدمة حسب الدولة</span></span>
-        <dl style="margin: 0; display: flex; flex-direction: column;">
+      <div class="dv-panel gx-plate">
+        <h3 class="dv-h3"><span style="display: var(--en);">Service workshops by country</span><span style="display: var(--ar);">ورش الخدمة حسب الدولة</span></h3>
+        <ul class="dv-bars">
           <sc-for list="{{ meWorkshops }}" as="w" hint-placeholder-count="7">
-            <div style="min-height: 44px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(var(--fg-rgb),0.08);">
-              <dt style="font-weight: 500; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ w.en }}</span><span style="display: var(--ar);">{{ w.ar }}</span></dt>
-              <dd style="margin: 0; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--fg);">{{ w.n }}</dd>
-            </div>
+            <li class="dv-bar"><span aria-hidden="true" class="gx-flag" style="background-image: url(assets/flags/{{ w.c }}.svg);"></span><span class="dv-bar-n"><span style="display: var(--en);">{{ w.en }}</span><span style="display: var(--ar);">{{ w.ar }}</span></span><span aria-hidden="true" class="dv-bar-t"><span style="--w: {{ w.w }};"></span></span><span class="dv-bar-v">{{ w.n }}</span></li>
           </sc-for>
-        </dl>
+        </ul>
       </div>
-      <a class="gwm-btn-ghost" href="Dealers.dc.html" style="margin: 12px 0 0 0; height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--fg);">
-        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/pin.svg) center / contain no-repeat;"></span>
-        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Find a dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></span>
-      </a>
     </div>
 
-    <div data-name="CSR" style="display: flex; flex-direction: column; gap: 12px;">
-      <span style="padding: 0 var(--px, 28px); font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Corporate social responsibility</span><span style="display: var(--ar);">المسؤولية الاجتماعية</span></span>
-      <div class="gwm-hscroll gwm-carousel" aria-label="CSR initiatives — scroll to see more" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
-        <div style="display: flex; flex-direction: row; gap: 12px; padding: 0 var(--px, 28px); width: max-content;">
-          <sc-for list="{{ csr }}" as="c" hint-placeholder-count="3">
-            <article style="position: relative; width: 260px; height: 280px; overflow: hidden; border-radius: 24px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); flex-shrink: 0; scroll-snap-align: start; color: rgb(255,255,255);">
-              <div style="position: absolute; inset: 0; background: {{ c.bg }}"></div>
-              <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0.05) 30%, rgba(19,18,26,0.8) 58%, rgba(19,18,26,0.97) 100%);"></div>
-              <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 6px; padding: 20px;">
-                <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 24px;"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></h3>
-                <p style="margin: 0; font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ c.den }}</span><span style="display: var(--ar);">{{ c.dar }}</span></p>
-              </div>
-            </article>
+    <div class="ms-block" data-name="Regional milestones">
+      <h3 class="dv-h3"><span style="display: var(--en);">Regional milestones</span><span style="display: var(--ar);">المحطات الإقليمية</span></h3>
+      <div class="dv-scroll dv-tl ms-tl gwm-hscroll gwm-carousel" aria-label="Regional milestones, scroll to see more">
+        <ol class="dv-track" style="margin: 0; padding: 0; list-style: none;">
+          <sc-for list="{{ meMilestones }}" as="m" hint-placeholder-count="4">
+            <li class="dv-tl-i"><div class="dv-tl-c gx-plate"><span class="dv-tl-y">{{ m.y }}</span><p><span style="display: var(--en);">{{ m.en }}</span><span style="display: var(--ar);">{{ m.ar }}</span></p></div></li>
           </sc-for>
-        </div>
+        </ol>
       </div>
-      <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
+      <div class="gwm-ctrls gwm-auto-ctrls" data-label="Milestone" style="color: var(--fg);"></div>
+    </div>
+
+    <div class="ms-block" data-name="CSR">
+      <h3 class="dv-h3"><span style="display: var(--en);">Corporate social responsibility</span><span style="display: var(--ar);">المسؤولية الاجتماعية</span></h3>
+      <ul class="dv-cards" data-cols="3">
+        <sc-for list="{{ csr }}" as="c" hint-placeholder-count="3">
+          <li><article class="dv-card gx-plate">
+            <span aria-hidden="true" class="dv-card-pic"><span style="--img: {{ c.img }}; --pos: {{ c.pos }};"></span></span>
+            <span class="dv-card-t"><b><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></b><span><span style="display: var(--en);">{{ c.den }}</span><span style="display: var(--ar);">{{ c.dar }}</span></span></span>
+          </article></li>
+        </sc-for>
+      </ul>
     </div>
   </section>
 
@@ -346,8 +335,9 @@
     </a>
   </section>
 
+  <div class="dv-end" aria-hidden="true"></div>
   <div style="position: relative; z-index: 1;">
-    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 0 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,446px"></dc-import>
   </div>
   <div style="position: sticky; bottom: 0; z-index: 40;">
     <dc-import name="GWM Quick Nav" hint-size="100%,70px"></dc-import>
@@ -384,13 +374,15 @@ class Component extends DCLogic {
     const d = document.documentElement;
     d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
     d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
-    try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {}
+    const saved = this.state.theme + '|' + this.state.lang;
+    if (this._saved !== saved) { this._saved = saved; try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {} }
   }
   renderVals() {
     const { theme, lang } = this.state;
     const calTab = this.state.calTab || 0;
     const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
     const F = (en, ar, x) => ({ en, ar, ...(x || {}) });
+    const pic = (x) => ({ ...x, img: x.bg.split(' ')[0], pos: ((/\) ([^/]+) \//.exec(x.bg) || [])[1] || '50% 50%') });
     // Draft content for the design — names, results and dates to be supplied by GWM.
     const EVENTS = [
       F('Dakar Rally', 'رالي داكار', { mEn: 'Jan', mAr: 'يناير', yr: '2027', pen: 'Saudi Arabia', par: 'السعودية', up: true }),
@@ -415,15 +407,15 @@ class Component extends DCLogic {
         F('Road-safety education', 'التوعية بالسلامة المرورية', { bg: img('6c6e218a0f134d63.jpg'), den: 'Safe-driving programmes with schools and young drivers.', dar: 'برامج القيادة الآمنة مع المدارس والسائقين الشباب.' }),
         F('Desert & environment', 'الصحراء والبيئة', { bg: img('d32dd88afa3a02ed.webp'), den: 'Clean-up drives and responsible off-roading with the TANK community.', dar: 'حملات تنظيف وقيادة مسؤولة على الطرق الوعرة مع مجتمع TANK.' }),
         F('Skills & careers', 'المهارات والوظائف', { bg: img('acd20dee64020abd.webp'), den: 'Technician training and local hiring across our dealer network.', dar: 'تدريب الفنيين والتوظيف المحلي عبر شبكة الوكلاء.' }),
-      ],
-      meWorkshops: [['Saudi Arabia', 'السعودية', 70], ['UAE', 'الإمارات', 6], ['Iraq', 'العراق', 6], ['Oman', 'عُمان', 5], ['Qatar', 'قطر', 3], ['Kuwait', 'الكويت', 2], ['Bahrain', 'البحرين', 1]].map(([en, ar, n]) => ({ en, ar, n })),
+      ].map(pic),
+      meWorkshops: [['Saudi Arabia', 'السعودية', 70], ['UAE', 'الإمارات', 6], ['Iraq', 'العراق', 6], ['Oman', 'عُمان', 5], ['Qatar', 'قطر', 3], ['Kuwait', 'الكويت', 2], ['Bahrain', 'البحرين', 1]].map(([en, ar, n], i) => ({ en, ar, n, c: ['sa', 'ae', 'iq', 'om', 'qa', 'kw', 'bh'][i], w: (n / 70 * 100).toFixed(1) + '%' })),
       clubValues: [F('Adventure', 'المغامرة'), F('Community', 'المجتمع'), F('Responsibility', 'المسؤولية'), F('Learning', 'التعلّم'), F('Discovery', 'الاكتشاف')],
       clubPerks: [
         F('Exclusive events', 'فعاليات حصرية', { icon: 'ic-calendar-light', bg: img('d32dd88afa3a02ed.webp'), den: 'Scenic desert drives, mountain trail expeditions and community meet-ups with fellow owners.', dar: 'رحلات صحراوية خلابة ومغامرات في المسارات الجبلية ولقاءات مجتمعية مع ملاك آخرين.' }),
         F('Off-road training', 'تدريب على الطرق الوعرة', { icon: 'ic-wrench-light', bg: img('bcc84221b2da4292.webp', '60% 70% / cover'), den: 'Build confidence and new skills with guided off-road training for every level.', dar: 'اكتسب الثقة ومهارات جديدة مع تدريب موجّه على الطرق الوعرة لكل المستويات.' }),
         F('Family-friendly activities', 'أنشطة للعائلة', { icon: 'ic-heart-light', bg: img('6c6e218a0f134d63.jpg'), den: 'Camping weekends and days out designed for the whole family.', dar: 'عطلات تخييم ونزهات مصممة للعائلة بأكملها.' }),
         F('Culture & nature', 'الثقافة والطبيعة', { icon: 'ic-route', bg: img('733a6947091b59ba.webp'), den: 'Unique experiences that celebrate local culture, nature and the spirit of adventure.', dar: 'تجارب فريدة تحتفي بالثقافة المحلية والطبيعة وروح المغامرة.' }),
-      ],
+      ].map(pic),
       rallyStats: [{ v: '1-2-3', en: 'T2.E overall', ar: 'الترتيب العام T2.E' }, { v: '6', en: 'Stages', ar: 'مراحل' }, { v: '468 km', en: 'Longest stage', ar: 'أطول مرحلة' }],
       rallyResults: [
         F('T2.E New Energy Production', 'فئة T2.E للإنتاج بالطاقة الجديدة', { ven: '1st, 2nd and 3rd overall for TANK 700 Hi4-T', var: 'المراكز الأول والثاني والثالث لـ TANK 700 Hi4-T' }),
@@ -479,7 +471,6 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       openSitemap: () => this.setState({ sitemapOpen: true }),
       closeSitemap: () => this.setState({ sitemapOpen: false }),
-      blobs: [[100,900,330,152],[-71,1700,330,152],[146,2600,330,154],[-89,3500,194,182],[211,4400,287,103],[-28,5300,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,20,271,208],[370,900,271,208],[-230,1900,271,208],[370,2900,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
     };
   }
 }
