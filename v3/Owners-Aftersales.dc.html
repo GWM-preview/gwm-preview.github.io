@@ -165,7 +165,8 @@
 .ow-wpic { display: block; aspect-ratio: 16 / 10; border-radius: 14px; background-color: rgba(var(--fg-rgb),0.03); background-position: 50% 78%; background-size: auto 60%; background-repeat: no-repeat; }
 .ow-wcard b { padding: 0 10px; font-weight: 500; font-size: 20px; line-height: 26px; }
 .ow-wcard dl { margin: 0 10px; }
-.ow-wcard dl > div { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid rgba(var(--fg-rgb),0.08); }
+.ow-wcard dl { display: flex; flex-direction: column; gap: 14px; }
+.ow-wcard dl > div { display: flex; flex-direction: column; gap: 2px; }
 .ow-wcard dt { font-size: 13px; line-height: 18px; color: rgba(var(--fg-rgb),0.62); }
 .ow-wcard dd { margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; }
 .ow-wpic[data-empty="true"] { display: flex; align-items: center; justify-content: center; }
@@ -177,7 +178,7 @@
   .ow-wpic { grid-row: 1 / 3; aspect-ratio: auto; height: 100%; min-height: 96px; border-radius: 12px; background-size: 88% auto; background-position: center; }
   .ow-wcard b { padding: 6px 0 0; font-size: 17px; line-height: 22px; }
   .ow-wcard dl { margin: 0; }
-  .ow-wcard dl > div { padding: 6px 0; }
+  .ow-wcard dl { gap: 8px; padding-bottom: 4px; }
   .ow-wcard dd { font-size: 14px; line-height: 19px; }
   .ow-wcard dt { font-size: 12px; line-height: 16px; }
 }
@@ -240,9 +241,11 @@
 /* ---------- Contact form ---------- */
 .ow-formwrap { max-width: 920px; }
 .ow-bk .ow-panel > .ow-h3 { margin-bottom: 4px; }
-.ow-bk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.ow-bk-photo { aspect-ratio: 16 / 9; border-radius: 24px; background: url(assets/img/875531a9ba3e9921.webp) center 60% / cover no-repeat; }
-.ow-bk-form { padding: 24px; }
+.ow-bk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px; border-radius: 24px; }
+.ow-bk-photo { aspect-ratio: 16 / 9; border-radius: 18px; background: url(assets/img/875531a9ba3e9921.webp) center 60% / cover no-repeat; }
+.ow-bk-form { padding: 20px 12px 12px; }
+.ow-bk-alt .ow-bk-photo { background-image: url(assets/img/865ca152c952159a.jpg); background-position: center 70%; }
+.ow-mailto { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
 /* CTA at the bottom of Owners pages; the booking and contact pages already hold the form */
 [data-owners-view="booking"] .ow-cta-sec, [data-owners-view="enquiry"] .ow-cta-sec { display: none; }
 .ow-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 28px 24px; border-radius: 24px; }
@@ -275,7 +278,7 @@
 @media (prefers-reduced-motion: reduce) { .ow-pop { animation: none; } }
 .ow-bk .ow-form { gap: 14px; }
 .ow-bk .ow-input, .ow-bk .ow-tel { height: 44px; border-radius: 10px; }
-#booking .ow-input, #booking .ow-tel-num, #booking .ow-tel-code select { min-height: 0; }
+:is(#booking, #enquiry) :is(.ow-input, .ow-tel-num, .ow-tel-code select) { min-height: 0; }
 .ow-bk .ow-sel::after, .ow-bk .ow-tel-code::after { top: 50%; margin-top: -5px; }
 .ow-bk textarea.ow-input { height: auto; min-height: 88px; padding: 11px 16px; }
 .ow-lab-row { display: flex; align-items: center; gap: 6px; }
@@ -288,16 +291,16 @@
 .ow-consent input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--fg); cursor: pointer; }
 .ow-consent a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
 @media (min-width: 768px) { .ow-submit { flex-direction: row; align-items: center; justify-content: space-between; } .ow-consent { max-width: 340px; } .ow-submit .gx-btn { flex-shrink: 0; } }
-@media (min-width: 768px) { .ow-bk-form { padding: 32px; } }
+@media (min-width: 768px) { .ow-bk-form { padding: 28px 24px 24px; } }
 @media (min-width: 1024px) {
-  .ow-bk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  .ow-bk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; align-items: stretch; }
   .ow-bk-photo { aspect-ratio: auto; min-height: 100%; background-position: 45% center; }
-  .ow-bk-form { padding: 40px; }
+  .ow-bk-form { padding: 32px; padding-inline-start: 40px; }
 }
 .ow-tel { display: flex; height: 52px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); transition: box-shadow .2s; }
 .ow-tel:focus-within { box-shadow: inset 0 0 0 2px var(--fg); }
 /* one ring around the whole phone field: the code picker and number input inside it draw none of their own */
-#booking .ow-tel-num:focus, #booking .ow-tel-num:focus-visible, #booking .ow-tel-code select:focus, #booking .ow-tel-code select:focus-visible { outline: none !important; box-shadow: none; }
+:is(#booking, #enquiry) :is(.ow-tel-num, .ow-tel-code select):is(:focus, :focus-visible) { outline: none !important; box-shadow: none; }
 .ow-tel-code { position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 30px 0 14px; font-size: 15px; font-weight: 500; border-inline-end: 1px solid rgba(var(--fg-rgb),0.12); }
 .ow-tel-code .gx-flag { width: 22px; height: 16px; border-radius: 3px; }
 .ow-tel-code::after { content: ""; position: absolute; top: 20px; right: 12px; width: 10px; height: 10px; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; opacity: .7; }
@@ -321,6 +324,7 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
 .ow-ok span span { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.68); }
 @media (min-width: 768px) {
   .ow-grid-2, .ow-grid-3, .ow-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ow-topics5 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ow-sec { padding-top: 72px; }
   .ow-panel, .ow-sched { padding: 32px; }
   .ow-block + .ow-block { margin-top: 72px; }
@@ -335,6 +339,10 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
 }
 @media (min-width: 1024px) {
   .ow-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* hub with 5 topics: 3 on top, 2 wider below, no empty slot */
+  .ow-grid-3.ow-topics5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ow-topics5 > * { grid-column: span 2; }
+  .ow-topics5 > :nth-child(n+4):nth-last-child(-n+2) { grid-column: span 3; }
   .ow-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ow-two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
   .ow-panel, .ow-sched { padding: 40px; }
@@ -369,7 +377,7 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
   </section>
 
   <nav data-name="Owners topics" data-hub="" class="gx-sec" aria-label="Owners topics">
-    <div class="ow-grid ow-grid-3">
+    <div class="ow-grid ow-grid-3 ow-topics5">
       <sc-for list="{{ quick }}" as="q" hint-placeholder-count="6">
         <a class="ow-topic gx-plate" href="{{ q.href }}" onClick="{{ q.go }}">
           <span class="ow-topic-top"><span aria-hidden="true" class="ow-feat-ic"><span class="ow-ic" style="--i: url(assets/icons/{{ q.icon }}.svg);"></span></span><span aria-hidden="true" class="gx-go"></span></span>
@@ -408,9 +416,9 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
 
   <!-- ===== US-5.1 BOOK A SERVICE ===== -->
   <section data-sub="booking" id="booking" data-name="Service booking" class="gx-sec ow-sec">
-    <div class="ow-bk">
+    <div class="ow-bk gx-plate">
       <div class="ow-bk-photo" aria-hidden="true"></div>
-      <div class="ow-panel gx-plate ow-bk-form">
+      <div class="ow-panel ow-bk-form">
         <h2 class="ow-h3"><span style="display: var(--en);">Book a service</span><span style="display: var(--ar);">احجز موعد صيانة</span></h2>
         <sc-if value="{{ bookSent }}" hint-placeholder-val="{{ false }}">
           <div role="status" class="ow-ok gx-plate"><span class="ow-check" aria-hidden="true"></span><span><b><span style="display: var(--en);">Request sent</span><span style="display: var(--ar);">تم إرسال الطلب</span></b><span><span style="display: var(--en);">Thank you. Our team will contact you shortly.</span><span style="display: var(--ar);">شكراً لك. سيتواصل معك فريقنا قريباً.</span></span></span></div>
@@ -721,30 +729,29 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
 
 
   <!-- ===== SERVICE BOOKING & ENQUIRY FORM ===== -->
-  <section data-sub="enquiry" id="enquiry" data-name="Service enquiry" class="gx-sec ow-sec">
-    <div class="ow-formwrap">
-      <h2 class="gx-h2"><span style="display: var(--en);">Service booking &amp; enquiry</span><span style="display: var(--ar);">حجز الخدمة والاستفسارات</span></h2>
-      <p><span style="display: var(--en);">For service complaints or enquiries, please write to </span><span style="display: var(--ar);">للشكاوى أو الاستفسارات المتعلقة بالخدمة، يرجى مراسلتنا على </span><a href="mailto:gwm@gwm.cn">gwm@gwm.cn</a><span style="display: var(--en);"> or submit your request through the form below.</span><span style="display: var(--ar);"> أو إرسال طلبك عبر النموذج أدناه.</span></p>
-      <div class="ow-panel gx-plate">
+  <section data-sub="enquiry" id="enquiry" data-name="Contact us" class="gx-sec ow-sec">
+    <div class="ow-bk ow-bk-alt gx-plate">
+      <div class="ow-bk-photo" aria-hidden="true"></div>
+      <div class="ow-panel ow-bk-form">
+        <div>
+          <h2 class="ow-h3"><span style="display: var(--en);">Contact GWM</span><span style="display: var(--ar);">تواصل مع GWM</span></h2>
+          <p class="ow-sub"><span style="display: var(--en);">For complaints or suggestions, please write to us below or email </span><span style="display: var(--ar);">للشكاوى أو الاقتراحات، يرجى مراسلتنا أدناه أو عبر البريد </span><a href="mailto:gwm@gwm.cn" class="ow-mailto">gwm@gwm.cn</a></p>
+        </div>
         <sc-if value="{{ enqSent }}" hint-placeholder-val="{{ false }}">
           <div role="status" class="ow-ok gx-plate"><span class="ow-check" aria-hidden="true"></span><span><b><span style="display: var(--en);">Request sent</span><span style="display: var(--ar);">تم إرسال الطلب</span></b><span><span style="display: var(--en);">Thank you. Our team will contact you shortly.</span><span style="display: var(--ar);">شكراً لك. سيتواصل معك فريقنا قريباً.</span></span></span></div>
         </sc-if>
         <form class="ow-form" onSubmit="{{ sendEnq }}">
-          <sc-for list="{{ enqSelectsTop }}" as="f" hint-placeholder-count="1">
-            <div class="ow-field ow-f2"><label for="{{ f.id }}"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label><span class="ow-sel"><select class="ow-input" id="{{ f.id }}" name="{{ f.id }}" required="{{ f.req }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select></span></div>
+          <div class="ow-field ow-f3"><label for="enq-name"><span style="display: var(--en);">Full name *</span><span style="display: var(--ar);">الاسم الكامل *</span></label><input class="ow-input" id="enq-name" name="name" type="text" required="" autocomplete="name"></div>
+          <div class="ow-field ow-f3"><label for="enq-email"><span style="display: var(--en);">Email *</span><span style="display: var(--ar);">البريد الإلكتروني *</span></label><input class="ow-input" id="enq-email" name="email" type="email" required="" autocomplete="email" dir="ltr"></div>
+          <div class="ow-field ow-f3"><label for="enq-mobile"><span style="display: var(--en);">Mobile number *</span><span style="display: var(--ar);">رقم الجوال *</span></label><span class="ow-tel" dir="ltr"><span class="ow-tel-code"><span aria-hidden="true" class="gx-flag" style="background-image: url(assets/flags/{{ enqCode }}.svg);"></span><span aria-hidden="true">{{ enqDial }}</span><select id="enq-code" name="code" aria-label="Country code" onChange="{{ pickEnqCode }}"><sc-for list="{{ enqDialOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span><input class="ow-tel-num" id="enq-mobile" name="mobile" type="tel" required="" autocomplete="tel-national" inputmode="tel"></span></div>
+          <sc-for list="{{ enqSelects }}" as="f" hint-placeholder-count="2">
+            <div class="ow-field {{ f.cls }}"><label for="{{ f.id }}"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label><span class="ow-sel"><select class="ow-input" id="{{ f.id }}" name="{{ f.id }}" onChange="{{ f.change }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span></div>
           </sc-for>
-          <sc-for list="{{ enqNames }}" as="f" hint-placeholder-count="2">
-            <div class="ow-field ow-f2"><label for="{{ f.id }}"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label><input class="ow-input" id="{{ f.id }}" name="{{ f.id }}" type="text" required="" autocomplete="{{ f.ac }}"></div>
-          </sc-for>
-          <div class="ow-field ow-f3"><label for="enq-email"><span style="display: var(--en);">Email address *</span><span style="display: var(--ar);">البريد الإلكتروني *</span></label><input class="ow-input" id="enq-email" name="email" type="email" required="" autocomplete="email" dir="ltr"></div>
-          <div class="ow-field ow-f3"><label for="enq-mobile"><span style="display: var(--en);">Mobile number *</span><span style="display: var(--ar);">رقم الجوال *</span></label><span class="ow-tel" dir="ltr"><span>{{ enqDial }}</span><input class="ow-input" id="enq-mobile" name="mobile" type="tel" required="" autocomplete="tel-national"></span></div>
-          <sc-for list="{{ enqSelects }}" as="f" hint-placeholder-count="3">
-            <div class="ow-field ow-f2"><label for="{{ f.id }}"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label><span class="ow-sel"><select class="ow-input" id="{{ f.id }}" name="{{ f.id }}" required="{{ f.req }}" onChange="{{ f.change }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select></span></div>
-          </sc-for>
-          <div class="ow-field ow-f6"><label for="enq-vin"><span style="display: var(--en);">VIN (vehicle identification number) *</span><span style="display: var(--ar);">رقم هيكل المركبة (VIN) *</span></label><input class="ow-input" id="enq-vin" name="vin" type="text" required="" minlength="17" maxlength="17" placeholder="17 characters" aria-describedby="enq-vin-hint" dir="ltr" autocomplete="off"><span class="ow-hint" id="enq-vin-hint"><span style="display: var(--en);">Found on your registration card or at the bottom of the windscreen.</span><span style="display: var(--ar);">تجده في استمارة المركبة أو أسفل الزجاج الأمامي.</span></span></div>
-          <div class="ow-field ow-f6"><label for="enq-msg"><span style="display: var(--en);">Message *</span><span style="display: var(--ar);">الرسالة *</span></label><textarea class="ow-input" id="enq-msg" name="message" required="" rows="5"></textarea></div>
-          <span class="ow-hint ow-f6"><span style="display: var(--en);">* Required field</span><span style="display: var(--ar);">* حقل مطلوب</span></span>
-          <button class="gx-btn gx-btn-p ow-f6" type="submit"><span style="display: var(--en);">Submit request</span><span style="display: var(--ar);">إرسال الطلب</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
+          <div class="ow-field ow-f6"><label for="enq-msg"><span style="display: var(--en);">Message *</span><span style="display: var(--ar);">الرسالة *</span></label><textarea class="ow-input" id="enq-msg" name="message" required="" rows="3"></textarea></div>
+          <div class="ow-f6 ow-submit">
+            <label class="ow-consent"><input type="checkbox" required="" name="consent"><span><span style="display: var(--en);">I agree to the <a href="Privacy-Policy.dc.html">privacy policy</a> and to be contacted about my request.</span><span style="display: var(--ar);">أوافق على <a href="Privacy-Policy.dc.html">سياسة الخصوصية</a> وعلى التواصل معي بخصوص طلبي.</span></span></label>
+            <button class="gx-btn gx-btn-p" type="submit"><span style="display: var(--en);">Send message</span><span style="display: var(--ar);">إرسال الرسالة</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
+          </div>
         </form>
       </div>
     </div>
@@ -847,7 +854,7 @@ class Component extends DCLogic {
       if (this._popFrom && this._popFrom.focus) this._popFrom.focus();
     }
   }
-  _subOf(id) { return { care: 'care', booking: 'booking', schedule: 'schedule', warranty: 'warranty', roadside: 'warranty', parts: 'parts', enquiry: 'enquiry' }[id] || null; }
+  _subOf(id) { return { care: 'care', booking: 'booking', schedule: 'schedule', warranty: 'warranty', roadside: 'warranty', parts: 'parts' /* hidden for now: enquiry: 'enquiry' */ }[id] || null; }
   openSub(v, id) {
     this.setState({ view: v }, () => { const el = id && id !== v ? document.getElementById(id) : null; if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0 }); });
     try { history.replaceState(null, '', '#' + v); } catch (e) {}
@@ -875,7 +882,7 @@ class Component extends DCLogic {
       F('GWM Care', 'GWM Care', { href: '#care', icon: 'ic-heart' }), F('Service booking', 'حجز الصيانة', { href: '#booking', icon: 'ic-calendar' }),
       F('Service schedule & parts', 'جدول الصيانة والقطع', { href: '#schedule', icon: 'ic-wrench' }), F('Warranty & roadside', 'الضمان والمساعدة على الطريق', { href: '#warranty', icon: 'ic-shield' }),
       F('Genuine parts & accessories', 'القطع والإكسسوارات الأصلية', { href: '#parts', icon: 'ic-gear' }), /* hidden for now: F('Recall information', 'معلومات الاستدعاء', { href: '#recalls', icon: 'ic-alert' }), */
-      /* hidden for now: F("Owner's manuals", 'أدلة المالك', { href: '#manuals', icon: 'ic-book' }), */ F('Contact us', 'اتصل بنا', { href: '#enquiry', icon: 'ic-headset' }),
+      /* hidden for now: F("Owner's manuals", 'أدلة المالك', { href: '#manuals', icon: 'ic-book' }), */ /* hidden for now: F('Contact us', 'اتصل بنا', { href: '#enquiry', icon: 'ic-headset' }), */
     ];
 
     // ---- Topic photos and one-line summaries (the lines are the topics' own intro copy)
@@ -937,14 +944,13 @@ class Component extends DCLogic {
     const roadsideChips = [F('Towing to nearest GWM centre', 'السحب إلى أقرب مركز GWM', { icon: 'ic-truck' }), F('Battery jump start', 'تشغيل البطارية', { icon: 'ic-battery' }), F('Flat tyre change', 'تغيير الإطار المثقوب', { icon: 'ic-wrench' })];
 
     const opt = (arr) => arr.map(([v, label]) => ({ v, label }));
-    const enqSelectsTop = [{ id: 'enq-title', en: 'Title *', ar: 'اللقب *', req: true, options: opt([['', 'Select'], ['mr', 'Mr'], ['mrs', 'Mrs'], ['ms', 'Ms'], ['dr', 'Dr']]) }];
-    const enqNames = [{ id: 'enq-first', en: 'First name *', ar: 'الاسم الأول *', ac: 'given-name' }, { id: 'enq-last', en: 'Last name *', ar: 'اسم العائلة *', ac: 'family-name' }];
+    // Contact us: the one unified contact form (complaints and suggestions to GWM); topic is a dropdown
     const enqSelects = [
-      { id: 'enq-country', en: 'Country', ar: 'الدولة', req: false, options: opt(COUNTRIES.map(c => [c[0], lang === 'ar' ? c[2] : c[1]])), change: (e) => this.setState({ enqCountry: e.target.value }) },
-      { id: 'enq-type', en: 'Request type *', ar: 'نوع الطلب *', req: true, options: opt(lang === 'ar' ? [['complaint', 'شكوى خدمة'], ['service', 'استفسار خدمة'], ['parts', 'استفسار قطع غيار'], ['other', 'أخرى']] : [['complaint', 'Service Complaint'], ['service', 'Service Enquiry'], ['parts', 'Parts Enquiry'], ['other', 'Others']]), change: () => {} },
-      { id: 'enq-model', en: 'Vehicle model *', ar: 'طراز المركبة *', req: true, options: opt([['', lang === 'ar' ? 'اختر الطراز' : 'Select model'], ...MODELS.map(m => [m[2], `${m[1]} ${m[2]}`])]), change: () => {} },
+      { id: 'enq-country', cls: 'ow-f3', en: 'Country', ar: 'الدولة', options: COUNTRIES.map(c => ({ v: c[0], label: lang === 'ar' ? c[2] : c[1], sel: c[0] === enqCountry })), change: (e) => this.setState({ enqCountry: e.target.value, enqCode: e.target.value }) },
+      { id: 'enq-topic', cls: 'ow-f6', en: 'Topic', ar: 'الموضوع', options: opt(lang === 'ar' ? [['general', 'استفسار عام'], ['feedback', 'ملاحظات'], ['suggestion', 'اقتراح'], ['complaint', 'شكوى']] : [['general', 'General enquiry'], ['feedback', 'Feedback'], ['suggestion', 'Suggestion'], ['complaint', 'Complaint']]), change: () => {} },
     ];
-    const enqDial = (COUNTRIES.find(c => c[0] === enqCountry) || COUNTRIES[0])[3];
+    const enqDial = (COUNTRIES.find(c => c[0] === (this.state.enqCode || enqCountry)) || COUNTRIES[0])[3];
+    const enqDialOpts = COUNTRIES.map(c => ({ v: c[0], label: `${lang === 'ar' ? c[2] : c[1]} (${c[3]})`, sel: c[0] === (this.state.enqCode || enqCountry) }));
     // Service booking: one universal request form (request type preset to a service booking)
     const bookSelects = [
       { id: 'bk-country', en: 'Country', ar: 'الدولة', options: COUNTRIES.map(c => ({ v: c[0], label: lang === 'ar' ? c[2] : c[1], sel: c[0] === bookCountry })), change: (e) => this.setState({ bookCountry: e.target.value, bookCode: e.target.value }) },
@@ -1099,7 +1105,7 @@ class Component extends DCLogic {
       sendPop: (e) => { e.preventDefault(); this.setState({ popSent: true }); try { e.target.reset(); } catch (err) {} },
       careCards, bookSelects, bookDial, bookCode, dialOpts, pickCode: (e) => this.setState({ bookCode: e.target.value }), bookSent, sendBook: (e) => { e.preventDefault(); this.setState({ bookSent: true }); try { e.target.reset(); } catch (err) {} }, milestones, tasks, taskNoteEn, taskNoteAr, parts,
       schedBrands, schedModels, schedTitleEn: `Service schedule: ${curModel[1]} ${curModel[2]}`, schedTitleAr: `جدول الصيانة: ${curModel[1]} ${curModel[2]}`,
-      modelWarranty, warrBrands, keepValid, roadsideChips, enqSelectsTop, enqNames, enqSelects, enqDial, enqSent,
+      modelWarranty, warrBrands, keepValid, roadsideChips, enqSelects, enqDial, enqDialOpts, enqCode: this.state.enqCode || enqCountry, pickEnqCode: (e) => this.setState({ enqCode: e.target.value }), enqSent,
       sendEnq: (e) => { e.preventDefault(); this.setState({ enqSent: true }); try { e.target.reset(); } catch (err) {} },
       inspections: inspections.map((x, i) => ({ ...x, num: String(i + 1).padStart(2, '0'), den: [
         ['Pads, discs and fluid', 'الفحمات والأقراص والسائل'], ['Joints, shocks and alignment', 'المفاصل والمساعدات والمزانية'], ['Tread, pressure and damage', 'النقشة والضغط والأضرار'], ['Every exterior lamp', 'جميع الأضواء الخارجية'],
