@@ -72,6 +72,22 @@ html.pm .gwm-home .gwm-hero-content .gwm-ctrl .gwm-arrow { width: 20px !importan
   html.pm .gwm-chaps { gap: 8px; }
   html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass { align-self: stretch !important; }
 }
+/* phone hero: model tag at the top with the slide lines under it, headline (smaller), text and button at the bottom; no numbers, no icons */
+@media (max-width: 767px) {
+  html.pm .gwm-home .gwm-hero-content { gap: 0 !important; }
+  html.pm .gwm-home .gwm-hero-content > [aria-live], html.pm .gwm-home .gwm-hero-content > [aria-live] > div:not(.pm-hero-foot) { display: contents !important; }
+  html.pm .gwm-home .gwm-hero-content .gwm-hero-tag { order: 1; align-self: center; color: #fff; }
+  html.pm .gwm-home .gwm-hero-content .gwm-hero-tag::before { display: none; }
+  html.pm .gwm-home .gwm-hero-content .gwm-ctrls { order: 2; margin-top: 10px; justify-content: center !important; }
+  html.pm .gwm-home .gwm-hero-content .pm-hero-lede { display: none; }
+  html.pm .gwm-home .gwm-hero-content .gwm-ctrl-group, html.pm .gwm-home .gwm-hero-content .gwm-chap-n { display: none !important; }
+  html.pm .gwm-home .gwm-hero-content .gwm-chaps { flex: 0 0 auto; grid-template-columns: repeat(3, 36px); gap: 8px; }
+  html.pm .gwm-home .gwm-hero-content .gwm-chap { row-gap: 0; padding: 10px 0; }
+  html.pm .gwm-home .gwm-hero-content h1.gwm-hero-h1 { order: 3; margin-top: auto !important; font-size: clamp(32px, 9.4vw, 44px) !important; line-height: 1.04 !important; }
+  html.pm .gwm-home .gwm-hero-content .pm-hero-foot { order: 4; margin-top: 18px; }
+  html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass { color: #fff !important; background-color: rgba(255, 255, 255, .16) !important; backdrop-filter: blur(28px) saturate(160%); -webkit-backdrop-filter: blur(28px) saturate(160%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .32), inset 0 1px 0 rgba(255, 255, 255, .25), 0 14px 40px rgba(0, 0, 0, .3) !important; }
+  html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass:is(:hover, :focus-visible) { color: rgb(15, 16, 20) !important; background-color: rgba(255, 255, 255, .92) !important; }
+}
 html.pm .gwm-scroll-cue { display: none !important; }
 
 /* ================= Logo screen (first page of a visit): the GWM logo lights up, a gleam passes, it fades ================= */
