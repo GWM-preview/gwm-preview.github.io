@@ -1689,3 +1689,11 @@ a.dv-tag .gx-arr { width: 12px; height: 12px; opacity: .6; }
 .dv-play > span:first-child { width: 36px; height: 36px; border-radius: 50%; background-color: #fff; display: flex; align-items: center; justify-content: center; }
 .dv-play > span:first-child::after { content: ""; width: 18px; height: 18px; background-color: #0b0c0e; -webkit-mask: url(assets/icons/ic-play.svg) center / contain no-repeat; mask: url(assets/icons/ic-play.svg) center / contain no-repeat; }
 @media (min-width: 768px) { .dv-play { inset-inline-start: 24px; bottom: 24px; } }
+
+/* phone chrome: slightly smaller icons; header and open menu use the same sizes in the same 44px buttons, so nothing shifts when the burger turns into the cross */
+@media (max-width: 767px) {
+  button[aria-label="Switch language"] > span, button[aria-label="Search"] > span { width: 18px !important; height: 18px !important; }
+  .gwm-burger > span, button[aria-label="Close navigation menu"] > span { width: 21px !important; height: 21px !important; }
+  .gwm-qn-ico { width: 18px; height: 18px; }
+  .gwm-qn-cta .gwm-qn-ico { width: 20px; height: 20px; }
+}
