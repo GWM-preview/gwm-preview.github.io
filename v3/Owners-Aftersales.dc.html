@@ -6,307 +6,555 @@
 <script src="./gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
-<script src="./carousel.js"></script>
+<script src="./models.js?v=1"></script>
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=77"><title>GWM — Owners</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=85"><title>GWM — Owners</title><style>
+.ow-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gwm-owners { --ease: cubic-bezier(.16,1,.3,1); }
+/* ---------- Hub intro: the Brands / Dealers intro, topics right below ---------- */
+/* hub hero: the system photo hero, kept short so the topic cards show below it */
+.ow-hero { height: 70svh; min-height: 520px; max-height: 660px; }
+.ow-hero h1 { font-weight: 500; font-size: 56px; line-height: 60px; }
+.ow-hero .gx-acts { margin-top: 28px; }
+.ow-hero .gx-hero-lead { max-width: 640px; }
+/* soft shade on the text side so the title never sits on bright sky */
+.ow-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,8,10,.62) 0%, rgba(8,8,10,.25) 40%, rgba(8,8,10,0) 62%); pointer-events: none; }
+[dir="rtl"] .ow-hero::before { background: linear-gradient(270deg, rgba(8,8,10,.62) 0%, rgba(8,8,10,.25) 40%, rgba(8,8,10,0) 62%); }
+@media (max-width: 767px) { .ow-hero::before { display: none; } }
+.ow-hero + .gx-sec { padding-top: 32px; }
+@media (min-width: 768px) { .ow-hero h1 { font-size: 72px; line-height: 76px; } }
+@media (min-width: 1024px) { .ow-hero h1 { font-size: 88px; line-height: 88px; } }
+/* ---------- Grids for tiles and plates ---------- */
+.ow-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+/* ---------- Subpage heading: the same intro, crumbs above the title ---------- */
+.ow-head { padding-top: 160px; }
+.gwm-owners [id] { scroll-margin-top: 140px; }
+@media (min-width: 768px) { .ow-head { padding-top: 184px; } }
+.ow-head .gx-crumbs { margin-bottom: 20px; }
+/* subpages: the first block sits close to the title, not a full section gap below it */
+.ow-head { margin-bottom: -24px; }
+@media (min-width: 768px) { .ow-head { margin-bottom: -40px; } }
+.ow-crumb { background: none; border: 0; padding: 0; cursor: pointer; color: rgba(var(--fg-rgb),0.6); font: inherit; }
+.ow-crumb:hover { color: var(--fg); }
+/* topic bar: the glass chip bar of the brand pages, pinned under the header */
+.ow-tabbar { position: fixed; z-index: 45; top: 62px; left: 50%; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 18px 4px 4px; border-radius: 0 0 14px 14px; display: flex; font-family: var(--font);
+  background-color: rgba(var(--bg-rgb), .3); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .1), 0 10px 40px rgba(0, 0, 0, .18);
+  transform: translate(-50%, -100%); opacity: 0; visibility: hidden; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s, visibility 0s .45s; }
+.ow-tabbar[data-on="true"] { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s, visibility 0s; }
+[data-theme="light"] .ow-tabbar { background-color: rgba(255, 255, 255, .78); backdrop-filter: blur(24px) saturate(180%) brightness(1.08); -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 1px 2px rgba(15, 16, 20, .06), 0 12px 32px rgba(15, 16, 20, .12); }
+.ow-tabbar-links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.ow-tabbar-links::-webkit-scrollbar { display: none; }
+.ow-tabbar-links a { flex-shrink: 0; height: 34px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.68); transition: background-color .25s, color .25s; }
+.ow-tabbar-links a:hover { color: var(--fg); }
+.ow-tabbar-links a[aria-current="page"] { background-color: rgba(var(--fg-rgb),0.1); color: var(--fg); }
+@media (min-width: 768px) { .ow-tabbar { top: 63px; } .ow-tabbar-links a { height: 34px; } }
+@media (min-width: 1360px) { .ow-tabbar { top: 64px; } }
+@media (prefers-reduced-motion: reduce) { .ow-tabbar, .ow-tabbar[data-on="true"] { transition: none; } }
+/* ---------- Sections ---------- */
+.ow-sec { padding-top: 56px; }
+.ow-end { height: var(--sec); }
+.ow-h3 { margin: 0; font-weight: 500; font-size: 24px; line-height: 30px; color: var(--fg); }
+.ow-sub { margin: 6px 0 0; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.62); }
+.ow-label { font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(var(--fg-rgb),0.62); }
+.ow-panel { display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 20px; border-radius: 24px; box-sizing: border-box; }
+.ow-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.ow-block + .ow-block { margin-top: 56px; }
+.ow-statement { margin: 0 0 32px; max-width: 900px; font-size: 20px; line-height: 30px; font-weight: 500; color: rgba(var(--fg-rgb),0.36); }
+.ow-statement b { font-weight: 500; color: rgba(var(--fg-rgb),0.86); }
+.ow-note { margin: 0; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.6); }
+/* brand chips carry the brand logos (same masks as the Brands menu) */
+.ow-logos .gx-chip { padding: 0 16px; }
+.ow-logos .gx-logo { height: 12px; width: auto; }
+.ow-chips { flex-wrap: wrap; width: auto; }
+/* brand switches inside panels: logos in a 3 x 2 grid, never cut off */
+.ow-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 420px; }
+.ow-g3 .gx-chip { justify-content: center; padding: 0 8px; }
+.ow-g3 .gx-chip { min-width: 0; padding: 0 12px; }
+.ow-g3 .gx-logo { height: auto; width: 100%; max-width: 84px; max-height: 12px; }
+.ow-brandbar { max-width: none; margin-bottom: 16px; }
+@media (min-width: 768px) { .ow-brandbar { grid-template-columns: repeat(6, 112px); width: max-content; margin-bottom: 24px; } }
+/* ---------- Book a service ---------- */
+.ow-step { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ow-step + .ow-step { padding-top: 24px; border-top: 1px solid rgba(var(--fg-rgb),0.08); }
+/* hub tiles: the picture is a preview of the topic itself */
+/* one icon tile for every topic and feature: soft glass square with a fine ring */
+.ow-feat-ic { position: relative; width: 56px; height: 56px; flex-shrink: 0; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: var(--fg);
+  background: radial-gradient(120% 120% at 25% 15%, rgba(var(--fg-rgb),0.16) 0%, rgba(var(--fg-rgb),0.05) 55%, rgba(var(--fg-rgb),0.02) 100%);
+  box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.1), inset 0 1px 0 rgba(var(--fg-rgb),0.14), 0 10px 24px -14px rgba(0,0,0,0.7); transition: background .3s; }
+.ow-feat-ic .ow-ic { width: 26px; height: 26px; }
+/* hub topics: icon and arrow on top, title and line at the bottom; all six the same size */
+.ow-topic { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 248px; padding: 28px; border-radius: 24px; box-sizing: border-box; color: var(--fg); transition: box-shadow .3s; }
+.ow-topic:hover, .ow-topic:focus-visible { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.18); }
+.ow-topic:hover .gx-go { background-color: rgba(var(--fg-rgb),0.16); }
+.ow-topic:hover .ow-feat-ic { background: radial-gradient(120% 120% at 25% 15%, rgba(var(--fg-rgb),0.22) 0%, rgba(var(--fg-rgb),0.07) 55%, rgba(var(--fg-rgb),0.03) 100%); }
+.ow-topic-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.ow-topic .ow-feat-t b { font-size: 24px; line-height: 30px; }
+.ow-topic .ow-feat-t > span { font-size: 15px; line-height: 22px; max-width: 360px; min-height: 44px; }
+.ow-feat { display: flex; flex-direction: column; gap: 40px; padding: 24px; border-radius: 20px; }
+.ow-feat-t b { display: block; font-weight: 500; font-size: 20px; line-height: 26px; }
+.ow-feat-t > span { display: block; margin-top: 8px; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.65); }
+@media (max-width: 767px) {
+  .ow-topic { min-height: 0; gap: 28px; padding: 22px; border-radius: 20px; }
+  .ow-topic .ow-feat-t b { font-size: 20px; line-height: 26px; }
+  .ow-topic .ow-feat-ic { width: 52px; height: 52px; }
+  .ow-feat { flex-direction: row; align-items: flex-start; gap: 16px; padding: 18px; }
+  .ow-feat .ow-feat-ic { width: 46px; height: 46px; border-radius: 14px; }
+  .ow-feat .ow-feat-ic .ow-ic { width: 22px; height: 22px; }
+  .ow-feat-t b { font-size: 17px; line-height: 23px; }
+}
+.ow-ic { width: 20px; height: 20px; flex-shrink: 0; background-color: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+/* ---------- Service schedule: model picker beside the schedule ---------- */
+.ow-planner { display: flex; flex-direction: column; gap: 20px; }
+.ow-pick { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.ow-models { display: flex; gap: 8px; margin: 0 calc(var(--px) * -1); padding: 2px var(--px) 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); }
+.ow-models::-webkit-scrollbar { display: none; }
+.ow-model { flex: 0 0 136px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 12px; border-radius: 16px; color: var(--fg); text-align: start; transition: box-shadow .25s; }
+.ow-model:hover { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.2); }
+.ow-model[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--fg); }
+.ow-model-pic { display: block; aspect-ratio: 4 / 3; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.03); background-position: 50% 78%; background-size: auto 60%; background-repeat: no-repeat; }
+.ow-model-pic[data-empty="true"] { display: flex; align-items: center; justify-content: center; }
+.ow-model-pic[data-empty="true"] .gx-logo { width: 46%; opacity: .35; }
+.ow-model-pic:not([data-empty="true"]) .gx-logo { display: none; }
+.ow-model-n { padding: 0 6px; font-size: 14px; line-height: 20px; font-weight: 500; }
+.ow-sched { display: flex; flex-direction: column; gap: 24px; min-width: 0; padding: 20px; border-radius: 24px; box-sizing: border-box; }
+.ow-sched-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ow-sched-top h3 { margin: 0; font-weight: 500; font-size: 22px; line-height: 28px; }
+.ow-sched-car { flex-shrink: 0; width: 120px; aspect-ratio: 2 / 1; background-position: center bottom; background-size: contain; background-repeat: no-repeat; }
+@media (max-width: 767px) { .ow-sched-car { display: none; } }
+.ow-track { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ow-track::before, .ow-track::after { content: ""; position: absolute; top: 11px; height: 2px; border-radius: 2px; inset-inline-start: 12.5%; }
+.ow-track::before { inset-inline-end: 12.5%; background-color: rgba(var(--fg-rgb),0.14); }
+.ow-track::after { width: calc(75% * var(--p, 0)); background-color: var(--fg); transition: width .6s var(--ease); }
+.ow-node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; color: rgba(var(--fg-rgb),0.55); transition: color .3s; }
+.ow-dot { width: 24px; height: 24px; margin-bottom: 10px; border-radius: 50%; box-sizing: border-box; background-color: var(--surface); box-shadow: inset 0 0 0 2px rgba(var(--fg-rgb),0.25); transition: box-shadow .3s, background-color .3s, transform .3s; }
+.ow-node[data-past="true"] { color: rgba(var(--fg-rgb),0.85); }
+.ow-node[data-past="true"] .ow-dot { background-color: var(--fg); box-shadow: inset 0 0 0 7px var(--fg), inset 0 0 0 12px var(--surface); }
+.ow-node[aria-selected="true"] { color: var(--fg); }
+.ow-node[aria-selected="true"] .ow-dot { transform: scale(1.15); background-color: var(--fg); box-shadow: 0 0 0 6px rgba(var(--fg-rgb),0.12); }
+.ow-km { font-weight: 600; font-size: 18px; line-height: 22px; }
+.ow-mo { font-size: 12px; line-height: 16px; opacity: .8; }
+.ow-node:hover { color: var(--fg); }
+.ow-tasks { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 32px; }
+.ow-tasks li { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(var(--fg-rgb),0.08); font-size: 14px; line-height: 20px; font-weight: 500; }
+.ow-tag { flex-shrink: 0; height: 24px; padding: 0 10px; border-radius: 6px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.2); color: rgba(var(--fg-rgb),0.8); }
+.ow-tag[data-kind="R"] { background-color: var(--fg); color: var(--bg); box-shadow: none; }
+/* intervals and inspection */
+.ow-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.ow-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 8px 0; box-sizing: border-box; border-top: 1px solid rgba(var(--fg-rgb),0.08); }
+.ow-list li > span:first-child { font-size: 15px; line-height: 21px; font-weight: 500; }
+.ow-list li > span:last-child { text-align: end; font-size: 13px; line-height: 18px; color: rgba(var(--fg-rgb),0.72); }
+.ow-list li.ow-list-h { min-height: 36px; border-top: 0; }
+.ow-list li.ow-list-h > span { font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(var(--fg-rgb),0.55); }
+.ow-checks { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ow-checks li { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background-color: rgba(var(--fg-rgb),0.04); }
+.ow-checks b { font-size: 14px; line-height: 20px; font-weight: 500; }
+.ow-checks span.ow-d { font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.6); }
+.ow-check { width: 28px; height: 28px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.08); display: flex; align-items: center; justify-content: center; }
+.ow-check::after { content: ""; width: 14px; height: 14px; background-color: var(--fg); -webkit-mask: url(assets/icons/check-sm.svg) center / contain no-repeat; mask: url(assets/icons/check-sm.svg) center / contain no-repeat; }
+.ow-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border-radius: 18px; background-color: rgba(var(--fg-rgb),0.05); color: var(--fg); transition: background-color .25s; }
+.ow-link:hover { background-color: rgba(var(--fg-rgb),0.09); }
+.ow-link b { display: block; font-size: 16px; line-height: 22px; font-weight: 500; }
+.ow-link span span { display: block; margin-top: 4px; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.62); }
+/* ---------- Warranty ---------- */
+.ow-figs { margin-bottom: 8px; }
+.ow-whead { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+.ow-wcard { display: flex; flex-direction: column; gap: 12px; padding: 8px 8px 16px; border-radius: 20px; }
+.ow-wpic { display: block; aspect-ratio: 16 / 10; border-radius: 14px; background-color: rgba(var(--fg-rgb),0.03); background-position: 50% 78%; background-size: auto 60%; background-repeat: no-repeat; }
+.ow-wcard b { padding: 0 10px; font-weight: 500; font-size: 20px; line-height: 26px; }
+.ow-wcard dl { margin: 0 10px; }
+.ow-wcard dl > div { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid rgba(var(--fg-rgb),0.08); }
+.ow-wcard dt { font-size: 13px; line-height: 18px; color: rgba(var(--fg-rgb),0.62); }
+.ow-wcard dd { margin: 0; font-size: 15px; line-height: 21px; font-weight: 500; }
+.ow-wpic[data-empty="true"] { display: flex; align-items: center; justify-content: center; }
+.ow-wpic[data-empty="true"] .gx-logo { width: 40%; opacity: .35; }
+.ow-wpic:not([data-empty="true"]) .gx-logo { display: none; }
+@media (max-width: 767px) {
+  /* phone: each model is a row, picture on the side */
+  .ow-wcard { display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; row-gap: 4px; padding: 8px; border-radius: 18px; }
+  .ow-wpic { grid-row: 1 / 3; aspect-ratio: auto; height: 100%; min-height: 96px; border-radius: 12px; background-size: 88% auto; background-position: center; }
+  .ow-wcard b { padding: 6px 0 0; font-size: 17px; line-height: 22px; }
+  .ow-wcard dl { margin: 0; }
+  .ow-wcard dl > div { padding: 6px 0; }
+  .ow-wcard dd { font-size: 14px; line-height: 19px; }
+  .ow-wcard dt { font-size: 12px; line-height: 16px; }
+}
+.ow-num { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); }
+.ow-steps4 li { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 20px; }
+.ow-steps4 b { font-size: 17px; line-height: 23px; font-weight: 500; }
+.ow-steps4 span.ow-d { font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.62); }
+.ow-acc { display: flex; flex-direction: column; gap: 8px; }
+.ow-acc-item { border-radius: 20px; }
+.ow-acc-btn { width: 100%; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 20px; box-sizing: border-box; font-size: 18px; line-height: 24px; font-weight: 500; color: var(--fg); text-align: start; }
+.ow-pm { position: relative; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.08); transition: background-color .25s, transform .35s var(--ease); }
+.ow-pm::before, .ow-pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; border-radius: 2px; background-color: var(--fg); transition: transform .35s var(--ease); }
+.ow-pm::after { transform: rotate(90deg); }
+.ow-acc-btn[aria-expanded="true"] .ow-pm { background-color: var(--fg); }
+.ow-acc-btn[aria-expanded="true"] .ow-pm::before, .ow-acc-btn[aria-expanded="true"] .ow-pm::after { background-color: var(--bg); }
+.ow-acc-btn[aria-expanded="true"] .ow-pm::after { transform: rotate(0deg); }
+.ow-acc-btn:hover .ow-pm { background-color: rgba(var(--fg-rgb),0.16); }
+.ow-acc-btn[aria-expanded="true"]:hover .ow-pm { background-color: var(--fg); }
+.ow-acc-list { margin: 0; padding: 0 12px 12px; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.ow-acc-list li { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 14px; background-color: rgba(var(--fg-rgb),0.04); }
+.ow-acc-list b { display: block; font-size: 15px; line-height: 21px; font-weight: 500; }
+.ow-acc-list span.ow-d { display: block; margin-top: 2px; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.62); }
+.ow-badge2 { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+/* roadside */
+.ow-road b.ow-big { font-size: 24px; line-height: 30px; font-weight: 500; }
+.ow-feats { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ow-feats li { display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 21px; font-weight: 500; }
+.ow-feats li > span:first-child { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.06); display: flex; align-items: center; justify-content: center; }
+.ow-feats .ow-ic { width: 20px; height: 20px; }
+.ow-road .gx-btn { align-self: flex-start; }
+.ow-seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; width: fit-content; max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; background-color: rgba(var(--fg-rgb),0.06); }
+.ow-seg button { flex-shrink: 0; height: 38px; padding: 0 16px; border-radius: 8px; font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.75); transition: background-color .2s, color .2s; }
+.ow-seg button[aria-selected="true"] { background-color: var(--fg); color: var(--bg); }
+.ow-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.ow-steps li { position: relative; display: flex; gap: 14px; align-items: flex-start; padding-bottom: 20px; }
+.ow-steps li:last-child { padding-bottom: 0; }
+.ow-steps li:not(:last-child)::before { content: ""; position: absolute; top: 34px; bottom: 2px; inset-inline-start: 15.5px; width: 1px; background-color: rgba(var(--fg-rgb),0.2); }
+.ow-steps li > span:last-child { padding-top: 6px; font-size: 15px; line-height: 22px; color: rgba(var(--fg-rgb),0.85); }
+/* ---------- Parts ---------- */
+/* compatibility: both bars span the panel; brand logos in one row from tablet up, model chips share the row */
+.ow-fitbar { max-width: none; }
+@media (min-width: 768px) { .ow-fitbar { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.ow-fitmodels { width: 100%; }
+.ow-fitmodels .gx-chip { flex: 1 0 auto; justify-content: center; }
+.ow-fit { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.ow-fit li { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(var(--fg-rgb),0.08); font-size: 15px; line-height: 21px; font-weight: 500; }
+.ow-fit li > span:last-child { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 13px; }
+.ow-fit li[data-ok="true"] > span:last-child::before { content: ""; width: 14px; height: 14px; background-color: currentColor; -webkit-mask: url(assets/icons/check-sm.svg) center / contain no-repeat; mask: url(assets/icons/check-sm.svg) center / contain no-repeat; }
+.ow-fit li[data-ok="false"] { color: rgba(var(--fg-rgb),0.5); }
+.ow-vs { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
+.ow-vs > span { display: flex; align-items: center; min-height: 52px; padding: 8px 10px; box-sizing: border-box; font-size: 14px; line-height: 20px; border-top: 1px solid rgba(var(--fg-rgb),0.08); }
+.ow-vs > span:nth-child(3n+1) { padding-inline-start: 0; font-weight: 500; }
+.ow-vs > span:nth-child(3n+2) { justify-content: center; background-color: rgba(var(--fg-rgb),0.07); border-top-color: transparent; }
+.ow-vs > span:nth-child(3n) { justify-content: center; text-align: center; font-size: 13px; color: rgba(var(--fg-rgb),0.62); }
+.ow-vs > span:nth-child(-n+3) { border-top: 0; font-size: 13px; font-weight: 600; color: var(--fg); }
+.ow-vs > span:nth-child(2) { border-radius: 14px 14px 0 0; }
+.ow-vs > span:nth-last-child(2) { border-radius: 0 0 14px 14px; }
+.ow-yes { width: 18px; height: 18px; background-color: var(--fg); -webkit-mask: url(assets/icons/check-sm.svg) center / contain no-repeat; mask: url(assets/icons/check-sm.svg) center / contain no-repeat; }
+.ow-pw { margin-top: 16px; }
+/* ---------- Contact form ---------- */
+.ow-formwrap { max-width: 920px; }
+.ow-bk .ow-panel > .ow-h3 { margin-bottom: 4px; }
+.ow-bk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.ow-bk-photo { aspect-ratio: 16 / 9; border-radius: 24px; background: url(assets/img/875531a9ba3e9921.webp) center 60% / cover no-repeat; }
+.ow-bk-form { padding: 24px; }
+/* CTA at the bottom of Owners pages; the booking and contact pages already hold the form */
+[data-owners-view="booking"] .ow-cta-sec, [data-owners-view="enquiry"] .ow-cta-sec { display: none; }
+.ow-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 28px 24px; border-radius: 24px; }
+.ow-cta-t { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+.ow-cta-t .gx-h2, .ow-cta-t .gx-lead { margin: 0; }
+@media (min-width: 768px) { .ow-cta { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; padding: 48px; } .ow-cta-btn { flex-shrink: 0; } }
+/* request popup: photo beside the form on desktop, form only below 1024 */
+.ow-pop { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; background-color: rgba(0,0,0,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); overflow-y: auto; animation: owPopIn .2s ease-out; }
+.ow-pop-box { position: relative; width: 100%; max-width: 560px; max-height: calc(100dvh - 32px); display: flex; border-radius: 24px; overflow: hidden; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),.1), 0 30px 80px rgba(0,0,0,.5); font-family: var(--font); color: var(--fg); }
+[data-theme="dark"] .ow-pop-box { background: linear-gradient(rgba(255,255,255,.06), rgba(255,255,255,.06)), var(--bg); }
+.ow-pop-photo { display: none; }
+.ow-pop-body { flex: 1 1 0; min-width: 0; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.ow-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ow-pop-head .ow-h3 { margin: 0; }
+.ow-pop-x { width: 40px; height: 40px; flex-shrink: 0; border: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--fg); background-color: rgba(var(--fg-rgb),.08); cursor: pointer; }
+.ow-pop-x:hover { background-color: rgba(var(--fg-rgb),.14); }
+.ow-pop .ow-form { gap: 14px; }
+.ow-pop .ow-input, .ow-pop .ow-tel { height: 44px; border-radius: 10px; }
+.ow-pop .ow-input, .ow-pop .ow-tel-num, .ow-pop .ow-tel-code select { min-height: 0; }
+.ow-pop .ow-sel::after, .ow-pop .ow-tel-code::after { top: 50%; margin-top: -5px; }
+.ow-pop textarea.ow-input { height: auto; min-height: 88px; padding: 11px 16px; }
+.ow-pop .ow-tel-num:focus, .ow-pop .ow-tel-num:focus-visible, .ow-pop .ow-tel-code select:focus, .ow-pop .ow-tel-code select:focus-visible { outline: none !important; box-shadow: none; }
+@media (min-width: 768px) { .ow-pop { padding: 32px; } .ow-pop-body { padding: 32px; } }
+@media (min-width: 1024px) {
+  .ow-pop-box { max-width: 1080px; }
+  .ow-pop-photo { display: block; flex: 0 0 40%; background: url(assets/img/875531a9ba3e9921.webp) 45% center / cover no-repeat; }
+  .ow-pop-body { padding: 40px; }
+}
+@keyframes owPopIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ow-pop { animation: none; } }
+.ow-bk .ow-form { gap: 14px; }
+.ow-bk .ow-input, .ow-bk .ow-tel { height: 44px; border-radius: 10px; }
+#booking .ow-input, #booking .ow-tel-num, #booking .ow-tel-code select { min-height: 0; }
+.ow-bk .ow-sel::after, .ow-bk .ow-tel-code::after { top: 50%; margin-top: -5px; }
+.ow-bk textarea.ow-input { height: auto; min-height: 88px; padding: 11px 16px; }
+.ow-lab-row { display: flex; align-items: center; gap: 6px; }
+.ow-tip { position: relative; display: inline-flex; }
+.ow-tip-btn { width: 16px; height: 16px; padding: 0; border: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font); font-size: 11px; line-height: 1; font-weight: 600; color: var(--fg); background-color: rgba(var(--fg-rgb),0.14); cursor: help; }
+.ow-tip-box { position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 240px; padding: 8px 12px; border-radius: 10px; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--bg); background-color: var(--fg); box-shadow: 0 8px 24px rgba(0,0,0,.3); opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; pointer-events: none; }
+.ow-tip:hover .ow-tip-box, .ow-tip-btn:focus-visible + .ow-tip-box { opacity: 1; visibility: visible; transition: opacity .15s; }
+.ow-submit { display: flex; flex-direction: column; align-items: stretch; gap: 16px; margin-top: 4px; }
+.ow-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 19px; font-weight: 500; color: rgba(var(--fg-rgb),0.75); cursor: pointer; }
+.ow-consent input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--fg); cursor: pointer; }
+.ow-consent a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
+@media (min-width: 768px) { .ow-submit { flex-direction: row; align-items: center; justify-content: space-between; } .ow-consent { max-width: 340px; } .ow-submit .gx-btn { flex-shrink: 0; } }
+@media (min-width: 768px) { .ow-bk-form { padding: 32px; } }
+@media (min-width: 1024px) {
+  .ow-bk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  .ow-bk-photo { aspect-ratio: auto; min-height: 100%; background-position: 45% center; }
+  .ow-bk-form { padding: 40px; }
+}
+.ow-tel { display: flex; height: 52px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); transition: box-shadow .2s; }
+.ow-tel:focus-within { box-shadow: inset 0 0 0 2px var(--fg); }
+/* one ring around the whole phone field: the code picker and number input inside it draw none of their own */
+#booking .ow-tel-num:focus, #booking .ow-tel-num:focus-visible, #booking .ow-tel-code select:focus, #booking .ow-tel-code select:focus-visible { outline: none !important; box-shadow: none; }
+.ow-tel-code { position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 30px 0 14px; font-size: 15px; font-weight: 500; border-inline-end: 1px solid rgba(var(--fg-rgb),0.12); }
+.ow-tel-code .gx-flag { width: 22px; height: 16px; border-radius: 3px; }
+.ow-tel-code::after { content: ""; position: absolute; top: 20px; right: 12px; width: 10px; height: 10px; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; opacity: .7; }
+.ow-tel-code select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.ow-tel-num { flex: 1 1 0; min-width: 0; height: 100%; border: 0; background: transparent; padding: 0 16px; font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); outline: none; }
+.ow-formwrap > p { margin: 12px 0 28px; max-width: 640px; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.68); }
+.ow-formwrap > p a { color: var(--fg); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ow-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.ow-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ow-field label { font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(var(--fg-rgb),0.7); }
+.ow-input { width: 100%; height: 52px; box-sizing: border-box; border: 0; border-radius: 12px; padding: 0 16px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); -webkit-appearance: none; appearance: none; transition: box-shadow .2s; }
+.ow-input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--fg); }
+textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-height: 22px; resize: vertical; }
+.ow-sel { position: relative; display: block; }
+.ow-sel .ow-input { padding-inline-end: 44px; }
+.ow-sel::after { content: ""; position: absolute; top: 20px; inset-inline-end: 18px; width: 12px; height: 12px; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; pointer-events: none; }
+.ow-hint { font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.6); }
+.ow-form .gx-btn { justify-self: start; }
+.ow-ok { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 18px; margin-bottom: 20px; }
+.ow-ok b { display: block; font-size: 16px; line-height: 22px; font-weight: 600; }
+.ow-ok span span { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.68); }
+@media (min-width: 768px) {
+  .ow-grid-2, .ow-grid-3, .ow-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ow-sec { padding-top: 72px; }
+  .ow-panel, .ow-sched { padding: 32px; }
+  .ow-block + .ow-block { margin-top: 72px; }
+  .ow-whead { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .ow-tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ow-sched-car { width: 200px; }
+  .ow-acc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 16px 16px; }
+  .ow-acc-btn { min-height: 84px; padding: 0 28px; font-size: 20px; }
+  .ow-form { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ow-f2 { grid-column: span 2; } .ow-f3 { grid-column: span 3; } .ow-f6 { grid-column: 1 / -1; }
+  .ow-statement { font-size: 24px; line-height: 36px; }
+}
+@media (min-width: 1024px) {
+  .ow-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ow-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ow-two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
+  .ow-panel, .ow-sched { padding: 40px; }
+  .ow-h3 { font-size: 28px; line-height: 34px; }
+  .ow-block + .ow-block { margin-top: 96px; }
+  .ow-planner { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; align-items: start; }
+  .ow-pick { position: sticky; top: 150px; }
+  .ow-models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; }
+  .ow-model-pic { aspect-ratio: 2 / 1; background-size: auto 72%; background-position: 50% 70%; }
+  .ow-sched-top h3 { font-size: 28px; line-height: 34px; }
+  .ow-sched-car { width: 260px; }
+  .ow-km { font-size: 24px; line-height: 30px; }
+  .ow-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
-<div class="gwm-rsp gwm-dsk gwm-owners" data-screen-label="Owners" data-owners-view="{{ view }}" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
-
-  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; z-index: 0;">
-    <sc-for list="{{ blobs }}" as="b" hint-placeholder-count="0">
-      <div style="position: absolute; left: {{ b.x }}px; top: {{ b.y }}px; width: {{ b.w }}px; height: {{ b.h }}px; border-radius: 50%; background-color: {{ b.c }}; filter: blur(60px);"></div>
-    </sc-for>
-  </div>
+<div class="gwm-rsp gwm-owners gx" data-screen-label="Owners" data-owners-view="{{ view }}" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
   <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
-    <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+    <dc-import name="GWM Header" theme="{{ theme }}" on-theme="{{ setTheme }}" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
   </div>
 
-  <!-- HERO -->
-  <!-- Hero fills the first screen above the bottom bar (70px): photo on top, text below it, buttons 16px above the bar -->
-  <section class="gwm-phero" data-name="Hero" data-hub="" style="position: relative; z-index: 1; height: calc(100svh - 70px); min-height: 700px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;">
-    <div class="gwm-owners-hero-img" style="position: absolute; inset: 0; background: url(assets/img/d32dd88afa3a02ed.webp) 40% 30% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%);"></div>
-    <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 28%, rgba(var(--bg-rgb),0) 48%, rgba(var(--bg-rgb),0.6) 66%, rgba(var(--bg-rgb),0.35) 88%, rgba(var(--bg-rgb),0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);"></div>
-    <div class="gwm-phero-c" style="position: relative; display: flex; flex-direction: column; gap: 16px; padding: 0 var(--px, 28px) 32px var(--px, 28px); box-sizing: border-box;">
-      <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">Owners</span><span style="display: var(--ar);">الملاك</span></h1>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.75);"><span style="display: var(--en);">Service, warranty and genuine parts, all in one place.</span><span style="display: var(--ar);">الصيانة والضمان والقطع الأصلية في مكان واحد.</span></p>
-      <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 12px;">
-        <a class="gwm-btn" href="#booking" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
-          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Book a service</span><span style="display: var(--ar);">احجز موعد صيانة</span></span>
-          <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
-        </a>
-        <a class="gwm-btn-ghost" href="#roadside" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 16px 0; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
-          <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">24/7 Roadside assistance</span><span style="display: var(--ar);">المساعدة على الطريق 24/7</span></span>
-        </a>
-      </div>
+  <!-- ===== HUB ===== -->
+  <section data-name="Intro" data-hub="" class="gx-hero gx-photo ow-hero" style="--img: url(assets/img/11c340ed55c279ee.webp); --pos: 50% 42%; --pos-m: 38% 50%;">
+    <div aria-hidden="true" class="gx-hero-img"></div>
+    <h1><span style="display: var(--en);">Owners</span><span style="display: var(--ar);">الملاك</span></h1>
+    <p class="gx-hero-lead"><span style="display: var(--en);">Service, warranty and genuine parts, all in one place.</span><span style="display: var(--ar);">الصيانة والضمان والقطع الأصلية في مكان واحد.</span></p>
+    <div class="gx-acts">
+      <button type="button" class="gx-btn gx-btn-p" onClick="{{ openPop }}" aria-haspopup="dialog"><span style="display: var(--en);">Book a service</span><span style="display: var(--ar);">احجز موعد صيانة</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
+      <a class="gx-btn gx-btn-g" href="#roadside"><span style="display: var(--en);">24/7 Roadside assistance</span><span style="display: var(--ar);">المساعدة على الطريق 24/7</span></a>
     </div>
   </section>
 
-  <!-- SUBPAGE HEADER: shown when a topic is open (each quick link opens its own subpage) -->
-  <section data-name="Subpage header" data-subhead="" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; padding: calc(100px * var(--sp, 1)) var(--px, 28px) 8px var(--px, 28px); box-sizing: border-box;">
-    <a href="#" onClick="{{ goHub }}" style="align-self: flex-start; display: flex; flex-direction: row; gap: 8px; align-items: center; height: 36px; color: rgba(var(--fg-rgb),0.7); font-weight: 600; font-size: 14px; line-height: 20px;">
-      <span class="gwm-arrow is-prev" style="width: 13px; height: 13px;"></span><span><span style="display: var(--en);">Owners</span><span style="display: var(--ar);">الملاك</span></span>
-    </a>
-    <h1 style="margin: 0; font-weight: 600; font-size: 40px; line-height: 46px; color: var(--fg);"><span style="display: var(--en);">{{ subTitleEn }}</span><span style="display: var(--ar);">{{ subTitleAr }}</span></h1>
-    <p style="display: {{ subSubDisp }}; margin: -8px 0 0 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ subSubEn }}</span><span style="display: var(--ar);">{{ subSubAr }}</span></p>
-  </section>
-
-  <!-- QUICK LINKS -->
-  <nav data-name="Quick links" data-hub="" aria-label="Owners topics" style="position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 24px var(--px, 28px) 32px var(--px, 28px); box-sizing: border-box;">
-    <sc-for list="{{ quick }}" as="q" hint-placeholder-count="8">
-      <a href="{{ q.href }}" onClick="{{ q.go }}" style="min-height: 104px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); display: flex; flex-direction: column; gap: 12px; padding: 16px; justify-content: space-between; box-sizing: border-box; color: var(--fg);">
-        <span aria-hidden="true" style="width: 30px; height: 30px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/{{ q.icon }}-light.svg) center / contain no-repeat;"></span>
-        <span style="display: flex; flex-direction: row; gap: 8px; justify-content: space-between; align-items: flex-end;">
-          <span style="font-weight: 600; font-size: 14px; line-height: 20px;"><span style="display: var(--en);">{{ q.en }}</span><span style="display: var(--ar);">{{ q.ar }}</span></span>
-          <span style="width: 12px; height: 12px; margin-bottom: 3px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
-        </span>
-      </a>
-    </sc-for>
+  <nav data-name="Owners topics" data-hub="" class="gx-sec" aria-label="Owners topics">
+    <div class="ow-grid ow-grid-3">
+      <sc-for list="{{ quick }}" as="q" hint-placeholder-count="6">
+        <a class="ow-topic gx-plate" href="{{ q.href }}" onClick="{{ q.go }}">
+          <span class="ow-topic-top"><span aria-hidden="true" class="ow-feat-ic"><span class="ow-ic" style="--i: url(assets/icons/{{ q.icon }}.svg);"></span></span><span aria-hidden="true" class="gx-go"></span></span>
+          <span class="ow-feat-t"><b><span style="display: var(--en);">{{ q.en }}</span><span style="display: var(--ar);">{{ q.ar }}</span></b><span><span style="display: var(--en);">{{ q.den }}</span><span style="display: var(--ar);">{{ q.dar }}</span></span></span>
+        </a>
+      </sc-for>
+    </div>
   </nav>
 
+  <!-- ===== SUBPAGE HEADING + TOPIC BAR ===== -->
+  <header data-name="Subpage header" data-subhead="" class="gx-intro ow-head">
+    <ol class="gx-crumbs"><li><button type="button" class="ow-crumb" onClick="{{ goHub }}"><span style="display: var(--en);">Owners</span><span style="display: var(--ar);">الملاك</span></button></li><li aria-current="page"><span style="display: var(--en);">{{ subTitleEn }}</span><span style="display: var(--ar);">{{ subTitleAr }}</span></li></ol>
+    <h1><span style="display: var(--en);">{{ subTitleEn }}</span><span style="display: var(--ar);">{{ subTitleAr }}</span></h1>
+    <p class="gx-lead"><span style="display: var(--en);">{{ subSubEn }}</span><span style="display: var(--ar);">{{ subSubAr }}</span></p>
+  </header>
+  <nav class="ow-tabbar" data-subhead="" data-on="{{ subOn }}" aria-label="Owners topics">
+    <div class="ow-tabbar-links" id="ow-tabbar-links">
+      <sc-for list="{{ quick }}" as="q" hint-placeholder-count="6">
+        <a href="{{ q.href }}" onClick="{{ q.go }}" aria-current="{{ q.cur }}"><span style="display: var(--en);">{{ q.en }}</span><span style="display: var(--ar);">{{ q.ar }}</span></a>
+      </sc-for>
+    </div>
+  </nav>
 
-  <!-- GWM CARE -->
-  <section data-sub="care" id="care" data-name="GWM Care" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 32px 0; box-sizing: border-box; scroll-margin-top: 80px;">
-    <p style="margin: 0; padding: 0 var(--px, 28px); font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en)">Experience peace of mind throughout your ownership journey with GWM CARE. From professional maintenance and genuine spare parts to comprehensive warranty coverage and expert technical support, we are committed to keeping your GWM vehicle performing at its best.</span><span style="display: var(--ar)">راحة بال في كل كيلومتر تقطعه.</span></p>
-    <ul class="gwm-care-list" style="margin: 0; padding: 0 0 32px 0; list-style: none; display: flex; flex-direction: column; gap: 40px;">
+  <!-- ===== GWM CARE ===== -->
+  <section data-sub="care" id="care" data-name="GWM Care" class="gx-sec ow-sec">
+    <p class="ow-statement"><span style="display: var(--en);">Experience peace of mind throughout your ownership journey with GWM CARE. From professional maintenance and genuine spare parts to <b>comprehensive warranty coverage and expert technical support, we are committed to keeping your GWM vehicle performing at its best.</b></span><span style="display: var(--ar);"><b>راحة بال في كل كيلومتر تقطعه.</b></span></p>
+    <ul class="ow-grid ow-grid-3">
       <sc-for list="{{ careCards }}" as="cc" hint-placeholder-count="6">
-        <li style="display: flex; flex-direction: column; gap: 24px;">
-          <div class="gwm-feature-img" style="position: relative; height: 260px; overflow: hidden; border-radius: 20px;">
-            <div aria-hidden="true" style="position: absolute; inset: 0; background: {{ cc.bg }};"></div>
-            <span aria-hidden="true" style="position: absolute; top: 12px; inset-inline-start: 12px; width: 40px; height: 40px; border-radius: 12px; background-color: rgba(15,16,20,0.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center;"><span style="width: 22px; height: 22px; background-color: rgb(255,255,255); mask: url(assets/icons/{{ cc.icon }}-light.svg) center / contain no-repeat; -webkit-mask: url(assets/icons/{{ cc.icon }}-light.svg) center / contain no-repeat;"></span></span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px); text-align: start;">
-            <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.5; color: var(--fg);"><span style="display: var(--en);">{{ cc.en }}</span><span style="display: var(--ar);">{{ cc.ar }}</span></h3>
-            <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ cc.den }}</span><span style="display: var(--ar);">{{ cc.dar }}</span></p>
-          </div>
+        <li class="ow-feat gx-plate">
+          <span aria-hidden="true" class="ow-feat-ic"><span class="ow-ic" style="--i: url(assets/icons/{{ cc.icon }}.svg);"></span></span>
+          <span class="ow-feat-t"><b><span style="display: var(--en);">{{ cc.en }}</span><span style="display: var(--ar);">{{ cc.ar }}</span></b><span><span style="display: var(--en);">{{ cc.den }}</span><span style="display: var(--ar);">{{ cc.dar }}</span></span></span>
         </li>
       </sc-for>
     </ul>
   </section>
 
-  <!-- US-5.1 SERVICE BOOKING -->
-  <section data-sub="booking" id="booking" data-name="Service booking" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 24px; margin-top: 32px; padding: 40px 20px; box-sizing: border-box; scroll-margin-top: 80px;">
-    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 8px;">
-      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Book a service</span><span style="display: var(--ar);">احجز موعد صيانة</span></h2>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Factory-trained technicians and genuine parts at an authorised GWM dealer.</span><span style="display: var(--ar);">فنيون مدربون في المصنع وقطع أصلية لدى وكيل GWM معتمد.</span></p>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Choose your brand and country to book.</span><span style="display: var(--ar);">اختر العلامة والدولة للحجز.</span></p>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 8px;">
-      <span id="book-brand-label" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">1 · Brand</span><span style="display: var(--ar);">1 · العلامة</span></span>
-      <div role="group" aria-labelledby="book-brand-label" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
-        <sc-for list="{{ bookBrands }}" as="bb" hint-placeholder-count="6">
-          <button type="button" onClick="{{ bb.pick }}" aria-pressed="{{ bb.on }}" style="height: 36px; border-radius: 8px; padding: 0 14px; background-color: {{ bb.bg }}; box-shadow: {{ bb.ring }}; color: {{ bb.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;">{{ bb.label }}</button>
-        </sc-for>
+  <!-- ===== US-5.1 BOOK A SERVICE ===== -->
+  <section data-sub="booking" id="booking" data-name="Service booking" class="gx-sec ow-sec">
+    <div class="ow-bk">
+      <div class="ow-bk-photo" aria-hidden="true"></div>
+      <div class="ow-panel gx-plate ow-bk-form">
+        <h2 class="ow-h3"><span style="display: var(--en);">Book a service</span><span style="display: var(--ar);">احجز موعد صيانة</span></h2>
+        <sc-if value="{{ bookSent }}" hint-placeholder-val="{{ false }}">
+          <div role="status" class="ow-ok gx-plate"><span class="ow-check" aria-hidden="true"></span><span><b><span style="display: var(--en);">Request sent</span><span style="display: var(--ar);">تم إرسال الطلب</span></b><span><span style="display: var(--en);">Thank you. Our team will contact you shortly.</span><span style="display: var(--ar);">شكراً لك. سيتواصل معك فريقنا قريباً.</span></span></span></div>
+        </sc-if>
+        <form class="ow-form" onSubmit="{{ sendBook }}">
+          <div class="ow-field ow-f3"><label for="bk-name"><span style="display: var(--en);">Full name *</span><span style="display: var(--ar);">الاسم الكامل *</span></label><input class="ow-input" id="bk-name" name="name" type="text" required="" autocomplete="name"></div>
+          <div class="ow-field ow-f3"><label for="bk-email"><span style="display: var(--en);">Email</span><span style="display: var(--ar);">البريد الإلكتروني</span></label><input class="ow-input" id="bk-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
+          <div class="ow-field ow-f3"><label for="bk-phone"><span style="display: var(--en);">Phone *</span><span style="display: var(--ar);">رقم الهاتف *</span></label><span class="ow-tel" dir="ltr"><span class="ow-tel-code"><span aria-hidden="true" class="gx-flag" style="background-image: url(assets/flags/{{ bookCode }}.svg);"></span><span aria-hidden="true">{{ bookDial }}</span><select id="bk-code" name="code" aria-label="Country code" onChange="{{ pickCode }}"><sc-for list="{{ dialOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span><input class="ow-tel-num" id="bk-phone" name="phone" type="tel" required="" autocomplete="tel-national" inputmode="tel"></span></div>
+          <sc-for list="{{ bookSelects }}" as="f" hint-placeholder-count="3">
+            <div class="ow-field ow-f3"><label for="{{ f.id }}"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label><span class="ow-sel"><select class="ow-input" id="{{ f.id }}" name="{{ f.id }}" onChange="{{ f.change }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span></div>
+          </sc-for>
+          <div class="ow-field ow-f6"><span class="ow-lab-row"><label for="bk-vin"><span style="display: var(--en);">VIN (vehicle identification number)</span><span style="display: var(--ar);">رقم هيكل المركبة (VIN)</span></label><span class="ow-tip"><button type="button" class="ow-tip-btn" aria-label="VIN help" aria-describedby="bk-vin-hint">i</button><span role="tooltip" class="ow-tip-box" id="bk-vin-hint"><span style="display: var(--en);">Found on your registration card or at the bottom of the windscreen.</span><span style="display: var(--ar);">تجده في استمارة المركبة أو أسفل الزجاج الأمامي.</span></span></span></span><input class="ow-input" id="bk-vin" name="vin" type="text" minlength="17" maxlength="17" placeholder="17 characters" dir="ltr" autocomplete="off"></div>
+          <div class="ow-field ow-f6"><label for="bk-msg"><span style="display: var(--en);">Message</span><span style="display: var(--ar);">الرسالة</span></label><textarea class="ow-input" id="bk-msg" name="message" rows="3"></textarea></div>
+          <div class="ow-f6 ow-submit">
+            <label class="ow-consent"><input type="checkbox" required="" name="consent"><span><span style="display: var(--en);">I agree to the <a href="Privacy-Policy.dc.html">privacy policy</a> and to be contacted about my request.</span><span style="display: var(--ar);">أوافق على <a href="Privacy-Policy.dc.html">سياسة الخصوصية</a> وعلى التواصل معي بخصوص طلبي.</span></span></label>
+            <button class="gx-btn gx-btn-p" type="submit"><span style="display: var(--en);">Submit request</span><span style="display: var(--ar);">إرسال الطلب</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
+          </div>
+        </form>
       </div>
     </div>
-    <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 8px;">
-      <span id="book-country-label" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">2 · Country</span><span style="display: var(--ar);">2 · الدولة</span></span>
-    </div>
-    <div style="padding: 0 8px;">
-      <dc-import name="GWM Country Picker" countries="{{ bookPicker }}" selected="{{ bookCountry }}" on-select="{{ pickBookCountry }}" hint-size="100%,432px"></dc-import>
-    </div>
-    <span style="padding: 0 8px; font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ bookNoteEn }}</span><span style="display: var(--ar);">{{ bookNoteAr }}</span></span>
-    <a href="#enquiry" style="display: flex; flex-direction: row; gap: 12px; align-items: center; padding: 16px; border-radius: 12px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.1); color: var(--fg);">
-      <span aria-hidden="true" style="width: 20px; height: 20px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/ic-mail.svg) center / contain no-repeat;"></span>
-      <span style="flex: 1 1 0; font-weight: 500; font-size: 14px; line-height: 20px;"><span style="display: var(--en);">Complaints or enquiries: <strong>gwm@gwm.cn</strong></span><span style="display: var(--ar);">الشكاوى والاستفسارات: <strong>gwm@gwm.cn</strong></span></span>
-      <span aria-hidden="true" style="width: 12px; height: 12px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
-    </a>
   </section>
 
-  <!-- US-5.2 SERVICE SCHEDULE & PARTS MAINTENANCE -->
-  <section data-sub="schedule" id="schedule" data-name="Service schedule" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 64px 0 32px 0; box-sizing: border-box; scroll-margin-top: 80px; padding-top: 32px">
-    <div style="display: flex; flex-direction: column; gap: 20px; padding: 0 var(--px, 28px);">
-      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg); display: none"><span style="display: var(--en);">Service schedule &amp; parts maintenance</span><span style="display: var(--ar);">جدول الصيانة وصيانة القطع</span></h2>
-      <div style="display: flex; flex-direction: column; gap: 4px;">
-        <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Service schedule</span><span style="display: var(--ar);">جدول الصيانة</span></span>
-        <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Regular servicing keeps your GWM safe, reliable and ready.</span><span style="display: var(--ar);">الصيانة المنتظمة تبقي سيارتك آمنة وموثوقة وجاهزة.</span></p>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 4px;">
-        <span style="font-weight: 600; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Parts &amp; maintenance</span><span style="display: var(--ar);">القطع والصيانة</span></span>
-        <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Genuine parts, made for your vehicle.</span><span style="display: var(--ar);">قطع أصلية مصممة لسيارتك.</span></p>
-      </div>
-    </div>
-    <div role="group" aria-label="Brand" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 0 var(--px, 28px);">
+  <!-- ===== US-5.2 SERVICE SCHEDULE: the model picker sits beside the schedule ===== -->
+  <section data-sub="schedule" id="schedule" data-name="Service schedule" class="gx-sec ow-sec">
+    <div class="gx-bar ow-logos ow-g3 ow-brandbar" role="group" aria-label="Brand">
       <sc-for list="{{ schedBrands }}" as="sb" hint-placeholder-count="6">
-        <button type="button" onClick="{{ sb.pick }}" aria-pressed="{{ sb.on }}" style="height: 36px; border-radius: 8px; padding: 0 14px; background-color: {{ sb.bg }}; box-shadow: {{ sb.ring }}; color: {{ sb.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;">{{ sb.label }}</button>
+        <button type="button" class="gx-chip" onClick="{{ sb.pick }}" aria-pressed="{{ sb.on }}" aria-label="{{ sb.label }}"><span aria-hidden="true" class="gx-logo" style="--logo: {{ sb.logo }}; --ratio: {{ sb.ratio }};"></span></button>
       </sc-for>
     </div>
-    <div class="gwm-hscroll gwm-carousel" aria-label="Models — scroll to see more" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
-      <div style="display: flex; flex-direction: row; gap: 28px; padding: 0 var(--px, 28px); width: max-content;">
-        <sc-for list="{{ schedModels }}" as="sm" hint-placeholder-count="4">
-          <article style="width: 300px; flex-shrink: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 20px; color: var(--fg);">
-            <div style="display: flex; flex-direction: column;">
-              <div role="img" aria-label="{{ sm.brand }} {{ sm.name }}" style="height: 160px; background: {{ sm.bg }};"></div>
-              <div aria-hidden="true" style="height: 1px; background: linear-gradient(90deg, rgba(var(--fg-rgb),0) 0%, rgba(var(--fg-rgb),0.22) 50%, rgba(var(--fg-rgb),0) 100%);"></div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 4px;">
-              <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px;">{{ sm.name }}</h3>
-              <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);">{{ sm.brand }}</span>
-            </div>
-            <button type="button" onClick="{{ sm.pick }}" aria-pressed="{{ sm.on }}" class="{{ sm.btnClass }}" style="height: 52px; border-radius: 8px; background-color: {{ sm.btnBg }}; box-shadow: {{ sm.btnRing }}; display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: {{ sm.btnColor }};">
-              <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">{{ sm.ben }}</span><span style="display: var(--ar);">{{ sm.bar }}</span></span>
-              <span aria-hidden="true" style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: {{ sm.btnIcon }} center / contain no-repeat; -webkit-mask: {{ sm.btnIcon }} center / contain no-repeat; transform: {{ sm.btnFlip }};"></span>
-            </button>
-          </article>
-        </sc-for>
-      </div>
-    </div>
-    <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
-    <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 var(--px, 28px);">
-      <h3 aria-live="polite" style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">{{ schedTitleEn }}</span><span style="display: var(--ar);">{{ schedTitleAr }}</span></h3>
-      <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Every 10,000 km or 12 months.</span><span style="display: var(--ar);">كل 10,000 كم أو 12 شهراً.</span></span>
-    </div>
-    <div role="tablist" aria-label="Service milestones" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 var(--px, 28px); padding: 4px; border-radius: 100px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
-      <sc-for list="{{ milestones }}" as="m" hint-placeholder-count="4">
-        <button type="button" role="tab" aria-selected="{{ m.on }}" onClick="{{ m.pick }}" style="height: 44px; border-radius: 8px; background-color: {{ m.bg }}; color: {{ m.color }}; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: background-color .2s;">
-          <span style="font-weight: 600; font-size: 13px; line-height: 16px;">{{ m.km }}</span>
-          <span style="font-weight: 600; font-size: 10px; line-height: 13px; opacity: 0.8;"><span style="display: var(--en);">{{ m.en }}</span><span style="display: var(--ar);">{{ m.ar }}</span></span>
-        </button>
-      </sc-for>
-    </div>
-    <div role="tabpanel" style="margin: 0 var(--px, 28px); border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); display: flex; flex-direction: column; padding: 8px 20px; box-sizing: border-box;">
-      <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="6">
-        <div style="min-height: 52px; display: flex; flex-direction: row; gap: 12px; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(var(--fg-rgb),0.07);">
-          <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ t.en }}</span><span style="display: var(--ar);">{{ t.ar }}</span></span>
-          <span style="flex-shrink: 0; padding: 2px 10px; border-radius: 100px; background-color: {{ t.bg }}; box-shadow: {{ t.ring }}; font-weight: 700; font-size: 10px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: {{ t.color }};"><span style="display: var(--en);">{{ t.tagEn }}</span><span style="display: var(--ar);">{{ t.tagAr }}</span></span>
+    <div class="ow-planner">
+      <div class="ow-pick">
+        <div class="ow-models" role="group" aria-label="Model">
+          <sc-for list="{{ schedModels }}" as="sm" hint-placeholder-count="4">
+            <button type="button" class="ow-model gx-plate" onClick="{{ sm.pick }}" aria-pressed="{{ sm.on }}"><span aria-hidden="true" class="ow-model-pic" data-empty="{{ sm.empty }}" style="background-image: {{ sm.img }};"><span class="gx-logo" style="--logo: {{ sm.logo }}; --ratio: {{ sm.ratio }};"></span></span><span class="ow-model-n">{{ sm.name }}</span></button>
+          </sc-for>
         </div>
-      </sc-for>
-      <span style="padding: 12px 0 8px 0; font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ taskNoteEn }}</span><span style="display: var(--ar);">{{ taskNoteAr }}</span></span>
-    </div>
-  </section>
-
-  <!-- Parts replacement recommendations -->
-  <section data-sub="schedule" data-name="Replacement intervals" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
-    <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">When to replace parts</span><span style="display: var(--ar);">متى تستبدل القطع</span></h3>
-    <div role="table" aria-label="Recommended replacement intervals" style="display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
-      <div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 10px 12px 6px 12px;">
-        <span role="columnheader" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Part</span><span style="display: var(--ar);">القطعة</span></span>
-        <span role="columnheader" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Replace every</span><span style="display: var(--ar);">الاستبدال كل</span></span>
       </div>
-      <sc-for list="{{ parts }}" as="p" hint-placeholder-count="8">
-        <div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.04);">
-          <span role="rowheader" style="display: flex; flex-direction: row; gap: 10px; align-items: center; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--fg);"><span aria-hidden="true" style="width: 6px; height: 6px; flex-shrink: 0; border-radius: 100px; background-color: var(--accent);"></span><span><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span></span>
-          <span role="cell" style="justify-self: start; padding: 4px 10px; border-radius: 8px; background-color: rgba(var(--fg-rgb),0.06); font-weight: 600; font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.85);"><span style="display: var(--en);">{{ p.ien }}</span><span style="display: var(--ar);">{{ p.iar }}</span></span>
-        </div>
-      </sc-for>
-    </div>
-    <p style="margin: 0; font-weight: 500; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Hot, dusty conditions count as severe use: filters and fluids may need changing sooner. Your owner's manual has the exact schedule for your model.</span><span style="display: var(--ar);">تُعد الظروف الحارة والمغبرة استخداماً شاقاً، وقد تحتاج الفلاتر والسوائل إلى تغيير أبكر. يتضمن دليل المالك الجدول الدقيق لطرازك.</span></p>
-  </section>
-
-  <!-- Routine inspections + genuine parts selection -->
-  <section data-sub="schedule" data-name="Routine inspection" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: 0 var(--px, 28px) calc(32px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
-    <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Multi-point inspection</span><span style="display: var(--ar);">فحص متعدد النقاط</span></h3>
-    <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
-      <sc-for list="{{ inspections }}" as="i" hint-placeholder-count="8">
-        <li style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); box-sizing: border-box;">
-          <span style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
-            <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 14px; height: 14px; background-color: var(--accent); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span></span>
-            <span style="font-weight: 700; font-size: 11px; line-height: 16px; color: rgba(var(--fg-rgb),0.7);">{{ i.num }}</span>
-          </span>
-          <span style="display: flex; flex-direction: column; gap: 2px;">
-            <span style="font-weight: 600; font-size: 14px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ i.en }}</span><span style="display: var(--ar);">{{ i.ar }}</span></span>
-            <span style="display: none;"><span style="display: var(--en);">{{ i.den }}</span><span style="display: var(--ar);">{{ i.dar }}</span></span>
-          </span>
-        </li>
-      </sc-for>
-    </ul>
-    <a href="#parts" style="display: flex; flex-direction: row; gap: 14px; align-items: center; padding: 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); color: var(--fg);">
-      <span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 4px;">
-        <span style="font-weight: 600; font-size: 16px; line-height: 22px;"><span style="display: var(--en);">Choosing genuine parts</span><span style="display: var(--ar);">اختيار القطع الأصلية</span></span>
-        <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Match to your VIN, buy from authorised dealers.</span><span style="display: var(--ar);">طابقها مع رقم الهيكل واشترِ من الوكلاء المعتمدين.</span></span>
-      </span>
-      <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
-    </a>
-  </section>
-
-  <!-- US-5.3 WARRANTY -->
-  <section data-sub="warranty" id="warranty" data-name="Warranty" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 32px 0; box-sizing: border-box;">
-    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
-      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Warranty</span><span style="display: var(--ar);">الضمان</span></h2>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Comprehensive cover, backed by authorised GWM dealers.</span><span style="display: var(--ar);">تغطية شاملة بدعم من وكلاء GWM المعتمدين.</span></p>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 var(--px, 28px);">
-      <sc-for list="{{ warrantyStats }}" as="w" hint-placeholder-count="4">
-        <div style="min-height: 114px; border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; padding: 24px 12px; justify-content: center; align-items: center; box-sizing: border-box; text-align: center;">
-          <div style="display: flex; flex-direction: row; gap: 4px; align-items: flex-end;">
-            <span style="font-weight: 300; font-size: 40px; white-space: nowrap; line-height: 40px; color: var(--fg);">{{ w.v }}</span>
-            <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ w.uen }}</span><span style="display: var(--ar);">{{ w.uar }}</span></span>
+      <div class="ow-sched gx-plate">
+        <div class="ow-sched-top">
+          <div>
+            <h3 aria-live="polite"><span style="display: var(--en);">{{ schedTitleEn }}</span><span style="display: var(--ar);">{{ schedTitleAr }}</span></h3>
+            <p class="ow-sub"><span style="display: var(--en);">Every 10,000 km or 12 months.</span><span style="display: var(--ar);">كل 10,000 كم أو 12 شهراً.</span></p>
           </div>
-          <span style="padding-top: 8px; font-weight: 600; font-size: 10px; line-height: 15px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ w.en }}</span><span style="display: var(--ar);">{{ w.ar }}</span></span>
+          <span aria-hidden="true" class="ow-sched-car" style="background-image: {{ schedImg }};"></span>
         </div>
-      </sc-for>
-    </div>
-    <div data-name="Warranty by model" style="display: flex; flex-direction: column; gap: 12px;">
-      <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 var(--px, 28px);">
-        <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Warranty by model</span><span style="display: var(--ar);">الضمان حسب الطراز</span></h3>
-        <span style="font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Whichever comes first. Terms vary by market.*</span><span style="display: var(--ar);">أيهما أسبق. تختلف الشروط حسب السوق.*</span></span>
-      </div>
-      <div role="group" aria-label="Filter by brand" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 4px var(--px, 28px);">
-        <sc-for list="{{ warrBrands }}" as="wb" hint-placeholder-count="7">
-          <button type="button" onClick="{{ wb.pick }}" aria-pressed="{{ wb.on }}" style="height: 36px; border-radius: 8px; padding: 0 14px; background-color: {{ wb.bg }}; box-shadow: {{ wb.ring }}; color: {{ wb.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;"><span style="display: var(--en);">{{ wb.en }}</span><span style="display: var(--ar);">{{ wb.ar }}</span></button>
-        </sc-for>
-      </div>
-      <div class="gwm-hscroll gwm-carousel" aria-label="Warranty by model — scroll to see more" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
-        <ul style="margin: 0; padding: 0 var(--px, 28px); list-style: none; display: flex; flex-direction: row; gap: 28px; width: max-content;">
-          <sc-for list="{{ modelWarranty }}" as="mw" hint-placeholder-count="4">
-            <li style="width: 300px; flex-shrink: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 20px; color: var(--fg);">
-              <div style="display: flex; flex-direction: column;">
-                <div role="img" aria-label="{{ mw.name }}" style="height: 160px; background: {{ mw.bg }};"></div>
-                <div aria-hidden="true" style="height: 1px; background: linear-gradient(90deg, rgba(var(--fg-rgb),0) 0%, rgba(var(--fg-rgb),0.22) 50%, rgba(var(--fg-rgb),0) 100%);"></div>
-              </div>
-              <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px;">{{ mw.name }}</h3>
-              <dl style="margin: 0; display: flex; flex-direction: column;">
-                <sc-for list="{{ mw.lines }}" as="wl" hint-placeholder-count="3">
-                  <div style="min-height: 48px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid rgba(var(--fg-rgb),0.08); visibility: {{ wl.vis }};">
-                    <dt style="font-weight: 500; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ wl.en }}</span><span style="display: var(--ar);">{{ wl.ar }}</span></dt>
-                    <dd style="margin: 0; font-weight: 600; font-size: 14px; line-height: 20px; text-align: end; white-space: nowrap;"><span style="display: var(--en);">{{ wl.ven }}</span><span style="display: var(--ar);">{{ wl.var }}</span></dd>
-                  </div>
-                </sc-for>
-              </dl>
-            </li>
+        <div class="ow-track" role="tablist" aria-label="Service milestones" style="--p: {{ trackP }};">
+          <sc-for list="{{ milestones }}" as="m" hint-placeholder-count="4">
+            <button type="button" role="tab" class="ow-node" aria-selected="{{ m.on }}" data-past="{{ m.past }}" onClick="{{ m.pick }}"><span aria-hidden="true" class="ow-dot"></span><span class="ow-km">{{ m.km }}</span><span class="ow-mo"><span style="display: var(--en);">{{ m.en }}</span><span style="display: var(--ar);">{{ m.ar }}</span></span></button>
+          </sc-for>
+        </div>
+        <ul class="ow-tasks" role="tabpanel">
+          <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="6">
+            <li><span><span style="display: var(--en);">{{ t.en }}</span><span style="display: var(--ar);">{{ t.ar }}</span></span><span class="ow-tag" data-kind="{{ t.kind }}"><span style="display: var(--en);">{{ t.tagEn }}</span><span style="display: var(--ar);">{{ t.tagAr }}</span></span></li>
           </sc-for>
         </ul>
+        <p class="ow-note"><span style="display: var(--en);">{{ taskNoteEn }}</span><span style="display: var(--ar);">{{ taskNoteAr }}</span></p>
       </div>
-      <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
     </div>
-    <div data-name="Keep your warranty valid" style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
-      <div style="display: flex; flex-direction: column; gap: 4px;">
-        <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Keep your warranty valid</span><span style="display: var(--ar);">حافظ على صلاحية ضمانك</span></h3>
-        
+  </section>
+
+  <section data-sub="schedule" data-name="Parts and maintenance" class="gx-sec ow-sec">
+    <div class="gx-head">
+      <div>
+        <h2 class="gx-h2"><span style="display: var(--en);">Parts &amp; maintenance</span><span style="display: var(--ar);">القطع والصيانة</span></h2>
+        <p class="gx-lead"><span style="display: var(--en);">Genuine parts, made for your vehicle.</span><span style="display: var(--ar);">قطع أصلية مصممة لسيارتك.</span></p>
       </div>
-      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
-        <sc-for list="{{ keepValid }}" as="kv" hint-placeholder-count="4">
-          <li style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
-            <span style="width: 28px; height: 28px; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; font-weight: 600; font-size: 13px; color: var(--fg);">{{ kv.n }}</span>
-            <span style="display: flex; flex-direction: column; gap: 2px;">
-              <span style="font-weight: 600; font-size: 14px; line-height: 20px; color: var(--fg);"><span style="display: var(--en);">{{ kv.en }}</span><span style="display: var(--ar);">{{ kv.ar }}</span></span>
-              <span style="display: none;"><span style="display: var(--en);">{{ kv.den }}</span><span style="display: var(--ar);">{{ kv.dar }}</span></span>
-            </span>
+    </div>
+    <div class="ow-two">
+      <div class="ow-panel gx-plate" data-name="Replacement intervals">
+        <h3 class="ow-h3"><span style="display: var(--en);">When to replace parts</span><span style="display: var(--ar);">متى تستبدل القطع</span></h3>
+        <ul class="ow-list" aria-label="Recommended replacement intervals">
+          <li class="ow-list-h" aria-hidden="true"><span><span style="display: var(--en);">Part</span><span style="display: var(--ar);">القطعة</span></span><span><span style="display: var(--en);">Replace every</span><span style="display: var(--ar);">الاستبدال كل</span></span></li>
+          <sc-for list="{{ parts }}" as="p" hint-placeholder-count="9">
+            <li><span><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span><span><span style="display: var(--en);">{{ p.ien }}</span><span style="display: var(--ar);">{{ p.iar }}</span></span></li>
+          </sc-for>
+        </ul>
+        <p class="ow-note"><span style="display: var(--en);">Hot, dusty conditions count as severe use: filters and fluids may need changing sooner. Your owner's manual has the exact schedule for your model.</span><span style="display: var(--ar);">تُعد الظروف الحارة والمغبرة استخداماً شاقاً، وقد تحتاج الفلاتر والسوائل إلى تغيير أبكر. يتضمن دليل المالك الجدول الدقيق لطرازك.</span></p>
+      </div>
+      <div class="ow-panel gx-plate" data-name="Routine inspection">
+        <h3 class="ow-h3"><span style="display: var(--en);">Multi-point inspection</span><span style="display: var(--ar);">فحص متعدد النقاط</span></h3>
+        <ul class="ow-checks">
+          <sc-for list="{{ inspections }}" as="i" hint-placeholder-count="8">
+            <li><span aria-hidden="true" class="ow-check"></span><span><b><span style="display: var(--en);">{{ i.en }}</span><span style="display: var(--ar);">{{ i.ar }}</span></b><br><span class="ow-d"><span style="display: var(--en);">{{ i.den }}</span><span style="display: var(--ar);">{{ i.dar }}</span></span></span></li>
+          </sc-for>
+        </ul>
+        <a href="#parts" class="ow-link"><span><b><span style="display: var(--en);">Choosing genuine parts</span><span style="display: var(--ar);">اختيار القطع الأصلية</span></b><span><span style="display: var(--en);">Match to your VIN, buy from authorised dealers.</span><span style="display: var(--ar);">طابقها مع رقم الهيكل واشترِ من الوكلاء المعتمدين.</span></span></span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== US-5.3 WARRANTY ===== -->
+  <section data-sub="warranty" id="warranty" data-name="Warranty" class="gx-sec ow-sec">
+    <div class="ow-block">
+      <div class="gx-head"><h2 class="gx-h2"><span style="display: var(--en);">Warranty</span><span style="display: var(--ar);">الضمان</span></h2></div>
+      <dl class="gx-figs ow-figs">
+        <sc-for list="{{ warrantyStats }}" as="w" hint-placeholder-count="4">
+          <div class="gx-fig"><dt><span style="display: var(--en);">{{ w.en }}</span><span style="display: var(--ar);">{{ w.ar }}</span></dt><dd>{{ w.v }}<small><span style="display: var(--en);">{{ w.uen }}</span><span style="display: var(--ar);">{{ w.uar }}</span></small></dd></div>
+        </sc-for>
+      </dl>
+    </div>
+    <div class="ow-block" data-name="Warranty by model">
+      <div class="ow-whead">
+        <div>
+          <h3 class="ow-h3"><span style="display: var(--en);">Warranty by model</span><span style="display: var(--ar);">الضمان حسب الطراز</span></h3>
+          <p class="ow-sub"><span style="display: var(--en);">Whichever comes first. Terms vary by market.*</span><span style="display: var(--ar);">أيهما أسبق. تختلف الشروط حسب السوق.*</span></p>
+        </div>
+        <div class="gx-bar ow-logos" role="group" aria-label="Filter by brand">
+          <sc-for list="{{ warrBrands }}" as="wb" hint-placeholder-count="7">
+            <button type="button" class="gx-chip" onClick="{{ wb.pick }}" aria-pressed="{{ wb.on }}" aria-label="{{ wb.en }}"><span style="display: {{ wb.textDisp }};"><span style="display: var(--en);">{{ wb.en }}</span><span style="display: var(--ar);">{{ wb.ar }}</span></span><span aria-hidden="true" class="gx-logo" style="display: {{ wb.logoDisp }}; --logo: {{ wb.logo }}; --ratio: {{ wb.ratio }};"></span></button>
+          </sc-for>
+        </div>
+      </div>
+      <ul class="ow-grid ow-grid-4">
+        <sc-for list="{{ modelWarranty }}" as="mw" hint-placeholder-count="4">
+          <li class="ow-wcard gx-plate">
+            <span aria-hidden="true" class="ow-wpic" data-empty="{{ mw.empty }}" style="background-image: {{ mw.img }};"><span class="gx-logo" style="--logo: {{ mw.logo }}; --ratio: {{ mw.ratio }};"></span></span>
+            <b>{{ mw.name }}</b>
+            <dl>
+              <sc-for list="{{ mw.lines }}" as="wl" hint-placeholder-count="1">
+                <div><dt><span style="display: var(--en);">{{ wl.en }}</span><span style="display: var(--ar);">{{ wl.ar }}</span></dt><dd><span style="display: var(--en);">{{ wl.ven }}</span><span style="display: var(--ar);">{{ wl.var }}</span></dd></div>
+              </sc-for>
+            </dl>
           </li>
+        </sc-for>
+      </ul>
+    </div>
+    <div class="ow-block" data-name="Keep your warranty valid">
+      <div class="gx-head" style="margin-bottom: 24px;"><h3 class="ow-h3"><span style="display: var(--en);">Keep your warranty valid</span><span style="display: var(--ar);">حافظ على صلاحية ضمانك</span></h3></div>
+      <ol class="ow-grid ow-grid-4 ow-steps4">
+        <sc-for list="{{ keepValid }}" as="kv" hint-placeholder-count="4">
+          <li class="gx-plate"><span class="ow-num">{{ kv.n }}</span><span><b><span style="display: var(--en);">{{ kv.en }}</span><span style="display: var(--ar);">{{ kv.ar }}</span></b><br><span class="ow-d"><span style="display: var(--en);">{{ kv.den }}</span><span style="display: var(--ar);">{{ kv.dar }}</span></span></span></li>
         </sc-for>
       </ol>
     </div>
-    <div style="display: flex; flex-direction: column; border-top: 1px solid var(--line-strong);">
+    <div class="ow-block ow-acc">
       <sc-for list="{{ warrantyAcc }}" as="a" hint-placeholder-count="3">
-        <div style="border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column;">
-          <button type="button" onClick="{{ a.toggle }}" aria-expanded="{{ a.open }}" style="height: 60px; display: flex; flex-direction: row; padding: 18px var(--px, 28px); justify-content: space-between; align-items: center; box-sizing: border-box; color: var(--fg); text-align: start;">
-            <span style="font-family: var(--font); font-weight: 600; font-size: 18px; line-height: 1;"><span style="display: var(--en);">{{ a.en }}</span><span style="display: var(--ar);">{{ a.ar }}</span></span>
-            <span aria-hidden="true" style="width: 24px; height: 24px; flex-shrink: 0; background-color: {{ a.iconColor }}; mask: {{ a.icon }} center / contain no-repeat;"></span>
-          </button>
+        <div class="ow-acc-item gx-plate">
+          <button type="button" class="ow-acc-btn" onClick="{{ a.toggle }}" aria-expanded="{{ a.open }}"><span><span style="display: var(--en);">{{ a.en }}</span><span style="display: var(--ar);">{{ a.ar }}</span></span><span aria-hidden="true" class="ow-pm"></span></button>
           <sc-if value="{{ a.open }}" hint-placeholder-val="{{ false }}">
-            <ul class="gwm-dgrid gwm-dg-many" style="margin: 0; padding: 0 20px 24px 20px; list-style: none; display: flex; flex-direction: column; gap: 8px;">
+            <ul class="ow-acc-list">
               <sc-for list="{{ a.items }}" as="it" hint-placeholder-count="4">
-                <li class="gwm-dcard" style="display: flex; flex-direction: row; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
-                  <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 100px; display: flex; justify-content: center; align-items: center; background-color: {{ it.badgeBg }}; box-shadow: {{ it.badgeRing }}; font-weight: 600; font-size: 13px; color: var(--fg);">
-                    <span style="display: {{ it.showIcon }}; width: 14px; height: 14px; background-color: {{ it.iconColor }}; mask: {{ it.icon }} center / contain no-repeat;"></span>
-                    <span style="display: {{ it.showNum }};">{{ it.n }}</span>
-                  </span>
-                  <span style="display: flex; flex-direction: column; gap: 2px; padding-top: 5px;">
-                    <span style="font-weight: 600; font-size: 15px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span>
-                    <span style="display: {{ it.descDisp }}; font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ it.den }}</span><span style="display: var(--ar);">{{ it.dar }}</span></span>
-                  </span>
+                <li>
+                  <span class="ow-badge2" style="background-color: {{ it.badgeBg }}; box-shadow: {{ it.badgeRing }};"><span style="display: {{ it.showIcon }}; width: 14px; height: 14px; background-color: {{ it.iconColor }}; -webkit-mask: {{ it.icon }} center / contain no-repeat; mask: {{ it.icon }} center / contain no-repeat;"></span><span style="display: {{ it.showNum }};">{{ it.n }}</span></span>
+                  <span><b><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></b><span class="ow-d" style="display: {{ it.descDisp }};"><span style="display: var(--en);">{{ it.den }}</span><span style="display: var(--ar);">{{ it.dar }}</span></span></span>
                 </li>
               </sc-for>
             </ul>
@@ -316,141 +564,97 @@
     </div>
   </section>
 
-  <!-- US-5.3 ROADSIDE ASSISTANCE -->
-  <section data-sub="warranty" id="roadside" data-name="Roadside assistance" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box;">
-    <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Roadside assistance</span><span style="display: var(--ar);">المساعدة على الطريق</span></h2>
-    <div data-name="Roadside card" class="gwm-block" style="position: relative; margin: 0 calc(-1 * var(--px, 28px)); display: flex; flex-direction: column; gap: 20px; padding: 40px var(--bpx, 28px); box-sizing: border-box; color: var(--fg);">
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <span style="font-weight: 600; font-size: 20px; line-height: 26px;"><span style="display: var(--en);">24/7 Roadside Assistance</span><span style="display: var(--ar);">المساعدة على الطريق 24/7</span></span>
-        <span style="font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Help across the region, day or night.</span><span style="display: var(--ar);">مساعدة في أنحاء المنطقة، ليلاً أو نهاراً.</span></span>
+  <!-- ===== US-5.3 ROADSIDE ASSISTANCE ===== -->
+  <section data-sub="warranty" id="roadside" data-name="Roadside assistance" class="gx-sec ow-sec">
+    <div class="gx-head"><h2 class="gx-h2"><span style="display: var(--en);">Roadside assistance</span><span style="display: var(--ar);">المساعدة على الطريق</span></h2></div>
+    <div class="ow-two">
+      <div class="ow-panel gx-plate ow-road">
+        <div>
+          <b class="ow-big"><span style="display: var(--en);">24/7 Roadside Assistance</span><span style="display: var(--ar);">المساعدة على الطريق 24/7</span></b>
+          <p class="ow-sub" style="font-size: 16px; line-height: 24px;"><span style="display: var(--en);">Help across the region, day or night.</span><span style="display: var(--ar);">مساعدة في أنحاء المنطقة، ليلاً أو نهاراً.</span></p>
+        </div>
+        <ul class="ow-feats">
+          <sc-for list="{{ roadsideChips }}" as="rc" hint-placeholder-count="3">
+            <li><span aria-hidden="true"><span class="ow-ic" style="--i: url(assets/icons/{{ rc.icon }}-light.svg);"></span></span><span><span style="display: var(--en);">{{ rc.en }}</span><span style="display: var(--ar);">{{ rc.ar }}</span></span></li>
+          </sc-for>
+        </ul>
+        <button type="button" class="gx-btn gx-btn-p" onClick="{{ openPop }}" aria-haspopup="dialog" style="align-self: flex-start;"><span style="display: var(--en);">Roadside assistance</span><span style="display: var(--ar);">المساعدة على الطريق</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
       </div>
-      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
-        <sc-for list="{{ roadsideChips }}" as="rc" hint-placeholder-count="3">
-          <li style="display: flex; flex-direction: row; gap: 6px; align-items: center; height: 36px; padding: 0 14px; box-sizing: border-box; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); font-weight: 600; font-size: 12px; line-height: 18px;"><span aria-hidden="true" style="width: 16px; height: 16px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/{{ rc.icon }}-light.svg) center / contain no-repeat;"></span><span><span style="display: var(--en);">{{ rc.en }}</span><span style="display: var(--ar);">{{ rc.ar }}</span></span></li>
-        </sc-for>
-      </ul>
-      <a class="gwm-btn" href="#" target="_blank" rel="noopener" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
-        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Roadside assistance</span><span style="display: var(--ar);">المساعدة على الطريق</span></span>
-        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
-      </a>
-      <span style="font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Opens your local GWM dealer website.</span><span style="display: var(--ar);">يفتح موقع وكيل GWM المحلي.</span></span>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 16px;">
-      <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">What to do in case of</span><span style="display: var(--ar);">ماذا تفعل في حالة</span></span>
-      <div role="tablist" aria-label="Emergency type" style="display: flex; flex-direction: row; gap: 24px;">
-        <sc-for list="{{ emergTabs }}" as="e" hint-placeholder-count="3">
-          <button type="button" role="tab" aria-selected="{{ e.on }}" onClick="{{ e.pick }}" style="height: 35px; display: flex; flex-direction: column; gap: 12px; align-items: center; color: {{ e.color }};">
-            <span style="font-family: var(--font); font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">{{ e.en }}</span><span style="display: var(--ar);">{{ e.ar }}</span></span>
-            <span style="align-self: stretch; height: 2px; background-color: {{ e.line }};"></span>
-          </button>
-        </sc-for>
+      <div class="ow-panel gx-plate">
+        <span class="ow-label" id="emerg-label"><span style="display: var(--en);">What to do in case of</span><span style="display: var(--ar);">ماذا تفعل في حالة</span></span>
+        <div class="ow-seg" role="tablist" aria-labelledby="emerg-label">
+          <sc-for list="{{ emergTabs }}" as="e" hint-placeholder-count="3">
+            <button type="button" role="tab" aria-selected="{{ e.on }}" onClick="{{ e.pick }}"><span style="display: var(--en);">{{ e.en }}</span><span style="display: var(--ar);">{{ e.ar }}</span></button>
+          </sc-for>
+        </div>
+        <ol class="ow-steps" role="tabpanel">
+          <sc-for list="{{ emergSteps }}" as="s" hint-placeholder-count="4">
+            <li><span class="ow-num" style="background-color: var(--surface);">{{ s.n }}</span><span><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span></li>
+          </sc-for>
+        </ol>
       </div>
-      <ol role="tabpanel" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px;">
-        <sc-for list="{{ emergSteps }}" as="s" hint-placeholder-count="4">
-          <li style="display: flex; flex-direction: row; gap: 14px; align-items: flex-start;">
-            <span style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 100px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; font-weight: 600; font-size: 13px; color: var(--fg);">{{ s.n }}</span>
-            <span style="padding-top: 3px; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></span>
-          </li>
-        </sc-for>
-      </ol>
     </div>
   </section>
 
-  <!-- US-5.4 GENUINE PARTS & ACCESSORIES -->
-  <section data-sub="parts" id="parts" data-name="Genuine parts &amp; accessories" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; padding: 64px 0 32px 0; box-sizing: border-box;">
-    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
-      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Genuine parts &amp; accessories</span><span style="display: var(--ar);">قطع الغيار والإكسسوارات الأصلية</span></h2>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Perfect fit, lasting quality and protected value.</span><span style="display: var(--ar);">ملاءمة مثالية وجودة تدوم وقيمة محفوظة.</span></p>
-    </div>
-    <div class="gwm-hscroll gwm-carousel" aria-label="Parts and accessories categories — scroll to see more" style="overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px, 28px);">
-      <div style="display: flex; flex-direction: row; gap: 16px; padding: 0 var(--px, 28px); width: max-content;">
-        <sc-for list="{{ partCats }}" as="pc" hint-placeholder-count="4">
-          <article style="position: relative; width: 230px; height: 280px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); flex-shrink: 0; scroll-snap-align: start; color: rgb(255,255,255);">
-            <div style="position: absolute; inset: 0; background: {{ pc.bg }}"></div>
-            <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19,18,26,0.05) 34%, rgba(19,18,26,0.8) 58%, rgba(19,18,26,0.97) 100%);"></div>
-            <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 6px; padding: 20px; box-sizing: border-box;">
-              <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px;"><span style="display: var(--en);">{{ pc.en }}</span><span style="display: var(--ar);">{{ pc.ar }}</span></h3>
-              <p style="margin: 0; font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">{{ pc.den }}</span><span style="display: var(--ar);">{{ pc.dar }}</span></p>
-            </div>
-          </article>
-        </sc-for>
-      </div>
-    </div>
-    <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
-
-    <div data-name="Compatibility" style="display: flex; flex-direction: column; gap: 16px; margin: 0 var(--px, 28px); padding: 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05);">
-      <div style="display: flex; flex-direction: column; gap: 4px;">
-        <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Check compatibility</span><span style="display: var(--ar);">تحقق من التوافق</span></h3>
-        <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Select your model to see which accessories fit.</span><span style="display: var(--ar);">اختر طرازك لمعرفة الإكسسوارات المناسبة.</span></span>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
-        <sc-for list="{{ fitDropdowns }}" as="dd" hint-placeholder-count="2">
-          <div style="position: relative; display: flex; flex-direction: column; gap: 6px; z-index: {{ dd.z }}; min-width: 0;">
-            <span id="{{ dd.labelId }}" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ dd.en }}</span><span style="display: var(--ar);">{{ dd.ar }}</span></span>
-            <button type="button" onClick="{{ dd.toggle }}" aria-haspopup="listbox" aria-expanded="{{ dd.open }}" aria-labelledby="{{ dd.labelId }}" style="height: 48px; border-radius: 12px; background-color: var(--bg); box-shadow: {{ dd.ring }}; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; padding: 0 14px; box-sizing: border-box; color: var(--fg); text-align: start;">
-              <span style="font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ dd.value }}</span>
-              <span aria-hidden="true" style="width: 12px; height: 12px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: rotate({{ dd.rot }}deg); transition: transform .2s;"></span>
-            </button>
-            <sc-if value="{{ dd.open }}" hint-placeholder-val="{{ false }}">
-              <ul role="listbox" aria-labelledby="{{ dd.labelId }}" style="position: absolute; top: 76px; left: 0; right: 0; margin: 0; padding: 6px; list-style: none; max-height: 260px; overflow-y: auto; border-radius: 12px; background-color: var(--surface); box-shadow: 0 12px 32px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(var(--fg-rgb),0.12);">
-                <sc-for list="{{ dd.options }}" as="o" hint-placeholder-count="5">
-                  <li role="option" aria-selected="{{ o.on }}">
-                    <button type="button" onClick="{{ o.pick }}" style="width: 100%; min-height: 44px; border-radius: 8px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; padding: 0 10px; box-sizing: border-box; background-color: {{ o.bg }}; color: var(--fg); text-align: start; font-weight: {{ o.weight }}; font-size: 14px; line-height: 20px;">
-                      <span>{{ o.label }}</span>
-                      <span aria-hidden="true" style="display: {{ o.chk }}; width: 14px; height: 14px; flex-shrink: 0; background-color: var(--accent); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
-                    </button>
-                  </li>
-                </sc-for>
-              </ul>
-            </sc-if>
-          </div>
-        </sc-for>
-      </div>
-      <ul aria-live="polite" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
-        <sc-for list="{{ fitList }}" as="f" hint-placeholder-count="5">
-          <li style="min-height: 48px; display: flex; flex-direction: row; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid rgba(var(--fg-rgb),0.07);">
-            <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: var(--fg);"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></span>
-            <span style="flex-shrink: 0; display: flex; flex-direction: row; gap: 6px; align-items: center; font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1px * var(--ls)); text-transform: uppercase; color: {{ f.color }};">
-              <span style="display: {{ f.showChk }}; width: 14px; height: 14px; background-color: var(--accent-check); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span>
-              <span><span style="display: var(--en);">{{ f.sen }}</span><span style="display: var(--ar);">{{ f.sar }}</span></span>
-            </span>
-          </li>
-        </sc-for>
-      </ul>
-    </div>
-
-    <div data-name="Genuine vs aftermarket" style="display: flex; flex-direction: column; gap: 16px; padding: 16px var(--px, 28px) 0 var(--px, 28px);">
-      <h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 26px; color: var(--fg);"><span style="display: var(--en);">Genuine vs aftermarket</span><span style="display: var(--ar);">الأصلية مقابل التجارية</span></h3>
-      <div role="table" aria-label="Genuine vs aftermarket parts" style="display: flex; flex-direction: column;">
-        <div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding-bottom: 10px;">
-          <span role="columnheader"></span>
-          <span role="columnheader" style="text-align: center; font-weight: 600; font-size: 13px; line-height: 18px; color: var(--fg);"><span style="display: var(--en);">GWM Genuine</span><span style="display: var(--ar);">GWM الأصلية</span></span>
-          <span role="columnheader" style="text-align: center; font-weight: 700; font-size: 13px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Aftermarket</span><span style="display: var(--ar);">تجارية</span></span>
+  <!-- ===== US-5.4 GENUINE PARTS & ACCESSORIES ===== -->
+  <section data-sub="parts" id="parts" data-name="Genuine parts &amp; accessories" class="gx-sec ow-sec">
+    <ul class="ow-grid ow-grid-4" aria-label="Parts and accessories categories">
+      <sc-for list="{{ partCats }}" as="pc" hint-placeholder-count="4">
+        <li class="ow-feat gx-plate">
+          <span aria-hidden="true" class="ow-feat-ic"><span class="ow-ic" style="--i: url(assets/icons/{{ pc.icon }}.svg);"></span></span>
+          <span class="ow-feat-t"><b><span style="display: var(--en);">{{ pc.en }}</span><span style="display: var(--ar);">{{ pc.ar }}</span></b><span><span style="display: var(--en);">{{ pc.den }}</span><span style="display: var(--ar);">{{ pc.dar }}</span></span></span>
+        </li>
+      </sc-for>
+    </ul>
+  </section>
+  <section data-sub="parts" data-name="Compatibility and comparison" class="gx-sec ow-sec">
+    <div class="ow-two">
+      <div class="ow-panel gx-plate" data-name="Compatibility">
+        <div>
+          <h3 class="ow-h3"><span style="display: var(--en);">Check compatibility</span><span style="display: var(--ar);">تحقق من التوافق</span></h3>
+          <p class="ow-sub"><span style="display: var(--en);">Select your model to see which accessories fit.</span><span style="display: var(--ar);">اختر طرازك لمعرفة الإكسسوارات المناسبة.</span></p>
         </div>
-        <sc-for list="{{ versus }}" as="vs" hint-placeholder-count="5">
-          <div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 10px 0; border-top: 1px solid rgba(var(--fg-rgb),0.07); align-items: center;">
-            <span role="rowheader" style="font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.8);"><span style="display: var(--en);">{{ vs.en }}</span><span style="display: var(--ar);">{{ vs.ar }}</span></span>
-            <span role="cell" aria-label="Yes" style="min-height: 40px; border-radius: 12px; background-color: var(--surface); display: flex; justify-content: center; align-items: center;"><span style="width: 18px; height: 18px; background-color: var(--accent-check); mask: url(assets/icons/check-sm.svg) center / contain no-repeat;"></span></span>
-            <span role="cell" style="min-height: 40px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.05); display: flex; justify-content: center; align-items: center; padding: 4px; text-align: center; font-weight: 600; font-size: 11px; line-height: 15px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">{{ vs.aen }}</span><span style="display: var(--ar);">{{ vs.aar }}</span></span>
+        <div class="ow-step">
+          <span class="ow-label" id="fit-brand"><span style="display: var(--en);">Brand</span><span style="display: var(--ar);">العلامة</span></span>
+          <div class="gx-bar ow-logos ow-g3 ow-fitbar" role="group" aria-labelledby="fit-brand">
+            <sc-for list="{{ fitBrandChips }}" as="fb" hint-placeholder-count="6">
+              <button type="button" class="gx-chip" onClick="{{ fb.pick }}" aria-pressed="{{ fb.on }}" aria-label="{{ fb.label }}"><span aria-hidden="true" class="gx-logo" style="--logo: {{ fb.logo }}; --ratio: {{ fb.ratio }};"></span></button>
+            </sc-for>
           </div>
-        </sc-for>
+        </div>
+        <div class="ow-step" style="padding-top: 0; border-top: 0;">
+          <span class="ow-label" id="fit-model"><span style="display: var(--en);">Model</span><span style="display: var(--ar);">الطراز</span></span>
+          <div class="gx-bar ow-chips ow-fitmodels" role="group" aria-labelledby="fit-model">
+            <sc-for list="{{ fitModelChips }}" as="fm" hint-placeholder-count="4">
+              <button type="button" class="gx-chip" onClick="{{ fm.pick }}" aria-pressed="{{ fm.on }}">{{ fm.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <ul class="ow-fit" aria-live="polite">
+          <sc-for list="{{ fitList }}" as="f" hint-placeholder-count="5">
+            <li data-ok="{{ f.ok }}"><span><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></span><span><span style="display: var(--en);">{{ f.sen }}</span><span style="display: var(--ar);">{{ f.sar }}</span></span></li>
+          </sc-for>
+        </ul>
+      </div>
+      <div class="ow-panel gx-plate" data-name="Genuine vs aftermarket">
+        <h3 class="ow-h3"><span style="display: var(--en);">Genuine vs aftermarket</span><span style="display: var(--ar);">الأصلية مقابل التجارية</span></h3>
+        <div class="ow-vs" role="table" aria-label="Genuine vs aftermarket parts">
+          <span role="columnheader"></span>
+          <span role="columnheader"><span style="display: var(--en);">GWM Genuine</span><span style="display: var(--ar);">GWM الأصلية</span></span>
+          <span role="columnheader"><span style="display: var(--en);">Aftermarket</span><span style="display: var(--ar);">تجارية</span></span>
+          <sc-for list="{{ versus }}" as="vs" hint-placeholder-count="5">
+            <span role="rowheader"><span style="display: var(--en);">{{ vs.en }}</span><span style="display: var(--ar);">{{ vs.ar }}</span></span><span role="cell" aria-label="Yes"><span aria-hidden="true" class="ow-yes"></span></span><span role="cell"><span style="display: var(--en);">{{ vs.aen }}</span><span style="display: var(--ar);">{{ vs.aar }}</span></span>
+          </sc-for>
+        </div>
       </div>
     </div>
-
-    <div data-name="Parts warranty &amp; purchase" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px var(--px, 28px) 0 var(--px, 28px);">
-      <div style="border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; gap: 8px; padding: 20px 16px; box-sizing: border-box;">
-        <span style="font-weight: 300; font-size: 36px; line-height: 40px; color: var(--fg);"><span style="display: var(--en);">12 mo</span><span style="display: var(--ar);">12 شهراً</span></span>
-        <span style="font-weight: 500; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Parts warranty when dealer-fitted</span><span style="display: var(--ar);">ضمان القطع عند التركيب لدى الوكيل</span></span>
-      </div>
-      <div style="border-radius: 16px; background-color: var(--surface); display: flex; flex-direction: column; gap: 8px; padding: 20px 16px; box-sizing: border-box;">
-        <span style="font-weight: 300; font-size: 36px; line-height: 40px; color: var(--fg);"><span style="display: var(--en);">Fitted</span><span style="display: var(--ar);">التركيب</span></span>
-        <span style="font-weight: 500; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">By GWM-trained technicians</span><span style="display: var(--ar);">بواسطة فنيين مدربين من GWM</span></span>
-      </div>
+    <div class="ow-panel gx-plate ow-pw" data-name="Parts warranty and purchase">
+      <dl class="gx-figs">
+        <div class="gx-fig"><dt><span style="display: var(--en);">Parts warranty when dealer-fitted</span><span style="display: var(--ar);">ضمان القطع عند التركيب لدى الوكيل</span></dt><dd><span style="display: var(--en);">12 mo</span><span style="display: var(--ar);">12 شهراً</span></dd></div>
+        <div class="gx-fig"><dt><span style="display: var(--en);">By GWM-trained technicians</span><span style="display: var(--ar);">بواسطة فنيين مدربين من GWM</span></dt><dd><span style="display: var(--en);">Fitted</span><span style="display: var(--ar);">التركيب</span></dd></div>
+      </dl>
+      <a class="gx-btn gx-btn-g" href="Dealers.dc.html" style="align-self: flex-start;"><span aria-hidden="true" class="gx-ico" style="--i: url(assets/icons/pin.svg);"></span><span style="display: var(--en);">Find an authorised dealer</span><span style="display: var(--ar);">ابحث عن وكيل معتمد</span></a>
     </div>
-    <a class="gwm-btn-ghost" href="Dealers.dc.html" style="margin: 0 var(--px, 28px); height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 16px 0; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
-      <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/pin.svg) center / contain no-repeat;"></span>
-      <span style="font-weight: 700; font-size: 14px; text-align: center; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Find an authorised dealer</span><span style="display: var(--ar);">ابحث عن وكيل معتمد</span></span>
-    </a>
   </section>
 
   <!-- US-5.5 RECALLS -->
@@ -515,83 +719,48 @@
     </ul>
   </section>
 
-  <!-- SERVICE BOOKING & ENQUIRY FORM -->
-  <section data-sub="enquiry" id="enquiry" data-name="Service enquiry" style="position: relative; z-index: 1; overflow: hidden; border-radius: 20px; background-color: var(--surface); display: flex; flex-direction: column; gap: 24px; margin-top: 32px; padding: 40px 20px; box-sizing: border-box; scroll-margin-top: 80px;">
-    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 8px;">
-      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Service booking &amp; enquiry</span><span style="display: var(--ar);">حجز الخدمة والاستفسارات</span></h2>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">For service complaints or enquiries, please write to </span><span style="display: var(--ar);">للشكاوى أو الاستفسارات المتعلقة بالخدمة، يرجى مراسلتنا على </span><a href="mailto:gwm@gwm.cn" style="color: var(--fg); font-weight: 700; text-decoration: underline;">gwm@gwm.cn</a><span style="display: var(--en);"> or submit your request through the form below.</span><span style="display: var(--ar);"> أو إرسال طلبك عبر النموذج أدناه.</span></p>
-    </div>
-    <sc-if value="{{ enqSent }}" hint-placeholder-val="{{ false }}">
-      <div role="status" style="display: flex; flex-direction: row; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 16px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.08);">
-        <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 16px; height: 16px; background-color: var(--accent-check); mask: url(assets/icons/check.svg) center / contain no-repeat;"></span></span>
-        <span style="display: flex; flex-direction: column; gap: 4px;">
-          <span style="font-weight: 700; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">Request sent</span><span style="display: var(--ar);">تم إرسال الطلب</span></span>
-          <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Thank you. Our team will contact you shortly.</span><span style="display: var(--ar);">شكراً لك. سيتواصل معك فريقنا قريباً.</span></span>
-        </span>
-      </div>
-    </sc-if>
-    <form onSubmit="{{ sendEnq }}" style="display: flex; flex-direction: column; gap: 12px; padding: 0 8px;">
-      <sc-for list="{{ enqSelectsTop }}" as="f" hint-placeholder-count="1">
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="{{ f.id }}" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label>
-          <span style="position: relative; display: block;">
-            <select id="{{ f.id }}" name="{{ f.id }}" required="{{ f.req }}" style="width: 100%; height: 48px; border-radius: 12px; border: 0; appearance: none; -webkit-appearance: none; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 0 40px 0 14px; font-family: var(--font); font-weight: 600; font-size: 14px; color: var(--fg);">
-              <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
-            </select>
-            <span aria-hidden="true" style="position: absolute; top: 18px; inset-inline-end: 16px; width: 12px; height: 12px; background-color: var(--fg); mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: rotate(90deg); pointer-events: none;"></span>
-          </span>
-        </div>
-      </sc-for>
-      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
-        <sc-for list="{{ enqNames }}" as="f" hint-placeholder-count="2">
-          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
-            <label for="{{ f.id }}" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label>
-            <input id="{{ f.id }}" name="{{ f.id }}" type="text" required="" autocomplete="{{ f.ac }}" style="width: 100%; height: 48px; border-radius: 12px; border: 0; box-sizing: border-box; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 0 14px; font-family: var(--font); font-weight: 600; font-size: 14px; color: var(--fg);">
-          </div>
-        </sc-for>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 6px;">
-        <label for="enq-email" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Email address *</span><span style="display: var(--ar);">البريد الإلكتروني *</span></label>
-        <input id="enq-email" name="email" type="email" required="" autocomplete="email" dir="ltr" style="height: 48px; border-radius: 12px; border: 0; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 0 14px; font-family: var(--font); font-weight: 600; font-size: 14px; color: var(--fg);">
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 6px;">
-        <label for="enq-mobile" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Mobile number *</span><span style="display: var(--ar);">رقم الجوال *</span></label>
-        <span dir="ltr" style="display: flex; flex-direction: row; gap: 8px;">
-          <span style="height: 48px; min-width: 64px; border-radius: 12px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); display: flex; justify-content: center; align-items: center; font-weight: 600; font-size: 14px; color: var(--fg);">{{ enqDial }}</span>
-          <input id="enq-mobile" name="mobile" type="tel" required="" autocomplete="tel-national" style="flex: 1 1 0; min-width: 0; height: 48px; border-radius: 12px; border: 0; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 0 14px; font-family: var(--font); font-weight: 600; font-size: 14px; color: var(--fg);">
-        </span>
-      </div>
-      <sc-for list="{{ enqSelects }}" as="f" hint-placeholder-count="3">
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label for="{{ f.id }}" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label>
-          <span style="position: relative; display: block;">
-            <select id="{{ f.id }}" name="{{ f.id }}" required="{{ f.req }}" onChange="{{ f.change }}" style="width: 100%; height: 48px; border-radius: 12px; border: 0; appearance: none; -webkit-appearance: none; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 0 40px 0 14px; font-family: var(--font); font-weight: 600; font-size: 14px; color: var(--fg);">
-              <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
-            </select>
-            <span aria-hidden="true" style="position: absolute; top: 18px; inset-inline-end: 16px; width: 12px; height: 12px; background-color: var(--fg); mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: rotate(90deg); pointer-events: none;"></span>
-          </span>
-        </div>
-      </sc-for>
-      <div style="display: flex; flex-direction: column; gap: 6px;">
-        <label for="enq-vin" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">VIN (vehicle identification number) *</span><span style="display: var(--ar);">رقم هيكل المركبة (VIN) *</span></label>
-        <input id="enq-vin" name="vin" type="text" required="" minlength="17" maxlength="17" placeholder="17 CHARACTERS" aria-describedby="enq-vin-hint" dir="ltr" autocomplete="off" style="height: 48px; border-radius: 12px; border: 0; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 0 14px; font-family: var(--font); font-weight: 600; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg);">
-        <span id="enq-vin-hint" style="font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Found on your registration card or at the bottom of the windscreen.</span><span style="display: var(--ar);">تجده في استمارة المركبة أو أسفل الزجاج الأمامي.</span></span>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 6px;">
-        <label for="enq-msg" style="font-weight: 700; font-size: 11px; line-height: 16px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Message *</span><span style="display: var(--ar);">الرسالة *</span></label>
-        <textarea id="enq-msg" name="message" required="" rows="5" style="border-radius: 12px; border: 0; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 12px 14px; font-family: var(--font); font-weight: 500; font-size: 14px; line-height: 21px; color: var(--fg); resize: vertical;"></textarea>
-      </div>
-      <span style="font-weight: 500; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">* Required field</span><span style="display: var(--ar);">* حقل مطلوب</span></span>
-      <button class="gwm-btn" type="submit" style="height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--bg);">
-        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Submit request</span><span style="display: var(--ar);">إرسال الطلب</span></span>
-        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
-      </button>
-    </form>
-  </section>
-  <p style="position: relative; z-index: 1; margin: 0; padding: 24px var(--px, 28px) 0 var(--px, 28px); font-weight: 500; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7); display: none"><span style="display: var(--en);">Terms vary by model and country. See your warranty booklet or dealer.</span><span style="display: var(--ar);">تختلف الشروط حسب الطراز والدولة. راجع كتيّب الضمان أو الوكيل.</span></p>
 
+  <!-- ===== SERVICE BOOKING & ENQUIRY FORM ===== -->
+  <section data-sub="enquiry" id="enquiry" data-name="Service enquiry" class="gx-sec ow-sec">
+    <div class="ow-formwrap">
+      <h2 class="gx-h2"><span style="display: var(--en);">Service booking &amp; enquiry</span><span style="display: var(--ar);">حجز الخدمة والاستفسارات</span></h2>
+      <p><span style="display: var(--en);">For service complaints or enquiries, please write to </span><span style="display: var(--ar);">للشكاوى أو الاستفسارات المتعلقة بالخدمة، يرجى مراسلتنا على </span><a href="mailto:gwm@gwm.cn">gwm@gwm.cn</a><span style="display: var(--en);"> or submit your request through the form below.</span><span style="display: var(--ar);"> أو إرسال طلبك عبر النموذج أدناه.</span></p>
+      <div class="ow-panel gx-plate">
+        <sc-if value="{{ enqSent }}" hint-placeholder-val="{{ false }}">
+          <div role="status" class="ow-ok gx-plate"><span class="ow-check" aria-hidden="true"></span><span><b><span style="display: var(--en);">Request sent</span><span style="display: var(--ar);">تم إرسال الطلب</span></b><span><span style="display: var(--en);">Thank you. Our team will contact you shortly.</span><span style="display: var(--ar);">شكراً لك. سيتواصل معك فريقنا قريباً.</span></span></span></div>
+        </sc-if>
+        <form class="ow-form" onSubmit="{{ sendEnq }}">
+          <sc-for list="{{ enqSelectsTop }}" as="f" hint-placeholder-count="1">
+            <div class="ow-field ow-f2"><label for="{{ f.id }}"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label><span class="ow-sel"><select class="ow-input" id="{{ f.id }}" name="{{ f.id }}" required="{{ f.req }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select></span></div>
+          </sc-for>
+          <sc-for list="{{ enqNames }}" as="f" hint-placeholder-count="2">
+            <div class="ow-field ow-f2"><label for="{{ f.id }}"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label><input class="ow-input" id="{{ f.id }}" name="{{ f.id }}" type="text" required="" autocomplete="{{ f.ac }}"></div>
+          </sc-for>
+          <div class="ow-field ow-f3"><label for="enq-email"><span style="display: var(--en);">Email address *</span><span style="display: var(--ar);">البريد الإلكتروني *</span></label><input class="ow-input" id="enq-email" name="email" type="email" required="" autocomplete="email" dir="ltr"></div>
+          <div class="ow-field ow-f3"><label for="enq-mobile"><span style="display: var(--en);">Mobile number *</span><span style="display: var(--ar);">رقم الجوال *</span></label><span class="ow-tel" dir="ltr"><span>{{ enqDial }}</span><input class="ow-input" id="enq-mobile" name="mobile" type="tel" required="" autocomplete="tel-national"></span></div>
+          <sc-for list="{{ enqSelects }}" as="f" hint-placeholder-count="3">
+            <div class="ow-field ow-f2"><label for="{{ f.id }}"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label><span class="ow-sel"><select class="ow-input" id="{{ f.id }}" name="{{ f.id }}" required="{{ f.req }}" onChange="{{ f.change }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select></span></div>
+          </sc-for>
+          <div class="ow-field ow-f6"><label for="enq-vin"><span style="display: var(--en);">VIN (vehicle identification number) *</span><span style="display: var(--ar);">رقم هيكل المركبة (VIN) *</span></label><input class="ow-input" id="enq-vin" name="vin" type="text" required="" minlength="17" maxlength="17" placeholder="17 characters" aria-describedby="enq-vin-hint" dir="ltr" autocomplete="off"><span class="ow-hint" id="enq-vin-hint"><span style="display: var(--en);">Found on your registration card or at the bottom of the windscreen.</span><span style="display: var(--ar);">تجده في استمارة المركبة أو أسفل الزجاج الأمامي.</span></span></div>
+          <div class="ow-field ow-f6"><label for="enq-msg"><span style="display: var(--en);">Message *</span><span style="display: var(--ar);">الرسالة *</span></label><textarea class="ow-input" id="enq-msg" name="message" required="" rows="5"></textarea></div>
+          <span class="ow-hint ow-f6"><span style="display: var(--en);">* Required field</span><span style="display: var(--ar);">* حقل مطلوب</span></span>
+          <button class="gx-btn gx-btn-p ow-f6" type="submit"><span style="display: var(--en);">Submit request</span><span style="display: var(--ar);">إرسال الطلب</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section data-name="Request CTA" class="gx-sec ow-sec ow-cta-sec">
+    <div class="ow-cta gx-plate">
+      <div class="ow-cta-t">
+        <h2 class="gx-h2"><span style="display: var(--en);">Need help with your GWM?</span><span style="display: var(--ar);">هل تحتاج إلى مساعدة بخصوص سيارتك GWM؟</span></h2>
+        <p class="gx-lead"><span style="display: var(--en);">Book a service or ask about parts and warranty. Our team will get back to you.</span><span style="display: var(--ar);">احجز موعد صيانة أو استفسر عن قطع الغيار والضمان. سيتواصل معك فريقنا.</span></p>
+      </div>
+      <button type="button" class="gx-btn gx-btn-p ow-cta-btn" onClick="{{ openPop }}" aria-haspopup="dialog"><span style="display: var(--en);">Send a request</span><span style="display: var(--ar);">أرسل طلباً</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
+    </div>
+  </section>
+  <div class="ow-end" aria-hidden="true"></div>
   <div style="position: relative; z-index: 1;">
-    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 32 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,415px"></dc-import>
+    <dc-import name="GWM Footer" bordered="{{ false }}" top-pad="{{ 0 }}" on-sitemap="{{ openSitemap }}" hint-size="100%,415px"></dc-import>
   </div>
   <div style="position: sticky; bottom: 0; z-index: 40;">
     <dc-import name="GWM Quick Nav" hint-size="100%,70px"></dc-import>
@@ -602,6 +771,36 @@
   <div role="dialog" aria-label="Main navigation menu" style="position: fixed; inset: 0; z-index: 100; overflow-y: auto; background-color: var(--bg);">
     <div style="max-width: 414px; min-height: 100%; margin: 0 auto;">
       <dc-import name="GWM Menu" theme="{{ theme }}" on-theme="{{ setTheme }}" on-close="{{ closeMenu }}" on-language="{{ toggleLang }}" hint-size="100%,100%"></dc-import>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ popOpen }}" hint-placeholder-val="{{ false }}">
+  <div class="ow-pop" onClick="{{ popBackdrop }}">
+    <div class="ow-pop-box" role="dialog" aria-modal="true" aria-labelledby="pp-title">
+      <div class="ow-pop-photo" aria-hidden="true"></div>
+      <div class="ow-pop-body">
+        <div class="ow-pop-head">
+          <h2 class="ow-h3" id="pp-title"><span style="display: var(--en);">Send a request</span><span style="display: var(--ar);">أرسل طلباً</span></h2>
+          <button type="button" class="ow-pop-x" onClick="{{ closePop }}" aria-label="Close"><span aria-hidden="true" class="ow-ic" style="--i: url(assets/icons/close.svg);"></span></button>
+        </div>
+            <sc-if value="{{ popSent }}" hint-placeholder-val="{{ false }}">
+              <div role="status" class="ow-ok gx-plate"><span class="ow-check" aria-hidden="true"></span><span><b><span style="display: var(--en);">Request sent</span><span style="display: var(--ar);">تم إرسال الطلب</span></b><span><span style="display: var(--en);">Thank you. Our team will contact you shortly.</span><span style="display: var(--ar);">شكراً لك. سيتواصل معك فريقنا قريباً.</span></span></span></div>
+            </sc-if>
+            <form class="ow-form" onSubmit="{{ sendPop }}">
+              <div class="ow-field ow-f3"><label for="pp-name"><span style="display: var(--en);">Full name *</span><span style="display: var(--ar);">الاسم الكامل *</span></label><input class="ow-input" id="pp-name" name="name" type="text" required="" autocomplete="name"></div>
+              <div class="ow-field ow-f3"><label for="pp-email"><span style="display: var(--en);">Email</span><span style="display: var(--ar);">البريد الإلكتروني</span></label><input class="ow-input" id="pp-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
+              <div class="ow-field ow-f3"><label for="pp-phone"><span style="display: var(--en);">Phone *</span><span style="display: var(--ar);">رقم الهاتف *</span></label><span class="ow-tel" dir="ltr"><span class="ow-tel-code"><span aria-hidden="true" class="gx-flag" style="background-image: url(assets/flags/{{ bookCode }}.svg);"></span><span aria-hidden="true">{{ bookDial }}</span><select id="pp-code" name="code" aria-label="Country code" onChange="{{ pickCode }}"><sc-for list="{{ dialOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span><input class="ow-tel-num" id="pp-phone" name="phone" type="tel" required="" autocomplete="tel-national" inputmode="tel"></span></div>
+              <sc-for list="{{ popSelects }}" as="f" hint-placeholder-count="3">
+                <div class="ow-field ow-f3"><label for="{{ f.id }}"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label><span class="ow-sel"><select class="ow-input" id="{{ f.id }}" name="{{ f.id }}" onChange="{{ f.change }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span></div>
+              </sc-for>
+              <div class="ow-field ow-f6"><span class="ow-lab-row"><label for="pp-vin"><span style="display: var(--en);">VIN (vehicle identification number)</span><span style="display: var(--ar);">رقم هيكل المركبة (VIN)</span></label><span class="ow-tip"><button type="button" class="ow-tip-btn" aria-label="VIN help" aria-describedby="pp-vin-hint">i</button><span role="tooltip" class="ow-tip-box" id="pp-vin-hint"><span style="display: var(--en);">Found on your registration card or at the bottom of the windscreen.</span><span style="display: var(--ar);">تجده في استمارة المركبة أو أسفل الزجاج الأمامي.</span></span></span></span><input class="ow-input" id="pp-vin" name="vin" type="text" minlength="17" maxlength="17" placeholder="17 characters" dir="ltr" autocomplete="off"></div>
+              <div class="ow-field ow-f6"><label for="pp-msg"><span style="display: var(--en);">Message</span><span style="display: var(--ar);">الرسالة</span></label><textarea class="ow-input" id="pp-msg" name="message" rows="3"></textarea></div>
+              <div class="ow-f6 ow-submit">
+                <label class="ow-consent"><input type="checkbox" required="" name="consent"><span><span style="display: var(--en);">I agree to the <a href="Privacy-Policy.dc.html">privacy policy</a> and to be contacted about my request.</span><span style="display: var(--ar);">أوافق على <a href="Privacy-Policy.dc.html">سياسة الخصوصية</a> وعلى التواصل معي بخصوص طلبي.</span></span></label>
+                <button class="gx-btn gx-btn-p" type="submit"><span style="display: var(--en);">Submit request</span><span style="display: var(--ar);">إرسال الطلب</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
+              </div>
+            </form>
+      </div>
     </div>
   </div>
 </sc-if>
@@ -616,9 +815,9 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
 class Component extends DCLogic {
-  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, mIdx: 0, eIdx: 0, fit: 'V7', fitBrand: 'haval', openDd: null, manualBrand: 'all', warrBrand: 'all',
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, mIdx: 0, eIdx: 0, fit: 'V7', fitBrand: 'haval', manualBrand: 'all', warrBrand: 'all',
     wOpen: { cover: false, notcover: false, claim: false }, vin: '', vinChecked: false, vinError: false,
-    view: 'hub', bookBrand: 'haval', bookCountry: '', schedBrand: 'haval', schedModel: 'H6', enqCountry: 'ae', enqSent: false };
+    view: 'hub', bookCountry: 'ae', bookCode: 'ae', bookSent: false, popOpen: false, popSent: false, schedBrand: 'haval', schedModel: 'H6', enqCountry: 'ae', enqSent: false };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
@@ -629,15 +828,36 @@ class Component extends DCLogic {
       if (!v) return; e.preventDefault(); this.openSub(v, id); };
     document.addEventListener('click', this._onLink, true);
   }
-  componentWillUnmount() { document.removeEventListener('click', this._onLink, true); }
+  componentWillUnmount() { document.removeEventListener('click', this._onLink, true); document.removeEventListener('keydown', this._onPopKey); document.body.style.overflow = ''; }
+  closePop() { this.setState({ popOpen: false }); }
+  // Request popup: lock page scroll, focus the first field, Esc closes, Tab stays inside, focus returns to the CTA button
+  _popOpened(on) {
+    document.body.style.overflow = on ? 'hidden' : '';
+    if (on) {
+      this._onPopKey = (e) => { const box = document.querySelector('.ow-pop-box'); if (!box) return;
+        if (e.key === 'Escape') { e.preventDefault(); this.closePop(); return; }
+        if (e.key !== 'Tab') return;
+        const f = [...box.querySelectorAll('button, a[href], input, select, textarea')].filter(el => el.offsetParent !== null); if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } };
+      document.addEventListener('keydown', this._onPopKey);
+      requestAnimationFrame(() => { const n = document.getElementById('pp-name'); if (n) n.focus(); });
+    } else {
+      document.removeEventListener('keydown', this._onPopKey);
+      if (this._popFrom && this._popFrom.focus) this._popFrom.focus();
+    }
+  }
   _subOf(id) { return { care: 'care', booking: 'booking', schedule: 'schedule', warranty: 'warranty', roadside: 'warranty', parts: 'parts', enquiry: 'enquiry' }[id] || null; }
   openSub(v, id) {
     this.setState({ view: v }, () => { const el = id && id !== v ? document.getElementById(id) : null; if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0 }); });
     try { history.replaceState(null, '', '#' + v); } catch (e) {}
   }
   componentDidUpdate(prev) {
+    if (this._popWas !== !!this.state.popOpen) { this._popWas = !!this.state.popOpen; this._popOpened(this._popWas); }
     if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
     if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
+    if (this._shownView !== this.state.view) { this._shownView = this.state.view;
+      requestAnimationFrame(() => { document.querySelectorAll('#ow-tabbar-links a[aria-current="page"]').forEach((a) => { const bar = a.parentElement; bar.scrollLeft += (a.getBoundingClientRect().left + a.offsetWidth / 2) - (bar.getBoundingClientRect().left + bar.clientWidth / 2); }); }); }
     const d = document.documentElement;
     d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
     d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
@@ -645,10 +865,10 @@ class Component extends DCLogic {
   }
   renderVals() {
     const { warrBrand } = this.state;
-    const { theme, lang, mIdx, eIdx, fit, fitBrand, openDd, manualBrand, wOpen, vin, vinChecked, vinError, bookBrand, schedBrand, schedModel, enqCountry, enqSent } = this.state;
+    const { theme, lang, mIdx, eIdx, fit, fitBrand, manualBrand, wOpen, vin, vinChecked, vinError, bookCountry, bookCode, bookSent, popOpen, popSent, schedBrand, schedModel, enqCountry, enqSent } = this.state;
     const F = (en, ar, extra) => ({ en, ar, ...(extra || {}) });
     const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
-    const chip = (on) => ({ bg: on ? 'var(--fg)' : 'transparent', ring: on ? 'none' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.25)', color: on ? 'var(--bg)' : 'var(--fg)' });
+    const chip = (on) => ({ bg: on ? 'var(--fg)' : 'transparent', ring: on ? 'none' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.25)', color: on ? 'var(--bg)' : 'var(--fg)' }); // hidden Owner's manuals block
 
     // ---- Quick links
     const quick = [
@@ -657,6 +877,16 @@ class Component extends DCLogic {
       F('Genuine parts & accessories', 'القطع والإكسسوارات الأصلية', { href: '#parts', icon: 'ic-gear' }), /* hidden for now: F('Recall information', 'معلومات الاستدعاء', { href: '#recalls', icon: 'ic-alert' }), */
       /* hidden for now: F("Owner's manuals", 'أدلة المالك', { href: '#manuals', icon: 'ic-book' }), */ F('Contact us', 'اتصل بنا', { href: '#enquiry', icon: 'ic-headset' }),
     ];
+
+    // ---- Topic photos and one-line summaries (the lines are the topics' own intro copy)
+    const OWN_TOPIC = {
+      care: { img: '865ca152c952159a.jpg', pos: '50% 62%', sub: ['Your journey. Our commitment.', 'رحلتك. التزامنا.'] },
+      booking: { img: '733a6947091b59ba.webp', pos: '50% 45%', sub: ['Factory-trained technicians and genuine parts at an authorised GWM dealer.', 'فنيون مدربون في المصنع وقطع أصلية لدى وكيل GWM معتمد.'] },
+      schedule: { img: '11c340ed55c279ee.webp', pos: '50% 55%', sub: ['Regular servicing keeps your GWM safe, reliable and ready.', 'الصيانة المنتظمة تبقي سيارتك آمنة وموثوقة وجاهزة.'] },
+      warranty: { img: 'efd5cf54caf0db8d.jpg', pos: '50% 62%', sub: ['Comprehensive cover, backed by authorised GWM dealers.', 'تغطية شاملة بدعم من وكلاء GWM المعتمدين.'] },
+      parts: { img: 'acd20dee64020abd.webp', pos: '50% 50%', sub: ['Perfect fit, lasting quality and protected value.', 'ملاءمة مثالية وجودة تدوم وقيمة محفوظة.'] },
+      enquiry: { img: '360f502390386123.jpg', pos: '50% 60%', sub: ['Complaints or enquiries: gwm@gwm.cn', 'الشكاوى والاستفسارات: gwm@gwm.cn'] },
+    };
 
     // ---- Client content: GWMME After-Sales – Website Content (Marketing). Imagery: project placeholders, not the deck's mock-ups.
     const MODELS = [
@@ -668,6 +898,7 @@ class Component extends DCLogic {
     ];
     const carBg = (f) => !f ? 'url(assets/icons/nav-compare.svg) center / 40% no-repeat' : img(f, /\.jpg$/.test(f) ? 'center / cover' : 'center / contain');
     const BRANDS = [['haval', 'HAVAL'], ['tank', 'TANK'], ['wey', 'WEY'], ['ora', 'ORA'], ['poer', 'POER'], ['wingle', 'WINGLE']];
+    const LOGO = (id) => { const b = window.GWM && window.GWM.brand(id); return b ? { logo: b.logo, ratio: b.ratio } : { logo: 'none', ratio: '1' }; };
 
     const careCards = [
       F('Expert service', 'خدمة متخصصة', { icon: 'ic-wrench', bg: img('9b544c59126d2e19.webp'), den: 'Professional maintenance by GWM-trained technicians using advanced equipment.', dar: 'صيانة احترافية على يد فنيين مدربين من GWM باستخدام معدات متطورة.' }),
@@ -678,17 +909,12 @@ class Component extends DCLogic {
       F('Customer support', 'دعم العملاء', { icon: 'ic-headset', bg: img('360f502390386123.jpg', 'center 70% / cover'), den: 'Dedicated assistance through our authorised network.', dar: 'مساعدة مخصصة عبر شبكتنا المعتمدة.' }),
     ];
 
-    const bookBrands = BRANDS.map(([id, label]) => ({ label, on: bookBrand === id, pick: () => this.setState({ bookBrand: id }), ...chip(bookBrand === id) }));
-    const bookBrandLabel = (BRANDS.find(b => b[0] === bookBrand) || BRANDS[0])[1];
     const COUNTRIES = [['ae', 'United Arab Emirates', 'الإمارات العربية المتحدة', '+971'], ['sa', 'Saudi Arabia', 'السعودية', '+966'], ['kw', 'Kuwait', 'الكويت', '+965'], ['bh', 'Bahrain', 'البحرين', '+973'], ['om', 'Oman', 'عُمان', '+968'],
       ['qa', 'Qatar', 'قطر', '+974'], ['lb', 'Lebanon', 'لبنان', '+961'], ['iq', 'Iraq', 'العراق', '+964'], ['jo', 'Jordan', 'الأردن', '+962'], ['sy', 'Syria', 'سوريا', '+963']];
-    const bookCountries = COUNTRIES.map(([id, en, ar]) => ({ id, en, ar, label: `Book a ${bookBrandLabel} service in ${en} — opens the local GWM dealer website` }));
 
-    const schedBrands = BRANDS.map(([id, label]) => ({ label, on: schedBrand === id, pick: () => { const first = MODELS.find(m => m[0] === id); this.setState({ schedBrand: id, schedModel: first ? first[2] : null, mIdx: 0 }); }, ...chip(schedBrand === id) }));
-    const schedModels = MODELS.filter(m => m[0] === schedBrand).map(([, brand, name, f]) => { const on = name === schedModel; return { brand, name, bg: carBg(f), on,
-      btnClass: on ? 'gwm-btn' : 'gwm-btn-ghost', btnBg: on ? 'var(--fg)' : 'transparent', btnRing: on ? 'none' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.35)', btnColor: on ? 'var(--bg)' : 'var(--fg)',
-      btnIcon: on ? 'url(assets/icons/check-sm.svg)' : 'url(assets/icons/arrow.svg)', btnFlip: on ? 'none' : 'scaleX(var(--flip))',
-      ben: on ? 'Schedule shown' : 'View schedule', bar: on ? 'الجدول معروض' : 'عرض الجدول', pick: () => this.setState({ schedModel: name, mIdx: 0 }) }; });
+    const schedBrands = BRANDS.map(([id, label]) => ({ label, on: String(schedBrand === id), pick: () => { const first = MODELS.find(m => m[0] === id); this.setState({ schedBrand: id, schedModel: first ? first[2] : null, mIdx: 0 }); }, ...LOGO(id) }));
+    const schedModels = MODELS.filter(m => m[0] === schedBrand).map(([id, brand, name, f]) => ({ brand, name, img: f ? `url(assets/img/${f})` : 'none', empty: String(!f), ...LOGO(id),
+      on: String(name === schedModel), pick: () => this.setState({ schedModel: name, mIdx: 0 }) }));
     const curModel = MODELS.find(m => m[2] === schedModel) || MODELS[2];
 
     const W = (en, ar, ven, vAr) => ({ en, ar, ven, var: vAr });
@@ -699,8 +925,9 @@ class Component extends DCLogic {
       ['H6', [VW(6, '200,000')]], ['H7', [VW(6, '200,000')]], ['H9', [VW(6, '200,000')]], ['Jolion', [VW(6, '200,000')]], ['Dargo', [VW(6, '200,000')]], ['V7', [VW(6, '200,000')]],
       ['Poer', [VW(6, '200,000')]], ['Ora 5', [VW(6, '200,000')]], ['Wingle 7', [VW(3, '100,000')]]];
     const warrAll = WARR.map(([n, lines]) => ({ n, lines, m: MODELS.find(x => x[2] === n) }));
-    const warrBrands = [['all', 'All', 'الكل'], ...BRANDS.filter(([id]) => warrAll.some(w => w.m[0] === id)).map(([id, b]) => [id, b, b])].map(([id, en, ar]) => ({ en, ar, on: warrBrand === id, pick: () => this.setState({ warrBrand: id }), ...chip(warrBrand === id) }));
-    const modelWarranty = WARR.filter(([n]) => { const m = MODELS.find(x => x[2] === n); return warrBrand === 'all' || m[0] === warrBrand; }).map(([n, lines]) => { const m = MODELS.find(x => x[2] === n); return { name: `${m[1]} ${n.replace(/^(Tank|Ora|Poer|Wingle) ?/, '')}`.trim().replace('TANK ', 'TANK ').replace(/ $/, ''), bg: carBg(m[3]), lines: [...lines.map(l => ({ ...l, vis: 'visible' })), ...Array(Math.max(0, 3 - lines.length)).fill({ en: '', ar: '', ven: '', var: '', vis: 'hidden' })] }; });
+    const warrBrands = [['all', 'All', 'الكل'], ...BRANDS.filter(([id]) => warrAll.some(w => w.m[0] === id)).map(([id, b]) => [id, b, b])].map(([id, en, ar]) => ({ en, ar, on: String(warrBrand === id), pick: () => this.setState({ warrBrand: id }),
+      textDisp: id === 'all' ? 'inline' : 'none', logoDisp: id === 'all' ? 'none' : 'block', ...(id === 'all' ? { logo: 'none', ratio: '1' } : LOGO(id)) }));
+    const modelWarranty = WARR.filter(([n]) => { const m = MODELS.find(x => x[2] === n); return warrBrand === 'all' || m[0] === warrBrand; }).map(([n, lines]) => { const m = MODELS.find(x => x[2] === n); return { name: `${m[1]} ${n.replace(/^(Tank|Ora|Poer|Wingle) ?/, '')}`.trim(), img: m[3] ? `url(assets/img/${m[3]})` : 'none', empty: String(!m[3]), ...LOGO(m[0]), lines }; });
     const keepValid = [
       F('Service on time', 'الصيانة في موعدها', { den: 'Follow the service schedule for your model, by kilometres or months.', dar: 'اتبع جدول الصيانة لطرازك، حسب الكيلومترات أو الأشهر.' }),
       F('Use an authorised centre', 'مركز خدمة معتمد', { den: 'Service and repairs at a GWM authorised service centre.', dar: 'الصيانة والإصلاح في مركز خدمة GWM معتمد.' }),
@@ -718,6 +945,14 @@ class Component extends DCLogic {
       { id: 'enq-model', en: 'Vehicle model *', ar: 'طراز المركبة *', req: true, options: opt([['', lang === 'ar' ? 'اختر الطراز' : 'Select model'], ...MODELS.map(m => [m[2], `${m[1]} ${m[2]}`])]), change: () => {} },
     ];
     const enqDial = (COUNTRIES.find(c => c[0] === enqCountry) || COUNTRIES[0])[3];
+    // Service booking: one universal request form (request type preset to a service booking)
+    const bookSelects = [
+      { id: 'bk-country', en: 'Country', ar: 'الدولة', options: COUNTRIES.map(c => ({ v: c[0], label: lang === 'ar' ? c[2] : c[1], sel: c[0] === bookCountry })), change: (e) => this.setState({ bookCountry: e.target.value, bookCode: e.target.value }) },
+      { id: 'bk-type', en: 'Request type', ar: 'نوع الطلب', options: opt(lang === 'ar' ? [['booking', 'حجز صيانة'], ['service', 'استفسار خدمة'], ['parts', 'استفسار قطع غيار'], ['complaint', 'شكوى خدمة'], ['other', 'أخرى']] : [['booking', 'Service booking'], ['service', 'Service Enquiry'], ['parts', 'Parts Enquiry'], ['complaint', 'Service Complaint'], ['other', 'Others']]), change: () => {} },
+      { id: 'bk-model', en: 'Vehicle model', ar: 'طراز المركبة', options: opt([['', lang === 'ar' ? 'اختر الطراز' : 'Select model'], ...MODELS.map(m => [m[2], `${m[1]} ${m[2]}`])]), change: () => {} },
+    ];
+    const bookDial = (COUNTRIES.find(c => c[0] === bookCode) || COUNTRIES[0])[3];
+    const dialOpts = COUNTRIES.map(c => ({ v: c[0], label: `${lang === 'ar' ? c[2] : c[1]} (${c[3]})`, sel: c[0] === bookCode }));
 
     // ---- US-5.1
     // ---- US-5.2 milestones (indicative schedule, to be confirmed per model)
@@ -729,7 +964,7 @@ class Component extends DCLogic {
       { km: '40K', en: '48 mo', ar: '48 شهراً', tasks: [...base, R('Engine air filter', 'فلتر هواء المحرك'), R('Spark plugs', 'شمعات الإشعال'), R('Brake fluid', 'سائل المكابح'), I('Suspension & steering', 'التعليق والتوجيه')] },
       { km: '80K', en: '96 mo', ar: '96 شهراً', tasks: [...base, R('Engine air filter', 'فلتر هواء المحرك'), R('Spark plugs', 'شمعات الإشعال'), R('Brake fluid', 'سائل المكابح'), R('Coolant', 'سائل التبريد'), R('Drive belt', 'سير الملحقات')] },
     ];
-    const milestones = MS.map((m, i) => ({ ...m, on: i === mIdx, pick: () => this.setState({ mIdx: i }),
+    const milestones = MS.map((m, i) => ({ ...m, on: String(i === mIdx), past: String(i <= mIdx), pick: () => this.setState({ mIdx: i }),
       bg: i === mIdx ? 'var(--fg)' : 'transparent', color: i === mIdx ? 'var(--bg)' : 'var(--fg)' }));
     const tasks = MS[mIdx].tasks.map(t => t.kind === 'R'
       ? { ...t, tagEn: 'Replace', tagAr: 'استبدال', bg: 'var(--accent-strong)', ring: 'none', color: 'rgb(255,255,255)' }
@@ -795,16 +1030,16 @@ class Component extends DCLogic {
       { en: 'Accident', ar: 'الحادث', steps: [F('Check for injuries and call 997 / 999 if anyone is hurt.', 'تحقق من الإصابات واتصل بـ 997 / 999 عند وجود مصابين.'), F('Make the scene safe: hazard lights and warning triangle.', 'أمّن المكان: أضواء التحذير ومثلث التحذير.'), F('Report the accident to the police (Najm in KSA).', 'أبلغ الشرطة عن الحادث (نجم في السعودية).'), F('Call GWM Roadside Assistance for towing to an authorised body shop.', 'اتصل بالمساعدة على الطريق من GWM للسحب إلى ورشة معتمدة.')] },
       { en: 'Other', ar: 'أخرى', steps: [F('Flat tyre, flat battery, lockout or out of fuel/charge.', 'إطار مثقوب، بطارية فارغة، نسيان المفتاح، أو نفاد الوقود/الشحن.'), F('Call GWM Roadside Assistance, 24/7.', 'اتصل بالمساعدة على الطريق من GWM على مدار الساعة.'), F('A technician comes to you or arranges transport to the nearest dealer.', 'يأتيك فني أو يرتّب نقل المركبة إلى أقرب وكيل.')] },
     ];
-    const emergTabs = EM.map((e, i) => ({ en: e.en, ar: e.ar, on: i === eIdx, pick: () => this.setState({ eIdx: i }),
+    const emergTabs = EM.map((e, i) => ({ en: e.en, ar: e.ar, on: String(i === eIdx), pick: () => this.setState({ eIdx: i }),
       color: i === eIdx ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.7)', line: i === eIdx ? 'var(--accent)' : 'transparent' }));
     const emergSteps = EM[eIdx].steps.map((s, i) => ({ ...s, n: i + 1 }));
 
     // ---- US-5.4
     const partCats = [
-      F('Maintenance parts', 'قطع الصيانة', { den: 'Filters, oils, pads and batteries.', dar: 'فلاتر وزيوت وفحمات وبطاريات.', bg: img('d32dd88afa3a02ed.webp') }),
-      F('Exterior accessories', 'إكسسوارات خارجية', { den: 'Roof racks, side steps, tow bars and mud flaps.', dar: 'حوامل سقف ودرجات جانبية وقضبان سحب وواقيات طين.', bg: img('11c340ed55c279ee.webp') }),
-      F('Interior accessories', 'إكسسوارات داخلية', { den: 'All-weather mats, cargo liners and organisers.', dar: 'دواسات لكل الأجواء وبطانات صندوق ومنظمات.', bg: img('9b544c59126d2e19.webp') }),
-      F('Off-road gear', 'معدات الطرق الوعرة', { den: 'Recovery points, skid plates and auxiliary lights.', dar: 'نقاط سحب وواقيات سفلية وأضواء إضافية.', bg: img('733a6947091b59ba.webp') }),
+      F('Maintenance parts', 'قطع الصيانة', { den: 'Filters, oils, pads and batteries.', dar: 'فلاتر وزيوت وفحمات وبطاريات.', icon: 'ic-engine' }),
+      F('Exterior accessories', 'إكسسوارات خارجية', { den: 'Roof racks, side steps, tow bars and mud flaps.', dar: 'حوامل سقف ودرجات جانبية وقضبان سحب وواقيات طين.', icon: 'ic-truck' }),
+      F('Interior accessories', 'إكسسوارات داخلية', { den: 'All-weather mats, cargo liners and organisers.', dar: 'دواسات لكل الأجواء وبطانات صندوق ومنظمات.', icon: 'ic-layers' }),
+      F('Off-road gear', 'معدات الطرق الوعرة', { den: 'Recovery points, skid plates and auxiliary lights.', dar: 'نقاط سحب وواقيات سفلية وأضواء إضافية.', icon: 'ic-mountain' }),
     ];
     // sample fitment data
     const ACCS = [['Roof crossbars', 'قضبان السقف العرضية'], ['All-weather floor mats', 'دواسات لكل الأجواء'], ['Tow bar kit', 'طقم قضيب السحب'], ['Side steps', 'درجات جانبية'], ['Bed liner', 'بطانة صندوق البيك أب']];
@@ -815,21 +1050,11 @@ class Component extends DCLogic {
     const typeOf = (m) => /Tank|H9|V7/.test(m) ? 'offroad' : /Poer|Wingle/.test(m) ? 'pickup' : /Ora/.test(m) ? 'ev' : 'suv';
     FIT_BRANDS.forEach(([, , ms]) => ms.forEach(m => { if (!FIT[m]) FIT[m] = TYPE_FIT[typeOf(m)]; }));
     const curBrand = FIT_BRANDS.find(b => b[0] === fitBrand) || FIT_BRANDS[0];
-    const dd = (id, en, ar, opts, value, set, i) => {
-      const open = openDd === id;
-      const cur = opts.find(o => o.v === value) || opts[0];
-      return { en, ar, labelId: `fit-${id}`, open, z: open ? 20 : 3 - i, value: cur.label, rot: open ? -90 : 90,
-        ring: open ? 'inset 0 0 0 2px var(--accent)' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.15)',
-        toggle: () => this.setState({ openDd: open ? null : id }),
-        options: opts.map(o => { const on = o.v === value; return { label: o.label, on, chk: on ? 'block' : 'none', weight: on ? 700 : 400, bg: on ? 'rgba(var(--fg-rgb),0.06)' : 'transparent', pick: () => { set(o.v); this.setState({ openDd: null }); } }; }) };
-    };
-    const fitDropdowns = [
-      dd('brand', 'Brand', 'العلامة', FIT_BRANDS.map(([v, label]) => ({ v, label })), fitBrand, (v) => { const b = FIT_BRANDS.find(x => x[0] === v); this.setState({ fitBrand: v, fit: b[2][0] }); }, 0),
-      dd('model', 'Model', 'الطراز', curBrand[2].map(m => ({ v: m, label: m })), fit, (v) => this.setState({ fit: v }), 1),
-    ];
+    const fitBrandChips = FIT_BRANDS.map(([id, label, ms]) => ({ label, on: String(fitBrand === id), pick: () => this.setState({ fitBrand: id, fit: ms[0] }), ...LOGO(id) }));
+    const fitModelChips = curBrand[2].map(m => ({ label: m, on: String(fit === m), pick: () => this.setState({ fit: m }) }));
     const fitList = ACCS.map(([en, ar], i) => FIT[fit][i]
-      ? { en, ar, sen: 'Fits', sar: 'متوافق', color: 'var(--fg)', showChk: 'block' }
-      : { en, ar, sen: 'Not for this model', sar: 'غير متوافق', color: 'rgba(var(--fg-rgb),0.7)', showChk: 'none' });
+      ? { en, ar, sen: 'Fits', sar: 'متوافق', ok: 'true' }
+      : { en, ar, sen: 'Not for this model', sar: 'غير متوافق', ok: 'false' });
     const versus = [
       F('Exact fit for your model', 'ملاءمة دقيقة لطرازك', { aen: 'Varies', aar: 'متفاوت' }),
       F('Tested to GWM quality standards', 'مختبرة وفق معايير جودة GWM', { aen: 'Not tested', aar: 'غير مختبرة' }),
@@ -861,12 +1086,18 @@ class Component extends DCLogic {
       blobs: [[100,700,330,152],[-71,1300,330,152],[146,2100,330,154],[-89,2900,194,182],[211,3700,287,103],[-28,4500,287,103],[120,5400,287,103],[-60,6300,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,20,271,208],[370,900,271,208],[-230,1900,271,208],[370,2900,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
       view: this.state.view,
       goHub: (e) => { if (e) e.preventDefault(); this.setState({ view: 'hub' }, () => window.scrollTo({ top: 0 })); try { history.replaceState(null, '', location.pathname); } catch (err) {} },
-      ...(() => { const T = { care: ['GWM Care', 'GWM Care'], booking: ['Service booking', 'حجز الصيانة'], schedule: ['Service schedule & parts', 'جدول الصيانة والقطع'], warranty: ['Warranty & roadside', 'الضمان والمساعدة على الطريق'], parts: ['Genuine parts & accessories', 'القطع والإكسسوارات الأصلية'], enquiry: ['Contact us', 'اتصل بنا'] }[this.state.view] || ['', '']; const S = { care: ['Your journey. Our commitment.', 'رحلتك. التزامنا.'] }[this.state.view]; return { subTitleEn: T[0], subTitleAr: T[1], subSubEn: S ? S[0] : '', subSubAr: S ? S[1] : '', subSubDisp: S ? 'block' : 'none' }; })(),
-      quick: quick.map(q => ({ ...q, go: (e) => { e.preventDefault(); e.stopPropagation(); this.openSub(this._subOf(q.href.slice(1)), null); } })), careCards, bookBrands, bookCountries, milestones, tasks, taskNoteEn, taskNoteAr, parts,
-      bookPicker: (() => { const N = { ae: 6, sa: 14, kw: 5, qa: 2, bh: 1, om: 9, jo: 2, lb: 2, iq: 11, sy: 5 }; return COUNTRIES.map(([id, en, ar]) => ({ id, en: id === 'ae' ? 'UAE' : en, ar: id === 'ae' ? 'الإمارات' : ar, count: N[id] || 0 })); })(),
-      bookCountry: this.state.bookCountry, pickBookCountry: (id) => this.setState({ bookCountry: id }),
-      bookNoteEn: (() => { const c = COUNTRIES.find(x => x[0] === this.state.bookCountry); return c ? `${bookBrandLabel} · ${c[1]} selected. Opens your local dealer website.` : `${bookBrandLabel} selected. Choose your country to open your local dealer website.`; })(),
-      bookNoteAr: (() => { const c = COUNTRIES.find(x => x[0] === this.state.bookCountry); return c ? `تم اختيار ${bookBrandLabel} · ${c[2]}. يفتح موقع الوكيل المحلي.` : `تم اختيار ${bookBrandLabel}. اختر دولتك لفتح موقع الوكيل المحلي.`; })(),
+      ...(() => { const T = { care: ['GWM Care', 'GWM Care'], booking: ['Service booking', 'حجز الصيانة'], schedule: ['Service schedule & parts', 'جدول الصيانة والقطع'], warranty: ['Warranty & roadside', 'الضمان والمساعدة على الطريق'], parts: ['Genuine parts & accessories', 'القطع والإكسسوارات الأصلية'], enquiry: ['Contact us', 'اتصل بنا'] }[this.state.view] || ['', '']; const t = OWN_TOPIC[this.state.view], S = t ? t.sub : null; return { subTitleEn: T[0], subTitleAr: T[1], subSubEn: S ? S[0] : '', subSubAr: S ? S[1] : '',
+        subImg: t ? `url(assets/img/${t.img})` : 'none', subPos: t ? t.pos : '50% 50%' }; })(),
+      quick: quick.map(q => { const k = this._subOf(q.href.slice(1)), t = OWN_TOPIC[k]; return { ...q, k, den: t.sub[0], dar: t.sub[1],
+        cur: k === this.state.view ? 'page' : 'false',
+        go: (e) => { e.preventDefault(); e.stopPropagation(); this.openSub(k, null); } }; }),
+      subOn: this.state.view !== 'hub',
+      trackP: String(mIdx / 3), schedImg: curModel[3] ? `url(assets/img/${curModel[3]})` : 'none', popOpen, popSent, popSelects: bookSelects.map(f => ({ ...f, id: f.id.replace('bk-', 'pp-') })),
+      openPop: () => { this._popFrom = document.activeElement; this.setState({ popOpen: true, popSent: false }); },
+      closePop: () => this.closePop(),
+      popBackdrop: (e) => { if (e.target === e.currentTarget) this.closePop(); },
+      sendPop: (e) => { e.preventDefault(); this.setState({ popSent: true }); try { e.target.reset(); } catch (err) {} },
+      careCards, bookSelects, bookDial, bookCode, dialOpts, pickCode: (e) => this.setState({ bookCode: e.target.value }), bookSent, sendBook: (e) => { e.preventDefault(); this.setState({ bookSent: true }); try { e.target.reset(); } catch (err) {} }, milestones, tasks, taskNoteEn, taskNoteAr, parts,
       schedBrands, schedModels, schedTitleEn: `Service schedule: ${curModel[1]} ${curModel[2]}`, schedTitleAr: `جدول الصيانة: ${curModel[1]} ${curModel[2]}`,
       modelWarranty, warrBrands, keepValid, roadsideChips, enqSelectsTop, enqNames, enqSelects, enqDial, enqSent,
       sendEnq: (e) => { e.preventDefault(); this.setState({ enqSent: true }); try { e.target.reset(); } catch (err) {} },
@@ -878,7 +1109,7 @@ class Component extends DCLogic {
         'فحص الحالة والأقطاب', 'الزيت والتبريد والمكابح والغسيل', 'التسربات والمساند والدروع الحرارية', 'بطارية الجهد العالي والتبريد',
       ][i] })),
       warrantyStats, warrantyAcc, emergTabs, emergSteps,
-      partCats, fitDropdowns, fitList, versus,
+      partCats, fitBrandChips, fitModelChips, fitList, versus,
       manualBrands, manuals,
       vin, vinShown: clean, vinChecked, vinInvalid: vinError,
       vinRing: vinError ? 'inset 0 0 0 2px var(--accent)' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.15)',

@@ -7,7 +7,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=77"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=85"></helmet>
 <header data-name="Header" class="gwm-hdr" style="position: relative; height: 68px; display: flex; flex-direction: column; justify-content: center; width: 100%;">
   <sc-if value="{{ gradient }}" hint-placeholder-val="{{ true }}">
     <div data-name="Header gradient" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 132px; pointer-events: none; background: linear-gradient(180deg, rgba(var(--bg-rgb),0.92) 0%, rgba(var(--bg-rgb),0.65) 40%, rgba(var(--bg-rgb),0.25) 72%, rgba(var(--bg-rgb),0) 100%);"></div>
@@ -26,7 +26,7 @@
               <a href="Brands.dc.html" class="gwm-dnav-link" aria-haspopup="true" aria-current="{{ n.cur }}"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span><span class="gwm-chev" aria-hidden="true"></span></a>
             </sc-if>
             <sc-if value="{{ n.isDiscover }}" hint-placeholder-val="{{ false }}">
-              <button type="button" class="gwm-dnav-link" aria-haspopup="true"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span><span class="gwm-chev" aria-hidden="true"></span></button>
+              <button type="button" class="gwm-dnav-link" aria-haspopup="true" aria-current="{{ n.cur }}"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span><span class="gwm-chev" aria-hidden="true"></span></button>
             </sc-if>
             <sc-if value="{{ n.isBrands }}" hint-placeholder-val="{{ false }}">
               <div class="gwm-dd gwm-mm gwm-mm-brands">
@@ -261,8 +261,14 @@ class Component extends DCLogic {
   // Desktop navigation (≥1024px; the burger menu is used below that). Same structure as the mobile menu.
   nav() {
     const page = (typeof location !== 'undefined' && (location.pathname.split('/').pop() || '')) || '';
+    // The section the visitor is in stays highlighted on its nested pages too (brand, model, about pages).
+    const SECTION = {
+      'Brands.dc.html': 'brands', 'Brand.dc.html': 'brands', 'Haval.dc.html': 'brands', 'Model.dc.html': 'brands', 'Product.dc.html': 'brands',
+      'About.dc.html': 'discover', 'Innovations.dc.html': 'discover', 'Motorsport.dc.html': 'discover', 'Careers.dc.html': 'discover',
+    };
+    const sec = SECTION[page];
     const L = (en, ar, href) => ({ link: true, group: false, en, ar, href, cur: page && href.split('#')[0] === page ? 'page' : undefined });
-    const G = (en, ar, sub, kind) => ({ link: false, group: true, en, ar, sub, isBrands: kind === 'brands', isDiscover: kind === 'discover', cur: kind === 'brands' && page === 'Brands.dc.html' ? 'page' : undefined });
+    const G = (en, ar, sub, kind) => ({ link: false, group: true, en, ar, sub, isBrands: kind === 'brands', isDiscover: kind === 'discover', cur: sec === kind ? (page === 'Brands.dc.html' ? 'page' : 'true') : undefined });
     const S = (en, ar, href) => ({ en, ar, href });
     return [
       G('Brands', 'العلامات', [], 'brands'),
