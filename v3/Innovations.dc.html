@@ -10,10 +10,12 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=89"><style>
-/* technology explorer: the chip bar sticks under the header, one technology at a time below it */
+<helmet><link rel="stylesheet" href="styles.css?v=90"><style>
+/* technologies: one long page, a chapter per technology; the glass tab under the header jumps between them */
 .in-sec { padding-top: 32px; }
-.in-panel { display: flex; flex-direction: column; scroll-margin-top: 150px; }
+.in-panel { display: flex; flex-direction: column; scroll-margin-top: 130px; }
+.in-panel + .in-panel { margin-top: 96px; }
+@media (min-width: 1024px) { .in-panel + .in-panel { margin-top: 144px; } }
 .in-intro { margin-top: 4px; }
 .in-media { order: -1; }
 @media (min-width: 1024px) { .dv-pic.in-media { order: 0; aspect-ratio: 5 / 4; } }
@@ -39,7 +41,7 @@
   .in-figs[data-n="6"] .gx-fig:nth-child(4) { padding-inline-start: 0; border-inline-start: 0; }
   .dv-cards.in-rail[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* technology picker: once the hero scrolls away, the glass tab hangs from the header (as on Owners and Fleet Business) */
+/* section bar: once the hero scrolls away, the glass tab hangs from the header and marks the technology on screen (as on the model page) */
 .in-tabbar { position: fixed; z-index: 45; top: 62px; left: 50%; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 18px 4px 4px; border-radius: 0 0 14px 14px; display: flex; font-family: var(--font);
   background-color: rgba(var(--bg-rgb), .3); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
   box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .1), 0 10px 40px rgba(0, 0, 0, .18);
@@ -48,9 +50,9 @@
 [data-theme="light"] .in-tabbar { background-color: rgba(255, 255, 255, .78); backdrop-filter: blur(24px) saturate(180%) brightness(1.08); -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 1px 2px rgba(15, 16, 20, .06), 0 12px 32px rgba(15, 16, 20, .12); }
 .in-tabbar-links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 .in-tabbar-links::-webkit-scrollbar { display: none; }
-.in-tabbar-links button { flex-shrink: 0; height: 34px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-family: var(--font); font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.68); cursor: pointer; transition: background-color .25s, color .25s; }
-.in-tabbar-links button:hover { color: var(--fg); }
-.in-tabbar-links button[aria-pressed="true"] { background-color: rgba(var(--fg-rgb),0.1); color: var(--fg); }
+.in-tabbar-links a { flex-shrink: 0; height: 34px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-family: var(--font); font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.68); cursor: pointer; transition: background-color .25s, color .25s; }
+.in-tabbar-links a:hover { color: var(--fg); }
+.in-tabbar-links a[aria-current="true"] { background-color: rgba(var(--fg-rgb),0.1); color: var(--fg); }
 @media (min-width: 768px) { .in-tabbar { top: 63px; } @media (min-width: 1360px) { .in-tabbar { top: 64px; } }
 @media (prefers-reduced-motion: reduce) { .in-tabbar, .in-tabbar[data-on="true"] { transition: none; } }
 </style><title>GWM — Innovation &amp; Technology</title></helmet>
@@ -64,7 +66,7 @@
   <nav class="in-tabbar" data-on="{{ barOn }}" aria-label="Technologies">
     <div class="in-tabbar-links" id="in-bar">
       <sc-for list="{{ techs }}" as="t" hint-placeholder-count="7">
-        <button type="button" aria-pressed="{{ t.on }}" aria-controls="in-panel" onClick="{{ t.pick }}">{{ t.name }}</button>
+        <a href="#{{ t.id }}" aria-current="{{ t.on }}">{{ t.name }}</a>
       </sc-for>
     </div>
   </nav>
@@ -76,9 +78,10 @@
     <p class="gx-hero-lead"><span style="display: var(--en);">One set of core technologies, developed in-house and shared by HAVAL, TANK, WEY, ORA, POER and WINGLE.</span><span style="display: var(--ar);">مجموعة واحدة من التقنيات الأساسية المطوّرة داخلياً، تتشاركها HAVAL وTANK وWEY وORA وPOER وWINGLE.</span></p>
   </section>
 
-  <!-- Technology explorer: the chip bar picks one technology, its story shows right below -->
+  <!-- Technologies: every story on one page, one chapter after another -->
   <section id="technologies" data-name="Technologies" class="gx-sec in-sec">
-    <article id="in-panel" class="in-panel" aria-label="{{ cur.name }}">
+    <sc-for list="{{ techs }}" as="cur" hint-placeholder-count="7">
+    <article id="{{ cur.id }}" class="in-panel" aria-label="{{ cur.name }}">
       <div class="dv-two in-intro">
         <div class="dv-copy">
           <span class="dv-label">{{ cur.num }} / {{ count }} · <span style="display: var(--en);">{{ cur.tagEn }}</span><span style="display: var(--ar);">{{ cur.tagAr }}</span></span>
@@ -197,14 +200,15 @@
       </sc-for>
 
       <div class="in-block in-found">
-        <span class="dv-label"><span style="display: var(--en);">Found in</span><span style="display: var(--ar);">متوفرة في</span></span>
+        <span class="dv-label"><span style="display: var(--en);">Available in</span><span style="display: var(--ar);">متوفرة في</span></span>
         <ul class="dv-tags">
           <sc-for list="{{ cur.models }}" as="m" hint-placeholder-count="3">
-            <li><a class="dv-tag" href="Product.dc.html">{{ m.name }}<span aria-hidden="true" class="gx-ico gx-arr"></span></a></li>
+            <li><a class="dv-tag" href="{{ m.href }}">{{ m.name }}<span aria-hidden="true" class="gx-ico gx-arr"></span></a></li>
           </sc-for>
         </ul>
       </div>
     </article>
+    </sc-for>
   </section>
 
   <!-- Next step -->
@@ -256,22 +260,30 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
 class Component extends DCLogic {
-  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, techTab: 0, openSpec: {}, video: null, videoErr: false };
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, subCur: '', openSpec: {}, video: null, videoErr: false };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
     this.setState({ theme: theme || 'dark', lang: lang || 'en' });
-    // a link to Innovations.dc.html#hi4-t opens that technology
+    // a link to Innovations.dc.html#hi4-t lands on that chapter once the page has rendered
+    const h = (location.hash || '').slice(1);
+    if (h) setTimeout(() => { const el = document.getElementById(h); if (el) el.scrollIntoView(); }, 300);
+    // section bar: shown once the hero is scrolled past; the chapter under the bar is marked current (as on the model page)
     const ids = ['hi4', 'hi4-t', 'tank-platform', 'coffee-ai', 'gwm-one', 'v8', 'safety'];
-    const h = (location.hash || '').slice(1); const i = ids.indexOf(h);
-    if (i > 0) { this.setState({ techTab: i }); setTimeout(() => { const p = document.getElementById('technologies'); if (p) p.scrollIntoView(); }, 300); }
-    // the glass tab shows once the hero has scrolled away, while the story is on screen
-    this._onScroll = () => { const g = document.getElementById('technologies'), p = document.getElementById('in-panel'); if (!g || !p) return;
-      const on = g.getBoundingClientRect().top < 160 && p.getBoundingClientRect().bottom > 220; if (on !== !!this.state.barOn) this.setState({ barOn: on }); };
-    window.addEventListener('scroll', this._onScroll, { passive: true });
+    let raf = 0;
+    const spy = () => { raf = 0;
+      const hero = document.querySelector('.dv-hero');
+      const on = !!hero && hero.getBoundingClientRect().bottom < 120;
+      let cur = '';
+      ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) cur = id; });
+      if (on !== !!this.state.barOn || cur !== this.state.subCur) this.setState({ barOn: on, subCur: cur });
+    };
+    this._onScroll = () => { if (!raf) raf = requestAnimationFrame(spy); };
+    window.addEventListener('scroll', this._onScroll, { passive: true }); window.addEventListener('resize', this._onScroll);
+    setTimeout(spy, 300);
   }
   componentWillUnmount() {
-    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+    if (this._onScroll) { window.removeEventListener('scroll', this._onScroll); window.removeEventListener('resize', this._onScroll); }
   }
   componentDidUpdate(prev) {
     if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
@@ -281,6 +293,10 @@ class Component extends DCLogic {
     d.lang = this.state.lang; d.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
     const saved = this.state.theme + '|' + this.state.lang;
     if (this._saved !== saved) { this._saved = saved; try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {} }
+    // keep the current chapter's link in view inside the bar
+    if (this._barCur !== this.state.subCur) { this._barCur = this.state.subCur;
+      const b = document.getElementById('in-bar'), a = b && b.querySelector('a[aria-current="true"]');
+      if (a) b.scrollLeft += (a.getBoundingClientRect().left + a.offsetWidth / 2) - (b.getBoundingClientRect().left + b.clientWidth / 2); }
     // the video dialog gets its file once it is open
     const v = this.state.video, el = document.getElementById('in-video');
     if (v && v.src && el && el.dataset.src !== v.src) {
@@ -294,13 +310,16 @@ class Component extends DCLogic {
 
   renderVals() {
     const { theme, lang, openSpec } = this.state;
-    const techTab = this.state.techTab || 0;
     const url = (bg) => bg.split(' ')[0];
     const posOf = (bg) => { const m = bg.match(/\) ([^/]+) \//); return m ? m[1] : '50% 50%'; };
     const colsOf = (n) => (n === 2 || n === 4 ? '2' : '3');
     const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
     const S = (v, en, ar) => ({ v, en, ar });
-    const M = (...names) => names.map(name => ({ name }));
+    // each chip opens that model's page (or the brand page for a brand), with the same addresses as the menu and the Brands section
+    const LINK = { 'H6': 'h6', 'H6 PHEV': 'h6', 'H7': 'h7', 'Jolion': 'jolion', 'Jolion HEV': 'jolion', 'V9X': 'v9x',
+      'Tank 300': 'tank300', 'Tank 500': 'tank500', 'Tank 700': 'tank700', 'Tank 700 Hi4T': 'tank700' };
+    const BRAND = { HAVAL: 'Haval.dc.html', TANK: 'Brand.dc.html?b=tank', WEY: 'Brand.dc.html?b=wey', ORA: 'Brand.dc.html?b=ora', POER: 'Brand.dc.html?b=poer' };
+    const M = (...names) => names.map(name => ({ name, href: BRAND[name] || (LINK[name] ? 'Model.dc.html?m=' + LINK[name] : 'Brands.dc.html') }));
     const P = (en, ar) => ({ en, ar });
     const C = (icon, bgf, en, ar, den, dar) => ({ icon, bg: img(bgf), en, ar, den, dar });
     const G = (en, ar, items, sen, sar) => ({ en, ar, items, sen: sen || '', sar: sar || '', subDisp: sen ? 'block' : 'none', label: en + ' — scroll to see more' });
@@ -482,8 +501,7 @@ class Component extends DCLogic {
         models: M('HAVAL', 'TANK', 'WEY', 'ORA', 'POER') },
     ];
     const T = T0.map((t, i) => ({ ...t, num: String(i + 1).padStart(2, '0'), video: !!t.video, img: url(t.bg), pos: posOf(t.bg), statN: String(t.stats.length),
-      on: i === techTab, pick: () => { this.setState({ techTab: i }); try { history.replaceState(null, '', '#' + t.id); } catch (e) {}
-        setTimeout(() => { const p = document.getElementById('in-panel'); if (p && p.getBoundingClientRect().top < 130) window.scrollTo(0, p.getBoundingClientRect().top + window.scrollY - 130); ['in-bar'].forEach((id) => { const b = document.getElementById(id); const c = b && b.children[i]; if (c) b.scrollLeft += (c.getBoundingClientRect().left + c.offsetWidth / 2) - (b.getBoundingClientRect().left + b.clientWidth / 2); }); }, 60); },
+      on: this.state.subCur === t.id,
       play: () => this.setState({ video: { src: t.vsrc || '', poster: t.vposter || '', page: t.vpage || '', en: t.videoEn || t.name, ar: t.videoAr || t.name }, videoErr: false }),
       moreVideos: (t.moreVideos || []).map(v => ({ ...v, img: url(v.bg), pos: posOf(v.bg), play: () => this.setState({ video: { src: v.src, poster: '', page: v.page || '', en: v.en, ar: v.ar }, videoErr: false }) })), videoEn: t.videoEn || '', videoAr: t.videoAr || '', videoLabel: 'Play video: ' + t.name,
       hasPower: (t.power || []).length > 0, powerEn: t.powerEn || '', powerAr: t.powerAr || '', powerSen: t.powerSen || '', powerSar: t.powerSar || '',
@@ -502,7 +520,7 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       openSitemap: () => this.setState({ sitemapOpen: true }),
       closeSitemap: () => this.setState({ sitemapOpen: false }),
-      barOn: !!this.state.barOn, techs: T, cur: T[techTab] || T[0], count: String(T.length).padStart(2, '0'),
+      barOn: !!this.state.barOn, techs: T, count: String(T.length).padStart(2, '0'),
       ...(() => { const v = this.state.video; const err = !!this.state.videoErr || (v && !v.src);
         return { vOpen: !!v, vPage: v ? v.page : '', vTitleEn: v ? v.en : '', vTitleAr: v ? v.ar : '',
           vPageDisp: v && v.page ? 'inline-flex' : 'none', vMsgDisp: err ? 'block' : 'none',

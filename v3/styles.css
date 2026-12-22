@@ -1696,4 +1696,9 @@ a.dv-tag .gx-arr { width: 12px; height: 12px; opacity: .6; }
   .gwm-burger > span, button[aria-label="Close navigation menu"] > span { width: 21px !important; height: 21px !important; }
   .gwm-qn-ico { width: 18px; height: 18px; }
   .gwm-qn-cta .gwm-qn-ico { width: 20px; height: 20px; }
+  /* lower header bar (56px instead of 68px); the menu's own header row gets the same height so its icons sit exactly over the header's */
+  .gwm-hdr { height: 66px !important; }
+  .gwm-hdr-bar { flex: 0 0 56px !important; height: 56px; padding-block: 6px !important; }
+  [data-name="Main navigation menu"] > [data-name="Header"] { height: 56px !important; margin-top: 10px !important; }
+  [data-name="Main navigation menu"] > [data-name="Header"] > div { padding-block: 6px !important; }
 }

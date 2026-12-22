@@ -83,14 +83,17 @@
       if (last === null) { last = txt; return; }
       if (txt === last) return;
       last = txt;
-      if (reduce || d.classList.contains('pm-intro')) return;
+      if (reduce) return;
+      // switched while the intro is still playing (a tap on the slide lines right after load): end the intro now,
+      // otherwise its !important styles hide the new slide's animation
+      if (d.classList.contains('pm-intro')) { if (!d.classList.contains('pm-go')) return; d.classList.remove('pm-intro', 'pm-go'); }
       $$('.gwm-hl-in', live).forEach(function (ln) {
         var i = Array.prototype.indexOf.call(ln.parentNode.parentNode.children, ln.parentNode);
         ln.animate([{ translate: '0 115%', filter: 'blur(6px)' }, { translate: '0 0', filter: 'blur(0)' }],
           { duration: 1300, delay: 120 + i * 120, easing: EXPO, fill: 'backwards' });
       });
       var tag = $('.gwm-hero-tag', live), btn = $('a.gwm-btn-glass', live) || $('a', live);
-      if (tag) tag.animate([{ opacity: 0, translate: '0 14px', letterSpacing: '.5em' }, { opacity: 1, translate: '0 0', letterSpacing: '.28em' }],
+      if (tag) tag.animate([{ opacity: 0, translate: '0 14px', letterSpacing: '.4em', filter: 'blur(4px)' }, { opacity: 1, translate: '0 0', letterSpacing: '0em', filter: 'blur(0)' }],
         { duration: 1100, delay: 40, easing: EXPO, fill: 'backwards' });
       var lede = $('.pm-hero-lede', live);
       if (lede) lede.animate([{ opacity: 0, translate: '0 14px', filter: 'blur(4px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }],

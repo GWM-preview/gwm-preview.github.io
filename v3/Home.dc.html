@@ -8,11 +8,11 @@
 <script src="./support.js?v=2"></script>
 <script src="./carousel.js"></script>
 <link rel="stylesheet" href="premium.css?v=69">
-<script src="./premium.js?v=33"></script>
+<script src="./premium.js?v=36"></script>
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=89"><title>GWM — Home</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=90"><title>GWM — Home</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font); opacity: 1">
 
 
@@ -267,14 +267,15 @@ class Component extends DCLogic {
     let reduce = false;
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     this.setState({ theme: theme || 'dark', lang: lang || 'en', heroPaused: reduce });
-    // hero autoplay (6 s per slide); paused by the pause control, reduced-motion, a hidden tab or the intro.
+    // hero autoplay (6 s per slide); paused by the pause control, reduced-motion, a hidden tab or the logo screen; it starts as soon as the hero text comes in (pm-go).
     // Progress (0…1) goes to --pm-hp on the dots, which fills the active dot (premium.css).
     // The frame loop runs only while the hero is on screen; scrolled past, it stops and the slide holds.
     this._hp = 0;
     let last = 0;
     const tick = (t) => {
       const dt = last ? Math.min(t - last, 100) : 0; last = t;
-      if (!this.state.heroPaused && !document.hidden && !document.documentElement.classList.contains('pm-intro')) {
+      const cl = document.documentElement.classList;
+      if (!this.state.heroPaused && !document.hidden && (!cl.contains('pm-intro') || cl.contains('pm-go'))) {
         this._hp += dt / 6000;
         if (this._hp >= 1) { this._hp = 0; this.setState(s => ({ heroIdx: (s.heroIdx + 1) % 3 })); }
       }

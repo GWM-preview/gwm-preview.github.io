@@ -7,7 +7,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=89"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=90"></helmet>
 <div role="group" aria-label="Country" data-name="Select your country" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-family: var(--font);">
   <sc-for list="{{ items }}" as="c" hint-placeholder-count="10">
     <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="position: relative; height: 80px; overflow: hidden; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; box-sizing: border-box; background-color: rgb(15,16,20); box-shadow: {{ c.ring }}; color: rgb(255,255,255); text-align: start; transition: box-shadow .2s;">
