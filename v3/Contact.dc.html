@@ -40,6 +40,12 @@
 }
 @media (min-width: 1024px) { .ct-routes { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ct-route-t > span { min-height: 66px; } }
 .ct-end { height: var(--sec); }
+/* Follow GWM: square glass tiles, 8px radius like every button */
+.ct-socs { display: grid; grid-template-columns: repeat(7, minmax(0, 52px)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 380px) { .ct-socs { gap: 6px; } }
+.ct-soc { width: 100%; aspect-ratio: 1; min-height: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--fg); background-color: rgba(var(--fg-rgb),0.06); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); transition: background-color .25s, box-shadow .25s; }
+.ct-soc:hover, .ct-soc:focus-visible { background-color: rgba(var(--fg-rgb),0.12); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.24); }
+.ct-soc .ct-ic { width: 22px; height: 22px; }
 /* Send us a message: same plate, photo and fields as Owners / Service booking */
 .ct-sec { scroll-margin-top: 80px; }
 .ct-bk { display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px; border-radius: 24px; }
@@ -154,16 +160,17 @@ textarea.ct-input { height: auto; min-height: 88px; padding: 11px 16px; line-hei
     </div>
   </section>
 
-  <section data-name="Follow GWM" style="position: relative; z-index: 1; display: none; flex-direction: column; gap: 16px; padding: calc(32px * var(--sp, 1)) var(--px, 28px) calc(16px * var(--sp, 1)) var(--px, 28px)">
-    <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Follow GWM</span><span style="display: var(--ar);">تابع GWM</span></h2>
-    <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px;">
-        <a href="#" aria-label="X" class="gwm-btn-ghost" style="width: 48px; height: 48px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; color: var(--fg);"><span aria-hidden="true" style="width: 22px; height: 22px; background-color: currentColor; mask: url(assets/icons/social-xtwitter.svg) center / contain no-repeat;"></span></a>
-        <a href="#" aria-label="YouTube" class="gwm-btn-ghost" style="width: 48px; height: 48px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; color: var(--fg);"><span aria-hidden="true" style="width: 22px; height: 22px; background-color: currentColor; mask: url(assets/icons/social-youtube.svg) center / contain no-repeat;"></span></a>
-        <a href="#" aria-label="Facebook" class="gwm-btn-ghost" style="width: 48px; height: 48px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; color: var(--fg);"><span aria-hidden="true" style="width: 22px; height: 22px; background-color: currentColor; mask: url(assets/icons/social-facebook.svg) center / contain no-repeat;"></span></a>
-        <a href="#" aria-label="Instagram" class="gwm-btn-ghost" style="width: 48px; height: 48px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; color: var(--fg);"><span aria-hidden="true" style="width: 22px; height: 22px; background-color: currentColor; mask: url(assets/icons/social-instagram.svg) center / contain no-repeat;"></span></a>
-        <a href="#" aria-label="LinkedIn" class="gwm-btn-ghost" style="width: 48px; height: 48px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; color: var(--fg);"><span aria-hidden="true" style="width: 22px; height: 22px; background-color: currentColor; mask: url(assets/icons/social-linkedin.svg) center / contain no-repeat;"></span></a>
-        <a href="#" aria-label="Snapchat" class="gwm-btn-ghost" style="width: 48px; height: 48px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; justify-content: center; align-items: center; color: var(--fg);"><span aria-hidden="true" style="width: 22px; height: 22px; background-color: currentColor; mask: url(assets/icons/social-snapchat.svg) center / contain no-repeat;"></span></a>
-    </div>
+  <section data-name="Follow GWM" class="gx-sec">
+    <div class="gx-head"><h2 class="gx-h2"><span style="display: var(--en);">Follow GWM</span><span style="display: var(--ar);">تابع GWM</span></h2></div>
+    <ul class="ct-socs">
+      <li><a href="#" class="ct-soc" aria-label="X"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-xtwitter.svg);"></span></a></li>
+      <li><a href="#" class="ct-soc" aria-label="YouTube"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-youtube.svg);"></span></a></li>
+      <li><a href="#" class="ct-soc" aria-label="Facebook"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-facebook.svg);"></span></a></li>
+      <li><a href="#" class="ct-soc" aria-label="Instagram"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-instagram.svg);"></span></a></li>
+      <li><a href="https://www.tiktok.com/@gwm.me?_r=1&amp;_t=ZS-9CPUMPxCnJc" target="_blank" rel="noopener noreferrer" class="ct-soc" aria-label="TikTok"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-tiktok.svg);"></span></a></li>
+      <li><a href="https://snapchat.com/t/lI6thQwT" target="_blank" rel="noopener noreferrer" class="ct-soc" aria-label="Snapchat"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-snapchat.svg);"></span></a></li>
+      <li><a href="https://www.linkedin.com/company/gwm-middleeast/" target="_blank" rel="noopener noreferrer" class="ct-soc" aria-label="LinkedIn"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-linkedin.svg);"></span></a></li>
+    </ul>
   </section>
 
   <div class="ct-end" aria-hidden="true"></div>
