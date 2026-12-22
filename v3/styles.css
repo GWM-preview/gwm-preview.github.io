@@ -295,11 +295,6 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
   [dir="rtl"] .gwm-home [data-name="About GWM"] > div:first-child { right: auto !important; left: 0 !important; -webkit-mask: linear-gradient(270deg, transparent 0%, #000 45%) !important; mask: linear-gradient(270deg, transparent 0%, #000 45%) !important; }
   .gwm-home [data-name="About GWM"] > div:last-child { max-width: 440px; padding: 48px !important; }
   .gwm-home [data-name="About GWM"] a.gwm-btn-ghost { align-self: flex-start; padding-inline: 28px !important; }
-  .gwm-home [data-name="Technology"] > div > div:first-child { scroll-padding-inline: var(--gut) !important; }
-  .gwm-home [data-name="Technology"] > div > div:first-child > div { padding-inline: var(--gut) !important; }
-  .gwm-home [data-name="Technology"] > div > .gwm-ctrls { padding-inline: var(--gut) !important; }
-  .gwm-home [data-name="Technology"] a.gwm-on-photo { width: 320px !important; height: 380px !important; }
-  .gwm-home [data-name="Technology"] a.gwm-on-photo > div:first-child > div:first-child { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; background-size: cover !important; }
   .gwm-home [data-name="Stats"] { margin-inline: var(--gut) !important; height: 120px !important; }
   .gwm-home [data-name="Stats"] > div > span:first-child { font-size: 32px !important; line-height: 32px !important; }
   .gwm-home [data-name="Technology"] > a.gwm-btn-ghost { margin-inline: var(--gut) !important; align-self: flex-start; padding-inline: 28px !important; }
@@ -356,7 +351,6 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
   .gwm-home #brand-panel > a { height: 480px !important; }
   .gwm-home [data-name="Featured models"] article { width: calc((var(--cw) - 56px) / 3) !important; }
   .gwm-home [data-name="Featured models"] article > div:first-child > div:first-child { width: 358px; max-width: 100%; margin-inline: auto; }
-  .gwm-home [data-name="Technology"] a.gwm-on-photo { width: calc((var(--cw) - 48px) / 4) !important; height: 400px !important; }
   .gwm-home [data-name="Latest from GWM"] > div:last-child { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px !important; }
   .gwm-home [data-name="Latest from GWM"] a.gwm-on-photo { height: 360px !important; }
 
@@ -510,7 +504,7 @@ html:has([role="dialog"][style*="position: fixed; inset: 0"]) { overflow: hidden
 @media (min-width: 768px) { :root { --r-card: 20px; --r-panel: 32px; } }
 .gwm-block { border-radius: var(--r-panel) !important; }
 .gwm-home [data-name="About GWM"], .gwm-product [data-name="Meet your V7"] { border-radius: var(--r-panel) !important; }
-.gwm-home #brand-panel > a, .gwm-home [data-name="Technology"] a.gwm-on-photo, .gwm-home [data-name="Latest from GWM"] a.gwm-on-photo,
+.gwm-home #brand-panel > a, .gwm-home [data-name="Latest from GWM"] a.gwm-on-photo,
 .gwm-home [data-name="Stats"], .gwm-product [data-name="Gallery"] article, .gwm-product [data-name="Find a Dealer"] > nav a { border-radius: var(--r-card) !important; }
 .gwm-stat-desc, .gwm-stat-label .gwm-d { display: none !important; }
 
@@ -525,11 +519,6 @@ html:has([role="dialog"][style*="position: fixed; inset: 0"]) { overflow: hidden
   .gwm-home [data-name="About GWM"] h2 { line-height: 1.2 !important; }
   .gwm-home [data-name="About GWM"] a.gwm-btn-ghost { height: 48px !important; padding-inline: 28px !important; }
   .gwm-home [data-name="About GWM"] h2 { font-size: 32px !important; }
-
-  /* Home · Technology cards 286 × 341, title 22, text 15 */
-  .gwm-home [data-name="Technology"] a.gwm-on-photo { width: 286px !important; height: 341px !important; }
-  .gwm-home [data-name="Technology"] a.gwm-on-photo h3 { font-size: 22px !important; line-height: 22px !important; }
-  .gwm-home [data-name="Technology"] a.gwm-on-photo p { font-size: 15px !important; line-height: 23px !important; }
 
   /* Home · Stats: plain columns, left aligned, 56 Light (Figma desktop) */
   .gwm-home [data-name="Stats"] { height: auto !important; padding: 0 !important; background: none !important; justify-content: flex-start !important; align-items: stretch !important; overflow: visible !important; }
@@ -549,7 +538,6 @@ html:has([role="dialog"][style*="position: fixed; inset: 0"]) { overflow: hidden
 @media (min-width: 1024px) {
   .gwm-home [data-name="Section - GWM featured vehicles"] h1 { font-size: 64px !important; line-height: 70px !important; }
   .gwm-home #brand-panel > a { height: 460px !important; }
-  .gwm-home [data-name="Technology"] a.gwm-on-photo { width: 286px !important; height: 341px !important; }
   .gwm-home [data-name="Latest from GWM"] a.gwm-on-photo { height: 234px !important; }
   .gwm-product [data-name="Hero"] h1 { font-size: 72px !important; line-height: 72px !important; }
 }
@@ -631,7 +619,6 @@ html:has([role="dialog"][style*="position: fixed; inset: 0"]) { overflow: hidden
   .gwm-home [data-name="Section - Explore GWM vehicle brands"] { gap: calc(32px * var(--sp)) !important; padding-top: calc(88px * var(--sp)) !important; padding-bottom: calc(32px * var(--sp)) !important; }
   .gwm-home [data-name="Featured models"] { gap: calc(32px * var(--sp)) !important; padding-top: calc(32px * var(--sp)) !important; padding-bottom: calc(64px * var(--sp)) !important; }
   .gwm-home [data-name="Technology"] { gap: calc(32px * var(--sp)) !important; padding-top: calc(48px * var(--sp)) !important; padding-bottom: calc(48px * var(--sp)) !important; margin-top: calc(24px * var(--sp)) !important; }
-  .gwm-home [data-name="Technology"] .gwm-hscroll > div { gap: calc(16px * var(--sp)) !important; }
   .gwm-home [data-name="Latest from GWM"] { gap: calc(32px * var(--sp)) !important; padding-top: calc(48px * var(--sp)) !important; padding-bottom: calc(64px * var(--sp)) !important; }
   .gwm-home [data-name="Latest from GWM"] > div:last-child { gap: calc(20px * var(--sp)) !important; }
 

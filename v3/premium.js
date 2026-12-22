@@ -264,7 +264,7 @@
 
   var boot = function () {
     if (!reduce) startIntro();
-    watchSlides(); watchScroll(); watchPointer(); watchModels(); watchStats(); watchIn('.gwm-home [data-name="About GWM"]', 0.3); watchLeave();
+    watchSlides(); watchScroll(); watchPointer(); watchModels(); watchStats(); watchIn('.gwm-home [data-name="About GWM"]', 0.3); watchIn('.pm-tc-slide', 0.15); watchLeave();
     startWatching();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
