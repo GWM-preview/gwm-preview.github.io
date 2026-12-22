@@ -7,14 +7,14 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=90"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=96"></helmet>
 <div data-name="Main navigation menu" style="position: relative; overflow: hidden; width: 100%; min-height: 100svh; box-sizing: border-box; background-color: var(--bg); display: flex; flex-direction: column; font-family: var(--font); color: var(--fg);">
   <div data-name="Header" style="position: relative; z-index: 1; height: 68px; margin-top: 9px; display: flex; flex-direction: column; justify-content: center; align-self: stretch; opacity: 1">
     <div style="flex: 1; align-self: stretch; background-color: transparent; backdrop-filter: blur(16px); display: flex; flex-direction: row; padding-block: 12px; padding-inline: 28px 20px; justify-content: space-between; align-items: center; box-sizing: border-box; opacity: 1; background-image: none">
       <div role="img" aria-label="GWM" style="width: 122px; height: 26px; margin: 1px 0; background-color: var(--fg); mask: url(assets/icons/gwm-logo.svg) left center / contain no-repeat; flex-shrink: 0;"></div>
       <div style="height: 44px; display: flex; flex-direction: row; gap: 0; align-items: center; flex-shrink: 0;">
         <button aria-label="Switch language" onClick="{{ onLanguage }}" style="width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/language.svg) center / contain no-repeat"></span></button>
-        <button aria-label="Search" style="width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/search.svg) center / contain no-repeat"></span></button>
+        <button type="button" class="gwm-menu-search" aria-label="Search models" onClick="{{ openSearch }}" style="width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/search.svg) center / contain no-repeat"></span></button>
         <button aria-label="Close navigation menu" onClick="{{ onClose }}" style="width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 24px; height: 24px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat"></span></button>
         <a href="Dealers.dc.html" class="gwm-cta gwm-menu-hdr-cta"><span class="gwm-cta-label"><span style="display: var(--en);">Find a Dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></span></a>
       </div>
@@ -88,6 +88,8 @@ class Component extends DCLogic {
       lightRing: theme === 'light' ? ring : 'none',
       setDark: set('dark'), setLight: set('light'),
       items: this.items(),
+      // closes the menu and opens the header's model search (GWM Header.dc.html › openSearch)
+      openSearch: () => { if (this.props.onClose) this.props.onClose(); setTimeout(() => { if (window.__gwmOpenSearch) window.__gwmOpenSearch(); }, 60); },
     };
   }
 }

@@ -7,7 +7,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=90"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=96"></helmet>
 <footer data-name="Footer" class="gwm-ftr" style="width: 100%; background-color: {{ bg }}; border: {{ border }}; display: flex; flex-direction: column; padding: 0 0 64px 0; box-sizing: border-box; font-family: var(--font); color: var(--fg); padding-bottom: 0px">
   <div data-name="Nav - Footer navigation" class="gwm-ftr-nav" style="display: flex; flex-direction: column; padding: {{ topPad }}px 28px 0 28px; box-sizing: border-box; align-self: stretch;">
     <div class="gwm-fcols">
@@ -52,7 +52,7 @@ class Component extends DCLogic {
       border: bordered ? '1px solid var(--line-strong)' : '0',
       topPad: this.props.topPad ?? 32,
       cols: [
-        { en: 'Models', ar: 'الطرازات', links: [['All brands', 'جميع العلامات', 'Brands.dc.html'], ['Compare models', 'قارن الطرازات', 'Compare.dc.html'], ['Find a Dealer', 'ابحث عن وكيل', 'Dealers.dc.html'], ['Fleet Business', 'الأساطيل والأعمال', 'Fleet-Business.dc.html']].map(([en, ar, href]) => ({ en, ar, href })) },
+        { en: 'Brands', ar: 'العلامات', links: [['All brands', 'جميع العلامات', 'Brands.dc.html'], ['Compare brands', 'قارن العلامات', 'Compare.dc.html'], ['Find a Dealer', 'ابحث عن وكيل', 'Dealers.dc.html'], ['Fleet Business', 'الأساطيل والأعمال', 'Fleet-Business.dc.html']].map(([en, ar, href]) => ({ en, ar, href })) },
         { en: 'Discover GWM', ar: 'اكتشف GWM', links: [['About GWM', 'عن GWM', 'About.dc.html'], ['Technology & Innovation', 'التقنية والابتكار', 'Innovations.dc.html'], ['Motorsport & Lifestyle', 'رياضة السيارات', 'Motorsport.dc.html'], ['News', 'الأخبار', 'News.dc.html'], ['Careers', 'الوظائف', 'Careers.dc.html']].map(([en, ar, href]) => ({ en, ar, href })) },
         { en: 'Owners', ar: 'الملاك', links: [['Service & Aftersales', 'الخدمة وما بعد البيع', 'Owners-Aftersales.dc.html'], ['Warranty', 'الضمان', 'Owners-Aftersales.dc.html'], ['Contact Us', 'اتصل بنا', 'Contact.dc.html']].map(([en, ar, href]) => ({ en, ar, href })) },
       ],

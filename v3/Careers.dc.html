@@ -9,7 +9,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=90"><style>
+<helmet><link rel="stylesheet" href="styles.css?v=96"><style>
 .cr-anchor { scroll-margin-top: 88px; }
 /* open roles: the team filter sits beside the list on desktop */
 .cr-roles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -77,7 +77,7 @@
 <div class="gwm-rsp dv-careers gx dv" data-screen-label="Careers" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
   <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
-    <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+    <dc-import name="GWM Header" theme="{{ theme }}" on-theme="{{ setTheme }}" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
   </div>
 
   <!-- Job openings below are sample content for the design. Real vacancies to come from GWM HR. -->

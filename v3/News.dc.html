@@ -9,7 +9,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=90"><style>
+<helmet><link rel="stylesheet" href="styles.css?v=96"><style>
 /* ---------- News list: the Brands intro, glass filter bars, one lead story, equal cards ---------- */
 .nw-intro p { margin: 16px 0 0; max-width: 560px; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.65); }
 .nw-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 32px; }
@@ -142,7 +142,7 @@
 <div class="gwm-rsp gwm-news gx" data-screen-label="News" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
   <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
-    <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+    <dc-import name="GWM Header" theme="{{ theme }}" on-theme="{{ setTheme }}" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
   </div>
 
   <!-- US-10.1 News -->

@@ -40,7 +40,7 @@ html.pm[data-lang="ar"] .gwm-hero-h1 { letter-spacing: 0; line-height: 1.2 !impo
 html.pm .gwm-hl { display: block; overflow: hidden; padding-bottom: .24em; margin-bottom: -.24em; }
 html.pm .gwm-hl-in { display: block; }
 html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass { align-self: flex-start !important; color: rgb(15, 16, 20) !important; background-color: rgba(255, 255, 255, .9) !important; box-shadow: inset 0 1px 0 #fff, 0 14px 40px rgba(0, 0, 0, .35) !important; }
-html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass:is(:hover, :focus-visible) { background-color: rgba(12, 13, 16, .5) !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45), 0 14px 40px rgba(0, 0, 0, .35) !important; }
+html.pm .gwm-home .gwm-hero-content a.gwm-btn-glass:is(:hover, :focus-visible) { background-color: #fff !important; color: rgb(15, 16, 20) !important; box-shadow: inset 0 1px 0 #fff, 0 0 0 4px rgba(255, 255, 255, .16), 0 18px 48px rgba(0, 0, 0, .45) !important; } /* stays solid white: a soft halo and the dark lines show the hover */
 @media (min-width: 768px) {
   html.pm .gwm-home .gwm-hero-content { padding: 120px var(--gut, 40px) 72px !important; gap: 44px !important; }
   html.pm .gwm-home .gwm-hero-content h1.gwm-hero-h1 { font-size: clamp(64px, 7vw, 120px) !important; line-height: .96 !important; max-width: none !important; }
@@ -370,11 +370,11 @@ html.pm [dir="rtl"] #brand-panel .pm-bcta-t { letter-spacing: 0; font-size: 15px
 html.pm .gwm-stage-card { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
 html.pm .gwm-stage-thumb-sub { max-width: 100%; margin-top: -6px; font-family: var(--font); font-weight: 500; font-size: 12px; line-height: 1.3; text-wrap: balance; color: rgba(var(--fg-rgb), .5); transition: color .35s; }
 html.pm .gwm-stage-thumb[aria-selected="true"] .gwm-stage-thumb-sub { color: rgba(var(--fg-rgb), .72); }
-html.pm .gwm-stage-more { align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; font-family: var(--font); font-weight: 600; font-size: 13px; letter-spacing: 0; color: rgba(var(--fg-rgb), .45); transition: color .35s ease; }
-html.pm [dir="rtl"] .gwm-stage-more { font-size: 14px; }
+html.pm .gwm-stage-more { align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; font-family: var(--font); font-weight: 600; font-size: 15px; letter-spacing: 0; color: rgba(var(--fg-rgb), .45); transition: color .35s ease; }
+html.pm [dir="rtl"] .gwm-stage-more { font-size: 16px; }
 html.pm .gwm-stage-more > span:first-child { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 3px; transition: background-size .5s var(--pm-expo); }
 html.pm [dir="rtl"] .gwm-stage-more > span:first-child { background-position: 100% 100%; }
-html.pm .gwm-stage-more .gwm-arrow { width: 12px; height: 12px; transition: translate .5s var(--pm-expo); }
+html.pm .gwm-stage-more .gwm-arrow { width: 14px; height: 14px; transition: translate .5s var(--pm-expo); }
 html.pm .gwm-stage-card:hover .gwm-stage-more, html.pm .gwm-stage-card[data-on="true"] .gwm-stage-more { color: rgba(var(--fg-rgb), .85); }
 html.pm .gwm-stage-more:is(:hover, :focus-visible) { color: var(--fg) !important; }
 html.pm .gwm-stage-more:is(:hover, :focus-visible) > span:first-child, html.pm .gwm-stage-card[data-on="true"] .gwm-stage-more > span:first-child { background-size: 100% 1px; }
@@ -508,3 +508,21 @@ html.pm-intro.pm-go [data-screen-label]::after { transition: opacity 1.2s ease 1
 html.pm [data-theme="light"] .gwm-home [data-name="Section - GWM featured vehicles"] { background-color: rgb(8,8,8); }
 /* Splash in the light theme stays black, exactly as in the dark theme */
 html.pm-intro:not(.pm-go) [data-theme], html.pm-intro:not(.pm-go) .gwm-home { background-color: #000 !important; }
+
+/* ================= Buttons on hover: two lines start at the bottom centre, run up the sides along the rounded corners and meet at the top, as on Find a Dealer ================= */
+@property --pm-ln { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+html.pm .gwm-home :is(.gwm-btn-ghost, .gwm-btn-glass, .gwm-ctrl, .gwm-arrow-btn) { position: relative; isolation: isolate; }
+html.pm .gwm-home :is(.gwm-btn-ghost, .gwm-btn-glass, .gwm-ctrl, .gwm-arrow-btn)::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0;
+  background: conic-gradient(from 180deg, currentColor 0deg var(--pm-ln), transparent var(--pm-ln) calc(360deg - var(--pm-ln)), currentColor calc(360deg - var(--pm-ln)));
+  transition: --pm-ln .5s ease, opacity .35s ease;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* even speed: round buttons draw with a gentle sine ease; on the wide buttons the timing curve maps time to the angle so the line covers the same length of edge each moment (long bottom and top no longer rush past, short sides no longer crawl) */
+html.pm .gwm-home :is(.gwm-btn-ghost, .gwm-btn-glass, .gwm-ctrl):is(:hover, :focus-visible)::after,
+html.pm .gwm-home a:is(:hover, :focus-visible) .gwm-arrow-btn::after { --pm-ln: 181deg; opacity: 1; transition: --pm-ln var(--line-dur) cubic-bezier(.37, 0, .63, 1), opacity .3s ease; }
+html.pm .gwm-home :is(.gwm-btn-ghost, .gwm-btn-glass):is(:hover, :focus-visible)::after { transition-timing-function: var(--line-ease), ease; }
+@media (max-width: 767px) { html.pm .gwm-home :is(.gwm-btn-ghost, .gwm-btn-glass):is(:hover, :focus-visible)::after { transition-timing-function: var(--line-ease-long), ease; } }
+html.pm .gwm-home a.gwm-btn-ghost:not(.gwm-btn-glass):not([data-name="About GWM"] a):is(:hover, :focus-visible) { transition-delay: 0s, 0s, 1.05s, 0s; } /* outline buttons: the edge lights up after the line has run, so the line stays visible */
+@media (prefers-reduced-motion: reduce) { html.pm .gwm-home :is(.gwm-btn-ghost, .gwm-btn-glass, .gwm-ctrl, .gwm-arrow-btn)::after { transition: none !important; } }

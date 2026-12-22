@@ -7,7 +7,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=90"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=96"></helmet>
 <header data-name="Header" class="gwm-hdr" style="position: relative; height: 68px; display: flex; flex-direction: column; justify-content: center; width: 100%;">
   <sc-if value="{{ gradient }}" hint-placeholder-val="{{ true }}">
     <div data-name="Header gradient" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 132px; pointer-events: none; background: linear-gradient(180deg, rgba(var(--bg-rgb),0.92) 0%, rgba(var(--bg-rgb),0.65) 40%, rgba(var(--bg-rgb),0.25) 72%, rgba(var(--bg-rgb),0) 100%);"></div>
@@ -80,12 +80,12 @@
           <span style="width: 22px; height: 22px; background-color: currentColor; mask: {{ themeIcon }};"></span>
         </button>
       </sc-if>
-      <a href="Compare.dc.html" class="gwm-hdr-compare" aria-label="Compare models" style="width: 32px; height: 32px; justify-content: center; align-items: center; color: var(--fg);">
+      <a href="Compare.dc.html" class="gwm-hdr-compare" aria-label="Compare brands" style="width: 32px; height: 32px; justify-content: center; align-items: center; color: var(--fg);">
         <span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/nav-compare.svg) center / contain no-repeat"></span>
       </a><button aria-label="Switch language" onClick="{{ onLanguage }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);">
         <span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/language.svg) center / contain no-repeat"></span>
       </button>
-      <button aria-label="Search" onClick="{{ onSearch }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);">
+      <button type="button" class="gwm-hdr-search" aria-label="Search models" aria-haspopup="dialog" aria-expanded="{{ sOpenAttr }}" onClick="{{ sToggle }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);">
         <span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/search.svg) center / contain no-repeat"></span>
       </button>
       
@@ -95,6 +95,46 @@
       <a href="Dealers.dc.html" class="gwm-cta gwm-hdr-cta"><span class="gwm-cta-label"><span style="display: var(--en);">Find a Dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></span></a>
     </div>
   </div>
+  <!-- Model search: the header search icon opens it; it searches model names and brands only -->
+  <sc-if value="{{ sOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="gwm-srch-scrim" aria-hidden="true" onClick="{{ sClose }}"></div>
+    <div class="gwm-srch" role="dialog" aria-modal="true" aria-labelledby="gwm-srch-lbl">
+      <div class="gwm-srch-bar">
+        <span aria-hidden="true" class="gwm-srch-ic"></span>
+        <input class="gwm-srch-in" type="search" enterkeyhint="go" placeholder=" " autocomplete="off" spellcheck="false" aria-labelledby="gwm-srch-lbl" aria-controls="gwm-srch-res" onInput="{{ sInput }}" onKeyDown="{{ sKey }}">
+        <span id="gwm-srch-lbl" class="gwm-srch-ph"><span style="display: var(--en);">Search models</span><span style="display: var(--ar);">ابحث عن طراز</span></span>
+        <button type="button" class="gwm-srch-x" aria-label="Close search" onClick="{{ sClose }}"><span aria-hidden="true"></span></button>
+      </div>
+      <sc-if value="{{ sIdle }}" hint-placeholder-val="{{ true }}">
+        <div class="gwm-srch-intro">
+          <p class="gwm-srch-title"><span style="display: var(--en);">Find your GWM</span><span style="display: var(--ar);">اعثر على سيارتك من GWM</span></p>
+          <p class="gwm-srch-hint"><span style="display: var(--en);">Type a model or brand name, for example <span class="gwm-srch-ex" dir="ltr">H6</span>, <span class="gwm-srch-ex" dir="ltr">JOLION</span> or <span class="gwm-srch-ex" dir="ltr">TANK 300</span>.</span><span style="display: var(--ar);">اكتب اسم الطراز أو العلامة، مثل <span class="gwm-srch-ex" dir="ltr">H6</span> أو <span class="gwm-srch-ex" dir="ltr">JOLION</span> أو <span class="gwm-srch-ex" dir="ltr">TANK 300</span>.</span></p>
+        </div>
+      </sc-if>
+      <p class="gwm-srch-count" data-none="{{ sNone }}" aria-live="polite"><span style="display: var(--en);">{{ sCountEn }}</span><span style="display: var(--ar);">{{ sCountAr }}</span></p>
+      <div id="gwm-srch-res" class="gwm-srch-grid" data-idle="{{ sIdle }}">
+        <sc-for list="{{ sRes }}" as="m" hint-placeholder-count="8">
+          <a href="{{ m.href }}" class="gwm-srch-car">
+            <span aria-hidden="true" class="gwm-srch-pic"><span style="background-image: {{ m.ci }};"></span></span>
+            <span class="gwm-srch-txt">
+              <span class="gwm-srch-brand">{{ m.brand }}</span>
+              <span class="gwm-srch-name">{{ m.name }}</span>
+              <span class="gwm-srch-meta"><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span><span class="gwm-srch-pt">{{ m.pt }}</span></span>
+            </span>
+          </a>
+        </sc-for>
+      </div>
+      <sc-if value="{{ sIdle }}" hint-placeholder-val="{{ true }}">
+        <a href="Brands.dc.html" class="gwm-srch-all gwm-srch-more"><span style="display: var(--en);">See all models</span><span style="display: var(--ar);">عرض جميع الطرازات</span><span aria-hidden="true" class="gwm-srch-arr"></span></a>
+      </sc-if>
+      <sc-if value="{{ sNone }}" hint-placeholder-val="{{ false }}">
+        <div class="gwm-srch-empty">
+          <p class="gwm-srch-empty-t"><span style="display: var(--en);">No models match your search</span><span style="display: var(--ar);">لا توجد طرازات مطابقة لبحثك</span></p>
+          <a href="Brands.dc.html" class="gwm-srch-all"><span style="display: var(--en);">See all models by brand</span><span style="display: var(--ar);">تصفّح جميع الطرازات حسب العلامة</span><span aria-hidden="true" class="gwm-srch-arr"></span></a>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
 </header>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:68},&quot;onMenu&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;},&quot;onLanguage&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;},&quot;onSearch&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;onTheme&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(t: 'dark' | 'light') =&gt; void&quot;},&quot;gradient&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;reveal&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
@@ -104,6 +144,8 @@ class Component extends DCLogic {
   // Blocks entering together are staggered (data-in="1…8" → 0–1.05s delay, see styles.css),
   // so on load the hero picture appears first, then the heading, then the copy and the button.
   componentDidMount() {
+    // the search button in the mobile menu (GWM Menu) opens this search
+    if (typeof window !== 'undefined') { this._sFn = () => this.openSearch(); window.__gwmOpenSearch = this._sFn; }
     if ((this.props.reveal ?? true) === false || typeof window === 'undefined') return;
     if (window.__gwmReveal) return;
     if (!('IntersectionObserver' in window)) return;
@@ -128,6 +170,8 @@ class Component extends DCLogic {
     }
   }
   componentWillUnmount() {
+    this.unbindSearch();
+    if (window.__gwmOpenSearch === this._sFn) window.__gwmOpenSearch = null;
     if (window.__gwmReveal !== this) return;
     if (this._io) this._io.disconnect();
     if (this._mo) this._mo.disconnect();
@@ -212,6 +256,7 @@ class Component extends DCLogic {
       onMenu: this.props.onMenu, onLanguage: this.props.onLanguage, onSearch: this.props.onSearch,
       nav: this.nav(),
       ...this.mega(),
+      ...this.search(),
       hasTheme: !!this.props.onTheme,
       themeLabel: theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme',
       themeIcon: `url(assets/icons/${theme === 'light' ? 'bedtime' : 'clear_day'}.svg) center / contain no-repeat`,
@@ -220,7 +265,7 @@ class Component extends DCLogic {
   }
   // Brands mega menu: brand rail on the start side, the hovered brand's line-up (cut-out cars) on the end side.
   // Same model data as models.js (Brands, brand and model pages).
-  mega() {
+  catalog() {
     const BR = [
       { id: 'haval', name: 'HAVAL', en: 'Smart family SUVs for everyday life', ar: 'سيارات SUV عائلية ذكية للحياة اليومية', lw: 104, lh: 13, mask: 'url(assets/img/bd77a8b02e4c1f8e.png) center / cover no-repeat', href: 'Haval.dc.html' },
       { id: 'tank', name: 'TANK', en: 'Luxury off-roaders built to go anywhere', ar: 'سيارات دفع رباعي فاخرة تصل إلى أي مكان', lw: 91, lh: 13, mask: 'url(assets/img/2439a505f52f3cc0.png) 98.408% 40.991% / 191.650% 120% no-repeat' },
@@ -249,14 +294,59 @@ class Component extends DCLogic {
       ['wingle', 'WINGLE 7', ['ice'], 'pickup', 'wingle7'],
       ['wingle', 'WINGLE 5', ['ice'], 'pickup', 'wingle5'],
     ];
-    const car = ([, name, pt, body, f, href]) => ({
-      name, href: href || 'Model.dc.html?m=' + f, bodyEn: BODY[body][0], bodyAr: BODY[body][1], pt: pt.map(p => PT[p]).join(' · '),
+    const car = ([b, name, pt, body, f, href]) => ({
+      name, brand: BR.find(x => x.id === b).name, href: href || 'Model.dc.html?m=' + f, bodyEn: BODY[body][0], bodyAr: BODY[body][1], pt: pt.map(p => PT[p]).join(' · '),
       ci: `url(assets/img/own/${f}.png)`,
     });
+    return { BR, M, car };
+  }
+  mega() {
+    const { BR, M, car } = this.catalog();
     const curId = (this.state && this.state.mm) || 'haval';
     const mmBrands = BR.map(b => ({ ...b, href: b.href || 'Brand.dc.html?b=' + b.id, on: b.id === curId, pick: () => { if (!this.state || this.state.mm !== b.id) this.setState({ mm: b.id }); } }));
     const cb = BR.find(b => b.id === curId);
     return { mmBrands, mmCur: { id: cb.id, en: cb.en, ar: cb.ar, href: cb.href || 'Brand.dc.html?b=' + cb.id, moreEn: `All ${cb.name} models`, moreAr: `جميع طرازات ${cb.name}`, models: M.filter(m => m[0] === cb.id).map(car) } };
+  }
+  // Model search. Only models are searched: every word typed must appear in the model name or its brand
+  // ("haval h6", "tank 5", "ora"). An empty field lists every model. Enter opens the first result, Esc closes.
+  search() {
+    const st = this.state || {};
+    const open = !!st.sOpen;
+    const close = () => this.closeSearch();
+    if (!open) return { sOpen: false, sOpenAttr: 'false', sToggle: () => this.openSearch(), sClose: close, sRes: [] };
+    const { M, car } = this.catalog();
+    const words = String(st.sq || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const all = M.map(car);
+    // empty field: three popular models (in the CMS this list will be chosen by editors)
+    const POPULAR = ['H6', 'JOLION', 'TANK 300'];
+    const res = words.length ? all.filter((c) => { const hay = (c.brand + ' ' + c.name).toLowerCase(); return words.every((w) => hay.includes(w)); }) : POPULAR.map((p) => all.find((c) => c.name === p)).filter(Boolean);
+    const n = res.length;
+    return {
+      sOpen: true, sOpenAttr: 'true', sRes: res, sNone: n === 0, sIdle: !words.length,
+      sToggle: close, sClose: close,
+      sCountEn: !words.length ? 'Popular models' : n ? `${n} ${n === 1 ? 'model' : 'models'} found` : 'No models found',
+      sCountAr: !words.length ? 'الطرازات الأكثر طلباً' : n ? `عدد النتائج: ${n}` : 'لا توجد نتائج',
+      sInput: (e) => this.setState({ sq: e.target.value }),
+      sKey: (e) => {
+        if (e.key === 'Enter' && res[0]) { e.preventDefault(); location.href = res[0].href; }
+      },
+    };
+  }
+  openSearch() {
+    this.setState({ sOpen: true, sq: '' });
+    this.unbindSearch();
+    this._sEsc = (e) => { if (e.key === 'Escape') this.closeSearch(); };
+    document.addEventListener('keydown', this._sEsc);
+    setTimeout(() => { const i = document.querySelector('.gwm-srch-in'); if (i) i.focus(); }, 30);
+  }
+  closeSearch() {
+    this.setState({ sOpen: false, sq: '' });
+    this.unbindSearch();
+    const b = document.querySelector('.gwm-hdr-search'); if (b) b.focus();
+  }
+  unbindSearch() {
+    if (this._sEsc) document.removeEventListener('keydown', this._sEsc);
+    this._sEsc = null;
   }
   // Desktop navigation (≥1024px; the burger menu is used below that). Same structure as the mobile menu.
   nav() {

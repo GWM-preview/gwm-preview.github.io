@@ -9,7 +9,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=90"><style>
+<helmet><link rel="stylesheet" href="styles.css?v=96"><style>
 /* Hero: the Owners hub hero, compact so the route cards show below it */
 .ct-hero { height: 70svh; min-height: 520px; max-height: 660px; }
 .ct-hero h1 { font-weight: 500; font-size: 56px; line-height: 60px; }
@@ -100,7 +100,7 @@ textarea.ct-input { height: auto; min-height: 88px; padding: 11px 16px; line-hei
 <div class="gwm-rsp gwm-contact gx" data-screen-label="Contact Us" style="position: relative; max-width: 414px; margin: 0 auto; background-color: var(--bg); overflow-x: clip; display: flex; flex-direction: column;">
 
   <div style="position: sticky; top: 0; z-index: 50; height: 68px; margin-bottom: -68px;">
-    <dc-import name="GWM Header" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
+    <dc-import name="GWM Header" theme="{{ theme }}" on-theme="{{ setTheme }}" on-menu="{{ openMenu }}" on-language="{{ toggleLang }}" hint-size="100%,68px"></dc-import>
   </div>
 
   <section data-name="Hero" class="gx-hero gx-photo ct-hero" style="--img: url(assets/img/92f71767efcd6f04.webp); --pos: 55% 30%;">
