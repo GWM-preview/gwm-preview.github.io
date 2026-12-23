@@ -37,7 +37,7 @@
   ];
   // name: as shown under the brand logo; full: with the brand, for labels and titles
   var MODELS = [
-    { id: 'v7', brand: 'haval', name: 'V7', full: 'HAVAL V7', body: 'offroad', pt: ['ice'], href: 'Product.dc.html' },
+    { id: 'v7', brand: 'haval', name: 'V7', full: 'HAVAL V7', body: 'offroad', pt: ['ice'], href: 'Model.dc.html?m=v7' },
     { id: 'h6', brand: 'haval', name: 'H6', full: 'HAVAL H6', body: 'city', pt: ['ice', 'hev', 'phev'] },
     { id: 'h6gt', brand: 'haval', name: 'H6 GT', full: 'HAVAL H6 GT', body: 'crossover', pt: ['ice'] },
     { id: 'jolion', brand: 'haval', name: 'Jolion', full: 'HAVAL Jolion', body: 'crossover', pt: ['ice', 'hev'] },

@@ -6,12 +6,21 @@
 <script src="./gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
-<script src="./models.js?v=1"></script>
+<script src="./models.js?v=2"></script>
 <script src="./model-content.js?v=1"></script>
+<!-- Opening: styles load before the first frame and a dark cover hides the page while it is being built, so nothing jumps or flashes white -->
+<style>
+html { background: rgb(8,8,8); }
+html::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; background: rgb(8,8,8); pointer-events: none; transition: opacity 1.1s cubic-bezier(.4,0,.2,1); }
+html.md-open::after { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { html::after { transition: none; } }
+</style>
+<link rel="stylesheet" href="styles.css?v=97">
+<script>setTimeout(function () { document.documentElement.classList.add('md-open'); }, 4000);</script>
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=97"><title>GWM — Model page</title><style>
+<helmet><title>GWM — Model page</title><style>
 /* ---- Model page: one template for every model, filled from model-content.js. Every block starts at var(--px) (= var(--gut) on desktop). ---- */
 [id^="v7-"] { scroll-margin-top: 150px; }
 .v7-seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; width: fit-content; max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; background-color: rgba(var(--fg-rgb),0.08); }
@@ -25,7 +34,7 @@
 .v7-seg button[aria-selected="true"] { background-color: var(--fg); color: var(--bg); }
 /* Hero */
 .v7-hero { position: relative; z-index: 1; isolation: isolate; overflow: hidden; min-height: 680px; height: 100svh; max-height: 960px; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--px) 32px; box-sizing: border-box; background-color: rgb(8,8,10); }
-.v7-hero-img { position: absolute; inset: 0; z-index: -2; background: var(--img, none) var(--pos, 50% 50%) / cover no-repeat; animation: v7-kb 16s ease-out both; transition: opacity 1.6s cubic-bezier(.25,.1,.25,1); }
+.v7-hero-img { position: absolute; inset: 0; z-index: -2; background: var(--img, none) var(--pos, 50% 50%) / cover no-repeat; animation: v7-kb 16s ease-out both; }
 .v7-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,8,10,0.5) 0%, rgba(8,8,10,0) 22%, rgba(8,8,10,0) 40%, rgba(8,8,10,0.92) 100%); }
 @keyframes v7-kb { from { transform: scale(1.08); } to { transform: scale(1); } }
 .v7-hero-c { display: flex; flex-direction: column; gap: 32px; }
@@ -131,7 +140,7 @@
   .v7-spec { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: start; }
   .v7-side { position: sticky; top: 156px; }
 }
-@media (prefers-reduced-motion: reduce) { .v7-hero-img { animation: none; transition: none; } .v7-shot-car, .mp-stack > * { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .v7-hero-img { animation: none; } .v7-shot-car, .mp-stack > * { transition: none; animation: none !important; } }
 /* ---- Placeholders for models whose content has not arrived yet ---- */
 .md-brand { -webkit-mask: var(--logo); mask: var(--logo); aspect-ratio: var(--ratio); }
 .md-name { font-size: min(96px, 19vw); line-height: 1; white-space: nowrap; }
@@ -191,7 +200,6 @@
 .mp-lab-w { grid-column: 2; text-align: center; margin-top: 6px; }
 .mp-lh { grid-column: 1; grid-row: 2; width: 11px; border-block: 1px solid rgba(var(--fg-rgb),0.45); background: linear-gradient(rgba(var(--fg-rgb),0.45), rgba(var(--fg-rgb),0.45)) center / 1px 100% no-repeat; }
 .mp-lw { grid-column: 2; height: 11px; margin-top: 12px; border-inline: 1px solid rgba(var(--fg-rgb),0.45); background: linear-gradient(rgba(var(--fg-rgb),0.45), rgba(var(--fg-rgb),0.45)) center / 100% 1px no-repeat; }
-.mp-dim .gx-figs { padding-top: 24px; border-top: 1px solid rgba(var(--fg-rgb),0.12); }
 .mp-dim .gx-fig dd { font-size: 24px; line-height: 30px; }
 .mp-sub { margin-top: 72px; }
 /* Cards of one level: equal photos, text below. Phone: a row to swipe */
@@ -202,14 +210,23 @@
 .mp-card .mp-ph { aspect-ratio: 4 / 3; }
 .mp-card-t { display: flex; flex-direction: column; gap: 6px; }
 /* Themes: list of brochure headings beside a large photo; the choice changes photo, text and cards.
-   All states share one grid cell, so the page never jumps when the theme changes. */
+   Desktop: the list and the text stay in view while the photos scroll. Photos crossfade in one grid cell. */
 .mp-th { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .mp-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
 .mp-stack > * { grid-area: 1 / 1; opacity: 0; visibility: hidden; }
+.mp-stack > :not(.mp-ph):not([data-on="true"]) { display: none; }
+.mp-stack > :not(.mp-ph)[data-on="true"] { animation: mp-in .45s ease both; }
+.mp-stack:has(> .mp-cap[data-on="true"]:empty) { display: none; }
+@keyframes mp-in { from { opacity: 0; } to { opacity: 1; } }
+.mp-side { display: contents; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* narrow desktop: the side column stays short enough to be seen whole */
+  .mp-side.mp-side { gap: 20px; }
+  .mp-side .mp-tl button { min-height: 44px; padding-block: 10px; font-size: 17px; line-height: 24px; }
+  .mp-side .mp-tx p { font-size: 15px; line-height: 23px; }
+}
 .v7-kv dd span { unicode-bidi: plaintext; }
 @media (max-width: 767px) {
-  /* phone: no reserved space for the longest theme, the tabs sit above so they never move */
-  .mp-stack > :not(.mp-ph):not([data-on="true"]) { display: none; }
   .v7-hero-side .gx-fig { justify-content: flex-end; }
   .v7-hero-side .gx-fig dd { min-height: 50px; font-size: 26px; line-height: 32px; }
   .v7-hero-side .gx-fig dd small { display: block; margin: 0; font-size: 14px; line-height: 18px; }
@@ -227,7 +244,7 @@
 .mp-tl { order: -2; }
 .mp-tp .mp-ph { aspect-ratio: 4 / 3; border-radius: 20px; }
 .mp-cap { display: flex; flex-direction: column; gap: 6px; }
-.mp-tc { margin-top: 32px; }
+.mp-tc { margin-top: 12px; }
 .mp-modes { margin: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); grid-auto-columns: 78%; gap: 0 20px; align-content: start; margin: 0 calc(var(--px) * -1); padding: 0 var(--px); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); }
 .mp-modes::-webkit-scrollbar { display: none; }
 .mp-modes > div { scroll-snap-align: start; padding: 18px 0 22px; border-top: 1px solid rgba(var(--fg-rgb),0.16); }
@@ -276,6 +293,10 @@
   .mp-cards[data-n="1"] .mp-card > * { flex: 1 1 0; }
   .mp-cards[data-n="1"] .mp-ph, .mp-cards[data-n="2"] .mp-ph { aspect-ratio: 16 / 9; }
   .mp-tp .mp-ph { aspect-ratio: 16 / 10; }
+  /* under the large photo: two columns; an odd last card keeps the same photo size and has its text beside it */
+  .mp-tc .mp-cards { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .mp-tc .mp-cards .mp-card .mp-ph { aspect-ratio: 4 / 3; }
+  .mp-tc .mp-cards .mp-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end; }
   .mp-modes { margin: 0; padding: 0; overflow: visible; grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
   .mp-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .mp-split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -300,15 +321,17 @@
   .mp-cards[data-n="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .mp-cards[data-n="5"] > :nth-child(n) { grid-column: auto; }
   .mp-cards[data-n="5"] .mp-ph, .mp-cards[data-n="4"] .mp-ph { aspect-ratio: 1; }
-  .mp-th { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto 1fr; gap: 32px 56px; }
-  .mp-tl { grid-area: 1 / 1; flex-direction: column; gap: 0; margin: 0; padding: 0; overflow: visible; align-self: start; box-shadow: inset 1px 0 0 rgba(var(--fg-rgb),0.16); }
+  .mp-th { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 56px; }
+  .mp-side { grid-area: 1 / 1 / 3 / 2; align-self: start; position: sticky; top: 148px; display: flex; flex-direction: column; gap: 32px; }
+  .mp-tl { flex-direction: column; gap: 0; margin: 0; padding: 0; overflow: visible; align-self: start; box-shadow: inset 1px 0 0 rgba(var(--fg-rgb),0.16); }
   [dir="rtl"] .mp-tl { box-shadow: inset -1px 0 0 rgba(var(--fg-rgb),0.16); }
   .mp-tl button { position: relative; min-height: 52px; padding: 12px 0 12px 24px; padding-inline: 24px 0; border-radius: 0; font-size: 20px; line-height: 28px; white-space: normal; box-shadow: none; color: rgba(var(--fg-rgb),0.5); }
   .mp-tl button::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 2px; background-color: var(--fg); opacity: 0; transition: opacity .25s; }
   .mp-tl button[aria-selected="true"] { background: none; color: var(--fg); }
   .mp-tl button[aria-selected="true"]::before { opacity: 1; }
-  .mp-tx { grid-area: 2 / 1; align-self: start; padding-inline-start: 24px; }
-  .mp-tp { grid-area: 1 / 2 / 3 / 3; }
+  .mp-tx { padding-inline-start: 24px; }
+  .mp-tp { grid-area: 1 / 2; }
+  .mp-tc { grid-area: 2 / 2; margin-top: 0; }
   .mp-tp .mp-ph { border-radius: 24px; }
   .mp-cap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; }
   .mp-shot .mp-ph { aspect-ratio: 16 / 11; border-radius: 24px; }
@@ -383,29 +406,33 @@
   <section data-name="Interior and comfort" class="gx-sec" id="v7-interior">
     <div class="gx-head"><h2 class="gx-h2"><span style="display: var(--en);">{{ it.k.en }}</span><span style="display: var(--ar);">{{ it.k.ar }}</span></h2></div>
     <div class="mp-th">
-      <div role="tablist" aria-label="Interior and comfort" class="mp-tl"><sc-for list="{{ it.themes }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}"><sc-if value="{{ t.has }}" hint-placeholder-val="{{ true }}"><span style="display: var(--en);">{{ t.h.en }}</span><span style="display: var(--ar);">{{ t.h.ar }}</span></sc-if><sc-if value="{{ t.no }}" hint-placeholder-val="{{ false }}"><span style="display: var(--en);">Coming soon</span><span style="display: var(--ar);">قريباً</span></sc-if></button></sc-for></div>
-      <div class="mp-tx mp-stack"><sc-for list="{{ it.themes }}" as="t" hint-placeholder-count="4"><div data-on="{{ t.on }}"><sc-if value="{{ t.has }}" hint-placeholder-val="{{ true }}"><p><span style="display: var(--en);">{{ t.p.en }}</span><span style="display: var(--ar);">{{ t.p.ar }}</span></p></sc-if><sc-if value="{{ t.no }}" hint-placeholder-val="{{ false }}"><span class="md-sk-p" aria-hidden="true"><span class="md-sk"></span><span class="md-sk"></span><span class="md-sk md-sk-s"></span></span></sc-if></div></sc-for></div>
+      <div class="mp-side">
+        <div role="tablist" aria-label="Interior and comfort" class="mp-tl"><sc-for list="{{ it.themes }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}"><sc-if value="{{ t.has }}" hint-placeholder-val="{{ true }}"><span style="display: var(--en);">{{ t.h.en }}</span><span style="display: var(--ar);">{{ t.h.ar }}</span></sc-if><sc-if value="{{ t.no }}" hint-placeholder-val="{{ false }}"><span style="display: var(--en);">Coming soon</span><span style="display: var(--ar);">قريباً</span></sc-if></button></sc-for></div>
+        <div class="mp-tx mp-stack"><sc-for list="{{ it.themes }}" as="t" hint-placeholder-count="4"><div data-on="{{ t.on }}"><sc-if value="{{ t.has }}" hint-placeholder-val="{{ true }}"><p><span style="display: var(--en);">{{ t.p.en }}</span><span style="display: var(--ar);">{{ t.p.ar }}</span></p></sc-if><sc-if value="{{ t.no }}" hint-placeholder-val="{{ false }}"><span class="md-sk-p" aria-hidden="true"><span class="md-sk"></span><span class="md-sk"></span><span class="md-sk md-sk-s"></span></span></sc-if></div></sc-for></div>
+      </div>
       <div class="mp-tp">
         <div class="mp-stack"><sc-for list="{{ it.themes }}" as="t" hint-placeholder-count="4"><div class="mp-ph  {{ t.ph.cls }}" data-on="{{ t.on }}" role="img" aria-label="{{ t.ph.label }}"><span class="mp-im" style="background-image: {{ t.ph.bg }}; background-position: {{ t.ph.pos }};"></span><sc-if value="{{ t.ph.no }}" hint-placeholder-val="{{ false }}"><span class="mp-soon"><span style="display: var(--en);">Photo coming soon</span><span style="display: var(--ar);">الصورة قريباً</span></span></sc-if></div></sc-for></div>
         <sc-if value="{{ it.anyCap }}" hint-placeholder-val="{{ true }}"><div class="mp-stack"><sc-for list="{{ it.themes }}" as="t" hint-placeholder-count="4"><div class="mp-cap" data-on="{{ t.on }}"><sc-if value="{{ t.cap.has }}" hint-placeholder-val="{{ true }}"><h3><span style="display: var(--en);">{{ t.cap.h.en }}</span><span style="display: var(--ar);">{{ t.cap.h.ar }}</span></h3><p><span style="display: var(--en);">{{ t.cap.p.en }}</span><span style="display: var(--ar);">{{ t.cap.p.ar }}</span></p></sc-if></div></sc-for></div></sc-if>
       </div>
-    </div>
-    <div class="mp-tc mp-stack"><sc-for list="{{ it.themes }}" as="t" hint-placeholder-count="4"><div data-on="{{ t.on }}"><sc-if value="{{ t.hasCards }}" hint-placeholder-val="{{ true }}"><div class="mp-cards" data-n="{{ t.n }}"><sc-for list="{{ t.cards }}" as="c" hint-placeholder-count="3">
+      <div class="mp-tc mp-stack"><sc-for list="{{ it.themes }}" as="t" hint-placeholder-count="4"><div data-on="{{ t.on }}"><sc-if value="{{ t.hasCards }}" hint-placeholder-val="{{ true }}"><div class="mp-cards" data-n="{{ t.n }}"><sc-for list="{{ t.cards }}" as="c" hint-placeholder-count="3">
         <article class="mp-card"><div class="mp-ph  {{ c.cls }}" role="img" aria-label="{{ c.label }}"><span class="mp-im" style="background-image: {{ c.bg }}; background-position: {{ c.pos }};"></span><sc-if value="{{ c.no }}" hint-placeholder-val="{{ false }}"><span class="mp-soon"><span style="display: var(--en);">Photo coming soon</span><span style="display: var(--ar);">الصورة قريباً</span></span></sc-if></div><div class="mp-card-t"><sc-if value="{{ c.has }}" hint-placeholder-val="{{ true }}"><h3><span style="display: var(--en);">{{ c.h.en }}</span><span style="display: var(--ar);">{{ c.h.ar }}</span></h3><p><span style="display: var(--en);">{{ c.p.en }}</span><span style="display: var(--ar);">{{ c.p.ar }}</span></p></sc-if><sc-if value="{{ c.noT }}" hint-placeholder-val="{{ false }}"><span class="md-sk md-sk-h" aria-hidden="true"></span><span class="md-sk-p" aria-hidden="true"><span class="md-sk"></span><span class="md-sk"></span><span class="md-sk md-sk-s"></span></span></sc-if></div></article></sc-for></div></sc-if><sc-if value="{{ t.hasModes }}" hint-placeholder-val="{{ false }}"><dl class="mp-modes"><sc-for list="{{ t.modes }}" as="d" hint-placeholder-count="9"><div><dt><span style="display: var(--en);">{{ d.h.en }}</span><span style="display: var(--ar);">{{ d.h.ar }}</span></dt><dd><span style="display: var(--en);">{{ d.p.en }}</span><span style="display: var(--ar);">{{ d.p.ar }}</span></dd></div></sc-for></dl></sc-if></div></sc-for></div>
+    </div>
   </section>
 
   <section data-name="Performance" class="gx-sec" id="v7-performance">
     <div class="gx-head"><h2 class="gx-h2"><span style="display: var(--en);">{{ pf.k.en }}</span><span style="display: var(--ar);">{{ pf.k.ar }}</span></h2></div>
     <div class="mp-th">
-      <div role="tablist" aria-label="Performance" class="mp-tl"><sc-for list="{{ pf.themes }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}"><sc-if value="{{ t.has }}" hint-placeholder-val="{{ true }}"><span style="display: var(--en);">{{ t.h.en }}</span><span style="display: var(--ar);">{{ t.h.ar }}</span></sc-if><sc-if value="{{ t.no }}" hint-placeholder-val="{{ false }}"><span style="display: var(--en);">Coming soon</span><span style="display: var(--ar);">قريباً</span></sc-if></button></sc-for></div>
-      <div class="mp-tx mp-stack"><sc-for list="{{ pf.themes }}" as="t" hint-placeholder-count="4"><div data-on="{{ t.on }}"><sc-if value="{{ t.has }}" hint-placeholder-val="{{ true }}"><p><span style="display: var(--en);">{{ t.p.en }}</span><span style="display: var(--ar);">{{ t.p.ar }}</span></p></sc-if><sc-if value="{{ t.no }}" hint-placeholder-val="{{ false }}"><span class="md-sk-p" aria-hidden="true"><span class="md-sk"></span><span class="md-sk"></span><span class="md-sk md-sk-s"></span></span></sc-if></div></sc-for></div>
+      <div class="mp-side">
+        <div role="tablist" aria-label="Performance" class="mp-tl"><sc-for list="{{ pf.themes }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}"><sc-if value="{{ t.has }}" hint-placeholder-val="{{ true }}"><span style="display: var(--en);">{{ t.h.en }}</span><span style="display: var(--ar);">{{ t.h.ar }}</span></sc-if><sc-if value="{{ t.no }}" hint-placeholder-val="{{ false }}"><span style="display: var(--en);">Coming soon</span><span style="display: var(--ar);">قريباً</span></sc-if></button></sc-for></div>
+        <div class="mp-tx mp-stack"><sc-for list="{{ pf.themes }}" as="t" hint-placeholder-count="4"><div data-on="{{ t.on }}"><sc-if value="{{ t.has }}" hint-placeholder-val="{{ true }}"><p><span style="display: var(--en);">{{ t.p.en }}</span><span style="display: var(--ar);">{{ t.p.ar }}</span></p></sc-if><sc-if value="{{ t.no }}" hint-placeholder-val="{{ false }}"><span class="md-sk-p" aria-hidden="true"><span class="md-sk"></span><span class="md-sk"></span><span class="md-sk md-sk-s"></span></span></sc-if></div></sc-for></div>
+      </div>
       <div class="mp-tp">
         <div class="mp-stack"><sc-for list="{{ pf.themes }}" as="t" hint-placeholder-count="4"><div class="mp-ph  {{ t.ph.cls }}" data-on="{{ t.on }}" role="img" aria-label="{{ t.ph.label }}"><span class="mp-im" style="background-image: {{ t.ph.bg }}; background-position: {{ t.ph.pos }};"></span><sc-if value="{{ t.ph.no }}" hint-placeholder-val="{{ false }}"><span class="mp-soon"><span style="display: var(--en);">Photo coming soon</span><span style="display: var(--ar);">الصورة قريباً</span></span></sc-if></div></sc-for></div>
         <sc-if value="{{ pf.anyCap }}" hint-placeholder-val="{{ true }}"><div class="mp-stack"><sc-for list="{{ pf.themes }}" as="t" hint-placeholder-count="4"><div class="mp-cap" data-on="{{ t.on }}"><sc-if value="{{ t.cap.has }}" hint-placeholder-val="{{ true }}"><h3><span style="display: var(--en);">{{ t.cap.h.en }}</span><span style="display: var(--ar);">{{ t.cap.h.ar }}</span></h3><p><span style="display: var(--en);">{{ t.cap.p.en }}</span><span style="display: var(--ar);">{{ t.cap.p.ar }}</span></p></sc-if></div></sc-for></div></sc-if>
       </div>
-    </div>
-    <div class="mp-tc mp-stack"><sc-for list="{{ pf.themes }}" as="t" hint-placeholder-count="4"><div data-on="{{ t.on }}"><sc-if value="{{ t.hasCards }}" hint-placeholder-val="{{ true }}"><div class="mp-cards" data-n="{{ t.n }}"><sc-for list="{{ t.cards }}" as="c" hint-placeholder-count="3">
+      <div class="mp-tc mp-stack"><sc-for list="{{ pf.themes }}" as="t" hint-placeholder-count="4"><div data-on="{{ t.on }}"><sc-if value="{{ t.hasCards }}" hint-placeholder-val="{{ true }}"><div class="mp-cards" data-n="{{ t.n }}"><sc-for list="{{ t.cards }}" as="c" hint-placeholder-count="3">
         <article class="mp-card"><div class="mp-ph  {{ c.cls }}" role="img" aria-label="{{ c.label }}"><span class="mp-im" style="background-image: {{ c.bg }}; background-position: {{ c.pos }};"></span><sc-if value="{{ c.no }}" hint-placeholder-val="{{ false }}"><span class="mp-soon"><span style="display: var(--en);">Photo coming soon</span><span style="display: var(--ar);">الصورة قريباً</span></span></sc-if></div><div class="mp-card-t"><sc-if value="{{ c.has }}" hint-placeholder-val="{{ true }}"><h3><span style="display: var(--en);">{{ c.h.en }}</span><span style="display: var(--ar);">{{ c.h.ar }}</span></h3><p><span style="display: var(--en);">{{ c.p.en }}</span><span style="display: var(--ar);">{{ c.p.ar }}</span></p></sc-if><sc-if value="{{ c.noT }}" hint-placeholder-val="{{ false }}"><span class="md-sk md-sk-h" aria-hidden="true"></span><span class="md-sk-p" aria-hidden="true"><span class="md-sk"></span><span class="md-sk"></span><span class="md-sk md-sk-s"></span></span></sc-if></div></article></sc-for></div></sc-if><sc-if value="{{ t.hasModes }}" hint-placeholder-val="{{ false }}"><dl class="mp-modes"><sc-for list="{{ t.modes }}" as="d" hint-placeholder-count="9"><div><dt><span style="display: var(--en);">{{ d.h.en }}</span><span style="display: var(--ar);">{{ d.h.ar }}</span></dt><dd><span style="display: var(--en);">{{ d.p.en }}</span><span style="display: var(--ar);">{{ d.p.ar }}</span></dd></div></sc-for></dl></sc-if></div></sc-for></div>
+    </div>
   </section>
 
   <section data-name="Safety" class="gx-sec gx-photo mp-dark {{ sf.cls }}" id="v7-safety">
@@ -499,16 +526,20 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
 class Component extends DCLogic {
-  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, colourTab: 0, colourIdx: 0, ptIdx: 0, ver: 0, theme_it: 0, theme_pf: 0, heroOn: false };
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, colourTab: 0, colourIdx: 0, ptIdx: 0, ver: 0, theme_it: 0, theme_pf: 0 };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
     this.setState({ theme: theme || 'dark', lang: lang || 'en' });
-    // The first photo appears out of the dark when it is ready (or after 4 s if it never loads)
-    if (!this._heroT) {
-      const show = () => { clearTimeout(this._heroT); this._heroT = setTimeout(() => this.setState({ heroOn: true }), 80); };
-      this._heroT = setTimeout(show, 4000);
-      const im = new Image(); im.onload = show; im.onerror = show; im.src = this._heroSrc;
+    // Opening: lift the dark cover once, when the header, the fonts and the first photo are all ready (4 s at most, see the head)
+    if (!this._open) {
+      this._open = true;
+      const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+      const im = new Image(); im.src = this._heroSrc;
+      const photo = im.decode().catch(() => {});
+      const header = (async () => { while (!document.querySelector('header')) await wait(30); })();
+      const fonts = Promise.race([document.fonts.ready, wait(1500)]);
+      Promise.all([photo, header, fonts]).then(() => wait(60)).then(() => document.documentElement.classList.add('md-open'));
     }
     // Section bar: shown once the hero is scrolled past; the section under the bar is marked current
     if (!this._spyOff) {
@@ -578,6 +609,11 @@ class Component extends DCLogic {
         pick: (e) => {
           const el = e && e.currentTarget, row = el && el.parentElement;
           if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
+          const side = el && el.closest('.mp-side'), block = side && side.parentElement;
+          if (block && getComputedStyle(side).position === 'sticky') {
+            const past = parseFloat(getComputedStyle(side).top) - block.getBoundingClientRect().top;
+            if (past > 0) window.scrollBy({ top: -past, behavior: 'instant' });
+          }
           this.setState({ ['theme_' + key]: i });
         },
       }));
@@ -631,7 +667,7 @@ class Component extends DCLogic {
       // big name under the brand logo, as on the V7 page (HAVAL logo + V7): the brand word is not repeated
       heroName: m.name.indexOf(b.name + ' ') === 0 ? m.name.slice(b.name.length + 1) : m.name,
       m, b, nameLen: m.name.length, heroLen: (m.name.indexOf(b.name + ' ') === 0 ? m.name.slice(b.name.length + 1) : m.name).length,
-      hero: { no: !c, tag: c ? tx(c.hero.tag) : F(body[0], body[1]), st: `opacity: ${this.state.heroOn ? 1 : 0};` + (c ? ` --img: ${url(c.hero.img)}; --pos: ${c.hero.pos}; --pos-m: ${c.hero.posM};` : '') },
+      hero: { no: !c, tag: c ? tx(c.hero.tag) : F(body[0], body[1]), st: 'opacity: 1;' + (c ? ` --img: ${url(c.hero.img)}; --pos: ${c.hero.pos}; --pos-m: ${c.hero.posM};` : '') },
       ptTabs: pts.map((p, i) => ({ ...PTN[p], on: ptI === i, pick: () => this.setState({ ptIdx: i, ver: sp ? sp.versions.findIndex((v) => v.e === p) : 0 }) })),
       specs: [fig('Engine', 'المحرك', 'engine'), fig('Max Power', 'القوة القصوى', 'power'), fig('Max Torque', 'عزم الدوران الأقصى', 'torque'), fig('Drive', 'الدفع', 'drive')],
       subOn: !!st.subOn,

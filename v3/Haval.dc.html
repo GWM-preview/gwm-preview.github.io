@@ -6,7 +6,7 @@
 <script src="./gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
-<script src="./models.js?v=1"></script>
+<script src="./models.js?v=2"></script>
 </head>
 <body>
 <x-dc>
@@ -178,7 +178,7 @@
         <div class="gx-fig"><dt><span style="display: var(--en);">Max torque</span><span style="display: var(--ar);">عزم الدوران الأقصى</span></dt><dd>380<small>N·m</small></dd></div>
       </dl>
       <div class="hv-acts">
-        <a href="Product.dc.html" class="gx-btn gx-btn-p"><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
+        <a href="Model.dc.html?m=v7" class="gx-btn gx-btn-p"><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
         <a href="Compare.dc.html" class="gx-btn gx-btn-g"><span style="display: var(--en);">Compare</span><span style="display: var(--ar);">قارن</span></a>
       </div>
     </div>
@@ -259,7 +259,7 @@ class Component extends DCLogic {
     const BODIES = [['city', 'City SUV', 'SUV للمدينة'], ['offroad', 'Offroad SUV', 'SUV للطرق الوعرة'], ['crossover', 'Cross-over', 'كروس أوفر']];
     const PTS = [['ice', 'ICE', 'محرك احتراق'], ['hev', 'HEV', 'هجين'], ['phev', 'PHEV', 'هجين قابل للشحن']];
     const MODELS = [
-      { name: 'V7', pt: ['ice'], body: 'offroad', f: 'v7', href: 'Product.dc.html' },
+      { name: 'V7', pt: ['ice'], body: 'offroad', f: 'v7', href: 'Model.dc.html?m=v7' },
       { name: 'H6', pt: ['ice', 'hev', 'phev'], body: 'city', f: 'h6' },
       { name: 'H6 GT', pt: ['ice'], body: 'crossover', f: 'h6gt' },
       { name: 'Jolion', pt: ['ice', 'hev'], body: 'crossover', f: 'jolion' },
