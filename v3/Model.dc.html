@@ -284,19 +284,22 @@ html.md-open::after { opacity: 0; }
   .mp-st .mp-im { height: 520px; }
   .mp-st::before { top: 300px; height: 221px; }
   .mp-st p { max-width: 1200px; margin: 0 auto; padding-top: 8px; font-size: 44px; line-height: 52px; }
-  .mp-cards { grid-auto-columns: minmax(0, 1fr); gap: 16px; margin: 0; padding: 0; overflow: visible; }
-  .mp-cards[data-n="4"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
-  .mp-cards[data-n="5"] { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 16px; }
-  .mp-cards[data-n="5"] > * { grid-column: span 2; }
-  .mp-cards[data-n="5"] > :nth-child(n + 4) { grid-column: span 3; }
+  /* the row pattern follows the number of cards by itself, whatever the editor adds in the CMS:
+     even = two in a row; odd = three in the first row, then two in a row. No row ends with a gap */
+  .mp-cards { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px 16px; margin: 0; padding: 0; overflow: visible; }
+  .mp-cards > * { grid-column: span 3; }
+  .mp-cards > * .mp-ph { aspect-ratio: 16 / 10; }
+  .mp-cards > :first-child:nth-last-child(odd), .mp-cards > :first-child:nth-last-child(odd) + *, .mp-cards > :first-child:nth-last-child(odd) + * + * { grid-column: span 2; }
+  .mp-cards > :first-child:nth-last-child(odd) .mp-ph, .mp-cards > :first-child:nth-last-child(odd) + * .mp-ph, .mp-cards > :first-child:nth-last-child(odd) + * + * .mp-ph { aspect-ratio: 4 / 3; }
+  .mp-cards > :only-child:only-child { grid-column: 1 / -1; }
   .mp-cards[data-n="1"] .mp-card { flex-direction: row; align-items: flex-end; gap: 32px; }
   .mp-cards[data-n="1"] .mp-card > * { flex: 1 1 0; }
-  .mp-cards[data-n="1"] .mp-ph, .mp-cards[data-n="2"] .mp-ph { aspect-ratio: 16 / 9; }
   .mp-tp .mp-ph { aspect-ratio: 16 / 10; }
   /* under the large photo: two columns; an odd last card keeps the same photo size and has its text beside it */
-  .mp-tc .mp-cards { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
-  .mp-tc .mp-cards .mp-card .mp-ph { aspect-ratio: 4 / 3; }
-  .mp-tc .mp-cards .mp-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end; }
+  .mp-tc .mp-cards.mp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mp-tc .mp-cards.mp-cards .mp-card:nth-child(n) { grid-column: auto; }
+  .mp-tc .mp-cards.mp-cards .mp-card:nth-child(n) .mp-ph { aspect-ratio: 4 / 3; }
+  .mp-tc .mp-cards.mp-cards .mp-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end; }
   .mp-modes { margin: 0; padding: 0; overflow: visible; grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
   .mp-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .mp-split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -319,10 +322,6 @@ html.md-open::after { opacity: 0; }
   .mp-view:only-child { grid-column: 1 / -1; width: min(100%, 860px); margin-inline: auto; }
   .mp-dim .gx-fig dd { font-size: 28px; line-height: 34px; }
   .mp-sub { margin-top: 96px; }
-  .mp-cards[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .mp-cards[data-n="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .mp-cards[data-n="5"] > :nth-child(n) { grid-column: auto; }
-  .mp-cards[data-n="5"] .mp-ph, .mp-cards[data-n="4"] .mp-ph { aspect-ratio: 1; }
   .mp-th { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 56px; }
   .mp-side { grid-area: 1 / 1 / 3 / 2; align-self: start; position: sticky; top: 148px; display: flex; flex-direction: column; gap: 32px; }
   .mp-tl { flex-direction: column; gap: 0; margin: 0; padding: 0; overflow: visible; align-self: start; box-shadow: inset 1px 0 0 rgba(var(--fg-rgb),0.16); }
