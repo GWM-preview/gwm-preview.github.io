@@ -16,7 +16,7 @@ window.GWM_CONTENT = {
         "Upright, square-shouldered and confident in its proportions, the HAVAL V7 brings a distinctive point of view to the road. Its design balances strong, angular forms with softer rounded details, giving the familiar boxy silhouette a considered, contemporary character.",
         "تطلّ هافال V7 بهيكل مرتفع وخطوط واضحة تمنحها شخصية يسهل تمييزها. وتحافظ على طابعها المربّع المألوف، لكن بلمسات ناعمة تمنحه مظهراً عصرياً."
       ],
-      "imgs": [{"img": "phil-1", "pos": "46% 60%"}, {"img": "phil-2", "pos": "50% 55%"}]
+      "imgs": [{"img": "phil-1", "pos": "46% 60%"}, {"img": "phil-2", "pos": "50% 55%"}, {"img": "phil-3", "pos": "50% 50%"}]
     },
     "st1": {"img": "week", "pos": "34% 50%", "t": ["One vehicle, every version of your week.", "سيارة واحدة، مهما تغيّر إيقاع أسبوعك."]},
     "st2": {"img": "cockpit", "pos": "50% 60%", "t": ["A cockpit that keeps up", "مقصورة قيادة تواكب احتياجاتك"]},
@@ -569,7 +569,7 @@ window.GWM_CONTENT = {
         "Made for the everyday drive and the urge to venture further, this is an SUV that feels at home on either side of the tarmac.",
         "سيارة رياضية متعددة الاستخدامات تجمع بين الراحة في التنقلات اليومية والقدرة على استكشاف ما وراء الطرق المعبدة."
       ],
-      "imgs": [{"img": "phil-1", "pos": "55% 55%"}, {"img": "phil-2", "pos": "40% 55%"}]
+      "imgs": [{"img": "phil-2", "pos": "30% 55%"}, {"img": "phil-1", "pos": "60% 55%"}, {"img": "phil-3", "pos": "50% 50%"}]
     },
     "st1": {"img": "nature", "pos": "38% 60%", "t": ["Capable by nature, comfortable by design.", "قدرات راسخة، وراحة مدروسة"]},
     "st2": {"img": "command", "pos": "50% 55%", "t": ["Every detail. In your command.", "كل تفصيل تحت سيطرتك"]},

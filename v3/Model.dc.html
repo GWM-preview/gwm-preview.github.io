@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
 <script src="./models.js?v=2"></script>
-<script src="./model-content.js?v=1"></script>
+<script src="./model-content.js?v=2"></script>
 <!-- Opening: styles load before the first frame and a dark cover hides the page while it is being built, so nothing jumps or flashes white -->
 <style>
 html { background: rgb(8,8,8); }
@@ -179,9 +179,20 @@ html.md-open::after { opacity: 0; }
 .mp-soon { position: relative; font-size: 13px; font-weight: 500; color: rgba(var(--fg-rgb),0.5); }
 .mp-cap h3, .mp-card h3 { margin: 0; font-weight: 600; font-size: 17px; line-height: 24px; color: var(--fg); }
 .mp-cap p, .mp-card p { margin: 0; font-size: 15px; line-height: 23px; color: rgba(var(--fg-rgb),0.7); }
-/* Philosophy: two photos of one height */
-.mp-duo { display: grid; grid-template-columns: 1fr; gap: 12px; }
-.mp-duo .mp-ph { aspect-ratio: 4 / 3; border-radius: 20px; }
+/* Philosophy: the collage of Technology & Innovation on Home. One large photo, two offset smaller ones, the heading in giant type across them.
+   Always dark, in both themes, so the white heading reads. All sizes come from --w, the content width; the block grows with a longer text. */
+.mp-phil { --w: calc(100vw - 2 * var(--px)); }
+.mp-col .mp-ph.md-ph { background-color: rgb(14,15,17); }
+.mp-col { position: relative; padding-top: calc(var(--w) * 0.85 + 36px); }
+.mp-col .mp-k { position: absolute; top: 0; inset-inline-start: 0; margin: 0; }
+.mp-col .mp-ph { position: absolute; border-radius: 12px; }
+.mp-col .mp-ph:nth-of-type(1) { inset-inline-start: 0; top: calc(var(--w) * 0.12 + 36px); width: 76%; height: calc(var(--w) * 0.61); }
+.mp-col .mp-ph:nth-of-type(2) { inset-inline-end: 0; top: 36px; width: 38%; height: calc(var(--w) * 0.305); }
+.mp-col .mp-ph:nth-of-type(3) { inset-inline-end: 6%; top: calc(var(--w) * 0.525 + 36px); width: 34%; height: calc(var(--w) * 0.32); }
+.mp-col .mp-ph:not(.md-ph)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,10,0) 45%, rgba(8,8,10,0.5) 100%); }
+.mp-word { --kk: var(--k); position: relative; z-index: 2; margin: -0.95em 0 0; font-family: var(--font); font-weight: 600; font-size: clamp(34px, calc(var(--w) * 1.45 / var(--kk)), 72px); line-height: 1; color: #fff; white-space: pre-line; }
+[dir="rtl"] .mp-word { --kk: var(--ka); line-height: 1.2; }
+.mp-col-p { position: relative; z-index: 2; margin: 16px 0 0; font-size: 16px; line-height: 26px; color: rgba(255,255,255,0.8); }
 /* Statement: full-width photo with one line from the brochure */
 .mp-st { position: relative; z-index: 1; isolation: isolate; overflow: hidden; margin-top: var(--sec); padding: 0 var(--px) 40px; box-sizing: border-box; background-color: rgb(8,8,10); }
 .mp-st .mp-im { position: relative; inset: auto; display: block; height: 300px; margin: 0 calc(var(--px) * -1); }
@@ -251,9 +262,10 @@ html.md-open::after { opacity: 0; }
 .mp-modes dt { font-size: 17px; line-height: 24px; font-weight: 600; color: var(--fg); }
 .mp-modes dd { margin: 4px 0 0; font-size: 15px; line-height: 23px; color: rgba(var(--fg-rgb),0.7); }
 /* Safety: always dark, in both themes */
-.mp-dark { --surface: rgb(20,21,26); margin-top: var(--sec); padding-bottom: var(--sec); background-color: rgb(11,12,14); }
-[data-theme="dark"] .mp-dark { margin-top: 0; background-color: transparent; }
-[data-theme="dark"] .mp-dark:not(.is-st) { padding-bottom: 0; }
+.gx-sec.mp-dark { --surface: rgb(20,21,26); margin-top: var(--sec); padding-bottom: var(--sec); background-color: rgb(11,12,14); }
+[data-theme="dark"] .gx-sec.mp-dark { margin-top: 0; background-color: transparent; }
+[data-theme="dark"] .gx-sec.mp-dark:not(.is-st) { padding-bottom: 0; }
+.gx-sec.mp-dark.mp-phil { margin-top: 0; }
 .mp-dark.is-st + .mp-st, .mp-dark.is-st + * > .mp-st { margin-top: 0; }
 .mp-shots { display: grid; grid-template-columns: 1fr; gap: 24px 12px; }
 .mp-shot { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
@@ -277,7 +289,6 @@ html.md-open::after { opacity: 0; }
 .mp-leg { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding-top: 20px; font-size: 13px; line-height: 20px; color: rgba(var(--fg-rgb),0.6); }
 .v7-note { margin: 0; font-size: 13px; line-height: 20px; color: rgba(var(--fg-rgb),0.6); }
 @media (min-width: 768px) {
-  .mp-duo { gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mp-wide { aspect-ratio: 21 / 10; border-radius: 24px; }
   .mp-dim { padding: 32px; border-radius: 24px; margin-top: 16px; }
   .mp-st { padding-bottom: 56px; }
@@ -311,8 +322,17 @@ html.md-open::after { opacity: 0; }
   /* one short line belongs to the heading, so it stands under it; a paragraph stays beside it */
   .mp-head[data-short="true"] { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .mp-h2s { font-size: 36px; line-height: 44px; }
-  .mp-duo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .mp-duo .mp-ph { aspect-ratio: auto; height: 460px; border-radius: 24px; }
+  .mp-phil { --w: var(--cw); }
+  .mp-col { box-sizing: border-box; min-height: calc(var(--w) * 0.565); padding-top: calc(var(--w) * 0.17); }
+  .mp-col .mp-ph { border-radius: 20px; }
+  .mp-col .mp-ph:nth-of-type(1) { top: calc(var(--w) * 0.047); width: 50.5%; height: calc(var(--w) * 0.414); }
+  .mp-col .mp-ph:nth-of-type(2) { inset-inline: 49.3% auto; top: 0; width: 25.2%; height: calc(var(--w) * 0.152); }
+  .mp-col .mp-ph:nth-of-type(3) { inset-inline: 52.5% auto; top: calc(var(--w) * 0.385); width: 20.5%; height: calc(var(--w) * 0.18); }
+  .mp-col .mp-ph:nth-of-type(1)::after { background: linear-gradient(90deg, rgba(8,8,10,0) 30%, rgba(8,8,10,0.45) 100%); }
+  [dir="rtl"] .mp-col .mp-ph:nth-of-type(1)::after { transform: scaleX(-1); }
+  .mp-col .mp-ph:nth-of-type(n + 2)::after { content: none; }
+  .mp-word { margin: 0; font-size: clamp(48px, calc(var(--w) * 1.14 / var(--kk)), 112px); text-align: end; }
+  .mp-col-p { width: 24.5%; margin: 24px 0 0; margin-inline-start: auto; }
   .mp-st .mp-im { height: clamp(520px, 40vw, 640px); }
   .mp-st::before { top: calc(clamp(520px, 40vw, 640px) - 220px); }
   .mp-st p { font-size: 56px; line-height: 64px; }
@@ -380,9 +400,8 @@ html.md-open::after { opacity: 0; }
     </div>
   </nav>
 
-  <section data-name="Design philosophy" class="gx-sec" id="v7-philosophy">
-    <div class="mp-head" data-short="{{ ph.short }}"><div><sc-if value="{{ ph.hasK }}" hint-placeholder-val="{{ true }}"><p class="mp-k"><span style="display: var(--en);">{{ ph.k.en }}</span><span style="display: var(--ar);">{{ ph.k.ar }}</span></p></sc-if><h2 class="gx-h2"><span style="display: var(--en);">{{ ph.h.en }}</span><span style="display: var(--ar);">{{ ph.h.ar }}</span></h2></div><sc-if value="{{ ph.has }}" hint-placeholder-val="{{ true }}"><p><span style="display: var(--en);">{{ ph.p.en }}</span><span style="display: var(--ar);">{{ ph.p.ar }}</span></p></sc-if><sc-if value="{{ ph.no }}" hint-placeholder-val="{{ false }}"><span class="md-sk-p" aria-hidden="true"><span class="md-sk"></span><span class="md-sk"></span><span class="md-sk md-sk-s"></span></span></sc-if></div>
-    <div class="mp-duo"><sc-for list="{{ ph.imgs }}" as="c" hint-placeholder-count="2"><div class="mp-ph  {{ c.cls }}" role="img" aria-label="{{ c.label }}"><span class="mp-im" style="background-image: {{ c.bg }}; background-position: {{ c.pos }};"></span><sc-if value="{{ c.no }}" hint-placeholder-val="{{ false }}"><span class="mp-soon"><span style="display: var(--en);">Photo coming soon</span><span style="display: var(--ar);">الصورة قريباً</span></span></sc-if></div></sc-for></div>
+  <section data-name="Design philosophy" class="gx-sec gx-photo mp-dark mp-phil {{ ph.cls }}" id="v7-philosophy">
+    <div class="mp-col" data-reveal-group><sc-if value="{{ ph.hasK }}" hint-placeholder-val="{{ true }}"><p class="mp-k"><span style="display: var(--en);">{{ ph.k.en }}</span><span style="display: var(--ar);">{{ ph.k.ar }}</span></p></sc-if><sc-for list="{{ ph.imgs }}" as="c" hint-placeholder-count="3"><div class="mp-ph  {{ c.cls }}" role="img" aria-label="{{ c.label }}"><span class="mp-im" style="background-image: {{ c.bg }}; background-position: {{ c.pos }};"></span><sc-if value="{{ c.no }}" hint-placeholder-val="{{ false }}"><span class="mp-soon"><span style="display: var(--en);">Photo coming soon</span><span style="display: var(--ar);">الصورة قريباً</span></span></sc-if></div></sc-for><h2 class="mp-word" style="--k: {{ ph.kk }}; --ka: {{ ph.ka }};"><span style="display: var(--en);">{{ ph.h.en }}</span><span style="display: var(--ar);">{{ ph.h.ar }}</span></h2><sc-if value="{{ ph.has }}" hint-placeholder-val="{{ true }}"><p class="mp-col-p"><span style="display: var(--en);">{{ ph.p.en }}</span><span style="display: var(--ar);">{{ ph.p.ar }}</span></p></sc-if><sc-if value="{{ ph.no }}" hint-placeholder-val="{{ false }}"><div class="mp-col-p"><span class="md-sk-p" aria-hidden="true"><span class="md-sk"></span><span class="md-sk"></span><span class="md-sk md-sk-s"></span></span></div></sc-if></div>
   </section>
 <sc-if value="{{ st1.has }}" hint-placeholder-val="{{ true }}">
   <section data-name="Statement" class="mp-st gx-photo" role="img" aria-label="{{ st1.label }}"><span class="mp-im" style="background-image: {{ st1.bg }}; background-position: {{ st1.pos }};"></span><p><span style="display: var(--en);">{{ st1.t.en }}</span><span style="display: var(--ar);">{{ st1.t.ar }}</span></p></section></sc-if>
@@ -594,6 +613,9 @@ class Component extends DCLogic {
     const photo = (x, label) => (x && x.img
       ? { bg: url(x.img), pos: x.pos || '50% 50%', cls: x.fit ? 'mp-fit' : '', no: false, label: label || m.full }
       : { bg: 'none', pos: '50% 50%', cls: 'md-ph', no: true, label: 'Photo coming soon' });
+    // Giant heading of the opening collage: two lines of about the same length; the longer one sets the type size, so any heading fits
+    const two = (t) => { const w = t.split(' '); let b = [t]; for (let i = 1; i < w.length; i++) { const l = [w.slice(0, i).join(' '), w.slice(i).join(' ')]; if (Math.max(l[0].length, l[1].length) < Math.max(...b.map((y) => y.length))) b = l; } return b; };
+    const giant = (h) => { const e = two(h[0]), a = two(h[1]), n = (l) => Math.max(9, ...l.map((y) => y.length)); return { h: F(e.join('\n'), a.join('\n')), kk: n(e), ka: n(a) }; };
     const card = (x) => ({ ...photo(x, x && x.h ? x.h[0] : ''), has: !!(x && x.h), noT: !x, h: x && x.h ? tx(x.h) : F('', ''), p: x && x.p ? tx(x.p) : F('', '') });
     const cards = (list, n) => { const l = list ? list.map(card) : Array.from({ length: n }, () => card(null)); return { cards: l, n: l.length }; };
     // chapter head: brochure heading with the chapter name above it; without content the chapter name is the heading
@@ -673,7 +695,7 @@ class Component extends DCLogic {
       specs: [fig('Engine', 'المحرك', 'engine'), fig('Max Power', 'القوة القصوى', 'power'), fig('Max Torque', 'عزم الدوران الأقصى', 'torque'), fig('Drive', 'الدفع', 'drive')],
       subOn: !!st.subOn,
       subLinks: [['v7-exterior', 'Exterior', 'التصميم الخارجي'], ['v7-interior', 'Interior', 'المقصورة'], ['v7-performance', 'Performance', 'الأداء'], ['v7-safety', 'Safety', 'السلامة'], ['v7-colours', 'Colors', 'الألوان'], ['v7-specs', 'Specifications', 'المواصفات'], ['v7-dealer', 'Find a Dealer', 'ابحث عن وكيل']].map(([id, en, ar]) => ({ id, en, ar, on: st.subCur === id })),
-      ph: { ...head(c && c.philosophy, 'Design philosophy', 'فلسفة التصميم'), imgs: (c ? c.philosophy.imgs : [null, null]).map((x) => photo(x)) },
+      ph: { ...head(c && c.philosophy), ...giant(c ? c.philosophy.h : ['Design philosophy', 'فلسفة التصميم']), cls: c && c.st1 ? 'is-st' : '', imgs: (c ? c.philosophy.imgs : [null, null, null]).map((x) => photo(x)) },
       st1: statement(c && c.st1), st2: statement(c && c.st2), st3: statement(c && c.st3),
       ex: { ...head(ex, 'Exterior', 'التصميم الخارجي'), photo: photo(ex && ex.photo),
         views: (ex ? ex.views : [{ own: true, ar: '2 / 1', h: [['Height', 'الارتفاع'], 'TBC'], w: [['Length', 'الطول'], 'TBC'] }]).map((v) => ({
