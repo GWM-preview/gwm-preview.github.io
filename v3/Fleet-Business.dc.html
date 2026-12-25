@@ -10,7 +10,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=97"><title>GWM — Fleet &amp; Business</title><style>
+<helmet><link rel="stylesheet" href="styles.css?v=111"><title>GWM — Fleet &amp; Business</title><style>
 /* ===== Fleet Business: overview hub + three pages (Business fleets, Government & public sector, Fleet sales enquiry) on the gx system ===== */
 .gwm-fleet { --ease: cubic-bezier(.16,1,.3,1); }
 .gwm-fleet [id] { scroll-margin-top: 140px; }
@@ -52,7 +52,7 @@
 .fb-tabbar-links a:hover { color: var(--fg); }
 .fb-tabbar-links a[aria-current="page"] { background-color: rgba(var(--fg-rgb),0.1); color: var(--fg); }
 @media (min-width: 768px) { .fb-tabbar { top: 63px; } }
-@media (min-width: 1360px) { .fb-tabbar { top: 64px; } }
+@media (min-width: 1240px) { .fb-tabbar { top: 64px; } }
 @media (prefers-reduced-motion: reduce) { .fb-tabbar, .fb-tabbar[data-on="true"] { transition: none; } }
 
 /* ---------- Shared pieces ---------- */
@@ -63,6 +63,7 @@
 .fb-note { margin: 0; font-size: 13px; line-height: 19px; font-weight: 500; color: rgba(var(--fg-rgb),0.6); }
 .fb-statement { margin: 0; max-width: 920px; font-size: 20px; line-height: 30px; font-weight: 500; color: rgba(var(--fg-rgb),0.42); }
 .fb-statement b { font-weight: 500; color: rgba(var(--fg-rgb),0.88); }
+[data-theme="light"] .fb-statement { color: rgba(var(--fg-rgb),0.52); } /* 42% grey reads under 3:1 on the light page */
 .fb-ic-tile { position: relative; width: 52px; height: 52px; flex-shrink: 0; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: var(--fg);
   background: radial-gradient(120% 120% at 25% 15%, rgba(var(--fg-rgb),0.16) 0%, rgba(var(--fg-rgb),0.05) 55%, rgba(var(--fg-rgb),0.02) 100%);
   box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.1), inset 0 1px 0 rgba(var(--fg-rgb),0.14), 0 10px 24px -14px rgba(0,0,0,0.7); }
@@ -182,10 +183,10 @@
 .fb-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .fb-field > label, .fb-field > legend { padding: 0; font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(var(--fg-rgb),0.7); }
 .fb-field > legend { margin-bottom: 8px; }
-.fb-input { width: 100%; height: 44px; box-sizing: border-box; border: 0; border-radius: 10px; padding: 0 16px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); -webkit-appearance: none; appearance: none; transition: box-shadow .2s; }
+.fb-input { width: 100%; height: 44px; box-sizing: border-box; border: 0; border-radius: 14px; padding: 0 16px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); -webkit-appearance: none; appearance: none; transition: box-shadow .2s; }
 .fb-input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--fg); }
 textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-height: 22px; resize: vertical; }
-.fb-tel { display: flex; height: 44px; border-radius: 10px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); transition: box-shadow .2s; }
+.fb-tel { display: flex; height: 44px; border-radius: 14px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); transition: box-shadow .2s; }
 .fb-tel:focus-within { box-shadow: inset 0 0 0 2px var(--fg); }
 .fb-tel-code { position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 30px 0 14px; font-size: 15px; font-weight: 500; border-inline-end: 1px solid rgba(var(--fg-rgb),0.12); }
 .fb-tel-code .gx-flag { width: 22px; height: 16px; border-radius: 3px; }

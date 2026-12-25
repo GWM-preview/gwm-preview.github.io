@@ -7,7 +7,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=97"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=111"></helmet>
 <div data-name="Bottom navigation" class="gwm-qnav gwm-qn-wrap">
   <nav data-name="Nav - Quick actions → List" aria-label="Quick actions" class="gwm-qn" style="--qi: {{ idx }}; --qo: {{ on }};">
     <span class="gwm-qn-ind" aria-hidden="true"></span>
@@ -19,9 +19,9 @@
       <span class="gwm-qn-ico" aria-hidden="true" style="--ico: url(assets/icons/nav-brands-fill.svg);"></span>
       <span class="gwm-qn-lbl"><span style="display: var(--en);">Brands</span><span style="display: var(--ar);">العلامات</span></span>
     </a>
-    <a href="Compare.dc.html" aria-current="{{ compareCurrent }}" class="gwm-qn-item">
-      <span class="gwm-qn-ico" aria-hidden="true" style="--ico: url(assets/icons/nav-compare.svg);"></span>
-      <span class="gwm-qn-lbl"><span style="display: var(--en);">Compare</span><span style="display: var(--ar);">قارن</span></span>
+    <a href="Compare.dc.html" aria-current="{{ compareCurrent }}" class="gwm-qn-item" onClick="{{ goCompare }}">
+      <svg class="gwm-cmp gwm-cmp-fill" viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(0 1)"><g class="gwm-cmp-car"><path fill-rule="evenodd" d="M3.4 0h9.2c.6 0 1.1.3 1.5.7l2.3 2.9 4.4.6c1 .1 1.8 1 1.8 2v1.3c0 .5-.4.9-.9.9h-1.5a2.9 2.9 0 0 0-5.8 0H9.5a2.9 2.9 0 0 0-5.8 0H2.3c-.5 0-.9-.4-.9-.9V2c0-1.1.9-2 2-2ZM3.2 1.7v2h4.5v-2ZM9.3 1.7v2h4.8l-1.5-1.8a.6.6 0 0 0-.4-.2Z"></path><circle cx="6.6" cy="8.1" r="1.9"></circle><circle cx="17.3" cy="8.1" r="1.9"></circle></g></g><g transform="matrix(-1 0 0 1 24 13)"><g class="gwm-cmp-car"><path fill-rule="evenodd" d="M3.4 0h9.2c.6 0 1.1.3 1.5.7l2.3 2.9 4.4.6c1 .1 1.8 1 1.8 2v1.3c0 .5-.4.9-.9.9h-1.5a2.9 2.9 0 0 0-5.8 0H9.5a2.9 2.9 0 0 0-5.8 0H2.3c-.5 0-.9-.4-.9-.9V2c0-1.1.9-2 2-2ZM3.2 1.7v2h4.5v-2ZM9.3 1.7v2h4.8l-1.5-1.8a.6.6 0 0 0-.4-.2Z"></path><circle cx="6.6" cy="8.1" r="1.9"></circle><circle cx="17.3" cy="8.1" r="1.9"></circle></g></g></svg>
+      <span class="gwm-qn-lbl"><span style="display: var(--en);">Compare Cars</span><span style="display: var(--ar);">قارن السيارات</span></span>
     </a>
   </nav>
   <a href="Dealers.dc.html" class="gwm-cta gwm-qn-cta" aria-label="Find a Dealer"><span class="gwm-qn-ico" aria-hidden="true" style="--ico: url(assets/icons/pin-fill.svg);"></span></a>
@@ -37,6 +37,17 @@ class Component extends DCLogic {
       homeCurrent: a === 'home' ? 'page' : undefined,
       brandsCurrent: a === 'brands' ? 'page' : undefined,
       compareCurrent: a === 'compare' ? 'page' : undefined,
+      goCompare: (e) => {
+        // the icon plays on a click, then the page opens; new-tab clicks and reduced motion open it at once
+        if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        e.preventDefault();
+        const link = e.currentTarget, ico = link.querySelector('.gwm-cmp');
+        if (ico.dataset.play) return;
+        ico.dataset.play = '1';
+        setTimeout(() => { delete ico.dataset.play; }, 950);
+        if (new URL(link.href).pathname === location.pathname) window.scrollTo({ top: 0, behavior: 'smooth' });
+        else setTimeout(() => { location.href = link.href; }, 720);
+      },
     };
   }
 }

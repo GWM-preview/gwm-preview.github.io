@@ -7,15 +7,15 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=97"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=111"></helmet>
 <div data-name="Main navigation menu" style="position: relative; overflow: hidden; width: 100%; min-height: 100svh; box-sizing: border-box; background-color: var(--bg); display: flex; flex-direction: column; font-family: var(--font); color: var(--fg);">
-  <div data-name="Header" style="position: relative; z-index: 1; height: 68px; margin-top: 9px; display: flex; flex-direction: column; justify-content: center; align-self: stretch; opacity: 1">
+  <div data-name="Header" style="position: relative; z-index: 2; height: 68px; margin-top: 9px; display: flex; flex-direction: column; justify-content: center; align-self: stretch; opacity: 1">
     <div style="flex: 1; align-self: stretch; background-color: transparent; backdrop-filter: blur(16px); display: flex; flex-direction: row; padding-block: 12px; padding-inline: 28px 20px; justify-content: space-between; align-items: center; box-sizing: border-box; opacity: 1; background-image: none">
       <div role="img" aria-label="GWM" style="width: 122px; height: 26px; margin: 1px 0; background-color: var(--fg); mask: url(assets/icons/gwm-logo.svg) left center / contain no-repeat; flex-shrink: 0;"></div>
       <div style="height: 44px; display: flex; flex-direction: row; gap: 0; align-items: center; flex-shrink: 0;">
-        <button aria-label="Switch language" onClick="{{ onLanguage }}" style="width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/language.svg) center / contain no-repeat"></span></button>
-        <button type="button" class="gwm-menu-search" aria-label="Search models" onClick="{{ openSearch }}" style="width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/search.svg) center / contain no-repeat"></span></button>
-        <button aria-label="Close navigation menu" onClick="{{ onClose }}" style="width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><span style="width: 24px; height: 24px; background-color: currentColor; mask: url(assets/icons/close.svg) center / contain no-repeat"></span></button>
+        <button type="button" class="gwm-menu-search" aria-label="Search models" onClick="{{ openSearch }}" style="width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><svg class="gwm-hi" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px;"><circle cx="8.9" cy="8.85" r="6.75"></circle><path d="M13.45 13.85 20.8 22.1"></path></svg></button>
+        <dc-import name="GWM Language" on-language="{{ onLanguage }}" hint-size="84px,40px"></dc-import>
+        <button aria-label="Close navigation menu" onClick="{{ onClose }}" style="width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; color: var(--fg);"><svg class="gwm-hi" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px;"><path d="M4.4 4.4l15.2 15.2M19.6 4.4 4.4 19.6"></path></svg></button>
         <a href="Dealers.dc.html" class="gwm-cta gwm-menu-hdr-cta"><span class="gwm-cta-label"><span style="display: var(--en);">Find a Dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></span></a>
       </div>
     </div>
@@ -31,7 +31,7 @@
         <sc-if value="{{ it.group }}" hint-placeholder-val="{{ false }}">
           <button type="button" onClick="{{ it.toggle }}" aria-expanded="{{ it.open }}" class="gwm-link" style="height: 52px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; color: var(--fg); text-align: start;">
             <span style="font-weight: 600; font-size: 18px; white-space: nowrap; line-height: 1;"><span style="display: var(--en);">{{ it.en }}</span><span style="display: var(--ar);">{{ it.ar }}</span></span>
-            <span class="gwm-chev" aria-hidden="true" style="transform: rotate({{ it.rot }}deg);"></span>
+            <svg class="gwm-hi gwm-hi-chev" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; transform: rotate({{ it.rot }}deg);"><path d="M5.45 8.25 12 14.8l6.55-6.55"></path></svg>
           </button>
           <sc-if value="{{ it.open }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; flex-direction: column; padding: 0 0 12px 0; padding-inline-start: 16px;">
@@ -48,11 +48,11 @@
   </div>
   <div data-name="Theme switch" style="position: relative; z-index: 1; display: flex; flex-direction: row; gap: 8px; padding: 24px 28px; align-items: flex-start; box-sizing: border-box; align-self: stretch;">
     <button onClick="{{ setDark }}" aria-pressed="{{ isDark }}" style="height: 53px; border-radius: 100px; box-shadow: {{ darkRing }}; display: flex; flex-direction: row; gap: 8px; padding: 16px; justify-content: center; align-items: center; box-sizing: border-box; flex: 1 1 0; color: var(--fg);">
-      <span style="width: 20px; height: 20px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/bedtime.svg) center / 15.375px 15.361px no-repeat;"></span>
+      <span style="width: 22px; height: 22px; flex-shrink: 0; display: flex; justify-content: center; align-items: center;"><svg class="gwm-ti" data-icon="moon" data-play="{{ playDark }}" viewBox="0 0 800 800" aria-hidden="true" style="width: 22px; height: 22px;"><mask id="gwm-ti-mm" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1600" height="1600"><rect x="-400" y="-400" width="1600" height="1600" fill="#fff"></rect><circle class="gwm-ti-in" cx="400" cy="400" r="344" fill="#000"></circle><circle class="gwm-ti-cut" cx="728" cy="71" r="471" fill="#fff"></circle><circle class="gwm-ti-cut" cx="722" cy="78" r="403" fill="#000"></circle></mask><g class="gwm-ti-body"><g mask="url(#gwm-ti-mm)"><circle class="gwm-ti-out" cx="400" cy="400" r="404"></circle></g></g><g class="gwm-ti-rays"><g transform="rotate(0 400 400)"><rect class="gwm-ti-ray" style="--i: 0;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(45 400 400)"><rect class="gwm-ti-ray" style="--i: 1;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(90 400 400)"><rect class="gwm-ti-ray" style="--i: 2;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(135 400 400)"><rect class="gwm-ti-ray" style="--i: 3;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(180 400 400)"><rect class="gwm-ti-ray" style="--i: 4;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(225 400 400)"><rect class="gwm-ti-ray" style="--i: 5;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(270 400 400)"><rect class="gwm-ti-ray" style="--i: 6;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(315 400 400)"><rect class="gwm-ti-ray" style="--i: 7;" x="370" y="-40" width="60" height="150"></rect></g></g></svg></span>
       <span style="font-family: var(--font); font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">Dark</span><span style="display: var(--ar);">داكن</span></span>
     </button>
     <button onClick="{{ setLight }}" aria-pressed="{{ isLight }}" style="height: 53px; border-radius: 100px; box-shadow: {{ lightRing }}; display: flex; flex-direction: row; gap: 8px; padding: 16px; justify-content: center; align-items: center; box-sizing: border-box; flex: 1 1 0; color: var(--fg);">
-      <span style="width: 20px; height: 20px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/clear_day.svg) center / 17.468px 17.468px no-repeat;"></span>
+      <span style="width: 22px; height: 22px; flex-shrink: 0; display: flex; justify-content: center; align-items: center;"><svg class="gwm-ti" data-icon="sun" data-play="{{ playLight }}" viewBox="0 0 800 800" aria-hidden="true" style="width: 22px; height: 22px;"><mask id="gwm-ti-ms" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1600" height="1600"><rect x="-400" y="-400" width="1600" height="1600" fill="#fff"></rect><circle class="gwm-ti-in" cx="400" cy="400" r="344" fill="#000"></circle><circle class="gwm-ti-cut" cx="728" cy="71" r="471" fill="#fff"></circle><circle class="gwm-ti-cut" cx="722" cy="78" r="403" fill="#000"></circle></mask><g class="gwm-ti-body"><g mask="url(#gwm-ti-ms)"><circle class="gwm-ti-out" cx="400" cy="400" r="404"></circle></g></g><g class="gwm-ti-rays"><g transform="rotate(0 400 400)"><rect class="gwm-ti-ray" style="--i: 0;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(45 400 400)"><rect class="gwm-ti-ray" style="--i: 1;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(90 400 400)"><rect class="gwm-ti-ray" style="--i: 2;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(135 400 400)"><rect class="gwm-ti-ray" style="--i: 3;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(180 400 400)"><rect class="gwm-ti-ray" style="--i: 4;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(225 400 400)"><rect class="gwm-ti-ray" style="--i: 5;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(270 400 400)"><rect class="gwm-ti-ray" style="--i: 6;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(315 400 400)"><rect class="gwm-ti-ray" style="--i: 7;" x="370" y="-40" width="60" height="150"></rect></g></g></svg></span>
       <span style="font-family: var(--font); font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">Light</span><span style="display: var(--ar);">فاتح</span></span>
     </button>
   </div>
@@ -81,12 +81,14 @@ class Component extends DCLogic {
   renderVals() {
     const theme = this.props.theme ?? 'dark';
     const ring = 'inset 0 0 0 1px rgba(var(--fg-rgb),0.5)';
-    const set = (t) => () => this.props.onTheme && this.props.onTheme(t);
+    const set = (t) => () => { this._tapped = t !== theme; this.props.onTheme && this.props.onTheme(t); };
     return {
       isDark: theme === 'dark', isLight: theme === 'light',
+      playDark: this._tapped && theme === 'dark' ? 'yes' : 'no', playLight: this._tapped && theme === 'light' ? 'yes' : 'no',
       darkRing: theme === 'dark' ? ring : 'none',
       lightRing: theme === 'light' ? ring : 'none',
       setDark: set('dark'), setLight: set('light'),
+      onLanguage: this.props.onLanguage,
       items: this.items(),
       // closes the menu and opens the header's model search (GWM Header.dc.html › openSearch)
       openSearch: () => { if (this.props.onClose) this.props.onClose(); setTimeout(() => { if (window.__gwmOpenSearch) window.__gwmOpenSearch(); }, 60); },

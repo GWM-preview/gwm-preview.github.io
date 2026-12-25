@@ -9,7 +9,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=97"><style>
+<helmet><link rel="stylesheet" href="styles.css?v=111"><style>
 /* Hero: the Owners hub hero, compact so the route cards show below it */
 .ct-hero { height: 70svh; min-height: 520px; max-height: 660px; }
 .ct-hero h1 { font-weight: 500; font-size: 56px; line-height: 60px; }
@@ -40,12 +40,13 @@
 }
 @media (min-width: 1024px) { .ct-routes { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ct-route-t > span { min-height: 66px; } }
 .ct-end { height: var(--sec); }
-/* Follow GWM: square glass tiles, 8px radius like every button */
-.ct-socs { display: grid; grid-template-columns: repeat(7, minmax(0, 52px)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-@media (max-width: 380px) { .ct-socs { gap: 6px; } }
-.ct-soc { width: 100%; aspect-ratio: 1; min-height: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--fg); background-color: rgba(var(--fg-rgb),0.06); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); transition: background-color .25s, box-shadow .25s; }
-.ct-soc:hover, .ct-soc:focus-visible { background-color: rgba(var(--fg-rgb),0.12); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.24); }
-.ct-soc .ct-ic { width: 22px; height: 22px; }
+/* Follow GWM: icon and name only, no tiles. Phones: two columns; from 768px: one line that wraps if it has to */
+.ct-socs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
+.ct-soc { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--fg); transition: opacity .25s; }
+.ct-soc:hover { opacity: .7; }
+.ct-soc .ct-ic { width: 24px; height: 24px; flex-shrink: 0; }
+@media (min-width: 768px) { .ct-socs { display: flex; flex-wrap: wrap; gap: 8px 36px; } }
+@media (min-width: 1200px) { .ct-socs { gap: 8px 44px; } .ct-soc { font-size: 18px; } }
 /* Send us a message: same plate, photo and fields as Owners / Service booking */
 .ct-sec { scroll-margin-top: 80px; }
 .ct-bk { display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px; border-radius: 24px; }
@@ -56,13 +57,13 @@
 .ct-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .ct-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .ct-field label { font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(var(--fg-rgb),0.7); }
-.ct-input { width: 100%; height: 44px; min-height: 0; box-sizing: border-box; border: 0; border-radius: 10px; padding: 0 16px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); -webkit-appearance: none; appearance: none; transition: box-shadow .2s; }
+.ct-input { width: 100%; height: 44px; min-height: 0; box-sizing: border-box; border: 0; border-radius: 14px; padding: 0 16px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); -webkit-appearance: none; appearance: none; transition: box-shadow .2s; }
 .ct-input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--fg); }
 textarea.ct-input { height: auto; min-height: 88px; padding: 11px 16px; line-height: 22px; resize: vertical; }
 .ct-sel { position: relative; display: block; }
 .ct-sel .ct-input { padding-inline-end: 44px; }
 .ct-sel::after { content: ""; position: absolute; top: 50%; margin-top: -6px; inset-inline-end: 18px; width: 12px; height: 12px; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; pointer-events: none; }
-.ct-tel { display: flex; height: 44px; border-radius: 10px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); transition: box-shadow .2s; }
+.ct-tel { display: flex; height: 44px; border-radius: 14px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); transition: box-shadow .2s; }
 .ct-tel:focus-within { box-shadow: inset 0 0 0 2px var(--fg); }
 .ct-code { position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 30px 0 14px; font-size: 15px; font-weight: 500; border-inline-end: 1px solid rgba(var(--fg-rgb),0.12); }
 .ct-code .gx-flag { width: 22px; height: 16px; border-radius: 3px; }
@@ -162,14 +163,15 @@ textarea.ct-input { height: auto; min-height: 88px; padding: 11px 16px; line-hei
 
   <section data-name="Follow GWM" class="gx-sec">
     <div class="gx-head"><h2 class="gx-h2"><span style="display: var(--en);">Follow GWM</span><span style="display: var(--ar);">تابع GWM</span></h2></div>
+    <!-- X, YouTube, Facebook and Instagram: "#" until the client sends the addresses (same in GWM Footer) -->
     <ul class="ct-socs">
-      <li><a href="#" class="ct-soc" aria-label="X"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-xtwitter.svg);"></span></a></li>
-      <li><a href="#" class="ct-soc" aria-label="YouTube"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-youtube.svg);"></span></a></li>
-      <li><a href="#" class="ct-soc" aria-label="Facebook"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-facebook.svg);"></span></a></li>
-      <li><a href="#" class="ct-soc" aria-label="Instagram"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-instagram.svg);"></span></a></li>
-      <li><a href="https://www.tiktok.com/@gwm.me?_r=1&amp;_t=ZS-9CPUMPxCnJc" target="_blank" rel="noopener noreferrer" class="ct-soc" aria-label="TikTok"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-tiktok.svg);"></span></a></li>
-      <li><a href="https://snapchat.com/t/lI6thQwT" target="_blank" rel="noopener noreferrer" class="ct-soc" aria-label="Snapchat"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-snapchat.svg);"></span></a></li>
-      <li><a href="https://www.linkedin.com/company/gwm-middleeast/" target="_blank" rel="noopener noreferrer" class="ct-soc" aria-label="LinkedIn"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-linkedin.svg);"></span></a></li>
+      <li><a href="https://www.tiktok.com/@gwm.me?_r=1&amp;_t=ZS-9CPUMPxCnJc" target="_blank" rel="noopener noreferrer" class="ct-soc"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-tiktok.svg);"></span><span dir="ltr">TikTok</span></a></li>
+      <li><a href="https://snapchat.com/t/lI6thQwT" target="_blank" rel="noopener noreferrer" class="ct-soc"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-snapchat.svg);"></span><span dir="ltr">Snapchat</span></a></li>
+      <li><a href="https://www.linkedin.com/company/gwm-middleeast/" target="_blank" rel="noopener noreferrer" class="ct-soc"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-linkedin.svg);"></span><span dir="ltr">LinkedIn</span></a></li>
+      <li><a href="#" class="ct-soc"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-xtwitter.svg);"></span><span dir="ltr">X</span></a></li>
+      <li><a href="#" class="ct-soc"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-youtube.svg);"></span><span dir="ltr">YouTube</span></a></li>
+      <li><a href="#" class="ct-soc"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-facebook.svg);"></span><span dir="ltr">Facebook</span></a></li>
+      <li><a href="#" class="ct-soc"><span aria-hidden="true" class="ct-ic" style="--i: url(assets/icons/social-instagram.svg);"></span><span dir="ltr">Instagram</span></a></li>
     </ul>
   </section>
 

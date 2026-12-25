@@ -10,37 +10,191 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=97"><style>
+<helmet><link rel="stylesheet" href="styles.css?v=111"><style>
 /* technologies: one long page, a chapter per technology; the glass tab under the header jumps between them */
-.in-sec { padding-top: 32px; }
-.in-panel { display: flex; flex-direction: column; scroll-margin-top: 130px; }
-.in-panel + .in-panel { margin-top: 96px; }
-@media (min-width: 1024px) { .in-panel + .in-panel { margin-top: 144px; } }
-.in-intro { margin-top: 4px; }
-.in-media { order: -1; }
-@media (min-width: 1024px) { .dv-pic.in-media { order: 0; aspect-ratio: 5 / 4; } }
-.in-intro .gx-h2 { margin-top: 2px; }
-.in-figs { margin-top: 28px; }
-.in-more { margin-top: 16px; }
-.in-block { margin-top: 48px; }
+.dv-innov .in-sec { padding-top: 0; }
+.dv-innov .in-panel { display: flex; flex-direction: column; scroll-margin-top: 0; }
+.in-panel + .in-panel { margin-top: 88px; }
+@media (min-width: 1024px) { .in-panel + .in-panel { margin-top: 152px; } }
+
+/* page opening: giant title, then six photo strips side by side */
+.in-hero { position: relative; z-index: 1; padding: 104px var(--px) 0; }
+.in-hero-t { display: flex; flex-direction: column; gap: 18px; }
+.in-hero h1 { margin: 0; font-weight: 500; font-size: clamp(44px, 13.4vw, 92px); line-height: 1.02; color: var(--fg); }
+.in-hero-t p { margin: 0; max-width: 460px; font-size: 16px; line-height: 25px; font-weight: 500; color: rgba(var(--fg-rgb),.7); }
+.in-strips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 28px 0 0; padding: 0 0 56px; list-style: none; }
+.in-strips a { position: relative; display: block; height: 46vw; min-height: 168px; border-radius: 16px; overflow: hidden; background-color: rgb(15,16,20); color: #fff; }
+.in-strips a > span { position: absolute; inset: 0; background: var(--img) var(--pos, 50% 50%) / cover no-repeat; transition: transform 1.1s var(--ease); }
+.in-strips a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,10,0) 45%, rgba(8,8,10,.82) 100%); }
+.in-strips b { position: absolute; z-index: 1; inset-inline: 12px; bottom: 12px; font-weight: 500; font-size: 15px; line-height: 20px; white-space: nowrap; }
+@media (min-width: 768px) {
+  .in-hero { padding-top: 136px; }
+  .in-hero h1 { flex-shrink: 0; font-size: clamp(80px, 8.4vw, 136px); line-height: 1; white-space: nowrap; margin-inline-start: -.04em; }
+  .in-strips { display: flex; gap: 8px; margin-top: 44px; padding-bottom: 88px; }
+  .in-strips li { flex: 1 1 0; min-width: 0; transition: flex-grow .8s var(--ease); }
+  .in-strips a { height: clamp(320px, 44svh, 480px); border-radius: 22px; }
+  .in-strips b { inset-inline: 20px; bottom: 18px; font-size: 20px; line-height: 26px; }
+}
+@media (min-width: 1024px) {
+  .in-hero-t { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 48px; }
+  .in-hero-t p { max-width: 300px; padding-bottom: 14px; }
+}
+@media (hover: hover) and (min-width: 768px) {
+  .in-strips li:hover, .in-strips li:focus-within { flex-grow: 2.6; }
+  .in-strips a:hover > span { transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .in-strips li { animation: in-rise .9s var(--ease) both; }
+  .in-strips li:nth-child(2) { animation-delay: .07s; } .in-strips li:nth-child(3) { animation-delay: .14s; } .in-strips li:nth-child(4) { animation-delay: .21s; } .in-strips li:nth-child(5) { animation-delay: .28s; } .in-strips li:nth-child(6) { animation-delay: .35s; }
+  @keyframes in-rise { from { opacity: 0; transform: translateY(60px); } }
+}
+
+/* chapter opening: a full-width photo that melts into the dark, the name in giant type across its lower edge, copy and figures right under it (dark in both themes) */
+.in-stage { --sbg: 8,8,8; position: relative; isolation: isolate; overflow: hidden; margin-inline: calc(var(--px) * -1); padding: 88vw var(--px) 40px; background-color: rgb(var(--sbg)); }
+.in-stage-img { position: absolute; z-index: -2; inset: 0 0 auto; height: 122vw; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 99%); mask-image: linear-gradient(180deg, #000 88%, transparent 99%); }
+.in-stage-img > span { position: absolute; inset: 0; background: var(--img) var(--pos, 50% 50%) / cover no-repeat; }
+.in-stage-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--sbg),.55) 0%, rgba(var(--sbg),0) 22%, rgba(var(--sbg),0) 46%, rgba(var(--sbg),.72) 76%, rgb(var(--sbg)) 98%); }
+/* a studio picture on black: shown whole, its edges fade out */
+.in-stage[data-fit="studio"] .in-stage-img > span { -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+/* the car sits low in the picture: the picture is lifted so the name does not cover it */
+.in-stage[data-fit="high"] .in-stage-img > span { bottom: 22%; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+@media (max-width: 767px) { .in-stage[data-fit="studio"] .in-stage-img > span { top: 96px; } }
+.in-stage .dv-label { color: rgba(255,255,255,.72); }
+.in-name { margin: 0; font-weight: 500; font-size: clamp(58px, 17.5vw, 96px); line-height: 1; white-space: nowrap; color: #fff; margin-inline-start: -.045em; }
+.in-stage-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 22px; }
+.in-stage-t { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.in-body { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.in-stage-t p { margin: 0; font-size: 16px; line-height: 25px; font-weight: 500; color: rgba(255,255,255,.7); }
+.in-stage-t p.in-lead { font-size: 21px; line-height: 28px; color: #fff; text-wrap: balance; }
+/* video button: larger than the shared one, with a red play disc (the YouTube red) and a solid white triangle */
+.dv-innov .dv-play { height: 60px; padding: 0; padding-inline: 7px 26px; gap: 14px; font-size: 16px; font-weight: 500; max-width: calc(100% - 32px); box-sizing: border-box; text-align: start; }
+.dv-innov .dv-play > span:first-child { width: 46px; height: 46px; flex-shrink: 0; background-color: #f03; }
+.dv-innov .dv-play > span:first-child::after { width: 14px; height: 16px; margin-left: 3px; background-color: #fff; -webkit-mask: none; mask: none; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+@media (min-width: 768px) {
+  .dv-innov .dv-play { height: 72px; padding-inline: 8px 34px; gap: 18px; font-size: 19px; }
+  .dv-innov .dv-play > span:first-child { width: 56px; height: 56px; }
+  .dv-innov .dv-play > span:first-child::after { width: 17px; height: 20px; margin-left: 4px; }
+}
+.in-stage-t .dv-play { position: relative; inset: auto; margin-top: 12px; background-color: rgba(255,255,255,.1); }
+.in-stage-t .dv-play:hover { background-color: rgba(255,255,255,.18); }
+.in-nums { display: flex; flex-wrap: wrap; gap: 22px 36px; margin: 0; }
+.in-nums > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+.in-nums dt { font-size: 14px; line-height: 20px; color: rgba(255,255,255,.65); }
+.in-nums dd { margin: 0; font-weight: 500; font-size: 38px; line-height: 42px; white-space: nowrap; color: #fff; }
+.in-nums dd[data-soft="true"] { color: rgba(255,255,255,.4); }
+/* "265 kW" keeps its order in Arabic */
+[dir="rtl"] .in-nums dd, [dir="rtl"] .in-big { unicode-bidi: plaintext; text-align: right; }
+@media (min-width: 768px) {
+  .in-stage { padding: 400px var(--px) 64px; }
+  .in-stage-img { height: 660px; }
+  .in-name { font-size: clamp(112px, 14.5vw, 208px); line-height: .98; }
+  .in-stage-row { margin-top: 32px; gap: 40px; }
+  .in-stage-t p.in-lead { font-size: 26px; line-height: 34px; }
+  .in-nums { gap: 32px 56px; }
+  .in-nums dd { font-size: 56px; line-height: 60px; }
+}
+@media (min-width: 1024px) {
+  .in-stage { padding: clamp(340px, 46svh, 520px) var(--px) 72px; }
+  .in-stage-img { height: clamp(620px, 80svh, 860px); }
+  .in-stage[data-fit="studio"] .in-stage-img > span { inset: 0; inset-inline-start: auto; width: min(64%, 1080px); inset-inline-end: 3%; }
+  .in-stage-row { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 72px; align-items: start; }
+  .in-nums { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); gap: 24px; padding-top: 30px; }
+  .in-nums dd { font-size: clamp(32px, 3.3vw, 50px); line-height: 1.1; }
+  /* no figures: the lead on one side, the copy on the other */
+  .in-stage-row[data-figs="false"] { grid-template-columns: minmax(0, 1fr); }
+  .in-stage-row[data-figs="false"] .in-stage-t { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); grid-template-rows: auto 1fr; column-gap: 72px; }
+  .in-stage-row[data-figs="false"] .in-body { grid-area: 1 / 2 / span 2; padding-top: 32px; }
+}
+/* the photo drifts slowly while its chapter passes */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .in-stage-img > span { animation: in-drift linear both; animation-timeline: view(); }
+    @keyframes in-drift { from { transform: scale(1.14) translateY(-3%); } to { transform: scale(1) translateY(3%); } }
+  }
+}
+
+.in-block { margin-top: 56px; }
 .in-head { margin-bottom: 20px; max-width: 760px; }
-.in-em { color: var(--fg) !important; font-weight: 500; }
+@media (min-width: 768px) { .in-block { margin-top: 88px; } .in-head { margin-bottom: 28px; } .in-head .dv-h3 { font-size: 34px; line-height: 42px; } }
+.dv-pic.in-wide { margin-top: 56px; }
+@media (min-width: 768px) { .dv-pic.in-wide { margin-top: 88px; } }
 .in-found { display: flex; flex-direction: column; gap: 12px; }
+
+/* components without a background stand on one studio plate, lighter or darker with the theme */
+.dv-innov { --studio: radial-gradient(90% 90% at 50% 38%, rgb(58,60,68) 0%, rgb(30,31,36) 55%, rgb(20,21,25) 100%); }
+[data-theme="light"] .dv-innov { --studio: radial-gradient(90% 90% at 50% 38%, #fff 0%, rgb(236,237,241) 60%, rgb(220,222,228) 100%); }
+.dv-card-pic[data-cut="true"], .in-view-pic, .in-view-in .dv-pic[data-cut="true"] { background: var(--studio); }
+.dv-card-pic[data-cut="true"] > span:first-child, .in-view-pic > span[data-cut="true"], .in-view-in .dv-pic[data-cut="true"]::before { background: var(--img) 50% 50% / contain no-repeat; inset: 10% 12%; filter: drop-shadow(0 22px 22px rgba(0,0,0,.32)); }
+.in-view-in .dv-pic[data-cut="true"]::before { content: ""; position: absolute; }
+/* photo slots waiting for content */
+.dv-card-pic[data-ph="true"] > span:first-child { background: repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 12px, rgba(255,255,255,0.07) 12px 24px); }
+
+/* big-number tiles: the figure is the picture */
+.in-tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.in-tile { height: 100%; min-height: 190px; display: flex; flex-direction: column; gap: 28px; padding: 24px; border-radius: 20px; box-sizing: border-box; }
+.in-big { display: block; font-weight: 500; font-size: 56px; line-height: 60px; white-space: nowrap; color: var(--fg); }
+.in-tile b { display: block; font-weight: 500; font-size: 19px; line-height: 25px; }
+.in-tile small { display: block; margin-top: 6px; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),.65); }
+@media (min-width: 768px) {
+  .in-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .in-tile { min-height: 300px; gap: 72px; padding: 32px; border-radius: 24px; }
+  .in-big { font-size: 72px; line-height: 76px; }
+  .in-tile b { font-size: 22px; line-height: 28px; }
+}
+@media (min-width: 1024px) { .in-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* component viewer: the list drives the picture beside it (on phones the picture opens inside its row) */
+.in-view-pic { display: none; }
+/* rows sit straight on the page, no plates; a hairline between them, as in the model page accordion */
+.in-view .dv-acc { gap: 0; }
+.in-view .dv-acc-item + .dv-acc-item { border-top: 1px solid rgba(var(--fg-rgb),.16); }
+.in-view .dv-acc-item.gx-plate { border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.in-view .dv-acc-btn { padding: 18px 0; }
+.in-view .dv-acc-h { align-items: flex-start; gap: 16px; }
+.in-view .dv-acc-h .dv-ic { width: 24px; height: 24px; margin-top: 2px; border-radius: 0; background: none; box-shadow: none; }
+.in-view .dv-acc-h .dv-i { width: 24px; height: 24px; }
+.in-view .dv-acc-h b { font-size: 20px; line-height: 28px; }
+.in-view .dv-acc-h small { font-size: 14px; line-height: 21px; }
+.in-view .dv-acc-list { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 2px 18px; padding-inline: 40px 56px; }
+.in-view .dv-acc-list li { padding: 0; border-radius: 0; background: none; font-size: 15px; line-height: 23px; color: rgba(var(--fg-rgb),.72); }
+.in-view-in { padding: 2px 0 16px; }
+.in-view-in .dv-pic { aspect-ratio: 16 / 9; border-radius: 14px; }
+@media (min-width: 1024px) {
+  .in-view { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+  .in-view-pic { display: block; position: relative; aspect-ratio: 5 / 4; border-radius: 24px; overflow: hidden; background-color: rgb(15,16,20); }
+  .in-view-pic > span:not([data-cut="true"]) { position: absolute; inset: 0; background: var(--img) 50% 50% / cover no-repeat; opacity: 0; transition: opacity .6s var(--ease); }
+  .in-view-pic > span[data-cut="true"] { position: absolute; opacity: 0; transition: opacity .6s var(--ease); }
+  .in-view-pic > span[data-on="true"] { opacity: 1; }
+  .in-view-in { display: none; }
+}
+
+/* blocks arrive one after another as the page scrolls (only when motion is allowed; the script adds .in-motion) */
+.in-motion [data-an] { opacity: 0; transform: translateY(44px); }
+.in-motion [data-an="name"] { transform: translateY(45%); clip-path: inset(-10% -5% 100% -5%); }
+.in-motion [data-an="photo"] { transform: none; clip-path: inset(12% 9% round 24px); }
+.in-motion [data-an="side"] { transform: translateX(48px); }
+.in-motion[dir="rtl"] [data-an="side"] { transform: translateX(-48px); }
+.in-motion [data-an][data-seen] { opacity: 1; transform: none; transition: opacity .8s ease-out, transform 1.1s cubic-bezier(.16,1,.3,1), clip-path 1.3s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--n, 0) * 90ms); }
+.in-motion [data-an="name"][data-seen] { clip-path: inset(-10% -5% -25% -5%); }
+.in-motion [data-an="photo"][data-seen] { clip-path: inset(0 round 24px); }
+
+/* five qualities in large type beside a photo */
+.in-five { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.in-five .dv-pic { aspect-ratio: 16 / 10; }
+.in-five ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.in-five li { font-weight: 500; font-size: 26px; line-height: 32px; color: var(--fg); }
+@media (min-width: 1024px) {
+  .in-five { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .in-five ul { gap: 16px; }
+  .in-five li { font-size: 40px; line-height: 48px; }
+}
 @media (max-width: 767px) {
-  .in-figs .gx-fig dd { font-size: 26px; line-height: 32px; }
   /* cards swipe sideways on phones */
   .dv-cards.in-rail { display: flex; gap: 10px; margin-inline: calc(var(--px) * -1); padding: 0 var(--px) 4px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); }
   .dv-cards.in-rail::-webkit-scrollbar { display: none; }
   .dv-cards.in-rail > li { flex: 0 0 82%; scroll-snap-align: start; }
 }
-@media (min-width: 768px) {
-  .in-sec { padding-top: 48px; }
-  .in-intro { margin-top: 8px; }
-  .in-block { margin-top: 64px; }
-  .in-figs[data-n="6"] .gx-figs { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
-  .in-figs[data-n="6"] .gx-fig:nth-child(4) { padding-inline-start: 0; border-inline-start: 0; }
-  .dv-cards.in-rail[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+@media (min-width: 768px) { .dv-cards.in-rail[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* section bar: once the hero scrolls away, the glass tab hangs from the header and marks the technology on screen (as on the model page) */
 .in-tabbar { position: fixed; z-index: 45; top: 62px; left: 50%; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 18px 4px 4px; border-radius: 0 0 14px 14px; display: flex; font-family: var(--font);
   background-color: rgba(var(--bg-rgb), .3); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
@@ -53,7 +207,7 @@
 .in-tabbar-links a { flex-shrink: 0; height: 34px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-family: var(--font); font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.68); cursor: pointer; transition: background-color .25s, color .25s; }
 .in-tabbar-links a:hover { color: var(--fg); }
 .in-tabbar-links a[aria-current="true"] { background-color: rgba(var(--fg-rgb),0.1); color: var(--fg); }
-@media (min-width: 768px) { .in-tabbar { top: 63px; } @media (min-width: 1360px) { .in-tabbar { top: 64px; } }
+@media (min-width: 768px) { .in-tabbar { top: 63px; } @media (min-width: 1240px) { .in-tabbar { top: 64px; } }
 @media (prefers-reduced-motion: reduce) { .in-tabbar, .in-tabbar[data-on="true"] { transition: none; } }
 </style><title>GWM — Innovation &amp; Technology</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font);">
@@ -65,85 +219,68 @@
 
   <nav class="in-tabbar" data-on="{{ barOn }}" aria-label="Technologies">
     <div class="in-tabbar-links" id="in-bar">
-      <sc-for list="{{ techs }}" as="t" hint-placeholder-count="7">
+      <sc-for list="{{ techs }}" as="t" hint-placeholder-count="6">
         <a href="#{{ t.id }}" aria-current="{{ t.on }}">{{ t.name }}</a>
       </sc-for>
     </div>
   </nav>
 
-  <!-- US-8.1 Innovations & Technologies: compact photo hero -->
-  <section data-name="Hero" class="gx-hero gx-photo dv-hero" style="--img: url(assets/img/c23696c3407f8e5e.webp); --pos: 50% 30%;">
-    <div aria-hidden="true" class="gx-hero-img"></div>
-    <h1><span style="display: var(--en);">Innovation &amp;<br>Technology</span><span style="display: var(--ar);">الابتكار<br>والتقنية</span></h1>
-    <p class="gx-hero-lead"><span style="display: var(--en);">One set of core technologies, developed in-house and shared by HAVAL, TANK, WEY, ORA, POER and WINGLE.</span><span style="display: var(--ar);">مجموعة واحدة من التقنيات الأساسية المطوّرة داخلياً، تتشاركها HAVAL وTANK وWEY وORA وPOER وWINGLE.</span></p>
+  <!-- US-8.1 Innovations & Technologies: the title in giant type, then one photo strip per technology; a strip opens on hover and leads to its chapter -->
+  <section data-name="Hero" class="in-hero">
+    <div class="in-hero-t">
+      <h1><span style="display: var(--en);">Innovation &amp;<br>Technology</span><span style="display: var(--ar);">الابتكار<br>والتقنية</span></h1>
+      <p><span style="display: var(--en);">One set of core technologies, developed in-house and shared by HAVAL, TANK, WEY, ORA, POER and WINGLE.</span><span style="display: var(--ar);">مجموعة واحدة من التقنيات الأساسية المطوّرة داخلياً، تتشاركها HAVAL وTANK وWEY وORA وPOER وWINGLE.</span></p>
+    </div>
+    <ul class="in-strips" data-reveal="fade" data-rv="" data-in="1">
+      <sc-for list="{{ techs }}" as="t" hint-placeholder-count="6">
+        <li><a href="#{{ t.id }}"><span aria-hidden="true" style="--img: {{ t.strip }}; --pos: {{ t.stripPos }};"></span><b>{{ t.name }}</b></a></li>
+      </sc-for>
+    </ul>
   </section>
 
   <!-- Technologies: every story on one page, one chapter after another -->
   <section id="technologies" data-name="Technologies" class="gx-sec in-sec">
-    <sc-for list="{{ techs }}" as="cur" hint-placeholder-count="7">
-    <article id="{{ cur.id }}" class="in-panel" aria-label="{{ cur.name }}">
-      <div class="dv-two in-intro">
-        <div class="dv-copy">
-          <span class="dv-label">{{ cur.num }} / {{ count }} · <span style="display: var(--en);">{{ cur.tagEn }}</span><span style="display: var(--ar);">{{ cur.tagAr }}</span></span>
-          <h2 class="gx-h2">{{ cur.name }}</h2>
-          <p class="dv-strong"><span style="display: var(--en);">{{ cur.leadEn }}</span><span style="display: var(--ar);">{{ cur.leadAr }}</span></p>
-          <sc-for list="{{ cur.body }}" as="bp" hint-placeholder-count="2">
-            <p><span style="display: var(--en);">{{ bp.en }}</span><span style="display: var(--ar);">{{ bp.ar }}</span></p>
-          </sc-for>
-        </div>
-        <div class="dv-pic in-media" style="--img: {{ cur.img }}; --pos: {{ cur.pos }};">
-          <sc-if value="{{ cur.video }}" hint-placeholder-val="{{ true }}">
-            <button type="button" class="dv-play" onClick="{{ cur.play }}" aria-label="{{ cur.videoLabel }}"><span aria-hidden="true"></span><span><span style="display: var(--en);">{{ cur.videoEn }}</span><span style="display: var(--ar);">{{ cur.videoAr }}</span></span></button>
+    <sc-for list="{{ techs }}" as="cur" hint-placeholder-count="6">
+    <article id="{{ cur.id }}" data-reveal="fade" data-rv="" data-in="1" class="in-panel" aria-label="{{ cur.name }}">
+      <div class="in-stage gx-photo" data-fit="{{ cur.fit }}">
+        <div class="in-stage-img" aria-hidden="true"><span style="--img: {{ cur.img }}; --pos: {{ cur.pos }};"></span></div>
+        <h2 class="in-name">{{ cur.name }}</h2>
+        <div class="in-stage-row" data-figs="{{ cur.hasStats }}">
+          <div class="in-stage-t">
+            <span class="dv-label">{{ cur.num }} / {{ count }} · <span style="display: var(--en);">{{ cur.tagEn }}</span><span style="display: var(--ar);">{{ cur.tagAr }}</span></span>
+            <p class="in-lead"><span style="display: var(--en);">{{ cur.leadEn }}</span><span style="display: var(--ar);">{{ cur.leadAr }}</span></p>
+            <div class="in-body">
+            <sc-for list="{{ cur.body }}" as="bp" hint-placeholder-count="2">
+              <p><span style="display: var(--en);">{{ bp.en }}</span><span style="display: var(--ar);">{{ bp.ar }}</span></p>
+            </sc-for>
+            <sc-if value="{{ cur.video }}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="dv-play" onClick="{{ cur.play }}" aria-label="{{ cur.videoLabel }}"><span aria-hidden="true"></span><span><span style="display: var(--en);">{{ cur.videoEn }}</span><span style="display: var(--ar);">{{ cur.videoAr }}</span></span></button>
+            </sc-if>
+            </div>
+          </div>
+          <sc-if value="{{ cur.hasStats }}" hint-placeholder-val="{{ true }}">
+            <dl class="in-nums">
+              <sc-for list="{{ cur.stats }}" as="s" hint-placeholder-count="3">
+                <div><dt><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></dt><dd data-soft="{{ s.soft }}">{{ s.v }}</dd></div>
+              </sc-for>
+            </dl>
           </sc-if>
         </div>
       </div>
 
-      <div class="dv-figs gx-plate in-figs" data-n="{{ cur.statN }}">
-        <dl class="gx-figs">
-          <sc-for list="{{ cur.stats }}" as="s" hint-placeholder-count="3">
-            <div class="gx-fig"><dt><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></dt><dd>{{ s.v }}</dd></div>
-          </sc-for>
-        </dl>
-      </div>
-
       <sc-for list="{{ cur.moreVideos }}" as="mv" hint-placeholder-count="0">
-        <div class="dv-pic in-more" data-wide="true" style="--img: {{ mv.img }}; --pos: {{ mv.pos }};">
+        <div class="dv-pic in-wide" data-wide="true" style="--img: {{ mv.img }}; --pos: {{ mv.pos }};">
           <button type="button" class="dv-play" onClick="{{ mv.play }}" aria-label="Play video: {{ mv.en }}"><span aria-hidden="true"></span><span><span style="display: var(--en);">{{ mv.en }}</span><span style="display: var(--ar);">{{ mv.ar }}</span></span></button>
         </div>
       </sc-for>
 
-      <sc-if value="{{ cur.hasPower }}" hint-placeholder-val="{{ false }}">
-        <div class="in-block" data-name="Power details">
-          <div class="in-head"><h3 class="dv-h3"><span style="display: var(--en);">{{ cur.powerEn }}</span><span style="display: var(--ar);">{{ cur.powerAr }}</span></h3><p class="dv-sub"><span style="display: var(--en);">{{ cur.powerSen }}</span><span style="display: var(--ar);">{{ cur.powerSar }}</span></p></div>
-          <ul class="dv-cards in-rail">
-            <sc-for list="{{ cur.power }}" as="pw" hint-placeholder-count="4">
-              <li><article class="dv-card gx-plate">
-                <span role="img" aria-label="{{ pw.en }}" class="dv-card-pic"><span style="--img: {{ pw.img }}; --pos: {{ pw.pos }};"></span></span>
-                <span class="dv-card-t">
-                  <b><span style="display: var(--en);">{{ pw.en }}</span><span style="display: var(--ar);">{{ pw.ar }}</span></b>
-                  <span class="in-em"><span style="display: var(--en);">{{ pw.sen }}</span><span style="display: var(--ar);">{{ pw.sar }}</span></span>
-                  <sc-if value="{{ pw.hasD }}" hint-placeholder-val="{{ false }}"><span><span style="display: var(--en);">{{ pw.den }}</span><span style="display: var(--ar);">{{ pw.dar }}</span></span></sc-if>
-                </span>
-                <sc-if value="{{ pw.hasSpecs }}" hint-placeholder-val="{{ true }}">
-                  <dl>
-                    <sc-for list="{{ pw.specs }}" as="ps" hint-placeholder-count="2">
-                      <div><dt><span style="display: var(--en);">{{ ps.en }}</span><span style="display: var(--ar);">{{ ps.ar }}</span></dt><dd>{{ ps.v }}</dd></div>
-                    </sc-for>
-                  </dl>
-                </sc-if>
-              </article></li>
-            </sc-for>
-          </ul>
-        </div>
-      </sc-if>
-
       <sc-for list="{{ cur.groups }}" as="g" hint-placeholder-count="1">
         <div class="in-block" data-name="Feature cards">
-          <div class="in-head"><h3 class="dv-h3"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3><sc-if value="{{ g.hasSub }}" hint-placeholder-val="{{ false }}"><p class="dv-sub"><span style="display: var(--en);">{{ g.sen }}</span><span style="display: var(--ar);">{{ g.sar }}</span></p></sc-if></div>
+          <div class="in-head"><h3 class="dv-h3"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3></div>
           <ul class="dv-cards in-rail" data-cols="{{ g.cols }}">
             <sc-for list="{{ g.items }}" as="fc" hint-placeholder-count="3">
               <li><article class="dv-card gx-plate">
-                <span aria-hidden="true" class="dv-card-pic"><span style="--img: {{ fc.img }};"></span><span class="dv-ic"><span class="dv-i" style="--i: url(assets/icons/{{ fc.icon }}.svg);"></span></span></span>
+                <span aria-hidden="true" class="dv-card-pic" data-ph="{{ fc.ph }}" data-cut="{{ fc.cut }}"><span style="--img: {{ fc.img }};"></span></span>
                 <span class="dv-card-t"><b><span style="display: var(--en);">{{ fc.en }}</span><span style="display: var(--ar);">{{ fc.ar }}</span></b><span><span style="display: var(--en);">{{ fc.den }}</span><span style="display: var(--ar);">{{ fc.dar }}</span></span></span>
               </article></li>
             </sc-for>
@@ -151,54 +288,70 @@
         </div>
       </sc-for>
 
-      <sc-for list="{{ cur.chipGroups }}" as="cg" hint-placeholder-count="0">
-        <div class="in-block dv-panel gx-plate">
-          <span class="dv-label"><span style="display: var(--en);">{{ cg.en }}</span><span style="display: var(--ar);">{{ cg.ar }}</span></span>
-          <ul class="dv-tags">
-            <sc-for list="{{ cg.items }}" as="ci" hint-placeholder-count="4">
-              <li class="dv-tag"><span style="display: var(--en);">{{ ci.en }}</span><span style="display: var(--ar);">{{ ci.ar }}</span></li>
+      <sc-for list="{{ cur.nums }}" as="g" hint-placeholder-count="0">
+        <div class="in-block" data-name="Figures">
+          <div class="in-head"><h3 class="dv-h3"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3><sc-if value="{{ g.hasSub }}" hint-placeholder-val="{{ false }}"><p class="dv-sub"><span style="display: var(--en);">{{ g.sen }}</span><span style="display: var(--ar);">{{ g.sar }}</span></p></sc-if></div>
+          <ul class="in-tiles">
+            <sc-for list="{{ g.items }}" as="nt" hint-placeholder-count="3">
+              <li><div class="in-tile gx-plate"><span class="in-big">{{ nt.v }}</span><span><b><span style="display: var(--en);">{{ nt.en }}</span><span style="display: var(--ar);">{{ nt.ar }}</span></b><small><span style="display: var(--en);">{{ nt.den }}</span><span style="display: var(--ar);">{{ nt.dar }}</span></small></span></div></li>
             </sc-for>
           </ul>
         </div>
       </sc-for>
 
       <sc-if value="{{ cur.hasSpecs }}" hint-placeholder-val="{{ true }}">
-        <div class="in-block" data-name="Technical details">
+        <div class="in-block" data-name="Component viewer">
           <div class="in-head"><h3 class="dv-h3"><span style="display: var(--en);">{{ cur.specsEn }}</span><span style="display: var(--ar);">{{ cur.specsAr }}</span></h3></div>
-          <div class="dv-acc">
-            <sc-for list="{{ cur.specs }}" as="sp" hint-placeholder-count="3">
-              <div class="dv-acc-item gx-plate">
-                <button type="button" class="dv-acc-btn" onClick="{{ sp.toggle }}" aria-expanded="{{ sp.open }}">
-                  <span class="dv-acc-h"><span aria-hidden="true" class="dv-ic"><span class="dv-i" style="--i: url(assets/icons/{{ sp.icon }}.svg);"></span></span><span><b><span style="display: var(--en);">{{ sp.en }}</span><span style="display: var(--ar);">{{ sp.ar }}</span></b></span></span>
-                  <span aria-hidden="true" class="dv-pm"></span>
-                </button>
-                <sc-if value="{{ sp.open }}" hint-placeholder-val="{{ false }}">
-                  <ul class="dv-acc-list">
-                    <sc-for list="{{ sp.items }}" as="b" hint-placeholder-count="3">
-                      <li><span><span style="display: var(--en);">{{ b.en }}</span><span style="display: var(--ar);">{{ b.ar }}</span></span></li>
-                    </sc-for>
-                  </ul>
-                </sc-if>
-              </div>
-            </sc-for>
+          <div class="in-view">
+            <div class="in-view-pic" aria-hidden="true"><sc-for list="{{ cur.specs }}" as="sv" hint-placeholder-count="4"><span data-on="{{ sv.shown }}" data-cut="{{ sv.cut }}" style="--img: {{ sv.img }};"></span></sc-for></div>
+            <div class="dv-acc">
+              <sc-for list="{{ cur.specs }}" as="sp" hint-placeholder-count="4">
+                <div class="dv-acc-item gx-plate">
+                  <button type="button" class="dv-acc-btn" onClick="{{ sp.toggle }}" aria-expanded="{{ sp.open }}">
+                    <span class="dv-acc-h"><span aria-hidden="true" class="dv-ic"><span class="dv-i" style="--i: url(assets/icons/{{ sp.icon }}.svg);"></span></span><span><b><span style="display: var(--en);">{{ sp.en }}</span><span style="display: var(--ar);">{{ sp.ar }}</span></b><sc-if value="{{ sp.hasSub }}" hint-placeholder-val="{{ false }}"><small><span style="display: var(--en);">{{ sp.sen }}</span><span style="display: var(--ar);">{{ sp.sar }}</span></small></sc-if></span></span>
+                    <span aria-hidden="true" class="dv-pm"></span>
+                  </button>
+                  <sc-if value="{{ sp.open }}" hint-placeholder-val="{{ false }}">
+                    <div class="in-view-in"><div class="dv-pic" data-cut="{{ sp.cut }}" aria-hidden="true" style="--img: {{ sp.img }};"></div></div>
+                    <ul class="dv-acc-list">
+                      <sc-for list="{{ sp.items }}" as="b" hint-placeholder-count="3">
+                        <li><span><span style="display: var(--en);">{{ b.en }}</span><span style="display: var(--ar);">{{ b.ar }}</span></span></li>
+                      </sc-for>
+                    </ul>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
           </div>
         </div>
       </sc-if>
 
-      <sc-for list="{{ cur.groupsAfter }}" as="g" hint-placeholder-count="0">
-        <div class="in-block" data-name="Feature cards">
-          <div class="in-head"><h3 class="dv-h3"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3></div>
-          <ul class="dv-cards in-rail" data-cols="{{ g.cols }}">
-            <sc-for list="{{ g.items }}" as="fc" hint-placeholder-count="3">
-              <li><article class="dv-card gx-plate">
-                <span aria-hidden="true" class="dv-card-pic"><span style="--img: {{ fc.img }};"></span><span class="dv-ic"><span class="dv-i" style="--i: url(assets/icons/{{ fc.icon }}.svg);"></span></span></span>
-                <span class="dv-card-t"><b><span style="display: var(--en);">{{ fc.en }}</span><span style="display: var(--ar);">{{ fc.ar }}</span></b><span><span style="display: var(--en);">{{ fc.den }}</span><span style="display: var(--ar);">{{ fc.dar }}</span></span></span>
-              </article></li>
+      <sc-for list="{{ cur.numsAfter }}" as="g" hint-placeholder-count="0">
+        <div class="in-block" data-name="Figures">
+          <div class="in-head"><h3 class="dv-h3"><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></h3><sc-if value="{{ g.hasSub }}" hint-placeholder-val="{{ false }}"><p class="dv-sub"><span style="display: var(--en);">{{ g.sen }}</span><span style="display: var(--ar);">{{ g.sar }}</span></p></sc-if></div>
+          <ul class="in-tiles">
+            <sc-for list="{{ g.items }}" as="nt" hint-placeholder-count="3">
+              <li><div class="in-tile gx-plate"><span class="in-big">{{ nt.v }}</span><span><b><span style="display: var(--en);">{{ nt.en }}</span><span style="display: var(--ar);">{{ nt.ar }}</span></b><small><span style="display: var(--en);">{{ nt.den }}</span><span style="display: var(--ar);">{{ nt.dar }}</span></small></span></div></li>
             </sc-for>
           </ul>
         </div>
       </sc-for>
 
+      <sc-for list="{{ cur.fives }}" as="fv" hint-placeholder-count="0">
+        <div class="in-block in-five" data-name="Qualities">
+          <div class="dv-pic" aria-hidden="true" style="--img: {{ fv.img }};"></div>
+          <div>
+            <div class="in-head"><h3 class="dv-label"><span style="display: var(--en);">{{ fv.en }}</span><span style="display: var(--ar);">{{ fv.ar }}</span></h3></div>
+            <ul>
+              <sc-for list="{{ fv.items }}" as="ci" hint-placeholder-count="5">
+                <li><span style="display: var(--en);">{{ ci.en }}</span><span style="display: var(--ar);">{{ ci.ar }}</span></li>
+              </sc-for>
+            </ul>
+          </div>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{ cur.hasModels }}" hint-placeholder-val="{{ true }}">
       <div class="in-block in-found">
         <span class="dv-label"><span style="display: var(--en);">Available in</span><span style="display: var(--ar);">متوفرة في</span></span>
         <ul class="dv-tags">
@@ -207,6 +360,7 @@
           </sc-for>
         </ul>
       </div>
+      </sc-if>
     </article>
     </sc-for>
   </section>
@@ -269,10 +423,10 @@ class Component extends DCLogic {
     const h = (location.hash || '').slice(1);
     if (h) setTimeout(() => { const el = document.getElementById(h); if (el) el.scrollIntoView(); }, 300);
     // section bar: shown once the hero is scrolled past; the chapter under the bar is marked current (as on the model page)
-    const ids = ['hi4', 'hi4-t', 'tank-platform', 'coffee-ai', 'gwm-one', 'v8', 'safety'];
+    const ids = ['hi4', 'hi4-t', 'hi4-z', 'v6', 'coffee-os', 'coffee-ai'];
     let raf = 0;
     const spy = () => { raf = 0;
-      const hero = document.querySelector('.dv-hero');
+      const hero = document.querySelector('.in-hero');
       const on = !!hero && hero.getBoundingClientRect().bottom < 120;
       let cur = '';
       ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) cur = id; });
@@ -281,8 +435,30 @@ class Component extends DCLogic {
     this._onScroll = () => { if (!raf) raf = requestAnimationFrame(spy); };
     window.addEventListener('scroll', this._onScroll, { passive: true }); window.addEventListener('resize', this._onScroll);
     setTimeout(spy, 300);
+    setTimeout(() => this.animate(), 400);
+  }
+  // blocks of a chapter appear in turn: the name, the copy, the figures, then cards, tiles, rows and photos
+  animate() {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const phone = window.innerWidth < 768;
+    const SETS = [['.in-name', 'name'], ['.in-stage-t > *', ''], ['.in-nums > div', ''], ['.in-wide', 'photo'], ['.in-head', ''],
+      [phone ? '.in-rail' : '.in-rail > li', ''], ['.in-tiles > li', ''], ['.in-view-pic', 'photo'], ['.in-view .dv-acc-item', 'side'], ['.in-five .dv-pic', 'photo'], ['.in-five li', 'side'], ['.in-found', '']];
+    this._io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.setAttribute('data-seen', ''); this._io.unobserve(e.target);
+      // a fully clipped name never counts as visible, so the photo above it brings it in
+      // copy and figures of the opening arrive together with its first line, so nothing is left blank below it
+      const row = e.target.closest('.in-stage-row'); if (row) row.querySelectorAll('[data-an]').forEach((x) => { x.setAttribute('data-seen', ''); this._io.unobserve(x); });
+      if (e.target.matches('.in-stage-img')) e.target.parentElement.querySelector('.in-name').setAttribute('data-seen', ''); }), { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    SETS.forEach(([q, kind]) => document.querySelectorAll('.in-panel ' + q).forEach((el) => {
+      const kin = [...el.parentElement.children].filter((x) => x.matches(q.split(' ').pop() === '*' ? '*' : q));
+      el.style.setProperty('--n', phone && q.includes('.in-tiles') ? 0 : Math.max(0, kin.indexOf(el)));
+      el.setAttribute('data-an', kind); if (kind !== 'name') this._io.observe(el);
+    }));
+    document.querySelectorAll('.in-stage-img').forEach((el) => this._io.observe(el));
+    document.documentElement.classList.add('in-motion');
   }
   componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    document.documentElement.classList.remove('in-motion');
     if (this._onScroll) { window.removeEventListener('scroll', this._onScroll); window.removeEventListener('resize', this._onScroll); }
   }
   componentDidUpdate(prev) {
@@ -313,204 +489,145 @@ class Component extends DCLogic {
     const url = (bg) => bg.split(' ')[0];
     const posOf = (bg) => { const m = bg.match(/\) ([^/]+) \//); return m ? m[1] : '50% 50%'; };
     const colsOf = (n) => (n === 2 || n === 4 ? '2' : '3');
-    const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
-    const S = (v, en, ar) => ({ v, en, ar });
-    // each chip opens that model's page (or the brand page for a brand), with the same addresses as the menu and the Brands section
-    const LINK = { 'H6': 'h6', 'H6 PHEV': 'h6', 'H7': 'h7', 'Jolion': 'jolion', 'Jolion HEV': 'jolion', 'V9X': 'v9x',
-      'Tank 300': 'tank300', 'Tank 500': 'tank500', 'Tank 700': 'tank700', 'Tank 700 Hi4T': 'tank700' };
-    const BRAND = { HAVAL: 'Haval.dc.html', TANK: 'Brand.dc.html?b=tank', WEY: 'Brand.dc.html?b=wey', ORA: 'Brand.dc.html?b=ora', POER: 'Brand.dc.html?b=poer' };
-    const M = (...names) => names.map(name => ({ name, href: BRAND[name] || (LINK[name] ? 'Model.dc.html?m=' + LINK[name] : 'Brands.dc.html') }));
+    // v=4: component photos replaced by larger ones under the same names, so browsers must drop the old copies
+    const img = (f, pos) => `url(assets/img/${f}${f.startsWith('innov/') ? '?v=4' : ''}) ${pos || 'center / cover'} no-repeat`;
+    const S = (v, en, ar, soft) => ({ v, en, ar, soft: soft ? 'true' : 'false' });
+    // each chip opens that model's page, with the same addresses as the Brands section
+    const LINK = { 'H6': 'h6', 'H6 PHEV': 'h6', 'H7': 'h7', 'Jolion HEV': 'jolion', 'V9X': 'v9x', 'Tank 500': 'tank500', 'Tank 700 Hi4T': 'tank700' };
+    const M = (...names) => names.map(name => ({ name, href: 'Model.dc.html?m=' + LINK[name] }));
     const P = (en, ar) => ({ en, ar });
-    const C = (icon, bgf, en, ar, den, dar) => ({ icon, bg: img(bgf), en, ar, den, dar });
-    const G = (en, ar, items, sen, sar) => ({ en, ar, items, sen: sen || '', sar: sar || '', subDisp: sen ? 'block' : 'none', label: en + ' — scroll to see more' });
-    const SP = (id, icon, en, ar, items, sen, sar) => ({ id, icon, en, ar, items, sen: sen || '', sar: sar || '', subDisp: sen ? 'block' : 'none' });
+    const C = (bgf, en, ar, den, dar) => ({ bg: img(bgf), en, ar, den, dar });
+    const SOON = () => ({ bg: 'none', en: 'Feature', ar: 'ميزة', den: 'Content coming soon', dar: 'المحتوى قريباً', ph: 'true' });
+    const G = (en, ar, items, sen, sar) => ({ en, ar, items, sen: sen || '', sar: sar || '', hasSub: !!sen });
+    const SP = (id, icon, pic, en, ar, items, sen, sar) => ({ id, icon, img: url(img('innov/' + pic + (pic.startsWith('cut-') ? '.webp' : '.jpg'))), cut: String(pic.startsWith('cut-')), en, ar, items, sen: sen || '', sar: sar || '', hasSub: !!sen });
+    // big-number tile: value, title, line
+    const N = (v, en, ar, den, dar) => ({ v, en, ar, den, dar });
     // Copy from GWM Website Content 2027 (client). Imagery: project placeholders until the client supplies final assets.
     const T0 = [
-      { id: 'hi4', name: 'Hi4', tagEn: 'Hybrid · Intelligent · 4WD', tagAr: 'هجين · ذكي · دفع رباعي', bg: img('28af50b8ba203c57.png', '50% 80% / cover'),
+      { id: 'hi4', name: 'Hi4', tagEn: 'Hybrid · Intelligent · 4WD', tagAr: 'هجين · ذكي · دفع رباعي', bg: img('innov/hi4-xray-hd.webp', '50% 50% / cover'), fit: 'studio',
         video: true, videoEn: 'Watch: Hi4', videoAr: 'شاهد: Hi4', vsrc: 'https://res.gwm.com.cn/GwmGlobal/media/hi4/section2-video2-20250528-pc.mp4', vposter: 'https://res.gwm.com.cn/GwmGlobal/media/hi4/section2-video2-20250528-pc-cover.jpg', vpage: 'https://www.gwm-global.com/innovation/nev.html',
         leadEn: 'The performance of 4WD with the efficiency of 2WD.', leadAr: 'أداء الدفع الرباعي بكفاءة الدفع الثنائي.',
         body: [
           P('The intelligent Hi4 electric hybrid 4WD system maximises energy efficiency across all driving conditions while providing confident, worry-free mobility in every scenario.', 'يرفع نظام Hi4 الهجين الكهربائي الذكي للدفع الرباعي كفاءة الطاقة في جميع ظروف القيادة، ويمنحك تنقلاً واثقاً وخالياً من القلق في كل سيناريو.'),
           P('Hi4 stands for Hybrid, Intelligent and 4WD: the world’s first intelligently controlled four-wheel-drive hybrid. Guided by GWM’s philosophy of “achieving more with less”, it uses a dual-motor series-parallel electric 4WD layout across the front and rear axles.', 'يرمز Hi4 إلى الهجين والذكي والدفع الرباعي، وهو أول نظام هجين بالدفع الرباعي بتحكم ذكي في العالم. انطلاقاً من فلسفة GWM «تحقيق المزيد بموارد أقل»، يعتمد تصميماً كهربائياً بمحركين على التوالي والتوازي عبر المحورين الأمامي والخلفي.'),
         ],
-        stats: [S('3 · 9', 'Power sources · modes', 'مصادر قوة · أوضاع'), S('41.5%', 'Thermal efficiency', 'الكفاءة الحرارية'), S('<10ms', 'Torque request', 'طلب العزم')],
+        stats: [S('3', 'Power sources', 'مصادر قوة'), S('9', 'Driving modes', 'أوضاع قيادة'), S('<10ms', 'Torque request', 'طلب العزم')],
         groups: [
           G('Three innovations', 'ثلاثة ابتكارات', [
-            C('ic-layers', '28af50b8ba203c57.png', 'New Configuration', 'تكوين جديد', 'Three power sources and dual-axle distribution close to 50:50, with free torque transfer between axles across the full 0–100 range.', 'ثلاثة مصادر قوة وتوزيع على المحورين بنسبة تقارب 50:50، مع نقل حر للعزم بين المحورين على كامل النطاق من 0 إلى 100.'),
-            C('ic-gauge', 'd32dd88afa3a02ed.webp', 'New Breakthrough', 'إنجاز جديد', 'iTVC intelligent torque vector control improves stability, comfort and safety.', 'نظام iTVC للتحكم الذكي في توجيه العزم يعزز الثبات والراحة والسلامة.'),
-            C('ic-gear', '11c340ed55c279ee.webp', 'New Level', 'مستوى جديد', 'An electromechanical coupling transmission that sets a new standard for efficiency and performance.', 'ناقل حركة بالاقتران الكهروميكانيكي يضع معياراً جديداً للكفاءة والأداء.'),
+            C('innov/cut-config-hd.webp', 'New Configuration', 'تكوين جديد', 'Three power sources and dual-axle distribution close to 50:50, with free torque transfer between axles across the full 0–100 range.', 'ثلاثة مصادر قوة وتوزيع على المحورين بنسبة تقارب 50:50، مع نقل حر للعزم بين المحورين على كامل النطاق من 0 إلى 100.'),
+            C('innov/cut-breakthrough-hd.webp', 'New Breakthrough', 'إنجاز جديد', 'iTVC intelligent torque vector control improves stability, comfort and safety.', 'نظام iTVC للتحكم الذكي في توجيه العزم يعزز الثبات والراحة والسلامة.'),
+            C('innov/cut-level-hd.webp', 'New Level', 'مستوى جديد', 'An electromechanical coupling transmission that sets a new standard for efficiency and performance.', 'ناقل حركة بالاقتران الكهروميكانيكي يضع معياراً جديداً للكفاءة والأداء.'),
           ]),
+        ],
+        nums: [
           G('3 engines and 9 modes', '3 محركات و9 أوضاع', [
-            C('ic-route', '875531a9ba3e9921.webp', 'Multi-mode intelligent switching', 'تبديل ذكي متعدد الأوضاع', 'Always the best operating mode, for optimal efficiency in every condition.', 'أفضل وضع تشغيل دائماً لكفاءة مثلى في كل الظروف.'),
-            C('ic-cpu', '9b544c59126d2e19.webp', 'Intelligent energy management', 'إدارة ذكية للطاقة', '8% improvement in overall vehicle efficiency.', 'تحسّن بنسبة 8% في الكفاءة الإجمالية للمركبة.'),
-            C('ic-engine', '733a6947091b59ba.webp', 'New energy power components', 'مكونات قوة للطاقة الجديدة', 'Hybrid-dedicated engine with an industry-leading 41.5% thermal efficiency.', 'محرك مخصص للهجين بكفاءة حرارية رائدة تبلغ 41.5%.'),
+            N('9', 'Multi-mode intelligent switching', 'تبديل ذكي متعدد الأوضاع', 'Always the best operating mode, for optimal efficiency in every condition.', 'أفضل وضع تشغيل دائماً لكفاءة مثلى في كل الظروف.'),
+            N('8%', 'Intelligent energy management', 'إدارة ذكية للطاقة', 'Improvement in overall vehicle efficiency.', 'تحسّن في الكفاءة الإجمالية للمركبة.'),
+            N('41.5%', 'New energy power components', 'مكونات قوة للطاقة الجديدة', 'Industry-leading thermal efficiency of the hybrid-dedicated engine.', 'كفاءة حرارية رائدة في القطاع للمحرك المخصص للهجين.'),
           ], 'Seamless adaptive switching: 100 data interactions per second.', 'تبديل تكيفي سلس: 100 تفاعل بيانات في الثانية.'),
         ],
         specsEn: 'Key components', specsAr: 'المكونات الرئيسية',
         specs: [
-          SP('hi4-engine', 'ic-engine', 'Hybrid dedicated engine', 'محرك مخصص للهجين', [P('41.5% optimal engineering thermal efficiency', 'كفاءة حرارية هندسية مثلى 41.5%'), P('16:1 ultra-high compression ratio', 'نسبة انضغاط عالية جداً 16:1'), P('350 bar high-pressure injection system', 'نظام حقن عالي الضغط 350 بار'), P('28% ultra-high EGR system', 'نظام EGR عالي جداً بنسبة 28%'), P('0.3 bar ultra-low friction', 'احتكاك منخفض جداً 0.3 بار')]),
-          SP('hi4-front', 'ic-gear', 'Front drive module', 'وحدة الدفع الأمامية', [P('Multi-in-one integrated drive unit with a two-speed electromechanical coupling unit', 'وحدة دفع متكاملة متعددة الوظائف مع وحدة اقتران كهروميكانيكية بسرعتين'), P('Variable lubrication, low-friction bearings and low-viscosity oil: up to 98% transmission efficiency', 'تزييت متغير ومحامل منخفضة الاحتكاك وزيت منخفض اللزوجة: كفاءة نقل تصل إلى 98%'), P('Low-harmonic motor and high-coincidence gear teeth for quiet driving in all conditions', 'محرك منخفض التوافقيات وتروس عالية التطابق لقيادة هادئة في كل الظروف')]),
-          SP('hi4-rear', 'ic-bolt', 'Rear drive module', 'وحدة الدفع الخلفية', [P('150 kW high-efficiency drive motor, peak efficiency above 96.5%', 'محرك دفع عالي الكفاءة بقوة 150 كيلوواط وكفاءة قصوى تتجاوز 96.5%'), P('Hairpin flat-wire motor, low-harmonic winding and skewed-pole rotor', 'محرك بأسلاك مسطحة وملفات منخفضة التوافقيات ودوّار بأقطاب مائلة'), P('Fully in-house controller with redundant active-safety design and multi-core control chip', 'وحدة تحكم مطورة بالكامل داخلياً بتصميم سلامة نشطة احتياطي وشريحة تحكم متعددة النوى')]),
-          SP('hi4-battery', 'ic-battery', 'Power battery', 'بطارية القوة', [P('Intrinsic safety redundancy in the cells, integrated vehicle and pack protection, 24-hour cloud monitoring', 'احتياطية سلامة جوهرية في الخلايا، وحماية متكاملة للمركبة والحزمة، ومراقبة سحابية على مدار 24 ساعة'), P('Stacked low-internal-resistance design for high-rate performance', 'تصميم مكدّس منخفض المقاومة الداخلية لأداء عالي المعدل')]),
+          SP('hi4-engine', 'ic-engine', 'cut-engine', 'Hybrid dedicated engine', 'محرك مخصص للهجين', [P('41.5% optimal engineering thermal efficiency', 'كفاءة حرارية هندسية مثلى 41.5%'), P('16:1 ultra-high compression ratio', 'نسبة انضغاط عالية جداً 16:1'), P('350 bar high-pressure injection system', 'نظام حقن عالي الضغط 350 بار'), P('28% ultra-high EGR system', 'نظام EGR عالي جداً بنسبة 28%'), P('0.3 bar ultra-low friction', 'احتكاك منخفض جداً 0.3 بار')]),
+          SP('hi4-front', 'ic-gear', 'cut-front', 'Front drive module', 'وحدة الدفع الأمامية', [P('Multi-in-one integrated drive unit with a two-speed electromechanical coupling unit', 'وحدة دفع متكاملة متعددة الوظائف مع وحدة اقتران كهروميكانيكية بسرعتين'), P('Variable lubrication, low-friction bearings and low-viscosity oil: up to 98% transmission efficiency', 'تزييت متغير ومحامل منخفضة الاحتكاك وزيت منخفض اللزوجة: كفاءة نقل تصل إلى 98%'), P('Low-harmonic motor and high-coincidence gear teeth for quiet driving in all conditions', 'محرك منخفض التوافقيات وتروس عالية التطابق لقيادة هادئة في كل الظروف')]),
+          SP('hi4-rear', 'ic-bolt', 'cut-rear', 'Rear drive module', 'وحدة الدفع الخلفية', [P('150 kW high-efficiency drive motor, peak efficiency above 96.5%', 'محرك دفع عالي الكفاءة بقوة 150 كيلوواط وكفاءة قصوى تتجاوز 96.5%'), P('Hairpin flat-wire motor, low-harmonic winding and skewed-pole rotor', 'محرك بأسلاك مسطحة وملفات منخفضة التوافقيات ودوّار بأقطاب مائلة'), P('Fully in-house controller with redundant active-safety design and multi-core control chip', 'وحدة تحكم مطورة بالكامل داخلياً بتصميم سلامة نشطة احتياطي وشريحة تحكم متعددة النوى')]),
+          SP('hi4-battery', 'ic-battery', 'cut-battery', 'Power battery', 'بطارية القوة', [P('Intrinsic safety redundancy in the cells, integrated vehicle and pack protection, 24-hour cloud monitoring', 'احتياطية سلامة جوهرية في الخلايا، وحماية متكاملة للمركبة والحزمة، ومراقبة سحابية على مدار 24 ساعة'), P('Stacked low-internal-resistance design for high-rate performance', 'تصميم مكدّس منخفض المقاومة الداخلية لأداء عالي المعدل')]),
         ],
         models: M('H6 PHEV', 'Jolion HEV', 'V9X') },
 
-      { id: 'hi4-t', name: 'Hi4-T', tagEn: 'Off-road hybrid', tagAr: 'هجين للطرق الوعرة', bg: img('d32dd88afa3a02ed.webp'),
+      { id: 'hi4-t', name: 'Hi4-T', tagEn: 'Off-road hybrid', tagAr: 'هجين للطرق الوعرة', bg: img('fig/brand-tank-d.jpg', '50% 62% / cover'),
         video: true, videoEn: 'Watch: Hi4-T', videoAr: 'شاهد: Hi4-T', vsrc: 'https://www.gwm-global.com/dist/images/polymerization/hi4-t/v1.mp4', vpage: 'https://www.gwm-global.com/innovation/hi4-t.html',
-        moreVideos: [{ en: 'Urban intelligent mobility | Ultimate off-road', ar: 'تنقل ذكي في المدينة | قدرة قصوى على الطرق الوعرة', bg: img('bcc84221b2da4292.webp', '60% 70% / cover'), src: 'https://www.gwm-global.com/dist/images/polymerization/hi4-t/v2.mp4', page: 'https://www.gwm-global.com/innovation/hi4-t.html' }],
+        moreVideos: [{ en: 'Urban intelligent mobility | Ultimate off-road', ar: 'تنقل ذكي في المدينة | قدرة قصوى على الطرق الوعرة', bg: img('fig/hero-2-tank-ridge.webp', '50% 42% / cover'), src: 'https://www.gwm-global.com/dist/images/polymerization/hi4-t/v2.mp4', page: 'https://www.gwm-global.com/innovation/hi4-t.html' }],
         leadEn: 'Urban intelligent mobility. Ultimate off-road.', leadAr: 'تنقل ذكي في المدينة. قدرة قصوى على الطرق الوعرة.',
         body: [
           P('TANK Hi4-T hybrid intelligent 4WD combines exceptional power with outstanding energy efficiency, for effortless driving in all conditions and an exceptional experience on every adventure.', 'يجمع نظام TANK Hi4-T الهجين الذكي للدفع الرباعي بين قوة استثنائية وكفاءة طاقة متميزة، لقيادة سلسة في كل الظروف وتجربة استثنائية في كل مغامرة.'),
           P('Hi4-T: a better solution for off-road new energy.', 'Hi4-T: حل أفضل للطاقة الجديدة على الطرق الوعرة.'),
         ],
         stats: [S('3', 'Diff locks', 'أقفال تفاضلية'), S('4L', 'Low range', 'سرعة منخفضة'), S('5', 'Core advantages', 'مزايا أساسية')],
-        groups: [
-          G('5 core advantages', '5 مزايا أساسية', [
-            C('ic-bolt', 'd32dd88afa3a02ed.webp', 'Parallel petrol-electric', 'بنزين وكهرباء بالتوازي', 'Continuous strong power from petrol and electric working together in real time.', 'قوة مستمرة من البنزين والكهرباء معاً في الوقت الفعلي.'),
-            C('ic-mountain', 'bcc84221b2da4292.webp', 'Mechanical 4WD', 'دفع رباعي ميكانيكي', 'Non-decoupling structure with no power loss.', 'بنية غير منفصلة دون فقدان للقوة.'),
-            C('ic-battery', '875531a9ba3e9921.webp', 'Energy management', 'إدارة الطاقة', 'Recover and redeploy energy without wasting any.', 'استعادة الطاقة وإعادة توظيفها دون هدر.'),
-            C('ic-engine', '733a6947091b59ba.webp', 'Direct petrol drive', 'دفع مباشر بالبنزين', 'Power declines only moderately when the battery runs out.', 'تنخفض القوة بشكل طفيف فقط عند نفاد البطارية.'),
-            C('ic-shield', '11c340ed55c279ee.webp', 'Innovative architecture', 'بنية مبتكرة', 'Body-on-frame with a unique battery safety structure.', 'هيكل على إطار مع بنية فريدة لحماية البطارية.'),
-          ]),
-        ],
-        groupsAfter: [
+        numsAfter: [
           G('Hi4-T technical highlights', 'أبرز المزايا التقنية لـ Hi4-T', [
-            C('ic-engine', 'innov/hi4t-engine.jpg', 'High-power hybrid engine', 'محرك هجين عالي القوة', '2.0T: 180 kW / 380 N·m. 3.0T: 260 kW / 560 N·m.', '2.0T: 180 كيلوواط / 380 نيوتن·م. 3.0T: 260 كيلوواط / 560 نيوتن·م.'),
-            C('ic-gear', 'innov/hi4t-gearbox.jpg', '9HAT hybrid gearbox', 'ناقل الحركة الهجين 9HAT', 'China’s first self-developed longitudinal 9HAT for hybrid off-roaders: 5.288 first gear, 8.843 ratio span, up to 97% efficiency; electric, fuel and hybrid modes.', 'أول ناقل 9HAT طولي مطوّر ذاتياً في الصين للمركبات الهجينة للطرق الوعرة: ترس أول 5.288 ونطاق نسب 8.843 وكفاءة تصل إلى 97%؛ أوضاع كهربائية ووقود وهجينة.'),
-            C('ic-battery', '875531a9ba3e9921.webp', 'Off-road battery pack', 'حزمة بطارية للطرق الوعرة', 'Stamped steel upper shell (melting point up to 1,500°C), fire-proof insulation and fillers that prevent thermal runaway.', 'غطاء علوي من الفولاذ المضغوط (نقطة انصهار حتى 1,500°م) وعزل مقاوم للحريق ومواد تمنع الانفلات الحراري.'),
-            C('ic-bolt', 'innov/hi4t-chassis.jpg', 'Motor', 'المحرك الكهربائي', 'Ultra-thin silicon-steel permanent-magnet synchronous motor: 120 kW, 400 N·m.', 'محرك متزامن بمغناطيس دائم من فولاذ السيليكون فائق الرقة: 120 كيلوواط و400 نيوتن·م.'),
-            C('ic-mountain', 'bcc84221b2da4292.webp', 'Intelligent 4WD', 'دفع رباعي ذكي', 'TOD 4WD with mechanical locking, a non-decoupling structure and 3 differential locks for power to any wheel.', 'دفع رباعي TOD مع قفل ميكانيكي وبنية غير منفصلة و3 أقفال تفاضلية لتوجيه القوة إلى أي عجلة.'),
-            C('ic-cpu', 'innov/hi4t-night.jpg', 'Intelligent SOC strategy', 'استراتيجية ذكية لحالة الشحن', 'Deploys power for urban, crossing, off-road and discharge scenarios, with energy recovery.', 'توزيع القوة لسيناريوهات المدينة والعبور والطرق الوعرة وتفريغ الطاقة، مع استعادة الطاقة.'),
+            N('260 kW', 'High-power hybrid engine', 'محرك هجين عالي القوة', '3.0T: 260 kW / 560 N·m. 2.0T: 180 kW / 380 N·m.', '3.0T: 260 كيلوواط / 560 نيوتن·م. 2.0T: 180 كيلوواط / 380 نيوتن·م.'),
+            N('97%', '9HAT hybrid gearbox', 'ناقل الحركة الهجين 9HAT', 'Peak efficiency of China’s first self-developed longitudinal 9HAT for hybrid off-roaders. First gear 5.288, ratio span 8.843; electric, fuel and hybrid modes.', 'الكفاءة القصوى لأول ناقل 9HAT طولي مطوّر ذاتياً في الصين للمركبات الهجينة للطرق الوعرة. ترس أول 5.288 ونطاق نسب 8.843؛ أوضاع كهربائية ووقود وهجينة.'),
+            N('1,500°C', 'Off-road battery pack', 'حزمة بطارية للطرق الوعرة', 'Melting point of the stamped steel upper shell, with fire-proof insulation and fillers that prevent thermal runaway.', 'نقطة انصهار الغطاء العلوي من الفولاذ المضغوط، مع عزل مقاوم للحريق ومواد تمنع الانفلات الحراري.'),
+            N('120 kW', 'Motor', 'المحرك الكهربائي', 'Ultra-thin silicon-steel permanent-magnet synchronous motor with 400 N·m of torque.', 'محرك متزامن بمغناطيس دائم من فولاذ السيليكون فائق الرقة بعزم 400 نيوتن·م.'),
+            N('3', 'Intelligent 4WD', 'دفع رباعي ذكي', 'Differential locks for power to any wheel. TOD 4WD with mechanical locking and a non-decoupling structure.', 'أقفال تفاضلية لتوجيه القوة إلى أي عجلة. دفع رباعي TOD مع قفل ميكانيكي وبنية غير منفصلة.'),
+            N('4', 'Intelligent SOC strategy', 'استراتيجية ذكية لحالة الشحن', 'Scenarios for deploying power: urban, crossing, off-road and discharge, with energy recovery.', 'سيناريوهات لتوزيع القوة: المدينة والعبور والطرق الوعرة وتفريغ الطاقة، مع استعادة الطاقة.'),
           ]),
         ],
-        specsEn: 'How it works', specsAr: 'كيف يعمل',
+        specsEn: '5 core advantages', specsAr: '5 مزايا أساسية',
         specs: [
-          SP('t-parallel', 'ic-bolt', 'Parallel petrol-electric', 'بنزين وكهرباء بالتوازي', [P('Intelligently combines petrol and electric power, using the strengths of each in real time.', 'يجمع بذكاء بين قوة البنزين والكهرباء مستفيداً من مزايا كل منهما في الوقت الفعلي.'), P('The engine delivers stable, consistent power, avoiding the overheating and limits of prolonged peak electric output.', 'يقدّم المحرك قوة ثابتة ومستقرة، متجنباً السخونة والقيود الناتجة عن الذروة الكهربائية المطوّلة.'), P('The electric drive keeps the engine in its optimal range, improving smoothness and reducing fuel consumption.', 'يحافظ الدفع الكهربائي على المحرك ضمن نطاقه الأمثل، فيحسّن السلاسة ويقلل استهلاك الوقود.')]),
-          SP('t-4wd', 'ic-mountain', 'Mechanical 4WD', 'دفع رباعي ميكانيكي', [P('Full mechanical 4WD, non-decoupling drivetrain and three differential locks: maximum torque even with one wheel in traction.', 'دفع رباعي ميكانيكي كامل وناقل غير منفصل وثلاثة أقفال تفاضلية: أقصى عزم حتى مع تماسك عجلة واحدة.'), P('AWD, 2H, 4H Lock and 4L Lock modes, plus terrain-specific drive settings.', 'أوضاع AWD و2H و4H Lock و4L Lock، إضافة إلى إعدادات قيادة لكل نوع من التضاريس.')]),
-          SP('t-energy', 'ic-battery', 'Energy management', 'إدارة الطاقة', [P('Allocates power for urban commuting, touring, off-road and external power discharge, and adapts to your driving habits.', 'يوزّع القوة للتنقل في المدينة والرحلات الطويلة والطرق الوعرة وتفريغ الطاقة الخارجي، ويتكيف مع أسلوب قيادتك.'), P('Recovers kinetic energy during deceleration or when you lift off the accelerator.', 'يستعيد الطاقة الحركية أثناء التباطؤ أو عند رفع القدم عن دواسة الوقود.')]),
-          SP('t-petrol', 'ic-engine', 'Direct petrol drive', 'دفع مباشر بالبنزين', [P('The car can be driven directly by petrol or electricity. When charging is not possible, the engine drives directly for continuous, stable off-road power.', 'يمكن قيادة السيارة مباشرة بالبنزين أو بالكهرباء. وعند تعذّر الشحن يتولى المحرك الدفع مباشرة لقوة مستمرة ومستقرة على الطرق الوعرة.')]),
-          SP('t-arch', 'ic-shield', 'Innovative architecture', 'بنية مبتكرة', [P('Multi-point mounting on the frame’s cross and longitudinal beams, with a reinforced alloy anti-collision beam behind the battery.', 'تثبيت متعدد النقاط على العوارض العرضية والطولية للإطار، مع عارضة سبائك معززة مضادة للتصادم خلف البطارية.')]),
+          SP('t-parallel', 'ic-bolt', 'cut-parallel', 'Parallel petrol-electric', 'بنزين وكهرباء بالتوازي', [P('Intelligently combines petrol and electric power, using the strengths of each in real time.', 'يجمع بذكاء بين قوة البنزين والكهرباء مستفيداً من مزايا كل منهما في الوقت الفعلي.'), P('The engine delivers stable, consistent power, avoiding the overheating and limits of prolonged peak electric output.', 'يقدّم المحرك قوة ثابتة ومستقرة، متجنباً السخونة والقيود الناتجة عن الذروة الكهربائية المطوّلة.'), P('The electric drive keeps the engine in its optimal range, improving smoothness and reducing fuel consumption.', 'يحافظ الدفع الكهربائي على المحرك ضمن نطاقه الأمثل، فيحسّن السلاسة ويقلل استهلاك الوقود.')], 'Continuous strong power from petrol and electric together.', 'قوة مستمرة من البنزين والكهرباء معاً.'),
+          SP('t-4wd', 'ic-mountain', 'hi4t-4wd', 'Mechanical 4WD', 'دفع رباعي ميكانيكي', [P('Full mechanical 4WD, non-decoupling drivetrain and three differential locks: maximum torque even with one wheel in traction.', 'دفع رباعي ميكانيكي كامل وناقل غير منفصل وثلاثة أقفال تفاضلية: أقصى عزم حتى مع تماسك عجلة واحدة.'), P('AWD, 2H, 4H Lock and 4L Lock modes, plus terrain-specific drive settings.', 'أوضاع AWD و2H و4H Lock و4L Lock، إضافة إلى إعدادات قيادة لكل نوع من التضاريس.')], 'Non-decoupling structure with no power loss.', 'بنية غير منفصلة دون فقدان للقوة.'),
+          SP('t-energy', 'ic-battery', 'hi4t-energy', 'Energy management', 'إدارة الطاقة', [P('Allocates power for urban commuting, touring, off-road and external power discharge, and adapts to your driving habits.', 'يوزّع القوة للتنقل في المدينة والرحلات الطويلة والطرق الوعرة وتفريغ الطاقة الخارجي، ويتكيف مع أسلوب قيادتك.'), P('Recovers kinetic energy during deceleration or when you lift off the accelerator.', 'يستعيد الطاقة الحركية أثناء التباطؤ أو عند رفع القدم عن دواسة الوقود.')], 'Recover and redeploy energy without wasting any.', 'استعادة الطاقة وإعادة توظيفها دون هدر.'),
+          SP('t-petrol', 'ic-engine', 'hi4t-petrol', 'Direct petrol drive', 'دفع مباشر بالبنزين', [P('The car can be driven directly by petrol or electricity. When charging is not possible, the engine drives directly for continuous, stable off-road power.', 'يمكن قيادة السيارة مباشرة بالبنزين أو بالكهرباء. وعند تعذّر الشحن يتولى المحرك الدفع مباشرة لقوة مستمرة ومستقرة على الطرق الوعرة.')], 'Power declines only moderately when the battery runs out.', 'تنخفض القوة بشكل طفيف فقط عند نفاد البطارية.'),
+          SP('t-arch', 'ic-shield', 'cut-arch', 'Innovative architecture', 'بنية مبتكرة', [P('Multi-point mounting on the frame’s cross and longitudinal beams, with a reinforced alloy anti-collision beam behind the battery.', 'تثبيت متعدد النقاط على العوارض العرضية والطولية للإطار، مع عارضة سبائك معززة مضادة للتصادم خلف البطارية.')], 'Body-on-frame with a unique battery safety structure.', 'هيكل على إطار مع بنية فريدة لحماية البطارية.'),
         ],
         models: M('Tank 500', 'Tank 700 Hi4T') },
 
-      { id: 'tank-platform', name: 'Tank Platform', tagEn: 'Off-road platform', tagAr: 'منصة الطرق الوعرة', bg: img('fig/tech-tank-platform.jpg', '50% 60% / cover'),
-        video: true, videoEn: 'Watch: TANK 700 in the desert', videoAr: 'شاهد: TANK 700 في الصحراء', vsrc: 'https://www.gwm-global.com/dist/images/other-page/pox/video01.mp4', vpage: 'https://www.gwm-global.com/innovation/tankplatform.html',
-        leadEn: 'Powerful, highly reliable, intelligent off-road.', leadAr: 'قوية وموثوقة للغاية وذكية على الطرق الوعرة.',
-        body: [
-          P('A global, intelligent, professional off-road platform covering three power forms: ICE, PHEV and HEV, with 2.0L and 3.0L turbo petrol engines and China’s first longitudinal 9AT transmission.', 'منصة عالمية ذكية واحترافية للطرق الوعرة تغطي ثلاثة أشكال للقوة: الاحتراق وPHEV وHEV، مع محركات بنزين توربو سعة 2.0 و3.0 لتر وأول ناقل حركة طولي 9AT في الصين.'),
-          P('The Hi4-T off-road super hybrid delivers strong power when needed and precise energy saving when not.', 'يقدّم نظام Hi4-T الهجين الفائق للطرق الوعرة قوة كبيرة عند الحاجة وتوفيراً دقيقاً للطاقة عند عدمها.'),
-        ],
-        stats: [S('3', 'Power forms', 'أشكال القوة'), S('45°', 'Climbing angle', 'زاوية التسلق'), S('900 mm', 'Fording depth', 'عمق الخوض')],
-        groups: [
-          G('Ultimate off-road capability', 'قدرة قصوى على الطرق الوعرة', [
-            C('ic-mountain', 'bcc84221b2da4292.webp', 'New-generation smart 4WD', 'دفع رباعي ذكي من الجيل الجديد', 'Intelligent and part-time 4WD in one, with voice control of driving modes.', 'دفع رباعي ذكي وجزئي في نظام واحد، مع تحكم صوتي بأوضاع القيادة.'),
-            C('ic-gauge', '9b544c59126d2e19.webp', 'Visualised off-road info', 'معلومات مرئية للطرق الوعرة', 'Everything you need on screen for unknown terrain.', 'كل ما تحتاجه على الشاشة لتضاريس غير مألوفة.'),
-            C('ic-route', '74bc4a455d8261d0.webp', 'Tank Turn-around', 'دوران TANK', 'A 5.6 m minimum turning radius for tight spots.', 'نصف قطر دوران أدنى 5.6 م للأماكن الضيقة.'),
-            C('ic-truck', 'd32dd88afa3a02ed.webp', 'Crawl mode', 'وضع الزحف', 'Automatic throttle and brake for a steady crawl over mountains and water.', 'تحكم آلي بالوقود والمكابح لزحف ثابت فوق الجبال والمياه.'),
-            C('ic-layers', '733a6947091b59ba.webp', 'All-terrain control', 'التحكم بجميع التضاريس', '9 driving modes for professional and everyday owners.', '9 أوضاع قيادة للمحترفين والملاك اليوميين.'),
-          ]),
-          G('Intelligent off-road', 'ذكاء على الطرق الوعرة', [
-            C('ic-cpu', 'bcc84221b2da4292.webp', 'Intelligent off-road mode', 'وضع الطرق الوعرة الذكي', 'Detects terrain and monitors vehicle dynamics in real time.', 'يكتشف التضاريس ويراقب ديناميكيات المركبة في الوقت الفعلي.'),
-            C('ic-shield', '11c340ed55c279ee.webp', 'Intelligent driving', 'القيادة الذكية', 'L2 assistance: adaptive cruise, lane keeping, automatic emergency braking.', 'مساعدة من المستوى L2: مثبت سرعة تكيفي وحفظ المسار وكبح طوارئ آلي.'),
-            C('ic-parking', '865ca152c952159a.jpg', 'Intelligent parking', 'الركن الذكي', '50 m Reverse Track Assist retraces your path automatically.', 'مساعد تتبع المسار للخلف لمسافة 50 م يعيد مسارك تلقائياً.'),
-            C('ic-gauge', '9b544c59126d2e19.webp', 'Intelligent cockpit', 'المقصورة الذكية', '12.3" cluster, 14.6" display, 7" rear screen and HUD, with voice and remote control.', 'عدادات 12.3 بوصة وشاشة 14.6 بوصة وشاشة خلفية 7 بوصات وشاشة HUD، مع تحكم صوتي وعن بُعد.'),
-          ]),
-        ],
-        specsEn: 'Technical details', specsAr: 'التفاصيل الفنية',
-        specs: [
-          SP('tp-params', 'ic-mountain', 'Extreme off-road parameters', 'معايير الطرق الوعرة القصوى', [P('Climbing gradient 100% (45°)', 'قدرة تسلق 100% (45°)'), P('Approach angle 36.3°, including +3.3° from active suspension', 'زاوية اقتراب 36.3°، منها +3.3° من التعليق النشط'), P('Departure angle 37.2°, including +3.2° from active suspension', 'زاوية مغادرة 37.2°، منها +3.2° من التعليق النشط'), P('Tank Turn reduces the 10.92 m turning circle by 2.6 m on low-grip surfaces', 'يقلّص دوران TANK دائرة الدوران البالغة 10.92 م بمقدار 2.6 م على الأسطح منخفضة التماسك'), P('Fording depth 900 mm, plus 96.5 mm with active suspension raised', 'عمق خوض 900 مم، تزيد 96.5 مم مع رفع التعليق النشط')]),
-          SP('tp-9at', 'ic-gear', 'China’s first longitudinal 9AT', 'أول ناقل 9AT طولي في الصين', [P('Class-leading torque density and wide gear-ratio spread', 'كثافة عزم رائدة في فئتها ونطاق واسع لنسب التروس'), P('Lightweight design for smoother power delivery and greater efficiency', 'تصميم خفيف لنقل قوة أكثر سلاسة وكفاءة أعلى'), P('Maximum bearing torque 750 N·m', 'أقصى عزم تحمّل 750 نيوتن·م')]),
-          SP('tp-nev', 'ic-bolt', 'Off-road new energy', 'الطاقة الجديدة على الطرق الوعرة', [P('A parallel hybrid balances petrol and electric power, cutting fuel-consumption peaks and keeping the engine efficient.', 'يوازن النظام الهجين المتوازي بين البنزين والكهرباء، فيخفض ذروات الاستهلاك ويحافظ على كفاءة المحرك.'), P('Instant electric torque fills power gaps at take-off, acceleration, recovery and steep climbs.', 'يملأ العزم الكهربائي الفوري فجوات القوة عند الانطلاق والتسارع والسحب والصعود الحاد.')]),
-        ],
-        powerEn: 'Optimal power combination', powerAr: 'التركيبة المثلى للقوة',
-        powerSen: 'Three power forms (ICE, PHEV and HEV), 2.0L and 3.0L turbo direct-injection petrol engines, and China’s first longitudinal 9AT in conventional and P2 versions.', powerSar: 'ثلاثة أشكال للقوة (الاحتراق وPHEV وHEV)، ومحركات بنزين توربو بالحقن المباشر سعة 2.0 و3.0 لتر، وأول ناقل 9AT طولي في الصين بنسختيه التقليدية وP2.',
-        power: [
-          { bg: img('innov/tp-hi4t.jpg', 'center 40% / cover'), en: 'Off-road super hybrid architecture Hi4-T', ar: 'بنية Hi4-T الهجينة الفائقة للطرق الوعرة', sen: 'Strong power when needed, precise energy saving when not.', sar: 'قوة كبيرة عند الحاجة، وتوفير دقيق للطاقة عند عدمها.',
-            den: 'Enduring power, precise intelligent energy management and a robust non-decoupling mechanical 4WD, balancing performance and efficiency for composed confidence in every condition.', dar: 'قوة مستدامة وإدارة ذكية ودقيقة للطاقة ودفع رباعي ميكانيكي متين غير منفصل، توازن بين الأداء والكفاءة لثقة هادئة في كل الظروف.', specs: [] },
-          { bg: img('innov/tp-20t.jpg', 'center 45% / cover'), en: '2.0T Miller cycle engine', ar: 'محرك 2.0T بدورة ميلر', sen: 'Agile and unstoppable.', sar: 'رشيق لا يتوقف.', den: '', dar: '',
-            specs: [{ en: 'Maximum power', ar: 'القوة القصوى', v: '180 kW' }, { en: 'Maximum net torque', ar: 'أقصى عزم صافٍ', v: '380 N·m' }] },
-          { bg: img('innov/tp-30t.jpg'), en: '3.0T V6 twin-turbo engine', ar: 'محرك V6 سعة 3.0T مزدوج التوربو', sen: 'Unleashing possibilities with every drop of fuel.', sar: 'إمكانات بلا حدود مع كل قطرة وقود.', den: '', dar: '',
-            specs: [{ en: 'Rated power', ar: 'القوة المقدرة', v: '265 kW' }, { en: 'Maximum torque', ar: 'أقصى عزم', v: '500 N·m' }] },
-          { bg: img('innov/tp-9at.jpg', 'center 45% / cover'), en: 'China’s first longitudinal 9AT transmission', ar: 'أول ناقل حركة 9AT طولي في الصين', sen: 'Class-leading torque density.', sar: 'كثافة عزم رائدة في فئتها.',
-            den: 'A wide gear-ratio spread and lightweight design for smoother power delivery and greater efficiency.', dar: 'نطاق واسع لنسب التروس وتصميم خفيف لنقل قوة أكثر سلاسة وكفاءة أعلى.',
-            specs: [{ en: 'Maximum bearing torque', ar: 'أقصى عزم تحمّل', v: '750 N·m' }] },
-        ],
-        models: M('Tank 300', 'Tank 500', 'Tank 700') },
+      // Hi4-Z: no copy or figures from the client yet, so the chapter keeps the full layout with placeholders
+      { id: 'hi4-z', name: 'Hi4-Z', tagEn: 'Details coming soon', tagAr: 'التفاصيل قريباً', bg: img('innov/hi4z-canyon-hd.webp', '8% 50% / cover'), fit: 'high',
+        leadEn: 'More about Hi4-Z is on its way.', leadAr: 'المزيد عن Hi4-Z قريباً.',
+        body: [P('The description, figures and photos of this technology will appear here.', 'سيظهر هنا وصف هذه التقنية وأرقامها وصورها.')],
+        stats: [S('TBC', 'Power', 'القوة', true), S('TBC', 'Torque', 'العزم', true), S('TBC', 'Electric range', 'المدى الكهربائي', true)],
+        groups: [G('Key features', 'أبرز المزايا', [SOON(), SOON(), SOON()])],
+        specs: [],
+        models: [] },
 
-      { id: 'coffee-ai', name: 'Coffee AI', tagEn: 'Intelligence', tagAr: 'الذكاء', bg: img('9b544c59126d2e19.webp'),
-        leadEn: 'The digital powerhouse behind GWM.', leadAr: 'المحرك الرقمي وراء GWM.',
+      { id: 'v6', name: '3.0T V6', tagEn: 'Twin-turbo engine', tagAr: 'محرك مزدوج التوربو', bg: img('innov/v6-hd.webp', '50% 40% / cover'), fit: 'studio',
+        leadEn: 'Unleashing unlimited possibilities with every drop of fuel.', leadAr: 'إمكانات بلا حدود مع كل قطرة وقود.',
         body: [
-          P('Coffee AI is GWM’s intelligent technology brand, delivering complete smart mobility solutions and forming the technological backbone of the “Green Intelligent Trend” strategy.', 'Coffee AI هي علامة GWM للتقنيات الذكية، تقدّم حلول تنقل ذكية متكاملة وتشكّل العمود التقني لاستراتيجية «التوجه الأخضر الذكي».'),
-          P('Guided by “safety, stability and seamless integration of three intelligences”, it builds the vehicle’s intelligent foundation, enables safer and effortless intelligent driving, enriches journeys through the intelligent cockpit, and connects users to a smart ecosystem that keeps learning and evolving.', 'انطلاقاً من مبدأ «السلامة والاستقرار والتكامل السلس لثلاثة أنواع من الذكاء»، تبني الأساس الذكي للمركبة، وتتيح قيادة ذكية أكثر أماناً وسهولة، وتُثري الرحلات عبر المقصورة الذكية، وتربط المستخدمين بمنظومة ذكية تتعلم وتتطور باستمرار.'),
+          P('A 3.0L twin-turbo V6 petrol engine with direct injection, paired with China’s first longitudinal 9AT transmission.', 'محرك بنزين V6 سعة 3.0 لتر مزدوج التوربو بالحقن المباشر، يقترن بأول ناقل حركة طولي 9AT في الصين.'),
         ],
-        stats: [S('3', 'Intelligences', 'أنواع ذكاء'), S('3rd', 'Gen Coffee OS', 'جيل Coffee OS'), S('5S', 'Cabin experience', 'تجربة المقصورة')],
+        stats: [S('3.0L', 'Displacement', 'السعة'), S('265 kW', 'Rated power', 'القوة المقدرة'), S('500 N·m', 'Maximum torque', 'أقصى عزم')],
         groups: [
-          G('Coffee OS', 'Coffee OS', [
-            C('ic-cpu', 'acd20dee64020abd.webp', 'Coffee OS', 'Coffee OS', 'GWM’s in-house intelligent cockpit platform: instant responses, natural interactions and full-stack control from hardware to ecosystem.', 'منصة المقصورة الذكية المطورة داخلياً من GWM: استجابة فورية وتفاعل طبيعي وتحكم كامل من العتاد إلى المنظومة.'),
-            C('nav-ai', '9b544c59126d2e19.webp', 'Coffee OS 3', 'Coffee OS 3', 'The third generation, built around an “AI-Powered Intelligent Space” that learns, adapts and evolves with every occupant.', 'الجيل الثالث، مبني حول «مساحة ذكية مدعومة بالذكاء الاصطناعي» تتعلم وتتكيف وتتطور مع كل راكب.'),
-          ], 'Scalable across GWM brands and models, with continuous enhancement and robust security.', 'قابلة للتوسع عبر علامات وطرازات GWM، مع تحسين مستمر وأمان متين.'),
+          G('Built for demanding roads', 'مصمم للطرق الصعبة', [
+            C('innov/cut-9at.webp', 'China’s first longitudinal 9AT', 'أول ناقل 9AT طولي في الصين', 'Class-leading torque density, up to 750 N·m, and a wide gear-ratio spread in a lightweight design: smoother power delivery and greater efficiency.', 'كثافة عزم رائدة في فئتها تصل إلى 750 نيوتن·م ونطاق واسع لنسب التروس بتصميم خفيف: نقل قوة أكثر سلاسة وكفاءة أعلى.'),
+            C('74bc4a455d8261d0.webp', 'Raced in the Taklimakan Rally', 'شارك في رالي تكلامكان', 'The TANK 700 Hi4-T raced with the production-based 3.0T V6: the same technology customers drive.', 'تسابقت TANK 700 Hi4-T بمحرك V6 سعة 3.0T المأخوذ من الإنتاج: التقنية نفسها التي يقودها العملاء.'),
+          ]),
         ],
-        chipGroups: [{ en: 'Coffee OS 3: the 5S experience', ar: 'Coffee OS 3: تجربة 5S', items: [P('Stylish design', 'تصميم أنيق'), P('Simplified functionality', 'وظائف مبسطة'), P('Stimulating entertainment', 'ترفيه محفّز'), P('Soothing acoustics', 'صوتيات مريحة'), P('Smart intelligence', 'ذكاء متقدم')] }],
+        specs: [],
+        models: M('Tank 700 Hi4T') },
+
+      { id: 'coffee-os', name: 'Coffee OS', tagEn: 'Intelligent cockpit', tagAr: 'المقصورة الذكية', bg: img('9b544c59126d2e19.webp'),
+        leadEn: 'GWM’s in-house intelligent cockpit platform.', leadAr: 'منصة المقصورة الذكية المطورة داخلياً من GWM.',
+        body: [
+          P('Instant responses, natural interactions and full-stack control from hardware to ecosystem. Scalable across GWM brands and models, with continuous enhancement and robust security.', 'استجابة فورية وتفاعل طبيعي وتحكم كامل من العتاد إلى المنظومة. قابلة للتوسع عبر علامات وطرازات GWM، مع تحسين مستمر وأمان متين.'),
+          P('Coffee OS 3, the third generation, is built around an “AI-Powered Intelligent Space” that learns, adapts and evolves with every occupant.', 'الجيل الثالث Coffee OS 3 مبني حول «مساحة ذكية مدعومة بالذكاء الاصطناعي» تتعلم وتتكيف وتتطور مع كل راكب.'),
+        ],
+        stats: [S('3rd', 'Gen Coffee OS', 'جيل Coffee OS'), S('5S', 'Cabin experience', 'تجربة المقصورة')],
+        fives: [{ img: url(img('innov/coffee-os3.jpg')), en: 'Coffee OS 3: the 5S experience', ar: 'Coffee OS 3: تجربة 5S', items: [P('Stylish design', 'تصميم أنيق'), P('Simplified functionality', 'وظائف مبسطة'), P('Stimulating entertainment', 'ترفيه محفّز'), P('Soothing acoustics', 'صوتيات مريحة'), P('Smart intelligence', 'ذكاء متقدم')] }],
         specs: [],
         models: M('H6', 'H7', 'V9X') },
 
-      { id: 'gwm-one', name: 'GWM ONE Platform', tagEn: 'Platform', tagAr: 'منصة', bg: img('11c340ed55c279ee.webp'),
-        leadEn: 'One vehicle, multiple powertrains.', leadAr: 'مركبة واحدة، أنظمة دفع متعددة.',
+      { id: 'coffee-ai', name: 'Coffee AI', tagEn: 'Intelligence', tagAr: 'الذكاء', bg: img('fig/hero-3-v9x-studio.webp', '50% 60% / cover'),
+        leadEn: 'The digital powerhouse behind GWM.', leadAr: 'المحرك الرقمي وراء GWM.',
         body: [
-          P('HAVAL, TANK and future WEY and ORA line-ups are built on the GWM ONE platform ecosystem, the next evolution of GWM’s intelligent, modular vehicle architecture.', 'تُبنى تشكيلات HAVAL وTANK وتشكيلات WEY وORA المستقبلية على منظومة منصة GWM ONE، التطور التالي لبنية GWM الذكية والمعيارية للمركبات.'),
-          P('For customers across the Middle East, GWM ONE brings stronger performance, longer range, faster charging and dependable operation in demanding conditions.', 'لعملاء الشرق الأوسط، توفر GWM ONE أداءً أقوى ومدى أطول وشحناً أسرع وتشغيلاً موثوقاً في الظروف الصعبة.'),
+          P('Coffee AI is GWM’s intelligent technology brand, delivering complete smart mobility solutions and forming the technological backbone of the “Green Intelligent Trend” strategy.', 'Coffee AI هي علامة GWM للتقنيات الذكية، تقدّم حلول تنقل ذكية متكاملة وتشكّل العمود التقني لاستراتيجية «التوجه الأخضر الذكي».'),
+          P('It builds the vehicle’s intelligent foundation, guided by “safety, stability and seamless integration of three intelligences”.', 'تبني الأساس الذكي للمركبة، انطلاقاً من مبدأ «السلامة والاستقرار والتكامل السلس لثلاثة أنواع من الذكاء».'),
         ],
-        stats: [S('4 s', 'PHEV 0–100 km/h', 'PHEV من 0 إلى 100'), S('1,377 km', 'PHEV combined range', 'المدى المشترك PHEV'), S('900V', 'BEV architecture', 'بنية BEV'), S('~10 min', 'BEV 30–80% charge', 'شحن BEV من 30 إلى 80%'), S('660+ km', 'BEV range', 'مدى BEV'), S('5', 'Powertrains', 'أنظمة دفع')],
+        stats: [],
         groups: [
-          G('Three key pillars', 'ثلاث ركائز أساسية', [
-            C('ic-layers', '11c340ed55c279ee.webp', 'Atomised hardware', 'عتاد معياري', 'Modular building blocks shared across models and powertrains.', 'وحدات بناء معيارية مشتركة بين الطرازات وأنظمة الدفع.'),
-            C('ic-cpu', 'acd20dee64020abd.webp', 'Tagged software', 'برمجيات موسومة', 'Software functions that can be combined and updated flexibly.', 'وظائف برمجية يمكن دمجها وتحديثها بمرونة.'),
-            C('nav-ai', '9b544c59126d2e19.webp', 'AI-native architecture', 'بنية أصيلة للذكاء الاصطناعي', 'Intelligence designed into the platform from the start.', 'ذكاء مدمج في المنصة منذ البداية.'),
-          ]),
-        ],
-        chipGroups: [{ en: 'Powertrains on one platform', ar: 'أنظمة الدفع على منصة واحدة', items: [P('PHEV', 'PHEV'), P('HEV', 'HEV'), P('BEV', 'BEV'), P('Hydrogen', 'الهيدروجين'), P('ICE', 'الاحتراق الداخلي')] }],
-        specs: [],
-        models: M('H6', 'Jolion', 'Tank 500') },
-
-      { id: 'v8', name: '4.0L Twin-Turbo V8', tagEn: 'Engine', tagAr: 'محرك', bg: img('fig/tech-v8.jpg'),
-        leadEn: 'Performance, capability, refinement and reliability in equal measure.', leadAr: 'أداء وقدرة ورقي وموثوقية بالقدر نفسه.',
-        body: [
-          P('A 90° V-angle delivers smooth power, natural balance and reduced vibration. Twin turbochargers sit inside the V for a compact, efficient layout and strong, consistent power across driving conditions.', 'تمنح زاوية V بمقدار 90° قوة سلسة وتوازناً طبيعياً واهتزازاً أقل. ويقع الشاحنان التوربينيان داخل حرف V لتصميم مدمج وكفء وقوة قوية وثابتة في مختلف ظروف القيادة.'),
-          P('Built with adventure in mind, the design improves water wading and supports advanced cooling for demanding off-road environments, while meticulous tuning produces the distinctive sound of a true V8.', 'صُمم مع وضع المغامرة في الحسبان، فيحسّن القدرة على خوض المياه ويدعم تبريداً متقدماً لبيئات الطرق الوعرة الصعبة، فيما تمنحه المعايرة الدقيقة الصوت المميز لمحرك V8 حقيقي.'),
-        ],
-        stats: [S('4.0L', 'Displacement', 'السعة'), S('90°', 'V-angle', 'زاوية V'), S('2', 'Turbochargers', 'شاحن توربيني')],
-        groups: [
-          G('Engineering highlights', 'أبرز الحلول الهندسية', [
-            C('ic-engine', '733a6947091b59ba.webp', 'Hot-V twin turbo', 'توربو مزدوج داخل V', 'Turbos integrated within the V-angle for a compact layout.', 'شاحنان مدمجان داخل زاوية V لتصميم مدمج.'),
-            C('ic-gauge', 'bcc84221b2da4292.webp', 'Dual injection + Miller cycle', 'حقن مزدوج ودورة ميلر', 'With a full-map oil pump for efficiency, durability and cold starts.', 'مع مضخة زيت كاملة التحكم للكفاءة والمتانة والتشغيل البارد.'),
-            C('ic-shield', '74bc4a455d8261d0.webp', 'Silicone oil damper', 'مخمّد بزيت السيليكون', 'Further reduces vibration for refined operation.', 'يقلل الاهتزاز أكثر لتشغيل أكثر رقياً.'),
+          G('What Coffee AI brings', 'ما تقدمه Coffee AI', [
+            C('875531a9ba3e9921.webp', 'Intelligent driving', 'القيادة الذكية', 'Safer and effortless intelligent driving.', 'قيادة ذكية أكثر أماناً وسهولة.'),
+            C('innov/coffee-os.jpg', 'Intelligent cockpit', 'المقصورة الذكية', 'Journeys enriched through the intelligent cockpit.', 'رحلات أكثر ثراءً عبر المقصورة الذكية.'),
+            C('acd20dee64020abd.webp', 'Smart ecosystem', 'منظومة ذكية', 'Connects users to a smart ecosystem that keeps learning and evolving.', 'تربط المستخدمين بمنظومة ذكية تتعلم وتتطور باستمرار.'),
           ]),
         ],
         specs: [],
-        models: M('Tank 700') },
-
-      { id: 'safety', name: 'Safety & Quality', tagEn: 'Safety at the core', tagAr: 'السلامة في الصميم', bg: img('efd5cf54caf0db8d.jpg', 'center 60% / cover'),
-        video: true, videoEn: 'Watch: Safety & Quality', videoAr: 'شاهد: السلامة والجودة', vsrc: '', vpage: '',
-        leadEn: 'Quality and safety are the foundation of every vehicle.', leadAr: 'الجودة والسلامة أساس كل مركبة.',
-        body: [
-          P('GWM keeps investing in research, engineering and testing to deliver greater confidence on every journey, supported by a global R&D network of more than 28,000 professionals.', 'تواصل GWM الاستثمار في البحث والهندسة والاختبار لتمنحك ثقة أكبر في كل رحلة، بدعم من شبكة بحث وتطوير عالمية تضم أكثر من 28,000 متخصص.'),
-          P('Our next-generation Safety Laboratory, one of Asia’s largest independently developed vehicle safety testing facilities, recreates real-world collisions from conventional crash tests to rollover simulations, to improve protection before, during and after a collision.', 'يُعد مختبر السلامة من الجيل الجديد من أكبر منشآت اختبار سلامة المركبات المطوّرة ذاتياً في آسيا، ويحاكي التصادمات الواقعية من اختبارات التصادم التقليدية إلى محاكاة الانقلاب، لتعزيز الحماية قبل التصادم وأثناءه وبعده.'),
-        ],
-        stats: [S('28,000+', 'R&D professionals', 'متخصص بحث وتطوير'), S('€1.3bn+', 'R&D per year', 'بحث وتطوير سنوياً'), S('€67M+', 'Safety lab investment', 'استثمار مختبر السلامة'), S('57,000 m²', 'Safety lab area', 'مساحة مختبر السلامة'), S('360°', 'Before, during, after', 'قبل وأثناء وبعد'), S('All', 'GWM models', 'طرازات GWM')],
-        specs: [],
-        models: M('HAVAL', 'TANK', 'WEY', 'ORA', 'POER') },
+        models: M('H6', 'H7', 'V9X') },
     ];
-    const T = T0.map((t, i) => ({ ...t, num: String(i + 1).padStart(2, '0'), video: !!t.video, img: url(t.bg), pos: posOf(t.bg), statN: String(t.stats.length),
+    // photo strip of each technology in the page opening
+    const STRIP = { 'hi4': img('875531a9ba3e9921.webp', '62% 50% / cover'), 'hi4-t': img('0ed176fa09a15437.webp', '46% 50% / cover'), 'hi4-z': img('innov/hi4z-canyon-hd.webp', '27% 50% / cover'),
+      'v6': img('innov/v6-hd.webp', '36% 50% / cover'), 'coffee-os': img('9b544c59126d2e19.webp', '47% 50% / cover'), 'coffee-ai': img('fig/hero-3-v9x-studio.webp', '50% 50% / cover') };
+    const T = T0.map((t, i) => ({ ...t, num: String(i + 1).padStart(2, '0'), video: !!t.video, img: url(t.bg), pos: posOf(t.bg), strip: url(STRIP[t.id]), stripPos: posOf(STRIP[t.id]), fit: t.fit || '', nums: t.nums || [], numsAfter: t.numsAfter || [], fives: t.fives || [], hasStats: t.stats.length > 0, hasModels: t.models.length > 0,
       on: this.state.subCur === t.id,
       play: () => this.setState({ video: { src: t.vsrc || '', poster: t.vposter || '', page: t.vpage || '', en: t.videoEn || t.name, ar: t.videoAr || t.name }, videoErr: false }),
       moreVideos: (t.moreVideos || []).map(v => ({ ...v, img: url(v.bg), pos: posOf(v.bg), play: () => this.setState({ video: { src: v.src, poster: '', page: v.page || '', en: v.en, ar: v.ar }, videoErr: false }) })), videoEn: t.videoEn || '', videoAr: t.videoAr || '', videoLabel: 'Play video: ' + t.name,
-      hasPower: (t.power || []).length > 0, powerEn: t.powerEn || '', powerAr: t.powerAr || '', powerSen: t.powerSen || '', powerSar: t.powerSar || '',
-      power: (t.power || []).map(pw => ({ ...pw, img: url(pw.bg), pos: posOf(pw.bg), hasD: !!pw.den, hasSpecs: pw.specs.length > 0 })),
-      groups: (t.groups || []).map(g => ({ ...g, hasSub: !!g.sen, cols: colsOf(g.items.length), items: g.items.map(fc => ({ ...fc, img: url(fc.bg) })) })),
-      groupsAfter: (t.groupsAfter || []).map(g => ({ ...g, cols: colsOf(g.items.length), items: g.items.map(fc => ({ ...fc, img: url(fc.bg) })) })), chipGroups: t.chipGroups || [], hasSpecs: (t.specs || []).length > 0, specsEn: t.specsEn || '', specsAr: t.specsAr || '',
-      specs: (t.specs || []).map(sp => { const open = !!openSpec[sp.id]; return { ...sp, open,
-        toggle: () => this.setState(s => ({ openSpec: { ...s.openSpec, [sp.id]: !s.openSpec[sp.id] } })),
-        toggleIcon: open ? 'url(assets/icons/minus.svg)' : 'url(assets/icons/add.svg)', iconColor: open ? 'var(--accent)' : 'var(--icon-muted)' }; }) }));
+      groups: (t.groups || []).map(g => ({ ...g, cols: colsOf(g.items.length), items: g.items.map(fc => ({ ...fc, img: url(fc.bg), cut: String(fc.bg.includes('/cut-')) })) })),
+      hasSpecs: (t.specs || []).length > 0, specsEn: t.specsEn || '', specsAr: t.specsAr || '',
+      // one row is open at a time and drives the picture; the first one is open from the start
+      specs: (t.specs || []).map((sp, k) => { const cur = openSpec[t.id] === undefined ? t.specs[0].id : openSpec[t.id]; const open = cur === sp.id;
+        return { ...sp, open, shown: open || (cur === '' && k === 0), toggle: () => this.setState(s => ({ openSpec: { ...s.openSpec, [t.id]: open ? '' : sp.id } })) }; }) }));
     return {
       theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
       menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,

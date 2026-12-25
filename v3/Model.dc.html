@@ -15,7 +15,7 @@ html::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; backg
 html.md-open::after { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { html::after { transition: none; } }
 </style>
-<link rel="stylesheet" href="styles.css?v=97">
+<link rel="stylesheet" href="styles.css?v=111">
 <script>setTimeout(function () { document.documentElement.classList.add('md-open'); }, 4000);</script>
 </head>
 <body>
@@ -61,7 +61,7 @@ html.md-open::after { opacity: 0; }
 .v7-sub-links a:hover { color: var(--fg); }
 .v7-sub-links a[aria-current="true"] { background-color: rgba(var(--fg-rgb),0.1); color: var(--fg); }
 @media (min-width: 768px) { .v7-sub { top: 63px; } }
-@media (min-width: 1360px) { .v7-sub { top: 64px; } }
+@media (min-width: 1240px) { .v7-sub { top: 64px; } }
 @media (prefers-reduced-motion: reduce) { .v7-sub, .v7-sub[data-on="true"] { transition: none; } }
 /* Colours: the car is "repainted" (crossfade) with the colour name behind it */
 .v7-stage { position: relative; overflow: hidden; isolation: isolate; container-type: inline-size; aspect-ratio: 4 / 3; border-radius: 24px; }
@@ -109,7 +109,7 @@ html.md-open::after { opacity: 0; }
 .v7-kv dd { margin: 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--fg); }
 .v7-note { padding-top: 16px; }
 /* Find a dealer */
-.v7-dealer { padding-bottom: var(--sec); }
+.gx-sec.v7-dealer { padding-bottom: var(--sec); }
 .v7-loc { font-size: 14px; color: rgba(var(--fg-rgb),0.6); }
 /* phone: photo on top, copy and figures below it (car stays visible, nothing under the quick nav) */
 @media (max-width: 767px) {
@@ -126,6 +126,7 @@ html.md-open::after { opacity: 0; }
 @media (min-width: 1024px) {
   .v7-hero { padding-bottom: 56px; }
   .v7-hero-c { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 64px; }
+  .v7-ctas { flex-wrap: nowrap; }
   .v7-hero-side { align-items: flex-end; border-top: 0; padding-top: 0; }
   .v7-hero .gx-fig dd { font-size: 40px; line-height: 44px; }
   /* figures sized to their content, equal gaps between them (short values like 1.5T leave no hole) */
@@ -180,7 +181,7 @@ html.md-open::after { opacity: 0; }
 .mp-cap h3, .mp-card h3 { margin: 0; font-weight: 600; font-size: 17px; line-height: 24px; color: var(--fg); }
 .mp-cap p, .mp-card p { margin: 0; font-size: 15px; line-height: 23px; color: rgba(var(--fg-rgb),0.7); }
 /* Philosophy: the collage of Technology & Innovation on Home. One large photo, two offset smaller ones, the heading in giant type across them.
-   Always dark, in both themes, so the white heading reads. All sizes come from --w, the content width; the block grows with a longer text. */
+   Dark in the dark theme; on a light-grey band in the light theme (see below). All sizes come from --w, the content width; the block grows with a longer text. */
 .mp-phil { --w: calc(100vw - 2 * var(--px)); }
 .mp-col .mp-ph.md-ph { background-color: rgb(14,15,17); }
 .mp-col { position: relative; padding-top: calc(var(--w) * 0.85 + 36px); }
@@ -261,12 +262,24 @@ html.md-open::after { opacity: 0; }
 .mp-modes > div { scroll-snap-align: start; padding: 18px 0 22px; border-top: 1px solid rgba(var(--fg-rgb),0.16); }
 .mp-modes dt { font-size: 17px; line-height: 24px; font-weight: 600; color: var(--fg); }
 .mp-modes dd { margin: 4px 0 0; font-size: 15px; line-height: 23px; color: rgba(var(--fg-rgb),0.7); }
-/* Safety: always dark, in both themes */
+/* Safety: white type in the dark theme; follows the light theme (see below) */
 .gx-sec.mp-dark { --surface: rgb(20,21,26); margin-top: var(--sec); padding-bottom: var(--sec); background-color: rgb(11,12,14); }
 [data-theme="dark"] .gx-sec.mp-dark { margin-top: 0; background-color: transparent; }
 [data-theme="dark"] .gx-sec.mp-dark:not(.is-st) { padding-bottom: 0; }
 .gx-sec.mp-dark.mp-phil { margin-top: 0; }
 .mp-dark.is-st + .mp-st, .mp-dark.is-st + * > .mp-st { margin-top: 0; }
+/* light theme: Safety and Philosophy follow the theme. Type turns dark; Safety sits on the page like the other sections; the Philosophy
+   collage sits on a light-grey band, the same as Technology & Innovation on Home. Its giant word is drawn as an inverse of what lies
+   under it (near-black on the band, light on the photos); the collage is an isolated group painted in the band colour for that. */
+[data-theme="light"] .gx-sec.gx-photo.mp-dark { --fg: rgb(15,16,20); --fg-rgb: 15,16,20; --bg: rgb(246,246,247); --bg-rgb: 246,246,247; --surface: rgb(255,255,255); color: var(--fg); margin-top: 0; background-color: transparent; }
+[data-theme="light"] .gx-sec.mp-dark:not(.is-st) { padding-bottom: 0; }
+[data-theme="light"] .gx-sec.gx-photo.mp-dark.mp-phil { padding-bottom: var(--sec); background-color: var(--block); }
+[data-theme="light"] .mp-dark.gx-photo .gx-btn-p { background-color: var(--fg); color: var(--bg) !important; }
+[data-theme="light"] .mp-dark.gx-photo .gx-btn-g { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.3); color: var(--fg); }
+[data-theme="light"] .mp-col { isolation: isolate; background-color: var(--block); }
+[data-theme="light"] .mp-word { mix-blend-mode: difference; }
+[data-theme="light"] .mp-col-p { color: rgba(var(--fg-rgb),0.8); }
+[data-theme="light"] .mp-col .mp-ph.md-ph { background-color: rgb(243,243,245); }
 .mp-shots { display: grid; grid-template-columns: 1fr; gap: 24px 12px; }
 .mp-shot { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .mp-shot .mp-ph { aspect-ratio: 4 / 3; border-radius: 20px; }
@@ -374,7 +387,7 @@ html.md-open::after { opacity: 0; }
         <p class="v7-tag"><span style="display: var(--en);">{{ hero.tag.en }}</span><span style="display: var(--ar);">{{ hero.tag.ar }}</span></p>
         <div class="v7-ctas">
           <a href="Dealers.dc.html" class="gx-btn gx-btn-p"><span style="display: var(--en);">Test Drive</span><span style="display: var(--ar);">تجربة قيادة</span></a>
-          <a href="Compare.dc.html" class="gx-btn gx-btn-g"><span aria-hidden="true" class="gx-ico" style="--i: url(assets/icons/plus.svg);"></span><span style="display: var(--en);">Compare</span><span style="display: var(--ar);">قارن</span></a>
+          <a href="Compare.dc.html" class="gx-btn gx-btn-g"><span aria-hidden="true" class="gx-ico" style="--i: url(assets/icons/plus.svg);"></span><span style="display: var(--en);">Compare Cars</span><span style="display: var(--ar);">قارن السيارات</span></a>
         </div>
       </div>
       <div class="v7-hero-side">

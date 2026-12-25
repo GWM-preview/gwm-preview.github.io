@@ -11,7 +11,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=97"><style>
+<helmet><link rel="stylesheet" href="styles.css?v=111"><style>
 /* brand family: logos in equal tiles, two per row on phones */
 .dv-tiles.ab-brands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .ab-brand { gap: 36px; padding: 18px; }
@@ -261,7 +261,7 @@
     <div class="dv-two" data-even="true" data-top="true">
       <div class="dv-copy">
         <h2 class="gx-h2"><span style="display: var(--en);">GWM in the Middle East</span><span style="display: var(--ar);">GWM في الشرق الأوسط</span></h2>
-        <p><span style="display: var(--en);">More than 90 sales outlets across 10 countries and 93 service workshops, backed by our regional parts centre in the UAE. In 2026 GWM opened its largest overseas showroom in Dubai.</span><span style="display: var(--ar);">أكثر من 90 منفذ بيع في 10 دول و93 ورشة خدمة، يدعمها مركز قطع الغيار الإقليمي في الإمارات. وفي عام 2026 افتتحت GWM أكبر صالة عرض خارجية لها في دبي.</span></p>
+        <p><span style="display: var(--en);">More than 90 sales outlets across 10 countries, including 35 distributor-operated showrooms, and 93 service workshops, backed by our regional parts centre in the UAE. In 2026 GWM opened its largest overseas showroom in Dubai, with further developments under way in markets such as Riyadh.</span><span style="display: var(--ar);">أكثر من 90 منفذ بيع في 10 دول، منها 35 صالة عرض يديرها الموزعون، و93 ورشة خدمة، يدعمها مركز قطع الغيار الإقليمي في الإمارات. وفي عام 2026 افتتحت GWM أكبر صالة عرض خارجية لها في دبي، مع مشاريع تطوير مستمرة في أسواق مثل الرياض.</span></p>
         <div class="dv-figs gx-plate">
           <dl class="gx-figs" data-n="3">
             <sc-for list="{{ meNetwork }}" as="n" hint-placeholder-count="3">
@@ -325,7 +325,7 @@
       </div>
     </div>
     <div class="gwm-ctrls gwm-auto-ctrls" style="padding: 0 var(--px, 28px); color: var(--fg);"></div>
-    <a class="gwm-btn-ghost" href="Innovations.dc.html" style="margin: 0 var(--px, 28px); height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--fg);">
+    <a class="gwm-btn-ghost" href="Innovations.dc.html" style="margin: 0 var(--px, 28px); height: 52px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--fg);">
       <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">All technologies</span><span style="display: var(--ar);">جميع التقنيات</span></span>
       <span style="width: 13px; height: 13px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
     </a>
@@ -378,7 +378,7 @@
       <span style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(255,255,255,0.7); text-transform: uppercase;"><span style="display: var(--en);">Auto shows · Taklimakan Rally · Dakar Rally</span><span style="display: var(--ar);">معارض السيارات · رالي تاكلاماكان · رالي داكار</span></span>
       <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px;"><span style="display: var(--en);">Motorsport</span><span style="display: var(--ar);">رياضة السيارات</span></h2>
       <p style="margin: 0; font-weight: 500; font-size: 15px; line-height: 23px; color: rgba(255,255,255,0.7);"><span style="display: var(--en);">From desert rallies to weekend dune runs, GWM is built for the adventure.</span><span style="display: var(--ar);">من سباقات الصحراء إلى رحلات الكثبان في عطلة نهاية الأسبوع، GWM مصممة للمغامرة.</span></p>
-      <a class="gwm-btn" href="Motorsport.dc.html" style="margin-top: 8px; height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--bg);">
+      <a class="gwm-btn" href="Motorsport.dc.html" style="margin-top: 8px; height: 52px; border-radius: 12px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--bg);">
         <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Explore Motorsport</span><span style="display: var(--ar);">استكشف رياضة السيارات</span></span>
         <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: scaleX(var(--flip));"></span>
       </a>
@@ -504,7 +504,7 @@ class Component extends DCLogic {
       pickerCountries: COUNTRIES.map(([id, en, ar, count]) => ({ id, en, ar, count })),
       country, pickCountry: (id) => this.setState({ country: id }),
       sel: { n: cur[3], ten: `GWM in ${cur[1]}: ${cur[3]} ${cur[3] === 1 ? 'location' : 'locations'}`, tar: `GWM في ${cur[2]}: ${cur[3]} موقع`, den: cur[4], dar: cur[5] },
-      lmTabs: [F('Global', 'عالمياً'), F('Middle East', 'الشرق الأوسط')].map((t, i) => ({ ...t, on: i === lmTab, n: i === 0 ? 18 : 11, pick: () => { this.setState({ lmTab: i }); const sc = document.querySelector('.dv-tl'); if (sc) sc.scrollLeft = 0; } })),
+      lmTabs: [F('Global', 'عالمياً'), F('Middle East', 'الشرق الأوسط')].map((t, i) => ({ ...t, on: i === lmTab, n: i === 0 ? 19 : 11, pick: () => { this.setState({ lmTab: i }); const sc = document.querySelector('.dv-tl'); if (sc) sc.scrollLeft = 0; } })),
       landmarks: (lmTab === 0 ? [
         F('Great Wall Motor (GWM) is established.', 'تأسيس جريت وول موتور (GWM).', { y: '1990' }),
         F('Launch of the Deer pickup, laying the foundation for GWM’s pickup leadership.', 'إطلاق بيك أب ديير، أساس ريادة GWM في فئة البيك أب.', { y: '1996' }),
@@ -517,6 +517,7 @@ class Component extends DCLogic {
         F('Global brand expansion accelerates.', 'تسارع التوسع العالمي للعلامة.', { y: '2017' }),
         F('International operations strengthened.', 'تعزيز العمليات الدولية.', { y: '2018' }),
         F('HAVAL global cumulative sales exceed 5 million units.', 'تجاوز المبيعات التراكمية العالمية لـ HAVAL خمسة ملايين وحدة.', { y: '2019' }),
+        F('Global manufacturing and investment expansion, including Thailand operations.', 'توسيع التصنيع والاستثمار عالمياً، بما في ذلك العمليات في تايلاند.', { y: '2019–2020' }),
         F('GWM Thailand plant acquired, expanding the global production footprint.', 'الاستحواذ على مصنع GWM في تايلاند وتوسيع الانتشار الإنتاجي العالمي.', { y: '2020' }),
         F('Launch of TANK 300; TANK becomes GWM’s fifth vehicle brand.', 'إطلاق TANK 300 لتصبح TANK العلامة الخامسة لـ GWM.', { y: '2021' }),
         F('ONE GWM global strategy announced; Brazil operations expanded.', 'إعلان استراتيجية ONE GWM العالمية وتوسيع العمليات في البرازيل.', { y: '2022' }),

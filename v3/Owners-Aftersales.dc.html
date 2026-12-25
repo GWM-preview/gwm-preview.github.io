@@ -10,7 +10,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=97"><title>GWM — Owners</title><style>
+<helmet><link rel="stylesheet" href="styles.css?v=111"><title>GWM — Owners</title><style>
 .ow-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .gwm-owners { --ease: cubic-bezier(.16,1,.3,1); }
 /* ---------- Hub intro: the Brands / Dealers intro, topics right below ---------- */
@@ -36,8 +36,6 @@
 /* subpages: the first block sits close to the title, not a full section gap below it */
 .ow-head { margin-bottom: -24px; }
 @media (min-width: 768px) { .ow-head { margin-bottom: -40px; } }
-.ow-crumb { background: none; border: 0; padding: 0; cursor: pointer; color: rgba(var(--fg-rgb),0.6); font: inherit; }
-.ow-crumb:hover { color: var(--fg); }
 /* topic bar: the glass chip bar of the brand pages, pinned under the header */
 .ow-tabbar { position: fixed; z-index: 45; top: 62px; left: 50%; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 18px 4px 4px; border-radius: 0 0 14px 14px; display: flex; font-family: var(--font);
   background-color: rgba(var(--bg-rgb), .3); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
@@ -51,7 +49,7 @@
 .ow-tabbar-links a:hover { color: var(--fg); }
 .ow-tabbar-links a[aria-current="page"] { background-color: rgba(var(--fg-rgb),0.1); color: var(--fg); }
 @media (min-width: 768px) { .ow-tabbar { top: 63px; } .ow-tabbar-links a { height: 34px; } }
-@media (min-width: 1360px) { .ow-tabbar { top: 64px; } }
+@media (min-width: 1240px) { .ow-tabbar { top: 64px; } }
 @media (prefers-reduced-motion: reduce) { .ow-tabbar, .ow-tabbar[data-on="true"] { transition: none; } }
 /* ---------- Sections ---------- */
 .ow-sec { padding-top: 56px; }
@@ -263,7 +261,7 @@
 .ow-pop-x { width: 40px; height: 40px; flex-shrink: 0; border: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--fg); background-color: rgba(var(--fg-rgb),.08); cursor: pointer; }
 .ow-pop-x:hover { background-color: rgba(var(--fg-rgb),.14); }
 .ow-pop .ow-form { gap: 14px; }
-.ow-pop .ow-input, .ow-pop .ow-tel { height: 44px; border-radius: 10px; }
+.ow-pop .ow-input, .ow-pop .ow-tel { height: 44px; border-radius: 14px; }
 .ow-pop .ow-input, .ow-pop .ow-tel-num, .ow-pop .ow-tel-code select { min-height: 0; }
 .ow-pop .ow-sel::after, .ow-pop .ow-tel-code::after { top: 50%; margin-top: -5px; }
 .ow-pop textarea.ow-input { height: auto; min-height: 88px; padding: 11px 16px; }
@@ -277,7 +275,7 @@
 @keyframes owPopIn { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ow-pop { animation: none; } }
 .ow-bk .ow-form { gap: 14px; }
-.ow-bk .ow-input, .ow-bk .ow-tel { height: 44px; border-radius: 10px; }
+.ow-bk .ow-input, .ow-bk .ow-tel { height: 44px; border-radius: 14px; }
 :is(#booking, #enquiry) :is(.ow-input, .ow-tel-num, .ow-tel-code select) { min-height: 0; }
 .ow-bk .ow-sel::after, .ow-bk .ow-tel-code::after { top: 50%; margin-top: -5px; }
 .ow-bk textarea.ow-input { height: auto; min-height: 88px; padding: 11px 16px; }
@@ -297,7 +295,7 @@
   .ow-bk-photo { aspect-ratio: auto; min-height: 100%; background-position: 45% center; }
   .ow-bk-form { padding: 32px; padding-inline-start: 40px; }
 }
-.ow-tel { display: flex; height: 52px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); transition: box-shadow .2s; }
+.ow-tel { display: flex; height: 52px; border-radius: 16px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); transition: box-shadow .2s; }
 .ow-tel:focus-within { box-shadow: inset 0 0 0 2px var(--fg); }
 /* one ring around the whole phone field: the code picker and number input inside it draw none of their own */
 :is(#booking, #enquiry) :is(.ow-tel-num, .ow-tel-code select):is(:focus, :focus-visible) { outline: none !important; box-shadow: none; }
@@ -311,7 +309,7 @@
 .ow-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .ow-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .ow-field label { font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(var(--fg-rgb),0.7); }
-.ow-input { width: 100%; height: 52px; box-sizing: border-box; border: 0; border-radius: 12px; padding: 0 16px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); -webkit-appearance: none; appearance: none; transition: box-shadow .2s; }
+.ow-input { width: 100%; height: 52px; box-sizing: border-box; border: 0; border-radius: 16px; padding: 0 16px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); -webkit-appearance: none; appearance: none; transition: box-shadow .2s; }
 .ow-input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--fg); }
 textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-height: 22px; resize: vertical; }
 .ow-sel { position: relative; display: block; }
@@ -372,14 +370,14 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
     <p class="gx-hero-lead"><span style="display: var(--en);">Service, warranty and genuine parts, all in one place.</span><span style="display: var(--ar);">الصيانة والضمان والقطع الأصلية في مكان واحد.</span></p>
     <div class="gx-acts">
       <button type="button" class="gx-btn gx-btn-p" onClick="{{ openPop }}" aria-haspopup="dialog"><span style="display: var(--en);">Book a service</span><span style="display: var(--ar);">احجز موعد صيانة</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
-      <a class="gx-btn gx-btn-g" href="#roadside"><span style="display: var(--en);">24/7 Roadside assistance</span><span style="display: var(--ar);">المساعدة على الطريق 24/7</span></a>
+      <a class="gx-btn gx-btn-g" href="Owners-Warranty.dc.html#roadside"><span style="display: var(--en);">24/7 Roadside assistance</span><span style="display: var(--ar);">المساعدة على الطريق 24/7</span></a>
     </div>
   </section>
 
   <nav data-name="Owners topics" data-hub="" class="gx-sec" aria-label="Owners topics">
     <div class="ow-grid ow-grid-3 ow-topics5">
       <sc-for list="{{ quick }}" as="q" hint-placeholder-count="6">
-        <a class="ow-topic gx-plate" href="{{ q.href }}" onClick="{{ q.go }}">
+        <a class="ow-topic gx-plate" href="{{ q.href }}">
           <span class="ow-topic-top"><span aria-hidden="true" class="ow-feat-ic"><span class="ow-ic" style="--i: url(assets/icons/{{ q.icon }}.svg);"></span></span><span aria-hidden="true" class="gx-go"></span></span>
           <span class="ow-feat-t"><b><span style="display: var(--en);">{{ q.en }}</span><span style="display: var(--ar);">{{ q.ar }}</span></b><span><span style="display: var(--en);">{{ q.den }}</span><span style="display: var(--ar);">{{ q.dar }}</span></span></span>
         </a>
@@ -389,14 +387,14 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
 
   <!-- ===== SUBPAGE HEADING + TOPIC BAR ===== -->
   <header data-name="Subpage header" data-subhead="" class="gx-intro ow-head">
-    <ol class="gx-crumbs"><li><button type="button" class="ow-crumb" onClick="{{ goHub }}"><span style="display: var(--en);">Owners</span><span style="display: var(--ar);">الملاك</span></button></li><li aria-current="page"><span style="display: var(--en);">{{ subTitleEn }}</span><span style="display: var(--ar);">{{ subTitleAr }}</span></li></ol>
+    <ol class="gx-crumbs"><li><a href="Owners-Aftersales.dc.html"><span style="display: var(--en);">Owners</span><span style="display: var(--ar);">الملاك</span></a></li><li aria-current="page"><span style="display: var(--en);">{{ subTitleEn }}</span><span style="display: var(--ar);">{{ subTitleAr }}</span></li></ol>
     <h1><span style="display: var(--en);">{{ subTitleEn }}</span><span style="display: var(--ar);">{{ subTitleAr }}</span></h1>
     <p class="gx-lead"><span style="display: var(--en);">{{ subSubEn }}</span><span style="display: var(--ar);">{{ subSubAr }}</span></p>
   </header>
   <nav class="ow-tabbar" data-subhead="" data-on="{{ subOn }}" aria-label="Owners topics">
     <div class="ow-tabbar-links" id="ow-tabbar-links">
       <sc-for list="{{ quick }}" as="q" hint-placeholder-count="6">
-        <a href="{{ q.href }}" onClick="{{ q.go }}" aria-current="{{ q.cur }}"><span style="display: var(--en);">{{ q.en }}</span><span style="display: var(--ar);">{{ q.ar }}</span></a>
+        <a href="{{ q.href }}" aria-current="{{ q.cur }}"><span style="display: var(--en);">{{ q.en }}</span><span style="display: var(--ar);">{{ q.ar }}</span></a>
       </sc-for>
     </div>
   </nav>
@@ -504,7 +502,7 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
             <li><span aria-hidden="true" class="ow-check"></span><span><b><span style="display: var(--en);">{{ i.en }}</span><span style="display: var(--ar);">{{ i.ar }}</span></b><br><span class="ow-d"><span style="display: var(--en);">{{ i.den }}</span><span style="display: var(--ar);">{{ i.dar }}</span></span></span></li>
           </sc-for>
         </ul>
-        <a href="#parts" class="ow-link"><span><b><span style="display: var(--en);">Choosing genuine parts</span><span style="display: var(--ar);">اختيار القطع الأصلية</span></b><span><span style="display: var(--en);">Match to your VIN, buy from authorised dealers.</span><span style="display: var(--ar);">طابقها مع رقم الهيكل واشترِ من الوكلاء المعتمدين.</span></span></span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
+        <a href="Owners-Genuine-Parts.dc.html" class="ow-link"><span><b><span style="display: var(--en);">Choosing genuine parts</span><span style="display: var(--ar);">اختيار القطع الأصلية</span></b><span><span style="display: var(--en);">Match to your VIN, buy from authorised dealers.</span><span style="display: var(--ar);">طابقها مع رقم الهيكل واشترِ من الوكلاء المعتمدين.</span></span></span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
       </div>
     </div>
   </section>
@@ -674,9 +672,9 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
     </div>
     <form onSubmit="{{ checkVin }}" style="display: flex; flex-direction: column; gap: 10px;">
       <label for="vin" style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Vehicle identification number (VIN)</span><span style="display: var(--ar);">رقم هيكل المركبة (VIN)</span></label>
-      <input id="vin" name="vin" type="text" inputmode="text" autocomplete="off" maxlength="17" placeholder="LGWEF6A5XNH000000" value="{{ vin }}" onChange="{{ onVin }}" aria-describedby="vin-hint" aria-invalid="{{ vinInvalid }}" dir="ltr" style="height: 52px; border-radius: 16px; border: 0; outline-offset: 2px; background-color: var(--surface); box-shadow: {{ vinRing }}; padding: 0 18px; font-family: var(--font); font-weight: 600; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg);">
+      <input id="vin" name="vin" type="text" inputmode="text" autocomplete="off" maxlength="17" placeholder="LGWEF6A5XNH000000" value="{{ vin }}" onChange="{{ onVin }}" aria-describedby="vin-hint" aria-invalid="{{ vinInvalid }}" dir="ltr" style="height: 52px; border-radius: 20px; border: 0; outline-offset: 2px; background-color: var(--surface); box-shadow: {{ vinRing }}; padding: 0 18px; font-family: var(--font); font-weight: 600; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg);">
       <span id="vin-hint" style="font-weight: 500; font-size: 12px; line-height: 18px; color: {{ vinHintColor }};"><span style="display: var(--en);">{{ vinHintEn }}</span><span style="display: var(--ar);">{{ vinHintAr }}</span></span>
-      <button class="gwm-btn" type="submit" style="margin-top: 6px; height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--bg);">
+      <button class="gwm-btn" type="submit" style="margin-top: 6px; height: 52px; border-radius: 12px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--bg);">
         <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/search.svg) center / contain no-repeat;"></span>
         <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Check recalls</span><span style="display: var(--ar);">تحقق من الاستدعاءات</span></span>
       </button>
@@ -702,7 +700,7 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
     </div>
     <div role="group" aria-label="Brand" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 0 var(--px, 28px);">
       <sc-for list="{{ manualBrands }}" as="mb" hint-placeholder-count="7">
-        <button type="button" onClick="{{ mb.pick }}" aria-pressed="{{ mb.on }}" style="height: 36px; border-radius: 8px; padding: 0 14px; background-color: {{ mb.bg }}; box-shadow: {{ mb.ring }}; color: {{ mb.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;"><span style="display: var(--en);">{{ mb.en }}</span><span style="display: var(--ar);">{{ mb.ar }}</span></button>
+        <button type="button" onClick="{{ mb.pick }}" aria-pressed="{{ mb.on }}" style="height: 36px; border-radius: 12px; padding: 0 14px; background-color: {{ mb.bg }}; box-shadow: {{ mb.ring }}; color: {{ mb.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;"><span style="display: var(--en);">{{ mb.en }}</span><span style="display: var(--ar);">{{ mb.ar }}</span></button>
       </sc-for>
     </div>
     <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid var(--line-strong);">
@@ -713,11 +711,11 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
             <span style="font-weight: 600; font-size: 18px; line-height: 22px; color: var(--fg);">{{ mn.name }}</span>
           </span>
           <span style="display: flex; flex-direction: row; gap: 8px; flex-shrink: 0;">
-            <a href="#" aria-label="{{ mn.enLabel }}" style="height: 40px; min-width: 56px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; flex-direction: row; gap: 6px; padding: 0 12px; justify-content: center; align-items: center; color: var(--fg);">
+            <a href="#" aria-label="{{ mn.enLabel }}" style="height: 40px; min-width: 56px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; flex-direction: row; gap: 6px; padding: 0 12px; justify-content: center; align-items: center; color: var(--fg);">
               <span style="width: 14px; height: 14px; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
               <span style="font-weight: 700; font-size: 12px; line-height: 18px;">EN</span>
             </a>
-            <a href="#" aria-label="{{ mn.arLabel }}" style="height: 40px; min-width: 56px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; flex-direction: row; gap: 6px; padding: 0 12px; justify-content: center; align-items: center; color: var(--fg);">
+            <a href="#" aria-label="{{ mn.arLabel }}" style="height: 40px; min-width: 56px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; flex-direction: row; gap: 6px; padding: 0 12px; justify-content: center; align-items: center; color: var(--fg);">
               <span style="width: 14px; height: 14px; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
               <span style="font-weight: 700; font-size: 12px; line-height: 18px;">AR</span>
             </a>
@@ -821,21 +819,23 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
+// One page per Owners topic
+const OWN_PAGE = { care: 'Owners-GWM-Care.dc.html', booking: 'Owners-Service-Booking.dc.html', schedule: 'Owners-Service-Schedule.dc.html', warranty: 'Owners-Warranty.dc.html', parts: 'Owners-Genuine-Parts.dc.html' };
+const OWN_TITLE = { care: 'GWM — GWM Care', booking: 'GWM — Service booking', schedule: 'GWM — Service schedule & parts', warranty: 'GWM — Warranty & roadside', parts: 'GWM — Genuine parts & accessories' };
 class Component extends DCLogic {
   state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, mIdx: 0, eIdx: 0, fit: 'V7', fitBrand: 'haval', manualBrand: 'all', warrBrand: 'all',
     wOpen: { cover: false, notcover: false, claim: false }, vin: '', vinChecked: false, vinError: false,
-    view: 'hub', bookCountry: 'ae', bookCode: 'ae', bookSent: false, popOpen: false, popSent: false, schedBrand: 'haval', schedModel: 'H6', enqCountry: 'ae', enqSent: false };
+    bookCountry: 'ae', bookCode: 'ae', bookSent: false, popOpen: false, popSent: false, schedBrand: 'haval', schedModel: 'H6', enqCountry: 'ae', enqSent: false };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
     this.setState({ theme: theme || 'dark', lang: lang || 'en' });
-    // Subpages: each quick-link topic opens on its own; in-page links (#booking, #roadside…) switch to the right topic
-    const h = (location.hash || '').slice(1); if (this._subOf(h)) this.setState({ view: this._subOf(h) });
-    this._onLink = (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href').slice(1); const v = this._subOf(id);
-      if (!v) return; e.preventDefault(); this.openSub(v, id); };
-    document.addEventListener('click', this._onLink, true);
+    // Old in-page addresses (#booking, #roadside…) go to the topic's own page
+    const h = (location.hash || '').slice(1), to = OWN_PAGE[this._subOf(h)];
+    if (to && this._view() === 'hub') { location.replace(to + (h === 'roadside' ? '#roadside' : '')); return; }
+    if (h) this._goTo(h);
   }
-  componentWillUnmount() { document.removeEventListener('click', this._onLink, true); document.removeEventListener('keydown', this._onPopKey); document.body.style.overflow = ''; }
+  componentWillUnmount() { clearInterval(this._goT); document.removeEventListener('keydown', this._onPopKey); document.body.style.overflow = ''; }
   closePop() { this.setState({ popOpen: false }); }
   // Request popup: lock page scroll, focus the first field, Esc closes, Tab stays inside, focus returns to the CTA button
   _popOpened(on) {
@@ -855,15 +855,19 @@ class Component extends DCLogic {
     }
   }
   _subOf(id) { return { care: 'care', booking: 'booking', schedule: 'schedule', warranty: 'warranty', roadside: 'warranty', parts: 'parts' /* hidden for now: enquiry: 'enquiry' */ }[id] || null; }
-  openSub(v, id) {
-    this.setState({ view: v }, () => { const el = id && id !== v ? document.getElementById(id) : null; if (el) el.scrollIntoView({ behavior: 'smooth' }); else window.scrollTo({ top: 0 }); });
-    try { history.replaceState(null, '', '#' + v); } catch (e) {}
+  // Styles and images arrive after the first render: keep the target block in place for 1.5 s, unless the visitor scrolls
+  _goTo(id) {
+    const end = Date.now() + 1500, stop = () => clearInterval(this._goT);
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, stop, { once: true, passive: true }));
+    this._goT = setInterval(() => { const el = document.getElementById(id); if (el) el.scrollIntoView(); if (Date.now() > end) stop(); }, 100);
   }
+  // Each topic page (Owners-*.dc.html) imports this component with its own `view`; no view = the hub
+  _view() { return this.props.view || 'hub'; }
   componentDidUpdate(prev) {
     if (this._popWas !== !!this.state.popOpen) { this._popWas = !!this.state.popOpen; this._popOpened(this._popWas); }
     if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
     if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
-    if (this._shownView !== this.state.view) { this._shownView = this.state.view;
+    if (!this._titled) { this._titled = true; document.title = OWN_TITLE[this._view()] || 'GWM — Owners';
       requestAnimationFrame(() => { document.querySelectorAll('#ow-tabbar-links a[aria-current="page"]').forEach((a) => { const bar = a.parentElement; bar.scrollLeft += (a.getBoundingClientRect().left + a.offsetWidth / 2) - (bar.getBoundingClientRect().left + bar.clientWidth / 2); }); }); }
     const d = document.documentElement;
     d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
@@ -904,7 +908,7 @@ class Component extends DCLogic {
       ['wey', 'WEY', 'V9X', 'own/v9x.png'], ['ora', 'ORA', 'Ora 5', 'own/ora5.png'], ['poer', 'POER', 'Poer', 'own/poer.png'],
       ['wingle', 'WINGLE', 'Wingle 5', 'own/wingle5.png'], ['wingle', 'WINGLE', 'Wingle 7', 'own/wingle7.png'],
     ];
-    const carBg = (f) => !f ? 'url(assets/icons/nav-compare.svg) center / 40% no-repeat' : img(f, /\.jpg$/.test(f) ? 'center / cover' : 'center / contain');
+    const carBg = (f) => !f ? 'url(assets/icons/nav-compare.svg?v=3) center / 40% no-repeat' : img(f, /\.jpg$/.test(f) ? 'center / cover' : 'center / contain');
     const BRANDS = [['haval', 'HAVAL'], ['tank', 'TANK'], ['wey', 'WEY'], ['ora', 'ORA'], ['poer', 'POER'], ['wingle', 'WINGLE']];
     const LOGO = (id) => { const b = window.GWM && window.GWM.brand(id); return b ? { logo: b.logo, ratio: b.ratio } : { logo: 'none', ratio: '1' }; };
 
@@ -1091,14 +1095,12 @@ class Component extends DCLogic {
       openSitemap: () => this.setState({ sitemapOpen: true }),
       closeSitemap: () => this.setState({ sitemapOpen: false }),
       blobs: [[100,700,330,152],[-71,1300,330,152],[146,2100,330,154],[-89,2900,194,182],[211,3700,287,103],[-28,4500,287,103],[120,5400,287,103],[-60,6300,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,20,271,208],[370,900,271,208],[-230,1900,271,208],[370,2900,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
-      view: this.state.view,
-      goHub: (e) => { if (e) e.preventDefault(); this.setState({ view: 'hub' }, () => window.scrollTo({ top: 0 })); try { history.replaceState(null, '', location.pathname); } catch (err) {} },
-      ...(() => { const T = { care: ['GWM Care', 'GWM Care'], booking: ['Service booking', 'حجز الصيانة'], schedule: ['Service schedule & parts', 'جدول الصيانة والقطع'], warranty: ['Warranty & roadside', 'الضمان والمساعدة على الطريق'], parts: ['Genuine parts & accessories', 'القطع والإكسسوارات الأصلية'], enquiry: ['Contact us', 'اتصل بنا'] }[this.state.view] || ['', '']; const t = OWN_TOPIC[this.state.view], S = t ? t.sub : null; return { subTitleEn: T[0], subTitleAr: T[1], subSubEn: S ? S[0] : '', subSubAr: S ? S[1] : '',
+      view: this._view(),
+      ...(() => { const T = { care: ['GWM Care', 'GWM Care'], booking: ['Service booking', 'حجز الصيانة'], schedule: ['Service schedule & parts', 'جدول الصيانة والقطع'], warranty: ['Warranty & roadside', 'الضمان والمساعدة على الطريق'], parts: ['Genuine parts & accessories', 'القطع والإكسسوارات الأصلية'], enquiry: ['Contact us', 'اتصل بنا'] }[this._view()] || ['', '']; const t = OWN_TOPIC[this._view()], S = t ? t.sub : null; return { subTitleEn: T[0], subTitleAr: T[1], subSubEn: S ? S[0] : '', subSubAr: S ? S[1] : '',
         subImg: t ? `url(assets/img/${t.img})` : 'none', subPos: t ? t.pos : '50% 50%' }; })(),
       quick: quick.map(q => { const k = this._subOf(q.href.slice(1)), t = OWN_TOPIC[k]; return { ...q, k, den: t.sub[0], dar: t.sub[1],
-        cur: k === this.state.view ? 'page' : 'false',
-        go: (e) => { e.preventDefault(); e.stopPropagation(); this.openSub(k, null); } }; }),
-      subOn: this.state.view !== 'hub',
+        href: OWN_PAGE[k], cur: k === this._view() ? 'page' : 'false' }; }),
+      subOn: this._view() !== 'hub',
       trackP: String(mIdx / 3), schedImg: curModel[3] ? `url(assets/img/${curModel[3]})` : 'none', popOpen, popSent, popSelects: bookSelects.map(f => ({ ...f, id: f.id.replace('bk-', 'pp-') })),
       openPop: () => { this._popFrom = document.activeElement; this.setState({ popOpen: true, popSent: false }); },
       closePop: () => this.closePop(),

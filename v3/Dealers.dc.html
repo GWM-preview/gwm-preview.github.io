@@ -12,9 +12,9 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=97"><title>GWM — Dealers</title><style>
+<helmet><link rel="stylesheet" href="styles.css?v=111"><title>GWM — Dealers</title><style>
 .dl-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.dl-input { width: 100%; border: 0; border-radius: 16px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 14px 16px; font-family: var(--font); font-size: 15px; color: var(--fg); box-sizing: border-box; }
+.dl-input { width: 100%; border: 0; border-radius: 20px; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.15); padding: 14px 16px; font-family: var(--font); font-size: 15px; color: var(--fg); box-sizing: border-box; }
 .dl-input::placeholder { color: rgba(var(--fg-rgb),0.45); }
 
 /* ---------- Dealer locator ---------- */
@@ -23,7 +23,7 @@
 .dl-ico-xs { width: 12px; height: 12px; }
 .dl-flag { display: inline-block; width: 22px; height: 16px; flex-shrink: 0; border-radius: 3px; background: center / cover no-repeat; box-shadow: 0 0 0 1px rgba(var(--fg-rgb),0.15); }
 .dl-logo { display: block; flex-shrink: 0; background-color: currentColor; }
-.dl-loc { position: relative; z-index: 6; display: flex; flex-direction: column; padding: 0 var(--px, 20px) calc(24px * var(--sp, 1)); box-sizing: border-box; font-family: var(--font); color: var(--fg); }
+.dl-loc { position: relative; z-index: 6; display: flex; flex-direction: column; padding: 0 var(--px, 20px) calc(64px * var(--sp, 1)); box-sizing: border-box; font-family: var(--font); color: var(--fg); }
 .dl-loc button, .dl-loc input { font-family: inherit; color: inherit; }
 .dl-loc :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -34,7 +34,7 @@
 .dl-dds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .dl-dd { position: relative; min-width: 0; }
 .dl-dd[data-open="true"] { z-index: 40; }
-.dl-dd-btn { width: 100%; height: 52px; padding: 0 12px 0 14px; border-radius: 8px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 8px; align-content: center; text-align: start; background-color: var(--surface); transition: background-color .2s; }
+.dl-dd-btn { width: 100%; height: 52px; padding: 0 12px 0 14px; border-radius: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 8px; align-content: center; text-align: start; background-color: var(--surface); transition: background-color .2s; }
 .dl-dd-btn:hover, .dl-dd[data-open="true"] .dl-dd-btn { background-color: rgba(var(--fg-rgb),0.1); }
 .dl-dd-k { font-weight: 500; font-size: 12px; line-height: 16px; color: rgba(var(--fg-rgb),0.75); }
 .dl-dd-v { grid-row: 2; min-width: 0; display: flex; align-items: center; gap: 8px; height: 20px; font-weight: 600; font-size: 14px; }
@@ -64,7 +64,7 @@
 .dl-gh-b .dl-flag { width: 44px; height: 33px; border-radius: 5px; }
 .dl-gh-b:hover .dl-gh-t { text-decoration: underline; text-underline-offset: 3px; }
 .dl-gh-n { padding: 2px 9px; border-radius: 6px; font-size: 13px; font-weight: 600; background-color: rgba(var(--fg-rgb),0.08); }
-.dl-gh-site { flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background-color: rgba(var(--fg-rgb),0.08); color: var(--fg) !important; font-size: 13px; font-weight: 600; white-space: nowrap; text-decoration: none; transition: background-color .2s; }
+.dl-gh-site { flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background-color: rgba(var(--fg-rgb),0.08); color: var(--fg) !important; font-size: 13px; font-weight: 600; white-space: nowrap; text-decoration: none; transition: background-color .2s; }
 .dl-gh-site:hover { background-color: rgba(var(--fg-rgb),0.15); }
 
 
@@ -77,6 +77,10 @@
 .dl-card:hover { background: linear-gradient(165deg, rgba(var(--fg-rgb),calc(0.12 * var(--dl-k))) 0%, rgba(var(--fg-rgb),calc(0.05 * var(--dl-k))) 55%, rgba(var(--fg-rgb),calc(0.03 * var(--dl-k))) 100%), var(--surface); }
 .dl-card[data-on="true"] { box-shadow: inset 0 0 0 1.5px var(--fg); }
 .dl-card[data-soon="true"] { opacity: .7; }
+/* light theme: no grey wash; the panel and the cards are white sheets with a hairline and a soft shadow, like every card on the site */
+[data-theme="light"] :is(.dl-card, .dl-main), [data-theme="light"] .dl-card:hover { background: var(--surface); box-shadow: 0 0 0 1px rgba(15,16,20,0.06), 0 1px 2px rgba(15,16,20,0.04), 0 18px 36px -24px rgba(15,16,20,0.22); }
+[data-theme="light"] .dl-card:hover { box-shadow: 0 0 0 1px rgba(15,16,20,0.1), 0 2px 6px rgba(15,16,20,0.05), 0 26px 44px -24px rgba(15,16,20,0.3); }
+[data-theme="light"] .dl-card[data-on="true"] { box-shadow: inset 0 0 0 1.5px var(--fg), 0 18px 36px -24px rgba(15,16,20,0.22); }
 .dl-card-hit { width: 100%; padding: 18px 18px 0; display: flex; flex-direction: column; gap: 4px; text-align: start; border-radius: 12px; }
 .dl-card-t { font-weight: 600; font-size: 17px; line-height: 23px; }
 .dl-card-s { font-weight: 500; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.62); }
@@ -91,7 +95,7 @@
 .dl-apps { display: flex; align-items: center; gap: 14px; height: 32px; }
 .dl-info .dl-apps a { height: 24px; display: inline-flex; align-items: center; text-decoration: none; }
 .dl-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding: 14px 18px 18px; }
-.dl-act { flex: 1 1 auto; justify-content: center; white-space: nowrap; height: 36px; padding: 0 8px; border-radius: 8px; background-color: rgba(var(--fg-rgb),0.08); display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; color: var(--fg); transition: background-color .2s; }
+.dl-act { flex: 1 1 auto; justify-content: center; white-space: nowrap; height: 36px; padding: 0 8px; border-radius: 12px; background-color: rgba(var(--fg-rgb),0.08); display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; color: var(--fg); transition: background-color .2s; }
 .dl-act:hover { background-color: rgba(var(--fg-rgb),0.15); }
 .dl-act-ico { flex: 0 0 44px; padding: 0; }
 .dl-link { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-weight: 600; font-size: 12px; color: var(--fg); text-decoration: none !important; }
@@ -107,7 +111,7 @@
 .dl-frow { display: flex; flex-direction: column; gap: 10px; padding: 16px 0; }
 .dl-flabel { font-weight: 500; font-size: 11px; line-height: 16px; color: rgba(var(--fg-rgb),0.75); }
 .dl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.dl-chip { height: 36px; padding: 0 12px; border-radius: 8px; display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; white-space: nowrap; background-color: rgba(var(--fg-rgb),0.06); transition: background-color .2s, color .2s; }
+.dl-chip { height: 36px; padding: 0 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; white-space: nowrap; background-color: rgba(var(--fg-rgb),0.06); transition: background-color .2s, color .2s; }
 .dl-chip:hover { background-color: rgba(var(--fg-rgb),0.12); }
 .dl-chip[aria-pressed="true"] { background-color: var(--fg); color: var(--bg); }
 .dl-chip[aria-pressed="true"] .dl-flag { box-shadow: 0 0 0 1px rgba(var(--bg-rgb),0.3); }
@@ -125,7 +129,7 @@
 .dl-side-h { padding-top: 12px; }
 .dl-maph-flag { width: 36px; height: 27px; border-radius: 4px; }
 .dl-maph-s { margin: 0; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.65); }
-.dl-site { height: 44px; padding: 0 18px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background-color: var(--fg); color: var(--bg) !important; font-weight: 600; font-size: 13px; white-space: nowrap; text-decoration: none; transition: opacity .2s; }
+.dl-site { height: 44px; padding: 0 18px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background-color: var(--fg); color: var(--bg) !important; font-weight: 600; font-size: 13px; white-space: nowrap; text-decoration: none; transition: opacity .2s; }
 .dl-site:hover { opacity: .88; }
 
 /* All addresses as tiles below */
@@ -145,7 +149,7 @@
   .dl-grid::-webkit-scrollbar { display: none; }
   .dl-grid > .dl-card { flex: 0 0 86%; scroll-snap-align: start; }
   .dl-grid > .dl-card:only-child { flex-basis: 100%; }
-  /* call and directions share one row on every card; "show on map" moves to the card's corner */
+  /* the call button fills the row on every card; "show on map" moves to the card's corner */
   .dl-card-hit { padding-inline-end: 64px; }
   .dl-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .dl-acts .dl-act-ico { position: absolute; top: 12px; inset-inline-end: 12px; width: 44px; height: 44px; }
@@ -158,8 +162,8 @@
 .dl-mapbox, .dl-map { --mk: rgb(255,255,255); --mk-ink: rgb(15,16,20); }
 .dl-pop { position: absolute; left: 12px; right: 12px; bottom: 12px; max-width: 440px; z-index: 500; display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; border-radius: 12px; background-color: var(--surface); box-shadow: 0 12px 32px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(var(--fg-rgb),0.1); }
 .dl-pop-t { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.dl-pop-b { flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 8px; background-color: var(--fg); color: var(--bg) !important; font-weight: 600; font-size: 13px; }
-.dl-map .leaflet-control-zoom { border: 0 !important; margin: 12px 12px 0 0 !important; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.18), inset 0 0 0 1px rgba(0,0,0,0.08); }
+.dl-pop-b { flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 12px; background-color: var(--fg); color: var(--bg) !important; font-weight: 600; font-size: 13px; }
+.dl-map .leaflet-control-zoom { border: 0 !important; margin: 12px 12px 0 0 !important; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.18), inset 0 0 0 1px rgba(0,0,0,0.08); }
 .dl-map .leaflet-control-zoom a { width: 38px !important; height: 38px !important; font: 400 20px/36px var(--font) !important; color: rgb(15,16,20) !important; background-color: rgba(255,255,255,0.94) !important; border-bottom: 1px solid rgba(0,0,0,0.08) !important; }
 .dl-map .leaflet-control-zoom a:hover { background-color: #fff !important; }
 .dl-map .leaflet-control-attribution { font: 10px/16px var(--font); background: rgba(255,255,255,0.75) !important; color: rgba(0,0,0,0.6); }
@@ -175,46 +179,14 @@
 .dl-cluster:hover .dl-cluster-n { transform: scale(1.08); }
 .dl-cluster-name { margin-top: 10px; padding: 3px 8px; border-radius: 6px; white-space: nowrap; font-weight: 600; font-size: 12px; line-height: 16px; color: rgb(15,16,20); background-color: rgba(255,255,255,0.94); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
 
-/* Become a dealer: photo card (stays dark in both themes) */
-.dl-join { position: relative; z-index: 1; padding: calc(24px * var(--sp, 1)) var(--px, 20px) calc(64px * var(--sp, 1)); box-sizing: border-box; }
-.dl-join { overflow-x: clip; }
-.dl-join-card { position: relative; color: var(--fg); display: flex; flex-direction: column; align-items: center; padding: 64px 0 48px; }
-.dl-join-copy { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 620px; text-align: center; }
-.dl-join-h { margin: 0; text-align: center; font-weight: 600; font-size: 30px; line-height: 36px; color: var(--fg); }
-.dl-join-copy p { margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7); }
-.dl-join-cars { position: relative; display: flex; align-items: flex-end; justify-content: center; width: 150%; max-width: 1080px; margin-top: 20px; padding-bottom: 24px; }
-.dl-join-cars::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 22px; height: 18px; z-index: -1; border-radius: 50%; background: rgba(0,0,0,0.45); filter: blur(14px); }
-.dl-car { position: relative; display: block; }
-.dl-car img { position: absolute; max-width: none; height: auto; pointer-events: none; user-select: none; }
-.dl-car-main { z-index: 2; width: 46%; margin-inline: -4%; }
-.dl-car-side { z-index: 1; width: 31%; margin-bottom: 18px; }
-.dl-car-wide { width: 35%; }
-/* Become a dealer: plays once when a third of the block is on screen (data-play set in componentDidMount) */
-html.gwm-reveal-on .dl-join[data-reveal] { opacity: 1; }
-html.gwm-reveal-on .dl-join-h, html.gwm-reveal-on .dl-join-copy > * { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform 1.1s cubic-bezier(.16,1,.3,1); }
-html.gwm-reveal-on .dl-car { opacity: 0; transition: opacity 1s ease-out, transform 1.6s cubic-bezier(.16,1,.3,1); }
-html.gwm-reveal-on .dl-car-main { transform: translate3d(0, 56px, 0) scale(.94); transition-delay: .15s; }
-html.gwm-reveal-on .dl-car-side:first-child { transform: translate3d(calc(-90px * var(--flip, 1)), 0, 0); transition-delay: .4s; }
-html.gwm-reveal-on .dl-car-side:last-child { transform: translate3d(calc(90px * var(--flip, 1)), 0, 0); transition-delay: .4s; }
-html.gwm-reveal-on .dl-join-cars::after { opacity: 0; transition: opacity 1.2s ease-out .5s; }
-html.gwm-reveal-on .dl-join-copy > p { transition-delay: .75s; }
-html.gwm-reveal-on .dl-join-copy > a { transition-delay: .9s; }
-html.gwm-reveal-on .dl-join-card[data-play] .dl-join-h, html.gwm-reveal-on .dl-join-card[data-play] .dl-join-copy > *, html.gwm-reveal-on .dl-join-card[data-play] .dl-car { opacity: 1; transform: none; }
-html.gwm-reveal-on .dl-join-card[data-play] .dl-join-cars::after { opacity: 1; }
-.dl-join-btn { margin-top: 8px; height: 52px; padding: 0 24px; border-radius: 8px; display: inline-flex; align-items: center; gap: 10px; background-color: var(--fg); color: var(--bg) !important; font-weight: 600; font-size: 14px; }
 
 /* Phones and tablets: list or map, switched in the results bar */
 @media (max-width: 767px) {
   .dl-site { flex: 1 1 100%; }
 }
 @media (min-width: 768px) {
-  .dl-join-card { padding: 120px 0 96px; }
-  .dl-join-copy { gap: 18px; }
-  .dl-join-h { font-size: 44px; line-height: 50px; }
-  .dl-join-copy p { font-size: 17px; line-height: 27px; }
-  .dl-join-cars { width: 100%; margin-top: 28px; padding-bottom: 32px; }
   .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dl-loc, .dl-join { padding-inline: var(--gut); }
+  .dl-loc { padding-inline: var(--gut); }
 }
 @media (min-width: 1024px) {
   .dl-top { display: none; }
@@ -412,7 +384,6 @@ html.gwm-reveal-on .dl-join-card[data-play] .dl-join-cars::after { opacity: 1; }
               </div>
               <div class="dl-acts">
                 <a href="{{ d.tel }}" class="dl-act"><span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/ic-smartphone.svg); -webkit-mask-image: url(assets/icons/ic-smartphone.svg);"></span><span dir="ltr">{{ d.phone }}</span></a>
-                <a href="{{ d.directions }}" target="_blank" rel="noopener" class="dl-act"><span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/ic-route.svg); -webkit-mask-image: url(assets/icons/ic-route.svg);"></span><span style="display: var(--en);">Directions</span><span style="display: var(--ar);">الاتجاهات</span></a>
                 <button type="button" onClick="{{ d.showOnMap }}" class="dl-act dl-act-ico" aria-label="{{ d.mapAria }}" title="{{ d.mapAria }}"><span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/pin.svg); -webkit-mask-image: url(assets/icons/pin.svg);"></span></button>
               </div>
           </article>
@@ -421,25 +392,6 @@ html.gwm-reveal-on .dl-join-card[data-play] .dl-join-cars::after { opacity: 1; }
           </div>
         </sc-for>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- US-6.5 Become a dealer -->
-  <section data-name="Become a dealer" class="dl-join" data-reveal="fade">
-    <div class="dl-join-card" id="dl-join-card">
-      <h2 class="dl-join-h"><span style="display: var(--en);">Become a GWM dealer</span><span style="display: var(--ar);">كن وكيلاً لـ GWM</span></h2>
-      <div aria-hidden="true" class="dl-join-cars">
-        <span class="dl-car dl-car-side" style="aspect-ratio: 657 / 330;"><img src="assets/img/fig/car-h7.png" alt="" loading="lazy" decoding="async" style="width: 216.13%; left: -57.99%; top: -75.76%;"></span>
-        <span class="dl-car dl-car-main" style="aspect-ratio: 1233 / 649;"><img src="assets/img/fig/car-tank700.webp" alt="" loading="lazy" decoding="async" style="width: 116.87%; left: -8.03%; top: -18.64%;"></span>
-        <span class="dl-car dl-car-side dl-car-wide" style="aspect-ratio: 960 / 420;"><img src="assets/img/fig/car-wey-v9x.png" alt="" loading="lazy" decoding="async" style="width: 100%; left: 0; top: -26.67%;"></span>
-      </div>
-      <div class="dl-join-copy">
-        <p><span style="display: var(--en);">Grow with one of the fastest-growing automotive brands in the Middle East. Tell us about your business and our network team will be in touch.</span><span style="display: var(--ar);">انمُ مع واحدة من أسرع علامات السيارات نمواً في الشرق الأوسط. أخبرنا عن نشاطك وسيتواصل معك فريق الشبكة.</span></p>
-        <a class="gwm-btn dl-join-btn" href="#partnership-enquiry" data-target="Partnership Enquiry">
-          <span><span style="display: var(--en);">Become a dealer</span><span style="display: var(--ar);">كن وكيلاً</span></span>
-          <span aria-hidden="true" class="dl-ico dl-ico-sm" style="mask-image: url(assets/icons/arrow.svg); -webkit-mask-image: url(assets/icons/arrow.svg); transform: scaleX(var(--flip));"></span>
-        </a>
       </div>
     </div>
   </section>
@@ -473,7 +425,7 @@ html.gwm-reveal-on .dl-join-card[data-play] .dl-join-cars::after { opacity: 1; }
             <legend style="padding: 0 0 8px 0; font-weight: 700; font-size: 12px; line-height: 18px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">I'm interested in</span><span style="display: var(--ar);">أنا مهتم بـ</span></legend>
             <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;">
               <sc-for list="{{ enqTopics }}" as="t" hint-placeholder-count="5">
-                <button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="height: 36px; border-radius: 8px; padding: 0 14px; background-color: {{ t.bg }}; box-shadow: {{ t.ring }}; color: {{ t.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;"><span style="display: var(--en);">{{ t.en }}</span><span style="display: var(--ar);">{{ t.ar }}</span></button>
+                <button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="height: 36px; border-radius: 12px; padding: 0 14px; background-color: {{ t.bg }}; box-shadow: {{ t.ring }}; color: {{ t.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;"><span style="display: var(--en);">{{ t.en }}</span><span style="display: var(--ar);">{{ t.ar }}</span></button>
               </sc-for>
             </div>
           </fieldset>
@@ -497,7 +449,7 @@ html.gwm-reveal-on .dl-join-card[data-play] .dl-join-cars::after { opacity: 1; }
             <input type="checkbox" required style="width: 18px; height: 18px; margin: 1px 0 0 0; flex-shrink: 0; accent-color: var(--accent-strong);">
             <span><span style="display: var(--en);">I agree that GWM and this dealer may contact me about my enquiry.</span><span style="display: var(--ar);">أوافق على أن تتواصل معي GWM وهذا الوكيل بخصوص استفساري.</span></span>
           </label>
-          <button class="gwm-btn" type="submit" style="margin-top: 4px; height: 52px; border-radius: 8px; background-color: var(--fg); display: flex; justify-content: center; align-items: center; color: var(--bg);">
+          <button class="gwm-btn" type="submit" style="margin-top: 4px; height: 52px; border-radius: 12px; background-color: var(--fg); display: flex; justify-content: center; align-items: center; color: var(--bg);">
             <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls));"><span style="display: var(--en);">Send enquiry</span><span style="display: var(--ar);">إرسال الاستفسار</span></span>
           </button>
         </form>
@@ -507,7 +459,7 @@ html.gwm-reveal-on .dl-join-card[data-play] .dl-join-cars::after { opacity: 1; }
           <span style="width: 56px; height: 56px; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 24px; height: 24px; background-color: var(--accent-check); mask: url(assets/icons/check.svg) center / contain no-repeat;"></span></span>
           <span style="font-weight: 600; font-size: 22px; line-height: 28px; color: var(--fg);"><span style="display: var(--en);">Enquiry sent</span><span style="display: var(--ar);">تم إرسال الاستفسار</span></span>
           <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">The dealer will contact you within one working day.</span><span style="display: var(--ar);">سيتواصل معك الوكيل خلال يوم عمل واحد.</span></span>
-          <button class="gwm-btn-ghost" type="button" onClick="{{ closeEnquiry }}" style="margin-top: 8px; width: 100%; height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); color: var(--fg); font-weight: 700; font-size: 14px; line-height: 21px; letter-spacing: calc(1.5px * var(--ls));"><span style="display: var(--en);">Done</span><span style="display: var(--ar);">تم</span></button>
+          <button class="gwm-btn-ghost" type="button" onClick="{{ closeEnquiry }}" style="margin-top: 8px; width: 100%; height: 52px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); color: var(--fg); font-weight: 700; font-size: 14px; line-height: 21px; letter-spacing: calc(1.5px * var(--ls));"><span style="display: var(--en);">Done</span><span style="display: var(--ar);">تم</span></button>
         </div>
       </sc-if>
     </div>
@@ -537,13 +489,6 @@ class Component extends DCLogic {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
     this.setState({ theme: theme || 'dark', lang: lang || 'en' });
-    // Become a dealer plays its entrance once a third of it is on screen
-    const join = document.getElementById('dl-join-card');
-    if (join && 'IntersectionObserver' in window) {
-      this._joinIo = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { join.setAttribute('data-play', ''); this._joinIo.disconnect(); } }, { threshold: 0.35 });
-      // wait until the dealer list has laid out, or the block is briefly on screen during load
-      this._joinT = setTimeout(() => this._joinIo.observe(join), 1200);
-    } else if (join) join.setAttribute('data-play', '');
     // Close an open filter menu on any tap outside it
     this._outside = (e) => { const t = e.target; if ((!t.closest || !t.closest('.dl-dd')) && this.state.dd) this.setState({ dd: null }); };
     this._esc = (e) => { if (e.key === 'Escape' && this.state.dd) this.setState({ dd: null }); };
@@ -565,7 +510,7 @@ class Component extends DCLogic {
   // ---------- Data: real network for SA, KW, QA, LB, IQ, JO, BH, OM, SY (distributor sheets); UAE is still a sample ----------
   data() {
     if (this._d) return this._d;
-    const SERVICES = { S: ['Showroom', 'معرض'], T: ['Test drive', 'تجربة قيادة'], C: ['Service center', 'مركز خدمة'], P: ['Spare parts', 'قطع غيار'], F: ['Commercial / Fleet', 'تجاري / أساطيل'] };
+    const SERVICES = { S: ['Showroom', 'معرض'], C: ['Service center', 'مركز خدمة'], P: ['Spare parts', 'قطع غيار'] };
     const H_GCC = ['Sat–Thu 9:00–22:00\nFri 16:00–22:00', 'السبت–الخميس 9:00–22:00\nالجمعة 16:00–22:00'];
     const H_UAE = ['Mon–Sat 9:00–21:00\nSun 14:00–21:00', 'الاثنين–السبت 9:00–21:00\nالأحد 14:00–21:00'];
     const H_SVC = ['Sat–Thu 7:30–17:30\nFri closed', 'السبت–الخميس 7:30–17:30\nالجمعة مغلق'];
@@ -573,46 +518,46 @@ class Component extends DCLogic {
     // city: [id, en, ar, lat, lon, dealers]; dealer: [areaEn, areaAr, services, dLat, dLon, telegram?]
     const RAW = [
       ['ae', 'UAE', 'الإمارات', '🇦🇪', '+971', [22.6, 51.6, 26.1, 56.4], H_UAE, [
-        ['dubai', 'Dubai', 'دبي', 25.20, 55.27, [['Al Quoz', 'القوز', 'STCP', 0.03, -0.08], ['Deira', 'ديرة', 'ST', 0.07, 0.06], ['Jebel Ali', 'جبل علي', 'CPF', -0.17, -0.2]]],
-        ['abudhabi', 'Abu Dhabi', 'أبوظبي', 24.45, 54.38, [['Al Khalidiyah', 'الخالدية', 'ST', 0.02, -0.02], ['Mussafah', 'مصفح', 'CPF', -0.1, 0.12]]],
-        ['sharjah', 'Sharjah', 'الشارقة', 25.35, 55.42, [['Industrial Area', 'المنطقة الصناعية', 'STCP', -0.02, 0.0]]],
+        ['dubai', 'Dubai', 'دبي', 25.20, 55.27, [['Al Quoz', 'القوز', 'SCP', 0.03, -0.08], ['Deira', 'ديرة', 'S', 0.07, 0.06], ['Jebel Ali', 'جبل علي', 'CP', -0.17, -0.2]]],
+        ['abudhabi', 'Abu Dhabi', 'أبوظبي', 24.45, 54.38, [['Al Khalidiyah', 'الخالدية', 'S', 0.02, -0.02], ['Mussafah', 'مصفح', 'CP', -0.1, 0.12]]],
+        ['sharjah', 'Sharjah', 'الشارقة', 25.35, 55.42, [['Industrial Area', 'المنطقة الصناعية', 'SCP', -0.02, 0.0]]],
       ]],
       ['sa', 'Saudi Arabia', 'السعودية', '🇸🇦', '+966', [16.4, 34.6, 32.2, 55.6], H_GCC, [
-        ['riyadh', 'Riyadh', 'الرياض', 24.71, 46.68, [['Al Olaya', 'العليا', 'ST', 0.0, 0.0], ['Al Malqa', 'الملقا', 'STC', 0.1, -0.05], ['Al Sulay', 'السلي', 'CPF', -0.05, 0.12]]],
-        ['jeddah', 'Jeddah', 'جدة', 21.54, 39.17, [['Al Rawdah', 'الروضة', 'STCP', 0.05, 0.0], ['Al Khumrah', 'الخمرة', 'CPF', -0.2, 0.05]]],
-        ['dammam', 'Dammam', 'الدمام', 26.42, 50.09, [['Al Faisaliyah', 'الفيصلية', 'STCP', 0.0, 0.0]]],
+        ['riyadh', 'Riyadh', 'الرياض', 24.71, 46.68, [['Al Olaya', 'العليا', 'S', 0.0, 0.0], ['Al Malqa', 'الملقا', 'SC', 0.1, -0.05], ['Al Sulay', 'السلي', 'CP', -0.05, 0.12]]],
+        ['jeddah', 'Jeddah', 'جدة', 21.54, 39.17, [['Al Rawdah', 'الروضة', 'SCP', 0.05, 0.0], ['Al Khumrah', 'الخمرة', 'CP', -0.2, 0.05]]],
+        ['dammam', 'Dammam', 'الدمام', 26.42, 50.09, [['Al Faisaliyah', 'الفيصلية', 'SCP', 0.0, 0.0]]],
       ]],
       ['kw', 'Kuwait', 'الكويت', '🇰🇼', '+965', [28.5, 46.5, 30.1, 48.4], H_GCC, [
-        ['kuwaitcity', 'Kuwait City', 'مدينة الكويت', 29.37, 47.98, [['Al Rai', 'الري', 'STCP', -0.07, -0.05], ['Shuwaikh', 'الشويخ', 'CF', -0.03, -0.04]]],
+        ['kuwaitcity', 'Kuwait City', 'مدينة الكويت', 29.37, 47.98, [['Al Rai', 'الري', 'SCP', -0.07, -0.05], ['Shuwaikh', 'الشويخ', 'C', -0.03, -0.04]]],
       ]],
       ['qa', 'Qatar', 'قطر', '🇶🇦', '+974', [24.5, 50.7, 26.2, 51.7], H_GCC, [
-        ['doha', 'Doha', 'الدوحة', 25.29, 51.53, [['Salwa Road', 'طريق سلوى', 'STCP', -0.03, -0.04], ['Industrial Area', 'المنطقة الصناعية', 'CPF', -0.09, -0.13]]],
+        ['doha', 'Doha', 'الدوحة', 25.29, 51.53, [['Salwa Road', 'طريق سلوى', 'SCP', -0.03, -0.04], ['Industrial Area', 'المنطقة الصناعية', 'CP', -0.09, -0.13]]],
       ]],
       ['bh', 'Bahrain', 'البحرين', '🇧🇭', '+973', [25.8, 50.35, 26.35, 50.85], H_GCC, [
-        ['manama', 'Manama', 'المنامة', 26.23, 50.59, [['Sitra', 'سترة', 'STCPF', -0.1, 0.04]]],
+        ['manama', 'Manama', 'المنامة', 26.23, 50.59, [['Sitra', 'سترة', 'SCP', -0.1, 0.04]]],
       ]],
       ['om', 'Oman', 'عُمان', '🇴🇲', '+968', [16.7, 52.0, 26.4, 59.8], H_GCC, [
-        ['muscat', 'Muscat', 'مسقط', 23.59, 58.41, [['Al Ghubrah', 'الغبرة', 'STCP', 0.0, -0.1], ['Ghala', 'غلا', 'CPF', -0.02, -0.14]]],
+        ['muscat', 'Muscat', 'مسقط', 23.59, 58.41, [['Al Ghubrah', 'الغبرة', 'SCP', 0.0, -0.1], ['Ghala', 'غلا', 'CP', -0.02, -0.14]]],
       ]],
       ['jo', 'Jordan', 'الأردن', '🇯🇴', '+962', [29.2, 34.9, 33.4, 39.3], H_GCC, [
-        ['amman', 'Amman', 'عمّان', 31.95, 35.93, [['Mecca Street', 'شارع مكة', 'STC', 0.0, -0.06], ['Sahab', 'سحاب', 'CPF', -0.1, 0.1]]],
+        ['amman', 'Amman', 'عمّان', 31.95, 35.93, [['Mecca Street', 'شارع مكة', 'SC', 0.0, -0.06], ['Sahab', 'سحاب', 'CP', -0.1, 0.1]]],
       ]],
       ['lb', 'Lebanon', 'لبنان', '🇱🇧', '+961', [33.05, 35.1, 34.7, 36.6], H_UAE, [
-        ['beirut', 'Beirut', 'بيروت', 33.89, 35.50, [['Dora', 'الدورة', 'STCP', 0.0, 0.06]]],
+        ['beirut', 'Beirut', 'بيروت', 33.89, 35.50, [['Dora', 'الدورة', 'SCP', 0.0, 0.06]]],
       ]],
       ['iq', 'Iraq', 'العراق', '🇮🇶', '+964', [29.1, 38.8, 37.4, 48.6], H_GCC, [
-        ['baghdad', 'Baghdad', 'بغداد', 33.31, 44.37, [['Al Mansour', 'المنصور', 'STC', 0.0, -0.06]]],
-        ['erbil', 'Erbil', 'أربيل', 36.19, 44.01, [['Gulan Street', 'شارع كولان', 'STCP', 0.0, 0.0]]],
+        ['baghdad', 'Baghdad', 'بغداد', 33.31, 44.37, [['Al Mansour', 'المنصور', 'SC', 0.0, -0.06]]],
+        ['erbil', 'Erbil', 'أربيل', 36.19, 44.01, [['Gulan Street', 'شارع كولان', 'SCP', 0.0, 0.0]]],
       ]],
       ['sy', 'Syria', 'سوريا', '🇸🇾', '+963', [32.3, 35.7, 37.3, 42.4], H_GCC, [
-        ['damascus', 'Damascus', 'دمشق', 33.51, 36.29, [['Mezzeh', 'المزة', 'STC', -0.01, -0.04]]],
+        ['damascus', 'Damascus', 'دمشق', 33.51, 36.29, [['Mezzeh', 'المزة', 'SC', -0.01, -0.04]]],
       ]],
     ];
     // Real network (Master network sheets from the distributors: Saudi Arabia, Kuwait, Lebanon, Iraq, Jordan).
     // city: [id, en, ar, lat, lon, map view (null = use the country map), locations]
     // location: [nameEn, nameAr, addrEn, addrAr, services, lat, lon, phone, hoursEn, hoursAr, map link]
     // Coordinates come from the sheets' map links (DMS, full Google Maps links, and the places their short links open);
-    // Directions always opens the sheet's own map link.
+    // `map` keeps the sheet's own map link (not shown on the tiles).
     const REAL = {
       sa: { dist: ["Automotive Distribution & Marketing Company (ADMC)", "شركة توزيع وتسويق السيارات المحدودة"], site: "https://www.haval.com.sa/", cities: [
         ["riyadh", "Riyadh", "الرياض", 24.71, 46.68, "riyadh", [
@@ -693,6 +638,9 @@ class Component extends DCLogic {
       sy: {"dist": ["Ghassan Aboud Automotive", "شركة غسان عبود للسيارات"], "site": "https://gwm.sy/en/", "cities": [["damascusrural", "Damascus Rural", "ريف دمشق", 33.51, 36.32, "damascus", [["Ghassan Aboud Automotive – Harasta", "غسان عبود للسيارات – حرستا", "Harasta Highway, opposite the Ministry of Water Resources", "اوتستراد حرستا، مقابل وزارة الموارد المائية", "S", 33.5504, 36.3534, "+963 011 9414", "Daily: 09:30 – 22:00", "يومياً: 09:30 – 22:00", "https://www.google.com/maps/search/?api=1&query=33.5504,36.3534"], ["Nahhas Sub-dealer", "شركة النحاس – وكيل فرعي", "Sahnaya Bridge", "جسر صحنايا", "S", 33.4340439, 36.2654951, "+963 943 333 014", "Daily: 09:30 – 17:30", "يومياً: 09:30 – 17:30", "https://maps.google.com/maps?q=33.4340439%2C36.2654951&z=17&hl=en", {"dist": ["Nahhas Co. (sub-dealer)", "شركة النحاس (وكيل فرعي)"]}]]], ["aleppo", "Aleppo", "حلب", 36.2, 37.13, null, [["Ghassan Aboud Automotive – Aleppo", "غسان عبود للسيارات – حلب", "Furqan, opposite Martini junction", "الفرقان، مقابل مفرق المارتيني", "S", 36.2030534, 37.1238583, "+963 011 9414", "Daily: 09:30 – 20:30", "يومياً: 09:30 – 20:30", "https://maps.app.goo.gl/fUCkFy5uVZ2CB8DY6"], ["Specialized Technical Center for Modern Chinese Car Maintenance", "المركز الفني التخصصي لصيانة السيارات الصينية الحديثة", "Bustan Al Zahra, opposite Huzaifa Ibn Al Yaman Mosque", "بستان الزهرة، مقابل جامع حذيفة بن اليمان", "C", 36.1986875, 37.1388125, "+963 932 842 547", "Daily: 09:00 – 17:00", "يومياً: 09:00 – 17:00", "https://maps.app.goo.gl/i6AEWVodYpNmgjtY9?g_st=awb", {"dist": ["Hassan Issano", "حسن عيسانو"]}]]], ["lattakia", "Lattakia", "اللاذقية", 35.53, 35.79, null, [["Mayya Sub-dealer", "شركة ميا التجارية – وكيل فرعي", "Haroun Square", "ساحة هارون", "S", 35.5263443, 35.7916908, "+963 933 477 878", "Daily: 10:00 – 20:00", "يومياً: 10:00 – 20:00", "https://maps.google.com/maps?q=35.526344299316406%2C35.791690826416016&z=17&hl=en", {"dist": ["Mayya Co. (sub-dealer)", "شركة ميا التجارية (وكيل فرعي)"]}]]]]},
     };
     let n = 0;
+    // Every number is shown with + and the country code; short codes (Iraq's 6955) still dial as they are, they don't connect with a prefix
+    const intl = (p, dial) => !p || p.startsWith('+') ? p || '' : `${dial} ${p}`;
+    const telOf = (p, dial) => !p ? '' : `tel:${(p.replace(/\D/g, '').length <= 4 ? p : intl(p, dial)).replace(/\s/g, '')}`;
     const real = (id, en, ar, flag, dial, bbox, R) => ({
       id, en, ar, flag, dial, bbox, global: R.site, real: true, distEn: R.dist[0], distAr: R.dist[1],
       cities: R.cities.map(([cid, cen, car, lat, lon, tile, ds]) => ({
@@ -706,10 +654,10 @@ class Component extends DCLogic {
             en: nen, ar: nar, distEn: dist[0], distAr: dist[1],
             cityEn: `${cen}, ${en}`, cityAr: `${car}، ${ar}`,
             addrEn: aen, addrAr: aar,
-            phone, tel: `tel:${phone.replace(/\s/g, '')}`,
+            phone: intl(phone, dial), tel: telOf(phone, dial),
             email: '', mailto: '', hasEmail: false, hasApps: false, hasDist: !!dist[0],
-            phone2: x.phone2 || '', tel2: x.phone2 ? `tel:${x.phone2.replace(/\s/g, '')}` : '', hasPhone2: !!x.phone2,
-            toll: x.toll || '', telToll: x.toll ? `tel:${x.toll.replace(/\s/g, '')}` : '', hasToll: !!x.toll,
+            phone2: intl(x.phone2, dial), tel2: telOf(x.phone2, dial), hasPhone2: !!x.phone2,
+            toll: intl(x.toll, dial), telToll: telOf(x.toll, dial), hasToll: !!x.toll,
             hoursEn: hen, hoursAr: har,
             lat: dlat, lon: dlon, site: R.site,
             map: link || `https://www.google.com/maps/search/?api=1&query=${dlat},${dlon}`,
@@ -772,7 +720,7 @@ class Component extends DCLogic {
     const el = document.getElementById('dl-mapcol');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  componentWillUnmount() { clearTimeout(this._joinT); if (this._joinIo) this._joinIo.disconnect(); clearTimeout(this._mapTry); if (this._map) this._map.destroy(); document.removeEventListener('pointerdown', this._outside); document.removeEventListener('keydown', this._esc); }
+  componentWillUnmount() { clearTimeout(this._mapTry); if (this._map) this._map.destroy(); document.removeEventListener('pointerdown', this._outside); document.removeEventListener('keydown', this._esc); }
 
   renderVals() {
     const { theme, lang, country, service, brand, pin, enquiry, sent, topic } = this.state;
@@ -818,7 +766,7 @@ class Component extends DCLogic {
       selected: pin,
     };
 
-    const SVC_OPTS = [['', 'All', 'الكل', 'view-grid'], ['S', 'Showrooms', 'المعارض', 'nav-brands'], ['C', 'Service', 'الخدمة', 'ic-wrench'], ['P', 'Spare parts', 'قطع الغيار', 'ic-gear'], ['T', 'Test drive', 'تجربة قيادة', 'ic-route'], ['F', 'Fleet', 'الأساطيل', 'ic-truck']];
+    const SVC_OPTS = [['', 'All', 'الكل', 'view-grid'], ['S', 'Showrooms', 'المعارض', 'nav-brands'], ['C', 'Service', 'الخدمة', 'ic-wrench'], ['P', 'Spare parts', 'قطع الغيار', 'ic-gear']];
     const svcName = service ? SERVICES[service] : null;
 
     return {
@@ -892,7 +840,6 @@ class Component extends DCLogic {
           showOnMap: () => this.setState({ pin: d.id }, () => this.revealMap()),
           apps: [{ name: 'WhatsApp', icon: 'whatsapp', href: `https://wa.me/${d.phone.replace(/\D/g, '')}`, label: `WhatsApp ${d.en}` },
             { name: 'Messenger', icon: 'messenger', href: '#', label: `Messenger ${d.en}` }],
-          directions: d.map,
           enquire: () => this.setState({ enquiry: d.id, sent: false }) }; }) })),
 
       // enquiry

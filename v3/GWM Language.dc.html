@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js?v=2"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="styles.css?v=111"></helmet>
+<div data-name="Language" class="gwm-lang" onKeyDown="{{ onKey }}">
+  <button type="button" class="gwm-lang-btn" aria-haspopup="menu" aria-expanded="{{ openAttr }}" onClick="{{ toggle }}">
+    <svg class="gwm-hi gwm-lang-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.9"></circle><ellipse cx="12" cy="12" rx="4.2" ry="10.9"></ellipse><path d="M1.7 8.4h20.6M1.7 15.6h20.6"></path></svg>
+    <span class="gwm-lang-sr"><span style="display: var(--en);">Select language:</span><span style="display: var(--ar);">اختر اللغة:</span></span>
+    <span class="gwm-lang-code" dir="ltr"><span style="display: var(--en);">EN</span><span style="display: var(--ar);">AR</span></span>
+    <svg class="gwm-hi gwm-hi-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.45 8.25 12 14.8l6.55-6.55"></path></svg>
+  </button>
+  <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+    <div class="gwm-lang-dd" role="menu">
+      <sc-for list="{{ items }}" as="l" hint-placeholder-count="2">
+        <button type="button" role="menuitemradio" class="gwm-lang-item" lang="{{ l.id }}" aria-checked="{{ l.on }}" onClick="{{ l.pick }}"><span>{{ l.name }}</span><span aria-hidden="true" class="gwm-lang-check"></span></button>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:220,&quot;height&quot;:160},&quot;onLanguage&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
+// Language dropdown: globe + two letters + chevron, opens English / العربية.
+// Used in the page header (GWM Header) and in the burger menu's top row (GWM Menu).
+class Component extends DCLogic {
+  state = { open: false };
+  componentWillUnmount() { this.unbind(); }
+  // the page root carries the current language
+  current() { const r = document.querySelector('[data-lang]'); return r && r.getAttribute('data-lang') === 'ar' ? 'ar' : 'en'; }
+  open(btn) {
+    this._root = btn.closest('.gwm-lang');
+    this.setState({ open: true });
+    this.unbind();
+    this._out = (e) => { if (!this._root || !this._root.contains(e.target)) this.close(false); };
+    document.addEventListener('pointerdown', this._out, true);
+    document.addEventListener('focusin', this._out, true);
+    setTimeout(() => { const i = this._root && this._root.querySelector('[aria-checked="true"]'); if (i) i.focus({ preventScroll: true }); }, 30);
+  }
+  close(refocus) {
+    this.unbind();
+    this.setState({ open: false });
+    const b = refocus && this._root && this._root.querySelector('.gwm-lang-btn');
+    if (b) b.focus({ preventScroll: true });
+  }
+  unbind() {
+    if (!this._out) return;
+    document.removeEventListener('pointerdown', this._out, true);
+    document.removeEventListener('focusin', this._out, true);
+    this._out = null;
+  }
+  renderVals() {
+    const open = !!this.state.open;
+    const cur = open ? this.current() : null;
+    return {
+      open, openAttr: String(open),
+      toggle: (e) => (open ? this.close(true) : this.open(e.currentTarget)),
+      items: [['en', 'English'], ['ar', 'العربية']].map(([id, name]) => ({
+        id, name, on: String(id === cur),
+        // the pages only know "switch to the other language", so picking the current one just closes the list
+        pick: () => { const change = id !== this.current(); this.close(true); if (change && this.props.onLanguage) this.props.onLanguage(); },
+      })),
+      onKey: (e) => {
+        if (!open) return;
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.close(true); return; }
+        if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        const it = Array.from(this._root.querySelectorAll('.gwm-lang-item'));
+        const i = it.indexOf(document.activeElement);
+        const n = e.key === 'Home' ? 0 : e.key === 'End' ? it.length - 1 : (i + (e.key === 'ArrowDown' ? 1 : -1) + it.length) % it.length;
+        it[n].focus();
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -7,12 +7,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
 <script src="./carousel.js"></script>
-<link rel="stylesheet" href="premium.css?v=80">
-<script src="./premium.js?v=37"></script>
+<link rel="stylesheet" href="premium.css?v=108">
+<script src="./premium.js?v=41"></script>
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=97"><title>GWM — Home</title></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=111"><title>GWM — Home</title></helmet>
 <div data-theme="{{ theme }}" data-lang="{{ lang }}" dir="{{ dir }}" style="min-height: 100vh; background-color: var(--bg); color: var(--fg); font-family: var(--font); opacity: 1">
 
 
@@ -52,7 +52,7 @@
         </div>
         <div class="pm-hero-foot">
         <p class="pm-hero-lede" data-rv><span style="display: var(--en);">{{ hero.ledeEn }}</span><span style="display: var(--ar);">{{ hero.ledeAr }}</span></p>
-        <a href="{{ hero.href }}" class="gwm-btn-ghost gwm-btn-glass" data-rv style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; align-self: stretch; color: var(--fg);">
+        <a href="{{ hero.href }}" class="gwm-btn-ghost gwm-btn-glass" data-rv style="height: 52px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; align-self: stretch; color: var(--fg);">
           <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">Discover More</span><span style="display: var(--ar);">اكتشف المزيد</span></span>
           <span class="gwm-arrow" style="width: 13px; height: 13px;"></span>
         </a>
@@ -61,7 +61,7 @@
       <div class="gwm-ctrls" style="color: var(--fg);">
         <div role="tablist" aria-label="Carousel slides" class="gwm-chaps" data-rv>
           <sc-for list="{{ heroDots }}" as="d" hint-placeholder-count="3">
-            <button type="button" role="tab" class="gwm-chap" aria-selected="{{ d.on }}" aria-label="{{ d.label }}" onClick="{{ d.go }}"><span class="gwm-chap-n">{{ d.n }}</span><span class="gwm-chap-t">{{ d.tag }}</span><span class="gwm-chap-bar" aria-hidden="true"><span class="gwm-chap-fill"></span></span></button>
+            <button type="button" role="tab" class="gwm-chap" aria-selected="{{ d.on }}" aria-label="{{ d.label }}" onClick="{{ d.go }}"><span class="gwm-chap-t">{{ d.tag }}</span><span class="gwm-chap-bar" aria-hidden="true"><span class="gwm-chap-fill"></span></span></button>
           </sc-for>
         </div>
         <div class="gwm-ctrl-group">
@@ -83,9 +83,9 @@
     <div class="pm-about-c" style="position: relative; display: flex; flex-direction: column; gap: 24px; padding: 28px; justify-content: flex-end; box-sizing: border-box;">
       <div class="pm-about-t"><h2 data-rv style="margin: 0; font-weight: 600; font-size: 22px; line-height: 1.2; color: var(--fg);"><span style="display: var(--en);">About GWM</span><span style="display: var(--ar);">عن GWM</span></h2></div>
       <div class="pm-about-side">
-        <span class="pm-about-logo" aria-hidden="true"></span>
         <p data-rv style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Discover the people, technology and global vision behind Great Wall Motor.</span><span style="display: var(--ar);">تعرّف على الأشخاص والتقنيات والرؤية العالمية وراء جريت وول موتور.</span></p>
-      <a href="About.dc.html" class="gwm-btn-ghost" data-rv style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
+        <p class="pm-about-sum" data-rv style="margin: 0; font-weight: 500; font-size: 15px; line-height: 24px; color: rgba(var(--fg-rgb),0.6);"><span style="display: var(--en);">Great Wall Motor is a global intelligent technology company working across the entire automotive value chain, from design and R&amp;D to manufacturing, sales and aftersales. Its brands cover SUVs, pickups, new energy and premium off-road vehicles, with hybrid, battery-electric and hydrogen power developed side by side.</span><span style="display: var(--ar);">جريت وول موتور شركة تقنية ذكية عالمية تعمل عبر سلسلة القيمة الكاملة لصناعة السيارات، من التصميم والبحث والتطوير إلى التصنيع والمبيعات وخدمات ما بعد البيع. وتشمل علاماتها سيارات SUV والبيك أب ومركبات الطاقة الجديدة وسيارات الطرق الوعرة الفاخرة، مع تطوير تقنيات الدفع الهجين والكهربائي والهيدروجيني جنباً إلى جنب.</span></p>
+      <a href="About.dc.html" class="gwm-btn-ghost" data-rv style="height: 52px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
         <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">Discover GWM</span><span style="display: var(--ar);">اكتشف GWM</span></span>
         <span class="gwm-arrow" style="width: 13px; height: 13px;"></span>
       </a>
@@ -112,26 +112,12 @@
       <div role="tablist" aria-label="GWM sub-brands" class="gwm-btabs" onPointerDown="{{ tabsDown }}" onPointerMove="{{ tabsMove }}" onPointerUp="{{ tabsUp }}" onPointerLeave="{{ tabsUp }}" onWheel="{{ tabsWheel }}">
         <div class="gwm-btabs-row">
           <sc-for list="{{ brandTabs }}" as="bt" hint-placeholder-count="6">
-            <button type="button" role="tab" class="gwm-btab" id="{{ bt.tabId }}" aria-selected="{{ bt.on }}" aria-controls="brand-panel" aria-label="{{ bt.name }}" onClick="{{ bt.go }}">
+            <button type="button" role="tab" class="gwm-btab" id="{{ bt.tabId }}" aria-selected="{{ bt.on }}" aria-label="{{ bt.name }}" onClick="{{ bt.go }}">
               <span class="gwm-btab-logo" style="width: {{ bt.w }}px; height: {{ bt.h }}px; mask: {{ bt.mask }}; -webkit-mask: {{ bt.mask }};"></span>
               <span class="gwm-btab-line" aria-hidden="true" style="width: {{ bt.w }}px;"></span>
             </button>
           </sc-for>
         </div>
-      </div>
-      <div id="brand-panel" role="tabpanel" aria-label="{{ brand.name }}" onPointerDown="{{ bpDown }}" onPointerUp="{{ bpUp }}" style="padding: 0 28px; touch-action: pan-y;">
-        <a href="{{ brandHref }}" class="gwm-on-photo" draggable="false" onClick="{{ bpClick }}" aria-label="Explore {{ brand.name }}" style="position: relative; display: block; height: 240px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); color: rgb(255,255,255)">
-          <div class="gwm-bstrip" style="transform: translateX({{ brandShift }});">
-            <sc-for list="{{ brandMedia }}" as="bm" hint-placeholder-count="6">
-              <div role="presentation" class="gwm-bmedia" style="flex: 0 0 100%; height: 100%; background: {{ bm.bg }}; --bgd: {{ bm.bgd }};"></div>
-            </sc-for>
-          </div>
-          <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,16,20,0.88) 0%, rgba(15,16,20,0.45) 25%, rgba(15,16,20,0) 50%); height: 100%"></div>
-          <div class="gwm-bpanel-foot" style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: row; padding: 24px; justify-content: space-between; align-items: flex-end; gap: 12px; box-sizing: border-box;">
-            <div role="img" class="gwm-bpanel-logo" aria-label="{{ brand.name }}" style="width: {{ brand.lw }}px; height: 20px; margin-bottom: 4px; background-color: rgb(255,255,255); mask: {{ brand.mask }};"></div>
-            <span class="pm-bcta" aria-hidden="true"><span class="pm-bcta-t"><span style="display: var(--en);">Explore {{ brand.name }}</span><span style="display: var(--ar);">اكتشف {{ brand.name }}</span></span><span class="gwm-arrow-btn"><span class="gwm-arrow"></span></span></span>
-          </div>
-        </a>
       </div>
     </div>
   </section>
@@ -139,7 +125,7 @@
   <!-- 4 · Models of the selected brand: one stage — giant name behind the car, thumbnails to switch -->
   <section data-name="Featured models" class="gwm-stage" data-idx="{{ modelIdx }}" aria-roledescription="carousel" aria-label="Featured models — {{ brand.name }}" style="position: relative; z-index: 1;">
     <div class="gwm-stage-main" onPointerDown="{{ stageDown }}" onPointerUp="{{ stageUp }}">
-      <div class="gwm-stage-ghost" aria-hidden="true">{{ model.name }}</div>
+      <div class="gwm-stage-ghost" aria-hidden="true"><span class="gwm-stage-ghost-t">{{ model.name }}</span></div>
       <div class="gwm-stage-light" aria-hidden="true"></div>
       <div class="gwm-car gwm-stage-car" role="img" aria-label="{{ model.name }}"><span style="width: {{ model.cw }}; height: {{ model.ch }}; background-image: {{ model.ci }}; background-size: {{ model.cs }}; background-position: {{ model.cp }}; border-radius: {{ model.r }};"></span></div>
     </div>
@@ -182,47 +168,78 @@
   <!-- 5 · Technology & Innovation -->
   <section data-name="Technology" class="gwm-block" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 32px; padding: 48px 0 48px 0; margin-top: 24px; box-sizing: border-box;">
     <h2 style="margin: 0; padding: 0 28px; font-weight: 600; font-size: 22px; line-height: 1.2; color: var(--fg);"><span style="display: var(--en);">Technology &amp; Innovation</span><span style="display: var(--ar);">التقنية والابتكار</span></h2>
-    <!-- one three-photo collage per technology, stacked: large photo, two offset smaller ones, the name in giant type across them; sides alternate -->
-    <div class="pm-tc">
-      <sc-for list="{{ techSlides }}" as="s" hint-placeholder-count="7">
-        <a href="{{ s.href }}" class="pm-tc-slide" data-o="{{ s.o }}">
-          <span class="pm-tc-pics" aria-hidden="true">
-            <span class="pm-tc-img pm-tc-main" style="background: {{ s.bg }};"></span>
-            <span class="pm-tc-img pm-tc-t1" style="background: {{ s.t1 }};"></span>
-            <span class="pm-tc-img pm-tc-t2" style="background: {{ s.t2 }};"></span>
-          </span>
-          <h3 class="pm-tc-word" style="--k: {{ s.k }}; --ka: {{ s.ka }};"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></h3>
-          <span class="pm-tc-text">
-            <span class="pm-tc-count" aria-hidden="true">{{ s.n }} <span class="pm-tc-of">/ {{ techTotal }}</span></span>
-            <span class="pm-tc-desc"><span style="display: var(--en);">{{ s.den }}</span><span style="display: var(--ar);">{{ s.dar }}</span></span>
-            <span class="gwm-arrow-btn" aria-hidden="true"><span class="gwm-arrow"></span></span>
-          </span>
-        </a>
-      </sc-for>
+    <!-- slider of three-photo collages, one per technology: large photo, two offset smaller ones, the name in giant type across them; sides alternate -->
+    <div class="pm-tc" data-i="{{ techIdx }}" aria-roledescription="carousel" aria-label="GWM technologies">
+      <div class="pm-tc-view" onPointerDown="{{ techDown }}" onPointerUp="{{ techUp }}">
+        <div class="pm-tc-track" style="transform: translateX({{ techShift }});">
+          <sc-for list="{{ techSlides }}" as="s" hint-placeholder-count="6">
+            <a href="{{ s.href }}" class="pm-tc-slide" data-o="{{ s.o }}" data-on="{{ s.on }}" aria-hidden="{{ s.hidden }}" tabindex="{{ s.tab }}" draggable="false" onClick="{{ techClick }}">
+              <span class="pm-tc-pics" aria-hidden="true">
+                <span class="pm-tc-img pm-tc-main" style="background: {{ s.bg }};"></span>
+                <span class="pm-tc-img pm-tc-t1" style="background: {{ s.t1 }};"></span>
+                <span class="pm-tc-img pm-tc-t2" style="background: {{ s.t2 }};"></span>
+              </span>
+              <h3 class="pm-tc-word" style="--k: {{ s.k }}; --ka: {{ s.ka }};"><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></h3>
+              <span class="pm-tc-text">
+                <span class="pm-tc-count" aria-hidden="true">{{ s.n }} <span class="pm-tc-of">/ {{ techTotal }}</span></span>
+                <span class="pm-tc-desc"><span style="display: var(--en);">{{ s.den }}</span><span style="display: var(--ar);">{{ s.dar }}</span></span>
+                <span class="gwm-arrow-btn" aria-hidden="true"><span class="gwm-arrow"></span></span>
+              </span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+      <div class="gwm-ctrls pm-tc-ctrls" style="color: var(--fg);">
+        <div role="tablist" aria-label="GWM technologies" class="gwm-dots">
+          <sc-for list="{{ techTabs }}" as="d" hint-placeholder-count="6">
+            <button type="button" role="tab" class="gwm-dot-btn" aria-selected="{{ d.on }}" aria-label="{{ d.label }}" onClick="{{ d.go }}"><span class="gwm-dot" style="width: {{ d.w }}px; background-color: {{ d.c }};"></span></button>
+          </sc-for>
+        </div>
+        <div class="gwm-ctrl-group">
+          <button type="button" class="gwm-ctrl" aria-label="Previous technology" onClick="{{ techPrev }}"><span class="gwm-arrow is-prev"></span></button>
+          <button type="button" class="gwm-ctrl" aria-label="Next technology" onClick="{{ techNext }}"><span class="gwm-arrow"></span></button>
+        </div>
+      </div>
     </div>
-    <a href="Innovations.dc.html" class="gwm-btn-ghost" style="margin: 0 28px; height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
+    <a href="Innovations.dc.html" class="gwm-btn-ghost" style="margin: 0 28px; height: 52px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; color: var(--fg);">
       <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">Explore Technology</span><span style="display: var(--ar);">استكشف التقنيات</span></span>
       <span class="gwm-arrow"></span>
     </a>
   </section>
 
+  <!-- 5b · GWM brands: one photo per sub-brand in a bento grid, each tile opens that brand's page; tiles rise in one after another -->
+  <section data-name="GWM brands" class="pm-bb" aria-labelledby="pm-bb-h">
+    <h2 id="pm-bb-h" class="pm-bb-h"><span style="display: var(--en);">GWM Brands</span><span style="display: var(--ar);">علامات GWM</span></h2>
+    <div class="pm-bb-grid">
+      <sc-for list="{{ brandTiles }}" as="bb" hint-placeholder-count="6">
+        <a href="{{ bb.href }}" class="pm-bb-tile" data-b="{{ bb.key }}" style="--i: {{ bb.i }};" aria-label="{{ bb.name }}">
+          <span class="pm-bb-img" aria-hidden="true" style="background: {{ bb.ph }};"></span>
+          <span class="pm-bb-foot">
+            <span class="pm-bb-logo" aria-hidden="true" style="width: {{ bb.lw }}px; height: {{ bb.lh }}px; mask: {{ bb.mask }}; -webkit-mask: {{ bb.mask }};"></span>
+            <span class="gwm-arrow-btn" aria-hidden="true"><span class="gwm-arrow"></span></span>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
   <!-- 6 · Latest from GWM -->
   <section data-name="Latest from GWM" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 32px; padding: 32px 28px 64px 28px; box-sizing: border-box; padding-top: 64px">
     <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end;">
-      <h2 style="margin: 0; font-weight: 600; font-size: 22px; white-space: nowrap; line-height: 1.2; color: var(--fg);"><span style="display: var(--en);">Latest from GWM</span><span style="display: var(--ar);">أحدث أخبار GWM</span></h2>
-      <a href="News.dc.html" class="gwm-btn-ghost" style="height: 52px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; flex-shrink: 0; color: var(--fg);">
+      <h2 style="margin: 0; font-weight: 600; font-size: 22px; white-space: nowrap; line-height: 1.2; color: var(--fg);"><span style="display: var(--en);">News from GWM</span><span style="display: var(--ar);">أخبار GWM</span></h2>
+      <a href="News.dc.html" class="gwm-btn-ghost" style="height: 52px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.35); display: flex; flex-direction: row; gap: 8px; padding: 13px 24px; justify-content: center; align-items: center; box-sizing: border-box; flex-shrink: 0; color: var(--fg);">
         <span style="font-weight: 600; font-size: 14px; white-space: nowrap; line-height: 21px;"><span style="display: var(--en);">View all news</span><span style="display: var(--ar);">عرض كل الأخبار</span></span>
         <span class="gwm-arrow" style="width: 13px; height: 13px;"></span>
       </a>
     </div>
     <div style="display: flex; flex-direction: column; gap: 20px;">
       <sc-for list="{{ news }}" as="n" hint-placeholder-count="3">
-        <a href="News.dc.html" class="gwm-on-photo" aria-label="{{ n.en }}" style="position: relative; display: block; height: 220px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); color: rgb(255,255,255);">
-          <div style="position: absolute; inset: 0; overflow: hidden;">
+        <a href="News.dc.html" class="gwm-on-photo pm-news" aria-label="{{ n.en }}" style="position: relative; display: block; height: 220px; overflow: hidden; border-radius: 16px; background-color: rgb(15,16,20); color: rgb(255,255,255);">
+          <div class="pm-news-pic" style="position: absolute; inset: 0; overflow: hidden;">
             <div style="position: absolute; inset: 0; background: {{ n.bg }}"></div>
           </div>
           <div data-name="Gradient" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,16,20,0.88) 0%, rgba(15,16,20,0.55) 25%, rgba(15,16,20,0) 50%)"></div>
-          <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 20px; box-sizing: border-box;">
+          <div class="pm-news-foot" style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 20px; box-sizing: border-box;">
             <h3 class="gwm-news-title" style="margin: 0; flex: 1 1 auto; min-width: 0; font-weight: 600; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span></h3>
             <span class="gwm-arrow-btn" aria-hidden="true"><span class="gwm-arrow"></span></span>
           </div>
@@ -245,7 +262,7 @@
 </style></helmet></x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
 class Component extends DCLogic {
-  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, modelIdx: 0, brandIdx: 0, heroIdx: 0, heroPaused: false, showTop: false };
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, modelIdx: 0, brandIdx: 0, techIdx: 0, heroIdx: 0, heroPaused: false, showTop: false };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
@@ -282,7 +299,7 @@ class Component extends DCLogic {
       const down = (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; const el = e.target.closest && e.target.closest('.gwm-hscroll'); if (!el) return; st = { el, x: e.clientX, l: el.scrollLeft, moved: false }; };
       const move = (e) => { if (!st) return; const dx = e.clientX - st.x; if (!st.moved && Math.abs(dx) > 5) { st.moved = true; st.el.classList.add('is-drag'); } if (st.moved) { st.el.scrollLeft = st.l - dx; e.preventDefault(); } };
       const up = () => { if (!st) return; const { el, moved } = st; st = null; if (!moved) return; el.classList.remove('is-drag'); const block = (ev) => { ev.preventDefault(); ev.stopPropagation(); }; el.addEventListener('click', block, { capture: true, once: true }); setTimeout(() => el.removeEventListener('click', block, { capture: true }), 60); };
-      const noDrag = (e) => { if (e.target.closest && e.target.closest('.gwm-hscroll, #brand-panel')) e.preventDefault(); };
+      const noDrag = (e) => { if (e.target.closest && e.target.closest('.gwm-hscroll')) e.preventDefault(); };
       document.addEventListener('pointerdown', down); window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); document.addEventListener('dragstart', noDrag);
       this._dragOff = () => { document.removeEventListener('pointerdown', down); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); document.removeEventListener('dragstart', noDrag); };
     }
@@ -298,27 +315,26 @@ class Component extends DCLogic {
     if (this._saved !== saved) { this._saved = saved; try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {} }
   }
   renderVals() {
-    const { theme, lang, modelIdx, brandIdx } = this.state;
+    const { theme, lang, modelIdx, brandIdx, techIdx } = this.state;
     const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
     // unified indicator: active = short pill, others = dots (no red)
     const pill = (i, cur) => ({ on: i === cur, w: i === cur ? 22 : 6, c: i === cur ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.35)', label: `Slide ${i + 1}` });
     // each technology: three photos for the collage (large bg, offset t1 above and t2 below) and its section on the Innovation page
     const tech = [
-      { id: 'coffee-ai', en: 'Coffee OS 3', ar: 'Coffee OS 3', den: 'AI-powered intelligent cabin.', dar: 'مقصورة ذكية مدعومة بالذكاء الاصطناعي.', bg: img('9b544c59126d2e19.webp', 'center 55% / cover'), t1: img('c23696c3407f8e5e.webp'), t2: img('6aee0d1a3a0f6ceb.webp') },
-      { id: 'hi4', en: 'Hi4 Technology', ar: 'تقنية Hi4', den: 'Intelligent four-wheel-drive hybrid.', dar: 'نظام هجين ذكي بالدفع الرباعي.', bg: img('875531a9ba3e9921.webp', 'center 62% / cover'), t1: img('28af50b8ba203c57.png'), t2: img('d28f0cc1381807f8.webp', 'center 60% / cover') },
+      { id: 'hi4', en: 'Hi4', ar: 'Hi4', den: 'Intelligent four-wheel-drive hybrid.', dar: 'نظام هجين ذكي بالدفع الرباعي.', bg: img('875531a9ba3e9921.webp', 'center 62% / cover'), t1: img('innov/hi4-xray-hd.webp'), t2: img('d28f0cc1381807f8.webp', 'center 60% / cover') },
       { id: 'hi4-t', en: 'Hi4-T', ar: 'Hi4-T', den: 'Off-road hybrid 4WD with three diff locks.', dar: 'دفع رباعي هجين للطرق الوعرة بثلاثة أقفال تفاضلية.', bg: img('d32dd88afa3a02ed.webp', 'center 60% / cover'), t1: img('865ca152c952159a.jpg', 'center 60% / cover'), t2: img('b1d9732080b6c28d.webp') },
-      { id: 'tank-platform', en: 'Tank Platform', ar: 'منصة TANK', den: 'Powerful, reliable, intelligent off-road.', dar: 'قوة وموثوقية وذكاء على الطرق الوعرة.', bg: img('0ed176fa09a15437.webp', 'center 60% / cover'), t1: img('fig/tech-tank-platform.jpg', 'center 70% / cover'), t2: img('74bc4a455d8261d0.webp', 'center 58% / cover') },
+      { id: 'hi4-z', en: 'Hi4-Z', ar: 'Hi4-Z', den: 'Details coming soon.', dar: 'التفاصيل قريباً.', bg: img('innov/hi4z-canyon-hd.webp', '22% 50% / cover'), t1: img('innov/hi4z-bridge-hd.webp', 'center 60% / cover'), t2: img('fc5e71a0ad182f05.webp', 'center 60% / cover') },
+      { id: 'v6', en: '3.0T V6', ar: '3.0T V6', den: 'Twin-turbo engine: 265 kW and 500 N·m.', dar: 'محرك مزدوج التوربو: 265 كيلوواط و500 نيوتن·م.', bg: img('tank700-wading.jpg', 'center 45% / cover'), t1: img('innov/v6-hd.webp'), t2: img('innov/tp-9at.jpg?v=2') },
+      { id: 'coffee-os', en: 'Coffee OS', ar: 'Coffee OS', den: 'AI-powered intelligent cabin.', dar: 'مقصورة ذكية مدعومة بالذكاء الاصطناعي.', bg: img('9b544c59126d2e19.webp', 'center 55% / cover'), t1: img('c23696c3407f8e5e.webp'), t2: img('6aee0d1a3a0f6ceb.webp') },
       { id: 'coffee-ai', en: 'Coffee AI', ar: 'Coffee AI', den: 'GWM’s intelligent technology brand.', dar: 'علامة GWM للتقنيات الذكية.', bg: img('5ae5e07345bac909.webp', 'center 45% / cover'), t1: img('528b04189436d937.webp', 'center 40% / cover'), t2: img('acd20dee64020abd.webp') },
-      { id: 'gwm-one', en: 'GWM ONE Platform', ar: 'منصة GWM ONE', den: 'One vehicle, multiple powertrains.', dar: 'مركبة واحدة وأنظمة دفع متعددة.', bg: img('11c340ed55c279ee.webp', 'center 60% / cover'), t1: img('92f71767efcd6f04.webp'), t2: img('fc5e71a0ad182f05.webp', 'center 60% / cover') },
-      { id: 'v8', en: '4.0L V8', ar: 'V8 سعة 4.0 لتر', den: 'Twin-turbo V8 for flagship off-roaders.', dar: 'محرك V8 مزدوج التوربو لسيارات الطرق الوعرة الرائدة.', bg: img('tank700-wading.jpg', 'center 45% / cover'), t1: img('bcc84221b2da4292.webp', 'center 76% / cover'), t2: img('733a6947091b59ba.webp') },
     ];
     const B = [
-      { name: 'HAVAL', w: 81, h: 10, lw: 162, mask: 'url(assets/img/bd77a8b02e4c1f8e.png) center / cover no-repeat', bg: img('cfab90f553d65db0.webp', '-135px -191px / 676px 451px'), bgd: img('cfab90f553d65db0.webp'), en: 'Smart family SUVs for everyday life', ar: 'سيارات SUV عائلية ذكية للحياة اليومية' },
-      { name: 'TANK', w: 71, h: 10, lw: 142, mask: 'url(assets/img/2439a505f52f3cc0.png) 98.408% 40.991% / 191.650% 120% no-repeat', bg: img('fig/brand-tank-d.jpg'), bgd: img('fig/brand-tank-d.jpg'), en: 'Luxury off-roaders built to go anywhere', ar: 'سيارات دفع رباعي فاخرة تصل إلى أي مكان' },
-      { name: 'WEY', w: 80, h: 10, lw: 160, mask: 'url(assets/icons/wey.svg) center / contain no-repeat', bg: img('fig/brand-wey-d.jpg'), bgd: img('fig/brand-wey-d.jpg'), en: 'Premium new-energy SUVs', ar: 'سيارات SUV فاخرة بالطاقة الجديدة' },
-      { name: 'POER', w: 62, h: 10, lw: 124, mask: 'url(assets/img/86637ee9748608b6.webp) 41.176% 42.308% / 115.315% 533.333% no-repeat', bg: img('fig/brand-poer-d.jpg'), bgd: img('fig/brand-poer-d.jpg'), en: 'High-performance pickups', ar: 'بيك أب عالية الأداء' },
-      { name: 'ORA', w: 57, h: 10, lw: 114, mask: 'url(assets/icons/ora.svg) center / contain no-repeat', bg: img('fig/brand-ora.jpg'), bgd: img('fig/brand-ora.jpg'), en: 'Electric cars with character', ar: 'سيارات كهربائية بشخصية مميزة' },
-      { name: 'WINGLE', w: 74, h: 9, lw: 148, mask: 'url(assets/img/d4f2bd2a33c00a92.png) 10.685% 52.724% / 124.031% 318.846% no-repeat', bg: img('fig/brand-wingle-m.jpg'), bgd: img('fig/brand-wingle-d.jpg'), en: 'Tough, dependable work pickups', ar: 'بيك أب عملية قوية يُعتمد عليها' },
+      { name: 'HAVAL', w: 81, h: 10, mask: 'url(assets/img/bd77a8b02e4c1f8e.png) center / cover no-repeat', ph: img('cfab90f553d65db0.webp'), en: 'Smart family SUVs for everyday life', ar: 'سيارات SUV عائلية ذكية للحياة اليومية' },
+      { name: 'TANK', w: 71, h: 10, mask: 'url(assets/img/2439a505f52f3cc0.png) 98.408% 40.991% / 191.650% 120% no-repeat', ph: img('fig/brand-tank-d.jpg'), en: 'Luxury off-roaders built to go anywhere', ar: 'سيارات دفع رباعي فاخرة تصل إلى أي مكان' },
+      { name: 'WEY', w: 80, h: 10, mask: 'url(assets/icons/wey.svg) center / contain no-repeat', ph: img('fig/brand-wey-d.jpg'), en: 'Premium new-energy SUVs', ar: 'سيارات SUV فاخرة بالطاقة الجديدة' },
+      { name: 'POER', w: 62, h: 10, mask: 'url(assets/img/86637ee9748608b6.webp) 41.176% 42.308% / 115.315% 533.333% no-repeat', ph: img('fig/brand-poer-d.jpg'), en: 'High-performance pickups', ar: 'بيك أب عالية الأداء' },
+      { name: 'ORA', w: 57, h: 10, mask: 'url(assets/icons/ora.svg) center / contain no-repeat', ph: img('fig/brand-ora.jpg'), en: 'Electric cars with character', ar: 'سيارات كهربائية بشخصية مميزة' },
+      { name: 'WINGLE', w: 74, h: 9, mask: 'url(assets/img/d4f2bd2a33c00a92.png) 10.685% 52.724% / 124.031% 318.846% no-repeat', ph: img('fig/brand-wingle-d.jpg'), en: 'Tough, dependable work pickups', ar: 'بيك أب عملية قوية يُعتمد عليها' },
     ];
     // Models per brand — Figma cut-outs. car(file, [w,h] of the Figma image box, [a, tx, d, ty] crop) → same scale for every model.
     const car = (f, wh, cr, en, ar) => {
@@ -365,6 +381,8 @@ class Component extends DCLogic {
       { tag: 'WEY V9X', en: 'Built for Work\nand Adventure', ar: 'صُممت للعمل\nوالمغامرة', ledeEn: 'The WEY flagship: plug-in hybrid power, a hushed first-class cabin and care in every detail.', ledeAr: 'رائدة WEY: قوة هجينة قابلة للشحن، ومقصورة هادئة من الدرجة الأولى، وعناية بكل تفصيل.', href: 'Brands.dc.html', alt: 'WEY V9X in a studio', x: '-270px', y: '0', w: '684px', h: '762px', bg: img('fig/hero-3-v9x-studio.webp', '50% center / cover'), bgd: img('fig/hero-3-v9x-studio.webp', 'center / cover') },
     ];
     const heroIdx = this.state.heroIdx % H.length, heroPaused = this.state.heroPaused;
+    // technology slider: go to a collage (wraps around)
+    const techGo = (i) => { const n = (i + tech.length) % tech.length; if (n !== techIdx) this.setState({ techIdx: n }); };
     const heroGo = (i) => { this._hp = 0; this.setState({ heroIdx: (i + H.length) % H.length }); };
     return {
       theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
@@ -378,7 +396,7 @@ class Component extends DCLogic {
       // Explore the GWM Family: a tab shows that brand's overview card, and the carousel below shows its models
       heroSlides: H.map((h, i) => ({ ...h, op: i === heroIdx ? 1 : 0, sc: i === heroIdx ? 1 : 1.06, hidden: i === heroIdx ? 'false' : 'true' })),
       hero: H[heroIdx],
-      heroDots: H.map((h, i) => ({ ...pill(i, heroIdx), go: () => heroGo(i), n: String(i + 1).padStart(2, '0'), tag: h.tag })),
+      heroDots: H.map((h, i) => ({ ...pill(i, heroIdx), go: () => heroGo(i), tag: h.tag })),
       heroLinesEn: H[heroIdx].en.split('\n').map(t => ({ t })),
       heroLinesAr: H[heroIdx].ar.split('\n').map(t => ({ t })),
       heroPrev: () => heroGo(heroIdx - 1),
@@ -389,15 +407,11 @@ class Component extends DCLogic {
       // swipe: horizontal drag of 40px+ changes slide (mirrored in Arabic)
       heroDown: (e) => { this._hx = e.clientX; },
       // brand card: swipe (touch or mouse) to the next / previous brand
-      bpDown: (e) => { this._bx = e.clientX; this._bSwiped = false; },
-      bpUp: (e) => { if (this._bx == null) return; const dx = e.clientX - this._bx; this._bx = null; if (Math.abs(dx) < 40) return; this._bSwiped = true; const n = Math.min(B.length - 1, Math.max(0, brandIdx + ((dx < 0) === (lang !== 'ar') ? 1 : -1))); if (n !== brandIdx) { this.setState({ brandIdx: n, modelIdx: 0 }); const t = document.getElementById('btab-' + B[n].name); if (t) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); const el = document.querySelector('[aria-label^="Featured models"]'); if (el) el.scrollTo({ left: 0 }); } },
-      bpClick: (e) => { if (this._bSwiped) { e.preventDefault(); this._bSwiped = false; } },
       heroUp: (e) => { if (this._hx == null) return; const dx = e.clientX - this._hx; this._hx = null; if (Math.abs(dx) < 40) return; heroGo(heroIdx + ((dx < 0) === (lang !== 'ar') ? 1 : -1)); },
       brand: B[brandIdx],
-      brandHref: bName === 'HAVAL' ? 'Haval.dc.html' : 'Brand.dc.html?b=' + bName.toLowerCase(),
+      // GWM brands bento: every sub-brand with its photo, logo (twice the tab size) and line; HAVAL has its own page
+      brandTiles: B.map((b, i) => ({ ...b, i, key: b.name.toLowerCase(), lw: b.w * 2, lh: b.h * 2, href: b.name === 'HAVAL' ? 'Haval.dc.html' : 'Brand.dc.html?b=' + b.name.toLowerCase() })),
       // brand pictures sit side by side; the strip slides to the selected brand (mirrored in Arabic)
-      brandMedia: B.map(b => ({ bg: b.bg, bgd: b.bgd })),
-      brandShift: `${(lang === 'ar' ? 1 : -1) * brandIdx * 100}%`,
       scrollDown: () => { const el = document.querySelector('[data-name="About GWM"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
       showTop: this.state.showTop,
       // tab strip: drag with the mouse, scroll with the wheel, swipe on touch (native)
@@ -435,7 +449,17 @@ class Component extends DCLogic {
       stageUp: (e) => { if (this._sx == null) return; const dx = e.clientX - this._sx; this._sx = null; if (Math.abs(dx) < 40 || models.length < 2) return; const d = (dx < 0) === (lang !== 'ar') ? 1 : -1; this.setState({ modelIdx: (modelIdx + d + models.length) % models.length }); },
       techTotal: String(tech.length).padStart(2, '0'),
       // odd collages mirror, as the reference does from block to block; --k sizes the giant name to its length
-      techSlides: tech.map((t, i) => ({ ...t, n: String(i + 1).padStart(2, '0'), o: i % 2 ? 'l' : 'r', k: Math.max(7, t.en.length), ka: Math.max(7, t.ar.length), href: 'Innovations.dc.html#' + t.id })),
+      techIdx,
+      techSlides: tech.map((t, i) => ({ ...t, n: String(i + 1).padStart(2, '0'), o: i % 2 ? 'l' : 'r', k: Math.max(7, t.en.length), ka: Math.max(7, t.ar.length), href: 'Innovations.dc.html#' + t.id, on: i === techIdx, hidden: i === techIdx ? 'false' : 'true', tab: i === techIdx ? '0' : '-1' })),
+      // the track slides one collage per step (mirrored in Arabic)
+      techShift: `${(lang === 'ar' ? 1 : -1) * techIdx * 100}%`,
+      techTabs: tech.map((t, i) => ({ ...pill(i, techIdx), label: t.en, go: () => techGo(i) })),
+      techPrev: () => techGo(techIdx - 1),
+      techNext: () => techGo(techIdx + 1),
+      // swipe or drag: 40px+ changes technology (mirrored in Arabic); a swipe never opens the link
+      techDown: (e) => { this._tx = e.clientX; this._tSwiped = false; },
+      techUp: (e) => { if (this._tx == null) return; const dx = e.clientX - this._tx; this._tx = null; if (Math.abs(dx) < 40) return; this._tSwiped = true; techGo(techIdx + ((dx < 0) === (lang !== 'ar') ? 1 : -1)); },
+      techClick: (e) => { if (this._tSwiped) { e.preventDefault(); this._tSwiped = false; } },
       stats: [
         { v: '15M+', en: 'Global Users', enD: 'Global users', den: 'Drivers worldwide trust GWM intelligent mobility.', dar: 'سائقون حول العالم يثقون بتنقل GWM الذكي.', ar: 'مستخدم حول العالم', line: '1px solid rgba(var(--fg-rgb),0.07)' },
         { v: '170+', en: 'Countries', enD: 'Countries & regions', den: 'A global footprint across six continents.', dar: 'حضور عالمي عبر ست قارات.', ar: 'دولة', line: '1px solid rgba(var(--fg-rgb),0.07)' },

@@ -7,7 +7,7 @@
 </head>
 <body>
 <x-dc>
-<helmet><link rel="stylesheet" href="styles.css?v=97"></helmet>
+<helmet><link rel="stylesheet" href="styles.css?v=111"></helmet>
 <header data-name="Header" class="gwm-hdr" style="position: relative; height: 68px; display: flex; flex-direction: column; justify-content: center; width: 100%;">
   <sc-if value="{{ gradient }}" hint-placeholder-val="{{ true }}">
     <div data-name="Header gradient" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 132px; pointer-events: none; background: linear-gradient(180deg, rgba(var(--bg-rgb),0.92) 0%, rgba(var(--bg-rgb),0.65) 40%, rgba(var(--bg-rgb),0.25) 72%, rgba(var(--bg-rgb),0) 100%);"></div>
@@ -23,10 +23,10 @@
           <sc-if value="{{ n.group }}" hint-placeholder-val="{{ false }}">
             <sc-if value="{{ n.isBrands }}" hint-placeholder-val="{{ false }}">
               <!-- Brands: hover shows the mega menu, a click opens All brands -->
-              <a href="Brands.dc.html" class="gwm-dnav-link" aria-haspopup="true" aria-current="{{ n.cur }}"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span><span class="gwm-chev" aria-hidden="true"></span></a>
+              <a href="Brands.dc.html" class="gwm-dnav-link" aria-haspopup="true" aria-current="{{ n.cur }}"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span><svg class="gwm-hi gwm-hi-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.45 8.25 12 14.8l6.55-6.55"></path></svg></a>
             </sc-if>
             <sc-if value="{{ n.isDiscover }}" hint-placeholder-val="{{ false }}">
-              <button type="button" class="gwm-dnav-link" aria-haspopup="true" aria-current="{{ n.cur }}"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span><span class="gwm-chev" aria-hidden="true"></span></button>
+              <button type="button" class="gwm-dnav-link" aria-haspopup="true" aria-current="{{ n.cur }}"><span style="display: var(--en);">{{ n.en }}</span><span style="display: var(--ar);">{{ n.ar }}</span><svg class="gwm-hi gwm-hi-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.45 8.25 12 14.8l6.55-6.55"></path></svg></button>
             </sc-if>
             <sc-if value="{{ n.isBrands }}" hint-placeholder-val="{{ false }}">
               <div class="gwm-dd gwm-mm gwm-mm-brands">
@@ -75,22 +75,20 @@
       </sc-for>
     </nav>
     <div class="gwm-hdr-actions" style="height: 32px; display: flex; flex-direction: row; gap: 8px; align-items: center; flex-shrink: 0;">
+      <a href="Compare.dc.html" class="gwm-hdr-compare" aria-label="Compare brands" onClick="{{ goCompare }}" style="width: 32px; height: 32px; justify-content: center; align-items: center; color: var(--fg);">
+        <svg class="gwm-hi gwm-cmp" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px;"><g transform="translate(0 1.2)"><g class="gwm-cmp-car"><path d="M4.4 7.5H2.2V2.3C2.2 1.5 2.8.9 3.6.9h8.7c.5 0 .9.2 1.2.5l2.4 2.5 4.5.6c.8.1 1.4.8 1.4 1.6v1.4h-2.2M9 7.5h6"></path><circle cx="6.7" cy="7.7" r="1.6"></circle><circle cx="17.3" cy="7.7" r="1.6"></circle></g></g><g transform="matrix(-1 0 0 1 24 12.9)"><g class="gwm-cmp-car"><path d="M4.4 7.5H2.2V2.3C2.2 1.5 2.8.9 3.6.9h8.7c.5 0 .9.2 1.2.5l2.4 2.5 4.5.6c.8.1 1.4.8 1.4 1.6v1.4h-2.2M9 7.5h6"></path><circle cx="6.7" cy="7.7" r="1.6"></circle><circle cx="17.3" cy="7.7" r="1.6"></circle></g></g></svg>
+      </a>
       <sc-if value="{{ hasTheme }}" hint-placeholder-val="{{ false }}">
         <button type="button" class="gwm-hdr-theme" aria-label="{{ themeLabel }}" onClick="{{ flipTheme }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);">
-          <span style="width: 22px; height: 22px; background-color: currentColor; mask: {{ themeIcon }};"></span>
+          <svg class="gwm-ti" data-icon="{{ themeIcon }}" viewBox="0 0 800 800" aria-hidden="true" style="width: 22px; height: 22px;"><mask id="gwm-ti-hdr" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1600" height="1600"><rect x="-400" y="-400" width="1600" height="1600" fill="#fff"></rect><circle class="gwm-ti-in" cx="400" cy="400" r="344" fill="#000"></circle><circle class="gwm-ti-cut" cx="728" cy="71" r="471" fill="#fff"></circle><circle class="gwm-ti-cut" cx="722" cy="78" r="403" fill="#000"></circle></mask><g class="gwm-ti-body"><g mask="url(#gwm-ti-hdr)"><circle class="gwm-ti-out" cx="400" cy="400" r="404"></circle></g></g><g class="gwm-ti-rays"><g transform="rotate(0 400 400)"><rect class="gwm-ti-ray" style="--i: 0;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(45 400 400)"><rect class="gwm-ti-ray" style="--i: 1;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(90 400 400)"><rect class="gwm-ti-ray" style="--i: 2;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(135 400 400)"><rect class="gwm-ti-ray" style="--i: 3;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(180 400 400)"><rect class="gwm-ti-ray" style="--i: 4;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(225 400 400)"><rect class="gwm-ti-ray" style="--i: 5;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(270 400 400)"><rect class="gwm-ti-ray" style="--i: 6;" x="370" y="-40" width="60" height="150"></rect></g><g transform="rotate(315 400 400)"><rect class="gwm-ti-ray" style="--i: 7;" x="370" y="-40" width="60" height="150"></rect></g></g></svg>
         </button>
       </sc-if>
-      <a href="Compare.dc.html" class="gwm-hdr-compare" aria-label="Compare brands" style="width: 32px; height: 32px; justify-content: center; align-items: center; color: var(--fg);">
-        <span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/nav-compare.svg) center / contain no-repeat"></span>
-      </a><button aria-label="Switch language" onClick="{{ onLanguage }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);">
-        <span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/language.svg) center / contain no-repeat"></span>
-      </button>
       <button type="button" class="gwm-hdr-search" aria-label="Search models" aria-haspopup="dialog" aria-expanded="{{ sOpenAttr }}" onClick="{{ sToggle }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);">
-        <span style="width: 20px; height: 20px; background-color: currentColor; mask: url(assets/icons/search.svg) center / contain no-repeat"></span>
+        <svg class="gwm-hi" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px;"><circle cx="8.9" cy="8.85" r="6.75"></circle><path d="M13.45 13.85 20.8 22.1"></path></svg>
       </button>
-      
+      <dc-import name="GWM Language" on-language="{{ onLanguage }}" hint-size="84px,40px"></dc-import>
       <button class="gwm-burger" aria-label="Open menu" onClick="{{ onMenu }}" style="width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; color: var(--fg);">
-        <span style="width: 24px; height: 24px; background-color: currentColor; mask: url(assets/icons/menu.svg) center / contain no-repeat;"></span>
+        <svg class="gwm-hi" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px;"><path d="M1.2 5.7h21.6M1.2 12h21.6M1.2 18.3h21.6"></path></svg>
       </button>
       <a href="Dealers.dc.html" class="gwm-cta gwm-hdr-cta"><span class="gwm-cta-label"><span style="display: var(--en);">Find a Dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></span></a>
     </div>
@@ -259,7 +257,18 @@ class Component extends DCLogic {
       ...this.search(),
       hasTheme: !!this.props.onTheme,
       themeLabel: theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme',
-      themeIcon: `url(assets/icons/${theme === 'light' ? 'bedtime' : 'clear_day'}.svg) center / contain no-repeat`,
+      themeIcon: theme === 'light' ? 'moon' : 'sun',
+      goCompare: (e) => {
+        // the icon plays on a click, then the page opens; new-tab clicks and reduced motion open it at once
+        if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        e.preventDefault();
+        const link = e.currentTarget, ico = link.querySelector('.gwm-cmp');
+        if (ico.dataset.play) return;
+        ico.dataset.play = '1';
+        setTimeout(() => { delete ico.dataset.play; }, 950);
+        if (new URL(link.href).pathname === location.pathname) window.scrollTo({ top: 0, behavior: 'smooth' });
+        else setTimeout(() => { location.href = link.href; }, 720);
+      },
       flipTheme: () => this.props.onTheme && this.props.onTheme(theme === 'light' ? 'dark' : 'light'),
     };
   }
@@ -355,14 +364,15 @@ class Component extends DCLogic {
     const SECTION = {
       'Brands.dc.html': 'brands', 'Brand.dc.html': 'brands', 'Haval.dc.html': 'brands', 'Model.dc.html': 'brands', 'Product.dc.html': 'brands',
       'About.dc.html': 'discover', 'Innovations.dc.html': 'discover', 'Motorsport.dc.html': 'discover', 'Careers.dc.html': 'discover',
+      'Owners-GWM-Care.dc.html': 'owners', 'Owners-Service-Booking.dc.html': 'owners', 'Owners-Service-Schedule.dc.html': 'owners', 'Owners-Warranty.dc.html': 'owners', 'Owners-Genuine-Parts.dc.html': 'owners',
     };
     const sec = SECTION[page];
-    const L = (en, ar, href) => ({ link: true, group: false, en, ar, href, cur: page && href.split('#')[0] === page ? 'page' : undefined });
+    const L = (en, ar, href, kind) => ({ link: true, group: false, en, ar, href, cur: page && href.split('#')[0] === page ? 'page' : kind && sec === kind ? 'true' : undefined });
     const G = (en, ar, sub, kind) => ({ link: false, group: true, en, ar, sub, isBrands: kind === 'brands', isDiscover: kind === 'discover', cur: sec === kind ? (page === 'Brands.dc.html' ? 'page' : 'true') : undefined });
     const S = (en, ar, href) => ({ en, ar, href });
     return [
       G('Brands', 'العلامات', [], 'brands'),
-      L('Owners', 'الملاك', 'Owners-Aftersales.dc.html'),
+      L('Owners', 'الملاك', 'Owners-Aftersales.dc.html', 'owners'),
       G('Discover GWM', 'اكتشف GWM', [
         { en: 'About GWM', ar: 'عن GWM', href: 'About.dc.html', img: 'assets/img/fig/hero-3-v9x-studio.webp',
           den: 'Six brands covering SUVs, pickups, new energy vehicles and premium off-road vehicles.', dar: 'ست علامات تغطي سيارات SUV والبيك أب ومركبات الطاقة الجديدة ومركبات الطرق الوعرة الفاخرة.' },

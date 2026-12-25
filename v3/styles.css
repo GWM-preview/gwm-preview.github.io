@@ -114,7 +114,7 @@ button, input, select, textarea { font-family: var(--font); }
 /* ------------------------------------------------------------------
    Design update (Figma: Home page 2 / Model page) — shared tokens
    ------------------------------------------------------------------ */
-:root { --radius-btn: 8px; --radius-card: 16px; --radius-panel: 20px; --glow-red: rgba(128,128,140,0.10); /* neutral (red glow retired) */ }
+:root { --radius-btn: 12px; --radius-card: 16px; --radius-panel: 20px; --glow-red: rgba(128,128,140,0.10); /* neutral (red glow retired) */ }
 
 /* Buttons: white-outline (ghost) and white-filled (primary); red only on hover */
 .gwm-btn, .gwm-btn-ghost { transition: background-color .3s ease, color .3s ease, box-shadow .3s ease; }
@@ -183,7 +183,7 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
 /* ---- Header: desktop nav ---- */
 .gwm-hdr { container: gwmhdr / inline-size; }
 .gwm-dnav { display: none; }
-@container gwmhdr (min-width: 1360px) {
+@container gwmhdr (min-width: 1240px) {
   .gwm-hdr-bar { padding-inline: max(40px, calc((100% - 1200px) / 2)) !important; }
   .gwm-burger { display: none !important; }
   .gwm-dnav { display: flex; flex: 1 1 auto; justify-content: center; align-items: center; gap: 4px; height: 44px; }
@@ -192,7 +192,6 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
   .gwm-dnav-link::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 3px; border-radius: 3px; background-color: var(--fg); opacity: 0; transition: opacity .25s; pointer-events: none; }
   .gwm-dnav-link:hover, .gwm-dnav-item:focus-within > .gwm-dnav-link, .gwm-dnav-link[aria-current="page"], .gwm-dnav-link[aria-current="true"] { color: var(--fg); opacity: 1; }
   .gwm-dnav-link:hover::after, .gwm-dnav-item:focus-within > .gwm-dnav-link::after, .gwm-dnav-link[aria-current="page"]::after, .gwm-dnav-link[aria-current="true"]::after { opacity: 1; }
-  .gwm-dnav-item:hover .gwm-chev, .gwm-dnav-item:focus-within .gwm-chev { transform: rotate(180deg); }
   .gwm-dd { position: absolute; top: calc(100% + 12px); inset-inline-start: 0; min-width: 240px; padding: 8px; border-radius: 12px; background-color: var(--header-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.08), 0 16px 40px rgba(0,0,0,0.35); display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s ease, transform .25s ease, visibility 0s linear .25s; z-index: 5; }
   .gwm-dd::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
   .gwm-dnav-item:hover .gwm-dd, .gwm-dnav-item:focus-within .gwm-dd { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
@@ -244,7 +243,7 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
   .gwm-mm-go::after { content: ""; position: absolute; inset: 10px; background-color: var(--fg); -webkit-mask: url(assets/icons/arrow.svg) center / contain no-repeat; mask: url(assets/icons/arrow.svg) center / contain no-repeat; transform: rotate(calc(-45deg * var(--flip))) scaleX(var(--flip)); }
   .gwm-mm-card:hover .gwm-mm-go { background-color: rgba(var(--fg-rgb),0.16); }
 }
-@container gwmhdr (max-width: 1359px) { .gwm-hdr-theme { display: none !important; } }
+@container gwmhdr (max-width: 1239px) { .gwm-hdr-theme { display: none !important; } }
 
 /* ---- Bottom quick nav: hidden on desktop ---- */
 .gwm-qnav { container: gwmqn / inline-size; }
@@ -284,9 +283,6 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
   .gwm-home [data-name="Section - GWM featured vehicles"] a.gwm-btn-ghost { align-self: flex-start !important; height: 44px !important; padding: 10px 22px !important; }
   .gwm-home #brands > h2, .gwm-home [data-name="Technology"] > h2 { padding-inline: var(--gut) !important; font-size: 32px !important; }
   .gwm-home #brands [role="tablist"] > div { padding-inline: var(--gut) !important; }
-  .gwm-home #brand-panel { padding-inline: var(--gut) !important; }
-  .gwm-home .gwm-bmedia { background: var(--bgd) !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
-  .gwm-home #brand-panel > a { height: 420px !important; }
   .gwm-home [data-name="Featured models"] > div:first-child { scroll-padding-inline: var(--gut) !important; }
   .gwm-home [data-name="Featured models"] > div:first-child > div { padding-inline: var(--gut) !important; }
   .gwm-home [data-name="Featured models"] > .gwm-ctrls, .gwm-home [data-name="Featured models"] .gwm-ctrls { padding-inline: var(--gut) !important; }
@@ -348,7 +344,6 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
   /* Home */
   .gwm-home [data-name="Section - GWM featured vehicles"] h1 { font-size: 72px !important; line-height: 76px !important; }
   .gwm-home [data-name="Section - GWM featured vehicles"] [aria-live] { max-width: 640px; }
-  .gwm-home #brand-panel > a { height: 480px !important; }
   .gwm-home [data-name="Featured models"] article { width: calc((var(--cw) - 56px) / 3) !important; }
   .gwm-home [data-name="Featured models"] article > div:first-child > div:first-child { width: 358px; max-width: 100%; margin-inline: auto; }
   .gwm-home [data-name="Latest from GWM"] > div:last-child { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px !important; }
@@ -419,14 +414,13 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
 .gwm-btab[aria-selected="true"] .gwm-btab-line { background-color: var(--fg); }
 
 /* Brand panel: pictures on one strip that slides sideways when the brand changes */
-.gwm-bstrip { position: absolute; inset: 0; display: flex; flex-direction: row; transition: transform .8s cubic-bezier(.65,0,.35,1); will-change: transform; }
 
 /* Hero scroll cue: "Scroll" + chevron that drifts up and down */
 .gwm-scroll-cue { position: absolute; left: 50%; bottom: 32px; z-index: 2; translate: -50% 0; height: 36px; padding: 0 6px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; color: rgba(var(--fg-rgb),0.85); }
 .gwm-scroll-cue-label { font-family: var(--font); font-weight: 500; font-size: 12px; line-height: 14px; white-space: nowrap; }
 .gwm-scroll-cue-chev { width: 9px; height: 9px; border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor; rotate: 45deg; animation: gwm-cue 1.4s ease-in-out infinite; }
 @keyframes gwm-cue { 0%, 100% { transform: translate(0, 0); opacity: 1; } 50% { transform: translate(5px, 5px); opacity: .55; } }
-@media (prefers-reduced-motion: reduce) { .gwm-scroll-cue-chev { animation: none; } .gwm-bstrip { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gwm-scroll-cue-chev { animation: none; } }
 
 /* Back to top: fixed round button, above the mobile quick nav */
 .gwm-totop { position: fixed; inset-inline-end: 16px; bottom: 100px; z-index: 45; width: 44px; height: 44px; border-radius: 999px; background-color: rgba(20,20,22,0.72); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: rgb(255,255,255); display: flex; align-items: center; justify-content: center; animation: gwm-fadein .3s ease; transition: background-color .2s; }
@@ -441,12 +435,12 @@ html:has([role="dialog"][style*="position: fixed; inset: 0"]) { overflow: hidden
 
 /* Header: compare as an icon next to search (desktop only; mobile uses the quick nav) */
 .gwm-hdr-compare { display: none !important; }
-@container gwmhdr (min-width: 1360px) { .gwm-hdr-compare { display: flex !important; } }
+@container gwmhdr (min-width: 1240px) { .gwm-hdr-compare { display: flex !important; } }
 
 /* Brands page — card layout B: name top-left, picture, then powertrain select + Explore across the card */
 .gwm-card-actions { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
 .gwm-pt-select { position: relative; display: inline-flex; align-items: center; }
-.gwm-pt-select select { appearance: none; -webkit-appearance: none; height: var(--h, 40px); padding: 0 34px 0 14px; border-radius: 8px; border: 0; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.3); background: transparent; color: var(--fg); font-family: var(--font); font-weight: 600; font-size: 13px; cursor: pointer; transition: box-shadow .2s; }
+.gwm-pt-select select { appearance: none; -webkit-appearance: none; height: var(--h, 40px); padding: 0 34px 0 14px; border-radius: 12px; border: 0; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.3); background: transparent; color: var(--fg); font-family: var(--font); font-weight: 600; font-size: 13px; cursor: pointer; transition: box-shadow .2s; }
 [dir="rtl"] .gwm-pt-select select { padding: 0 14px 0 34px; }
 .gwm-pt-select select:hover, .gwm-pt-select select:focus-visible { box-shadow: inset 0 0 0 1px var(--fg); }
 .gwm-pt-select select option { color: rgb(15,16,20); background: rgb(255,255,255); }
@@ -499,12 +493,12 @@ html:has([role="dialog"][style*="position: fixed; inset: 0"]) { overflow: hidden
 }
 
 /* ===== Figma parity v3: radius scale, typography, card shades ===== */
-/* Radius scale — mobile: buttons 8 · cards 16 · full-width panels 20. Desktop: buttons 8 · cards 20 · full-width panels 32. */
-:root { --r-btn: 8px; --r-card: 16px; --r-panel: 20px; }
+/* Radius scale — mobile: buttons 12 · cards 16 · full-width panels 20. Desktop: buttons 12 · cards 20 · full-width panels 32. */
+:root { --r-btn: 12px; --r-card: 16px; --r-panel: 20px; }
 @media (min-width: 768px) { :root { --r-card: 20px; --r-panel: 32px; } }
 .gwm-block { border-radius: var(--r-panel) !important; }
 .gwm-home [data-name="About GWM"], .gwm-product [data-name="Meet your V7"] { border-radius: var(--r-panel) !important; }
-.gwm-home #brand-panel > a, .gwm-home [data-name="Latest from GWM"] a.gwm-on-photo,
+.gwm-home [data-name="Latest from GWM"] a.gwm-on-photo,
 .gwm-home [data-name="Stats"], .gwm-product [data-name="Gallery"] article, .gwm-product [data-name="Find a Dealer"] > nav a { border-radius: var(--r-card) !important; }
 .gwm-stat-desc, .gwm-stat-label .gwm-d { display: none !important; }
 
@@ -537,7 +531,6 @@ html:has([role="dialog"][style*="position: fixed; inset: 0"]) { overflow: hidden
 }
 @media (min-width: 1024px) {
   .gwm-home [data-name="Section - GWM featured vehicles"] h1 { font-size: 64px !important; line-height: 70px !important; }
-  .gwm-home #brand-panel > a { height: 460px !important; }
   .gwm-home [data-name="Latest from GWM"] a.gwm-on-photo { height: 234px !important; }
   .gwm-product [data-name="Hero"] h1 { font-size: 72px !important; line-height: 72px !important; }
 }
@@ -582,11 +575,8 @@ html:has([role="dialog"][style*="position: fixed; inset: 0"]) { overflow: hidden
   .gwm-compare [data-name="Comparison table"] [role="row"]:hover { background-color: rgba(var(--fg-rgb),0.03); }
 }
 
-/* Home · Explore brand card + tabs: larger on desktop */
+/* Home · Explore brand tabs: larger on desktop */
 @media (min-width: 768px) {
-  .gwm-home .gwm-bpanel-foot { padding: 40px 48px !important; }
-  .gwm-home .gwm-bpanel-logo { zoom: 1.6; margin-bottom: 2px !important; }
-  .gwm-home .gwm-bpanel-foot .gwm-arrow-btn { zoom: 1.25; }
   .gwm-home .gwm-btab { zoom: 1.45; padding-inline: 10px; }
   .gwm-home .gwm-btab:first-child { padding-inline-start: 0; }
 }
@@ -604,8 +594,7 @@ html:has([role="dialog"][style*="position: fixed; inset: 0"]) { overflow: hidden
 /* Horizontal carousels: scroll sideways only (page keeps vertical scroll), swipe / drag / arrows */
 .gwm-hscroll { overflow-x: auto !important; overflow-y: hidden !important; overscroll-behavior-x: contain; touch-action: pan-x pan-y; cursor: grab; -webkit-overflow-scrolling: touch; }
 .gwm-hscroll.is-drag { cursor: grabbing; scroll-snap-type: none !important; scroll-behavior: auto !important; user-select: none; }
-.gwm-hscroll a, .gwm-hscroll img, #brand-panel a { -webkit-user-drag: none; user-select: none; }
-#brand-panel { cursor: grab; }
+.gwm-hscroll a, .gwm-hscroll img { -webkit-user-drag: none; user-select: none; }
 
 /* Footer: Sitemap sits under Follow GWM on every width (the bottom copy is not used) */
 
@@ -696,9 +685,6 @@ html:has([role="dialog"][style*="position: fixed; inset: 0"]) { overflow: hidden
 @keyframes gwm-slide-in-start { from { transform: translateX(-100%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .gwm-filters-overlay, .gwm-filters-panel { animation: none !important; } }
 
-/* Home · Explore brand card: 40 px shorter on desktop */
-@media (min-width: 768px) { .gwm-home #brand-panel > a { height: 380px !important; } }
-@media (min-width: 1024px) { .gwm-home #brand-panel > a { height: 420px !important; } }
 
 /* Home · hero headline: Medium on desktop */
 @media (min-width: 768px) { .gwm-home [data-name="Section - GWM featured vehicles"] h1 { font-weight: 500 !important; } }
@@ -1001,7 +987,9 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; }
 
 /* Keyboard focus: always visible */
-:is(a, button, [role="tab"], [role="radio"], select, input, textarea, summary):focus-visible { outline: 2px solid var(--fg) !important; outline-offset: 3px; border-radius: 8px; }
+:is(a, button, [role="tab"], [role="radio"], select, input, textarea, summary):focus-visible { outline: 2px solid var(--fg) !important; outline-offset: 3px; }
+/* rounded focus ring only where the element has no corners of its own (:where = lowest weight), so buttons and fields keep their shape */
+:where(a, button, [role="tab"], [role="radio"], select, input, textarea, summary):focus-visible { border-radius: 12px; }
 .gwm-dot-btn { padding: 0 6px !important; }
 .gwm-scroll-cue-label { font-size: 12px !important; }
 a.gwm-link:not([style*="mask:"]), a[style*="font-size: 12px"]:not([style*="height"]):not(p a):not(label a) { display: inline-flex; align-items: center; min-height: 44px; }
@@ -1045,7 +1033,7 @@ a[style*="height: 22px"], a[style*="height: 24px"]:not([style*="mask"]) { height
 /* button hover lines: timing curves that keep the line at an even speed along the edge (the conic angle sweeps fast on long edges, slow on short ones; these curves undo that, with a soft start and finish). --line-ease for buttons about 4:1 (Find a Dealer, desktop buttons), --line-ease-long for full-width mobile buttons (about 6:1) */
 :root { --line-dur: 1.2s; --line-ease: linear(0 0%, 0.005 2.5%, 0.019 5%, 0.043 7.5%, 0.076 10%, 0.115 12.5%, 0.158 15%, 0.201 17.5%, 0.241 20%, 0.277 22.5%, 0.308 25%, 0.333 27.5%, 0.354 30%, 0.372 32.5%, 0.386 35%, 0.398 37.5%, 0.408 40%, 0.416 42.5%, 0.436 45%, 0.466 47.5%, 0.497 50%, 0.528 52.5%, 0.558 55%, 0.578 57.5%, 0.586 60%, 0.596 62.5%, 0.608 65%, 0.623 67.5%, 0.64 70%, 0.661 72.5%, 0.687 75%, 0.717 77.5%, 0.753 80%, 0.793 82.5%, 0.837 85%, 0.879 87.5%, 0.919 90%, 0.951 92.5%, 0.975 95%, 0.99 97.5%, 1 100%); --line-ease-long: linear(0 0%, 0.007 2.5%, 0.028 5%, 0.062 7.5%, 0.107 10%, 0.158 12.5%, 0.21 15%, 0.257 17.5%, 0.297 20%, 0.33 22.5%, 0.356 25%, 0.377 27.5%, 0.394 30%, 0.407 32.5%, 0.418 35%, 0.427 37.5%, 0.434 40%, 0.44 42.5%, 0.445 45%, 0.468 47.5%, 0.497 50%, 0.526 52.5%, 0.549 55%, 0.554 57.5%, 0.56 60%, 0.568 62.5%, 0.577 65%, 0.587 67.5%, 0.601 70%, 0.617 72.5%, 0.638 75%, 0.664 77.5%, 0.697 80%, 0.738 82.5%, 0.785 85%, 0.837 87.5%, 0.888 90%, 0.933 92.5%, 0.967 95%, 0.987 97.5%, 1 100%); }
 .gwm-cta {
-  --cta-r: var(--radius-btn, 8px); --cta-ln: var(--fg-rgb);
+  --cta-r: var(--radius-btn, 12px); --cta-ln: var(--fg-rgb);
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 40px; padding: 0 20px; border-radius: var(--cta-r);
@@ -1086,6 +1074,26 @@ html[data-pm-hide] .gwm-hdr-cta::before { animation-play-state: paused; }
 /* light theme: a near-black button with white light lines */
 [data-theme="light"] .gwm-cta { --cta-ln: 255, 255, 255; color: #fff; background: rgb(17, 18, 22); box-shadow: 0 4px 14px rgba(0, 0, 0, .12); }
 [data-theme="light"] .gwm-cta:is(:hover, :focus-visible) { background: #000; box-shadow: 0 4px 16px rgba(0, 0, 0, .16); }
+/* light theme: the dark theme turned inside out. A fine dark line lives 3px outside the button, on the white bar; one soft stroke of it
+   glides around at an even speed. Hover: the line closes around the button from the bottom centre. */
+@property --cta-x { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --cta-y { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@keyframes gwm-cta-glide { 0% { --cta-x: 0%; --cta-y: 0%; } 38% { --cta-x: 100%; --cta-y: 0%; } 50% { --cta-x: 100%; --cta-y: 100%; } 88% { --cta-x: 0%; --cta-y: 100%; } 100% { --cta-x: 0%; --cta-y: 0%; } }
+@keyframes gwm-cta-glide-sq { 0% { --cta-x: 0%; --cta-y: 0%; } 25% { --cta-x: 100%; --cta-y: 0%; } 50% { --cta-x: 100%; --cta-y: 100%; } 75% { --cta-x: 0%; --cta-y: 100%; } 100% { --cta-x: 0%; --cta-y: 0%; } }
+[data-theme="light"] .gwm-cta { overflow: visible; }
+[data-theme="light"] .gwm-cta:focus-visible { outline-offset: 6px !important; } /* clear of the line */
+[data-theme="light"] .gwm-cta::before, [data-theme="light"] .gwm-cta-label::before { inset: -4px; padding: 1px; border-radius: calc(var(--cta-r) + 4px); }
+[data-theme="light"] .gwm-cta::before {
+  --arc: 84px; /* half the length of the line; its height stays under the button's, so the opposite edge never lights up */
+  background: radial-gradient(var(--arc) 86% at var(--cta-x) var(--cta-y), rgb(17, 18, 22) 0%, rgba(17, 18, 22, .6) 45%, rgba(17, 18, 22, 0) 100%);
+  animation-name: gwm-cta-glide; animation-duration: 7s;
+}
+[data-theme="light"] .gwm-qn-cta::before { --arc: 58px; animation-name: gwm-cta-glide-sq; }
+[data-theme="light"] .gwm-cta-label::before { background: conic-gradient(from 180deg, rgb(17, 18, 22) 0deg var(--cta-t), transparent var(--cta-t) calc(360deg - var(--cta-t)), rgb(17, 18, 22) calc(360deg - var(--cta-t))); }
+/* the rising fill is clipped by its own shape now that the button no longer clips */
+[data-theme="light"] .gwm-cta::after { border-radius: var(--cta-r); transform: none; clip-path: inset(100% 0 0 0 round var(--cta-r)); transition: clip-path .85s var(--v3-ease); }
+[data-theme="light"] .gwm-cta:is(:hover, :focus-visible)::after { transform: none; clip-path: inset(0 round var(--cta-r)); }
+@media (prefers-reduced-motion: reduce) { [data-theme="light"] .gwm-cta::before { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .gwm-cta::before { animation: none; } .gwm-cta::after, .gwm-cta-label::before { transition: none !important; } }
 
 /* ---- Header: a floating glass bar, call to action at the far end ---- */
@@ -1104,7 +1112,7 @@ html[data-pm-hide] .gwm-hdr-cta::before { animation-play-state: paused; }
   .gwm-hdr-bar { margin: 12px 20px 0; padding-inline: 20px 14px !important; }
   .gwm-hdr-actions > a.gwm-hdr-cta { display: inline-flex !important; width: auto !important; height: 40px !important; margin-inline-start: 12px; }
 }
-@container gwmhdr (min-width: 1360px) {
+@container gwmhdr (min-width: 1240px) {
   .gwm-hdr-bar { margin: 14px max(20px, calc((100% - 1360px) / 2)) 0; padding-inline: 24px 14px !important; }
   .gwm-dnav-link { padding: 0 11px; }
 }
@@ -1113,7 +1121,7 @@ html[data-pm-hide] .gwm-hdr-cta::before { animation-play-state: paused; }
    Find a Dealer sits apart at the far end; the dock steps aside while you scroll down ---- */
 .gwm-qn-wrap { display: flex; align-items: center; gap: 10px; padding: 0 12px 12px; transition: translate .5s var(--v3-ease), opacity .4s ease; }
 .gwm-qn {
-  position: relative; flex: 1 1 auto; height: 60px; padding: 6px; display: grid; grid-template-columns: repeat(3, 1fr);
+  position: relative; flex: 1 1 auto; height: 60px; padding: 6px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   border-radius: 16px; background-color: rgba(var(--bg-rgb), .55);
   backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
   box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .1), 0 14px 40px rgba(0, 0, 0, .35);
@@ -1130,6 +1138,7 @@ html[data-pm-hide] .gwm-hdr-cta::before { animation-play-state: paused; }
 .gwm-qn-ico { width: 20px; height: 20px; background-color: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; transition: translate .4s var(--v3-ease); }
 .gwm-qn-item[aria-current="page"] .gwm-qn-ico { translate: 0 -1px; }
 .gwm-qn-lbl { font-family: var(--font); font-weight: 600; font-size: 12px; line-height: 14px; white-space: nowrap; }
+@media (max-width: 389px) { .gwm-qn-lbl { font-size: 11px; } } /* "Compare Cars" fits its third on 360px phones */
 .gwm-qn-cta { flex: 0 0 60px; width: 60px; height: 60px !important; padding: 0; --cta-r: 16px; }
 .gwm-qn-cta .gwm-qn-ico { width: 22px; height: 22px; }
 html[data-pm-hide] .gwm-qn-wrap { translate: 0 calc(100% + 20px); opacity: 0; }
@@ -1226,7 +1235,7 @@ html.pm[data-theme="light"][data-pm-scrolled] .gwm-hdr-bar {
    Phones: logo + 3 icons. 768px and up: full-width row like the header bar, Find a Dealer at the far end. ---- */
 .gwm-menu-hdr-cta { display: none !important; }
 @media (min-width: 768px) {
-  .gwm-dlg:has([data-name="Main navigation menu"]) { max-width: none !important; }
+  [role="dialog"][aria-label="Main navigation menu"] > div { max-width: none !important; }
   [data-name="Main navigation menu"] > :not([data-name="Header"]) { width: min(100%, 560px); margin-inline: auto; }
   [data-name="Main navigation menu"] > [data-name="Header"] { margin-top: 10px !important; }
   [data-name="Main navigation menu"] > [data-name="Header"] > div { padding-inline: 40px 34px !important; }
@@ -1244,7 +1253,7 @@ html.pm[data-theme="light"][data-pm-scrolled] .gwm-hdr-bar {
 .gx-h2 sup { white-space: nowrap; font-size: 15px; font-weight: 500; vertical-align: top; margin-inline-start: 6px; color: rgba(var(--fg-rgb),0.55); }
 .gx-lead { margin: 12px 0 0; max-width: 520px; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.65); }
 .gx-plate { background: linear-gradient(165deg, rgba(var(--fg-rgb),0.08) 0%, rgba(var(--fg-rgb),0.03) 55%, rgba(var(--fg-rgb),0.015) 100%), var(--surface); box-shadow: inset 0 1px 0 rgba(var(--fg-rgb),0.07); }
-.gx-btn { height: 52px; padding: 0 24px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--font); font-size: 14px; font-weight: 600; white-space: nowrap; transition: opacity .2s, background-color .2s; }
+.gx-btn { height: 52px; padding: 0 24px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--font); font-size: 14px; font-weight: 600; white-space: nowrap; transition: opacity .2s, background-color .2s; }
 .gx-btn-p { background-color: var(--fg); color: var(--bg) !important; }
 .gx-btn-p:hover { opacity: .88; }
 .gx-btn-g { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.3); color: var(--fg); }
@@ -1681,8 +1690,8 @@ a.dv-tag .gx-arr { width: 12px; height: 12px; opacity: .6; }
 
 /* phone chrome: slightly smaller icons; header and open menu use the same sizes in the same 44px buttons, so nothing shifts when the burger turns into the cross */
 @media (max-width: 767px) {
-  button[aria-label="Switch language"] > span, button[aria-label="Search"] > span, .gwm-hdr-search > span, .gwm-menu-search > span { width: 18px !important; height: 18px !important; }
-  .gwm-burger > span, button[aria-label="Close navigation menu"] > span { width: 21px !important; height: 21px !important; }
+  button[aria-label="Search"] > span, .gwm-hdr-search > svg, .gwm-menu-search > svg { width: 18px !important; height: 18px !important; }
+  .gwm-burger > svg, button[aria-label="Close navigation menu"] > svg { width: 21px !important; height: 21px !important; }
   .gwm-qn-ico { width: 18px; height: 18px; }
   .gwm-qn-cta .gwm-qn-ico { width: 20px; height: 20px; }
   /* lower header bar (56px instead of 68px); the menu's own header row gets the same height so its icons sit exactly over the header's */
@@ -1691,6 +1700,57 @@ a.dv-tag .gx-arr { width: 12px; height: 12px; opacity: .6; }
   [data-name="Main navigation menu"] > [data-name="Header"] { height: 56px !important; margin-top: 10px !important; }
   [data-name="Main navigation menu"] > [data-name="Header"] > div { padding-block: 6px !important; }
 }
+
+/* ================= Header icons: inline SVG lines, one weight for all. The weight is in real pixels (non-scaling-stroke), so it stays the same at any icon size ================= */
+.gwm-hi { display: block; flex-shrink: 0; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.65px; stroke-linejoin: round; }
+.gwm-hi * { vector-effect: non-scaling-stroke; }
+.gwm-hi-chev { width: 16px; height: 16px; transition: transform .25s ease; }
+.gwm-dnav-item:hover .gwm-hi-chev, .gwm-dnav-item:focus-within .gwm-hi-chev, .gwm-lang-btn[aria-expanded="true"] .gwm-hi-chev { transform: rotate(180deg); }
+/* Compare: two cars. On a click they trade places: each drives off, makes a U-turn and takes the other's lane. The last frame equals the first, so nothing jumps */
+.gwm-cmp { overflow: visible; --cmp-y: 11.7px; }
+.gwm-cmp-fill { --cmp-y: 12px; display: block; width: 24px; height: 24px; margin-block: -3px; flex-shrink: 0; fill: currentColor; transition: translate .4s var(--v3-ease); }
+.gwm-qn-item[aria-current="page"] .gwm-cmp-fill { translate: 0 -1px; }
+.gwm-cmp > g + g { --cmp-y: -11.7px; }
+.gwm-cmp-fill > g + g { --cmp-y: -12px; }
+.gwm-cmp-car { transform-origin: 12px 0; }
+.gwm-cmp[data-play] .gwm-cmp-car { animation: gwm-cmp-out .8s both, gwm-cmp-turn .8s both, gwm-cmp-lane .8s both; }
+@keyframes gwm-cmp-out { 0%, 100% { translate: 0; } 50% { translate: 6.5px; } 0% { animation-timing-function: cubic-bezier(.35, 0, .4, 1); } 50% { animation-timing-function: cubic-bezier(.6, 0, .65, 1); } }
+/* the car never gets thinner than its own front view: it flips there */
+@keyframes gwm-cmp-turn { 0% { scale: 1 1; animation-timing-function: cubic-bezier(.45, 0, .8, .65); } 49.99% { scale: .34 1; } 50% { scale: -.34 1; animation-timing-function: cubic-bezier(.2, .35, .55, 1); } 100% { scale: -1 1; } }
+@keyframes gwm-cmp-lane { 0%, 20% { transform: translateY(0); animation-timing-function: cubic-bezier(.6, 0, .4, 1); } 80%, 100% { transform: translateY(var(--cmp-y)); } }
+
+/* ================= Language dropdown (GWM Language): outlined button left of Find a Dealer, globe + two letters + chevron ================= */
+.gwm-lang { position: relative; flex-shrink: 0; margin-inline: 2px; font-family: var(--font); color: var(--fg); }
+.gwm-lang-btn { position: relative; box-sizing: border-box; height: 40px; padding: 0 8px; display: flex; align-items: center; gap: 4px; border-radius: var(--radius-btn, 12px); color: var(--fg); font-family: var(--font); font-weight: 600; font-size: 13px; line-height: 1; white-space: nowrap; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .22); transition: background-color .2s, box-shadow .2s; }
+.gwm-lang-btn::after { content: ""; position: absolute; inset: -2px 0; } /* 44px tap area */
+.gwm-lang-btn:hover, .gwm-lang-btn[aria-expanded="true"] { background-color: rgba(var(--fg-rgb), .08); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .42); }
+.gwm-lang-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.gwm-lang-ic { width: 16px; height: 16px; }
+.gwm-lang-code { min-width: 19px; text-align: center; }
+.gwm-lang-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.gwm-lang-btn .gwm-hi-chev { width: 14px; height: 14px; }
+.gwm-lang-dd { position: absolute; z-index: 6; top: calc(100% + 16px); inset-inline-end: 0; box-sizing: border-box; min-width: 176px; padding: 6px; display: flex; flex-direction: column; gap: 2px; border-radius: 12px; background-color: var(--header-bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .1), 0 16px 40px rgba(0, 0, 0, .35); animation: gwm-srch-in .2s cubic-bezier(.16,1,.3,1) both; }
+[data-theme="light"] .gwm-lang-dd { box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .08), 0 16px 40px rgba(15, 16, 20, .16); }
+.gwm-lang-item { height: 44px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-radius: 8px; color: rgba(var(--fg-rgb), .75); font-family: var(--font); font-weight: 500; font-size: 15px; line-height: 1; white-space: nowrap; transition: background-color .2s, color .2s; }
+/* each language name in its own typeface, whatever the page language */
+.gwm-lang-item[lang="en"] { font-family: Montserrat, Arial, sans-serif; }
+.gwm-lang-item[lang="ar"] { font-family: Cairo, Arial, sans-serif; font-size: 16px; }
+.gwm-lang-item:hover, .gwm-lang-item:focus-visible { background-color: rgba(var(--fg-rgb), .07); color: var(--fg); }
+.gwm-lang-item:focus-visible { outline: 2px solid rgba(var(--fg-rgb), .5); outline-offset: -2px; }
+.gwm-lang-item[aria-checked="true"] { color: var(--fg); font-weight: 600; }
+.gwm-lang-check { width: 18px; height: 18px; flex-shrink: 0; background-color: currentColor; -webkit-mask: url(assets/icons/check-sm.svg) center / contain no-repeat; mask: url(assets/icons/check-sm.svg) center / contain no-repeat; opacity: 0; }
+.gwm-lang-item[aria-checked="true"] .gwm-lang-check { opacity: 1; }
+@media (max-width: 359px) { .gwm-lang-ic { display: none; } .gwm-lang { margin-inline: 0; } .gwm-hdr-bar { gap: 0 !important; } }
+@media (min-width: 768px) {
+  .gwm-lang { margin-inline: 8px 0; }
+  .gwm-lang-btn { padding: 0 12px; gap: 6px; font-size: 14px; }
+  .gwm-lang-dd { top: calc(100% + 20px); }
+  .gwm-lang-ic { width: 18px; height: 18px; }
+  .gwm-lang-btn .gwm-hi-chev { width: 16px; height: 16px; }
+}
+/* narrowest desktop header: tighter gaps so the nav, the language button and Find a Dealer fit the bar */
+@container gwmhdr (min-width: 1240px) and (max-width: 1299px) { .gwm-hdr-bar { gap: 14px !important; } .gwm-dnav-link { padding: 0 9px; } }
+@media (prefers-reduced-motion: reduce) { .gwm-lang-dd { animation: none; } }
 
 /* ================= Model search (header search icon). Searches model names and brands only ================= */
 .gwm-srch-scrim { position: fixed; inset: 0; z-index: 30; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: gwm-srch-fade .2s ease both; }
@@ -1748,3 +1808,76 @@ a.dv-tag .gx-arr { width: 12px; height: 12px; opacity: .6; }
 /* phone: as wide as the header bar; from 768px a narrower panel in the middle of the screen */
 @container gwmhdr (min-width: 768px) { .gwm-srch { inset-inline: 0; margin-inline: auto; width: min(640px, calc(100% - 40px)); } }
 @media (prefers-reduced-motion: reduce) { .gwm-srch, .gwm-srch-scrim { animation: none; } }
+
+/* ---- Theme icon: one drawing holds both the sun and the moon; data-icon picks the shape and the parts flow between the two.
+   A ring (outer disc minus inner disc) grows into the moon while a second circle slides in and cuts the crescent; the rays fold away. ---- */
+.gwm-ti { display: block; flex-shrink: 0; overflow: visible; fill: currentColor; --ti-t: 1s; --ti-e: cubic-bezier(.65, 0, .35, 1); }
+.gwm-ti :is(.gwm-ti-out, .gwm-ti-in, .gwm-ti-body, .gwm-ti-rays) { transform-origin: 400px 400px; }
+.gwm-ti :is(.gwm-ti-out, .gwm-ti-in, .gwm-ti-cut, .gwm-ti-body, .gwm-ti-rays) { transition: transform var(--ti-t) var(--ti-e); }
+.gwm-ti .gwm-ti-ray { transform-origin: 400px 110px; transition: transform .42s cubic-bezier(.3, 0, .2, 1) calc(.5s + var(--i) * .03s); }
+.gwm-ti[data-icon="sun"] .gwm-ti-out { transform: scale(.59406); }
+.gwm-ti[data-icon="sun"] .gwm-ti-in { transform: scale(.52326); }
+.gwm-ti[data-icon="sun"] .gwm-ti-cut { transform: translate(200px, -200px); }
+.gwm-ti[data-icon="moon"] .gwm-ti-body { transform: rotate(0deg); }
+.gwm-ti[data-icon="sun"] .gwm-ti-body { transform: rotate(75deg); }
+.gwm-ti[data-icon="moon"] .gwm-ti-rays { transform: rotate(-60deg); }
+.gwm-ti[data-icon="moon"] .gwm-ti-ray { transform: scaleY(0); transition-duration: .32s; transition-delay: calc(var(--i) * .015s); }
+/* Mobile menu: the button just tapped plays the same change once and ends on its own icon */
+.gwm-ti[data-play="yes"] :is(.gwm-ti-out, .gwm-ti-in, .gwm-ti-cut, .gwm-ti-body, .gwm-ti-rays) { animation: var(--ti-t) var(--ti-e) backwards; }
+.gwm-ti[data-play="yes"][data-icon="moon"] .gwm-ti-out { animation-name: gwm-ti-out-sun; }
+.gwm-ti[data-play="yes"][data-icon="moon"] .gwm-ti-in { animation-name: gwm-ti-in-sun; }
+.gwm-ti[data-play="yes"][data-icon="moon"] .gwm-ti-cut { animation-name: gwm-ti-cut-sun; }
+.gwm-ti[data-play="yes"][data-icon="moon"] .gwm-ti-body { animation-name: gwm-ti-body-sun; }
+.gwm-ti[data-play="yes"][data-icon="moon"] .gwm-ti-ray { animation: gwm-ti-ray-sun .32s cubic-bezier(.3, 0, .2, 1) calc(var(--i) * .015s) backwards; }
+.gwm-ti[data-play="yes"][data-icon="sun"] :is(.gwm-ti-out, .gwm-ti-in, .gwm-ti-cut) { animation-name: gwm-ti-moon; }
+.gwm-ti[data-play="yes"][data-icon="sun"] .gwm-ti-body { animation-name: gwm-ti-body-moon; }
+.gwm-ti[data-play="yes"][data-icon="sun"] .gwm-ti-rays { animation-name: gwm-ti-rays-moon; }
+.gwm-ti[data-play="yes"][data-icon="sun"] .gwm-ti-ray { animation: gwm-ti-ray-moon .42s cubic-bezier(.3, 0, .2, 1) calc(.5s + var(--i) * .03s) backwards; }
+@keyframes gwm-ti-out-sun { from { transform: scale(.59406); } }
+@keyframes gwm-ti-in-sun { from { transform: scale(.52326); } }
+@keyframes gwm-ti-cut-sun { from { transform: translate(200px, -200px); } }
+@keyframes gwm-ti-body-sun { from { transform: rotate(75deg); } }
+@keyframes gwm-ti-ray-sun { from { transform: scaleY(1); } }
+@keyframes gwm-ti-moon { from { transform: none; } }
+@keyframes gwm-ti-body-moon { from { transform: rotate(0deg); } }
+@keyframes gwm-ti-rays-moon { from { transform: rotate(-60deg); } }
+@keyframes gwm-ti-ray-moon { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .gwm-ti * { transition: none !important; animation: none !important; } }
+
+/* ================= Light theme: cards and icon tiles =================
+   The dark theme draws cards as a faint white glow on black. Inverted for the light theme that glow became a grey wash that faded
+   into the page at the bottom, so cards had no edge. Here cards are plain white sheets with a hairline and a soft shadow;
+   hover deepens the shadow. Icon tiles are flat light-grey squares (no dark drop shadow) that turn dark with a white icon on hover.
+   :where() keeps the card rule at one class, so panels that switch the plate off (.dv-figs, .dv-tl-c) and hover rings still win. */
+:where([data-theme="light"]) .gx-plate {
+  background: var(--surface);
+  box-shadow: 0 0 0 1px rgba(15,16,20,0.06), 0 1px 2px rgba(15,16,20,0.04), 0 18px 36px -24px rgba(15,16,20,0.22);
+}
+[data-theme="light"] :is(.gx-card, .gx-tile, .gx-brand, .gx-cty, .ct-route, .ow-topic).gx-plate { transition: box-shadow .3s, translate .3s cubic-bezier(.16,1,.3,1); }
+[data-theme="light"] :is(.gx-card, .gx-tile, .gx-brand, .gx-cty, .ct-route, .ow-topic).gx-plate:is(:hover, :focus-visible) {
+  box-shadow: 0 0 0 1px rgba(15,16,20,0.1), 0 2px 6px rgba(15,16,20,0.05), 0 26px 44px -24px rgba(15,16,20,0.3);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-theme="light"] :is(.gx-card, .gx-tile, .gx-brand, .gx-cty, .ct-route, .ow-topic).gx-plate:hover { translate: 0 -2px; }
+}
+/* photo wells inside white cards: a touch darker than the card so the cut-out car sits on its own ground */
+[data-theme="light"] .gx-pic { background-color: rgb(243,243,245); }
+/* arrow circle: light grey at rest, dark with a white arrow when its card is hovered */
+[data-theme="light"] .gx-go { background-color: rgba(15,16,20,0.06); }
+[data-theme="light"] :is(a, button):is(:hover, :focus-visible) .gx-go { background-color: var(--fg); }
+[data-theme="light"] :is(a, button):is(:hover, :focus-visible) .gx-go::after { background-color: var(--surface); }
+/* icon tiles (Contact, Owners, Fleet & Business, Discover pages); the glass icon on a photo keeps its dark shade */
+[data-theme="light"] :is(.ct-ic-tile, .fb-ic-tile, .ow-feat-ic, .dv-ic):not(.dv-card-pic *) {
+  background: rgb(243,243,245);
+  box-shadow: inset 0 0 0 1px rgba(15,16,20,0.05);
+  transition: background .3s, color .3s;
+}
+[data-theme="light"] :is(a, button):is(:hover, :focus-visible) :is(.ct-ic-tile, .fb-ic-tile, .ow-feat-ic, .dv-ic):not(.dv-card-pic *) { background: var(--fg); color: var(--surface); }
+/* "photo coming soon" wells: light stripes instead of dark ones */
+[data-theme="light"] .dv-card-pic[data-ph="true"] { background-color: rgb(243,243,245); }
+[data-theme="light"] .dv-card-pic[data-ph="true"] > span:first-child { background: repeating-linear-gradient(135deg, rgba(15,16,20,0.03) 0 12px, rgba(15,16,20,0.06) 12px 24px); }
+/* footer column titles: 45% grey reads 3:1 on the light page; 62% clears 4.5:1 and still sits a step under the links */
+[data-theme="light"] .gwm-ftr .gwm-fcols > div > span:first-child, [data-theme="light"] .gwm-ftr [data-name="HorizontalBorder"] > span:first-child { color: rgba(var(--fg-rgb), .62) !important; }
+/* light theme: menu and search cards sit on the white panel; a flat light grey instead of the grey gradient wash */
+[data-theme="light"] :is(.gwm-mm-car, .gwm-mm-card, .gwm-srch-car) { background: rgb(243,243,245); box-shadow: none; }
+[data-theme="light"] :is(.gwm-mm-car, .gwm-mm-card, .gwm-srch-car):is(:hover, :focus-visible) { background: rgb(236,236,239); box-shadow: inset 0 0 0 1px rgba(15,16,20,0.08); }

@@ -188,6 +188,20 @@
       drive(i < lastI ? -1 : 1);
       last = k; lastI = i;
     });
+    // the giant name never runs past the grid: measured at its final letter spacing, the type shrinks to fit the box
+    var fitName = function () {
+      var g = $('.gwm-stage-ghost'), t = g && $('.gwm-stage-ghost-t', g);
+      if (!t) return;
+      g.style.fontSize = ''; g.style.letterSpacing = '-.03em';
+      var full = parseFloat(getComputedStyle(g).fontSize), need = t.getBoundingClientRect().width, room = g.clientWidth;
+      g.style.letterSpacing = '';
+      if (need > room) g.style.fontSize = Math.floor(full * room / need) + 'px';
+    };
+    var fitKey = '';
+    changed(function () { var g = $('.gwm-stage-ghost'); var k = g ? g.textContent + '|' + d.dir : ''; if (k !== fitKey) { fitKey = k; fitName(); } });
+    window.addEventListener('resize', fitName);
+    // a web font (Cairo in Arabic) can arrive after the first fit and widen the letters: fit again then
+    if (document.fonts) { document.fonts.ready.then(fitName); document.fonts.addEventListener('loadingdone', fitName); }
     // first entrance is a soft CSS reveal (the car is hidden until then, so nothing jumps)
     whenSeen('.gwm-stage', 0.2, function () { d.classList.add('pm-stage-in'); });
   }
@@ -264,7 +278,7 @@
 
   var boot = function () {
     if (!reduce) startIntro();
-    watchSlides(); watchScroll(); watchPointer(); watchModels(); watchStats(); watchIn('.gwm-home [data-name="About GWM"]', 0.3); watchIn('.pm-tc-slide', 0.15); watchLeave();
+    watchSlides(); watchScroll(); watchPointer(); watchModels(); watchStats(); watchIn('.gwm-home [data-name="About GWM"]', 0.3); watchIn('.pm-tc', 0.15); watchIn('.pm-bb-grid', 0.2); watchLeave();
     startWatching();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
