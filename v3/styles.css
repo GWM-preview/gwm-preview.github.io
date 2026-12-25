@@ -201,6 +201,12 @@ html.gwm-reveal-on [data-reveal-mode="sections"] [data-rv][data-in]:not([data-re
   .gwm-dnav-item[data-mega="true"] { position: static; }
   .gwm-dd.gwm-mm { inset-inline: 0; top: calc(100% + 10px); min-width: 0; padding: 12px; border-radius: 20px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.08), 0 30px 80px -20px rgba(0,0,0,0.6); }
   .gwm-dd.gwm-mm::before { top: -16px; height: 16px; }
+  /* Brands and Discover GWM: the panels only fade, they do not slide. A panel waits a moment before it closes, so crossing Owners does not blink;
+     when the pointer is on the other one, the old panel stays under it until the new one is there. The pointer wins over keyboard focus: never two open at once */
+  .gwm-dd.gwm-mm { transform: none; transition: opacity .18s ease .12s, visibility 0s linear .3s; }
+  .gwm-dnav-item:is(:hover, :focus-within) .gwm-dd.gwm-mm { z-index: 6; transition: opacity .18s ease, visibility 0s; }
+  .gwm-dnav:has(.gwm-dnav-item:hover) .gwm-dnav-item:not(:hover) .gwm-dd.gwm-mm { opacity: 0; visibility: hidden; z-index: 5; transition: opacity .18s ease .12s, visibility 0s linear .3s; }
+  .gwm-dnav:has(.gwm-dnav-item:hover) .gwm-dnav-item:not(:hover) > .gwm-dnav-link:not([aria-current])::after { opacity: 0; }
   .gwm-mm-brands { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 12px; }
   .gwm-mm-rail { display: flex; flex-direction: column; gap: 2px; padding: 4px; border-radius: 14px; background-color: rgba(var(--fg-rgb),0.035); }
   .gwm-mm-b { height: 52px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: background-color .2s; }
@@ -1706,6 +1712,7 @@ a.dv-tag .gx-arr { width: 12px; height: 12px; opacity: .6; }
 .gwm-hi * { vector-effect: non-scaling-stroke; }
 .gwm-hi-chev { width: 16px; height: 16px; transition: transform .25s ease; }
 .gwm-dnav-item:hover .gwm-hi-chev, .gwm-dnav-item:focus-within .gwm-hi-chev, .gwm-lang-btn[aria-expanded="true"] .gwm-hi-chev { transform: rotate(180deg); }
+.gwm-dnav:has(.gwm-dnav-item:hover) .gwm-dnav-item:not(:hover) .gwm-hi-chev { transform: none; }
 /* Compare: two cars. On a click they trade places: each drives off, makes a U-turn and takes the other's lane. The last frame equals the first, so nothing jumps */
 .gwm-cmp { overflow: visible; --cmp-y: 11.7px; }
 .gwm-cmp-fill { --cmp-y: 12px; display: block; width: 24px; height: 24px; margin-block: -3px; flex-shrink: 0; fill: currentColor; transition: translate .4s var(--v3-ease); }
@@ -1740,6 +1747,10 @@ a.dv-tag .gx-arr { width: 12px; height: 12px; opacity: .6; }
 .gwm-lang-item[aria-checked="true"] { color: var(--fg); font-weight: 600; }
 .gwm-lang-check { width: 18px; height: 18px; flex-shrink: 0; background-color: currentColor; -webkit-mask: url(assets/icons/check-sm.svg) center / contain no-repeat; mask: url(assets/icons/check-sm.svg) center / contain no-repeat; opacity: 0; }
 .gwm-lang-item[aria-checked="true"] .gwm-lang-check { opacity: 1; }
+/* room for the button until it has loaded, so the menu beside it does not shift */
+.sc-placeholder[title="GWM Language"] { width: 77px !important; }
+@media (max-width: 359px) { .sc-placeholder[title="GWM Language"] { width: 53px !important; } }
+@media (min-width: 768px) { .sc-placeholder[title="GWM Language"] { width: 98.7px !important; } [data-lang="ar"] .sc-placeholder[title="GWM Language"] { width: 97px !important; } }
 @media (max-width: 359px) { .gwm-lang-ic { display: none; } .gwm-lang { margin-inline: 0; } .gwm-hdr-bar { gap: 0 !important; } }
 @media (min-width: 768px) {
   .gwm-lang { margin-inline: 8px 0; }
