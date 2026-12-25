@@ -1,11 +1,22 @@
 /*
- * Keeps the header still when the visitor goes from page to page (prototype only: here every page is built from scratch in the browser).
- * On leaving a page its header is remembered; the next page shows that copy at once, with the new section marked,
- * and swaps it for the real header when that one is complete (language button and fonts included).
- * In the real site the header lives in the shared layout, so none of this is needed there.
+ * Makes going from page to page calm (prototype only: here every page is built from scratch in the browser).
+ * - A picture of the old page stays on screen until the new page is complete, then melts into it (View Transitions, built into Chrome and Safari).
+ * - If that takes too long, or in a browser without this feature, a copy of the header remembered from the previous page stands in for it, in the same place.
+ * - What is on the first screen is there at once; blocks further down still appear on scroll.
+ * In the real site the header lives in the shared layout and pages are ready-made, so none of this is needed there.
  */
 (function () {
   var KEY = 'gwm.hdr', CSS = 'gwm.hdr.css', d = document.documentElement;
+  // on every page, so that both the page being left and the one being opened agree to the transition
+  var vt = null, base = document.createElement('style');
+  base.textContent = '@view-transition{navigation:auto}' +
+    '@keyframes gwm-hold{from,to{opacity:1}}@keyframes gwm-hold-off{from,to{opacity:0}}' +
+    '::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}' +
+    'html[data-hdr-keep="wait"]::view-transition-old(root){animation:gwm-hold 60s linear both}' +
+    'html[data-hdr-keep="wait"]::view-transition-new(root){animation:gwm-hold-off 60s linear both}' +
+    '@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation-duration:1ms}}';
+  document.head.appendChild(base);
+  window.addEventListener('pagereveal', function (e) { vt = e.viewTransition || null; });
   var file = function (p) { return p.split(/[?#]/)[0].split('/').pop(); };
   var page = file(location.pathname);
 
@@ -73,8 +84,9 @@
 
   var s = null, splash = true;
   try { s = JSON.parse(sessionStorage.getItem(KEY)); splash = page === 'Home.dc.html' && sessionStorage.getItem('gwm.splash') !== '1'; } catch (e) {}
-  // nothing remembered, page still locked, or the opening logo screen is about to play
-  if (!s || splash || d.style.visibility === 'hidden') return;
+  var nav = performance.getEntriesByType('navigation')[0];
+  // nothing remembered, page still locked, the opening logo screen is about to play, or Home is reloaded: the page opens the usual way
+  if (!s || splash || d.style.visibility === 'hidden' || (page === 'Home.dc.html' && nav && nav.type === 'reload')) return;
 
   var st = document.createElement('style');
   st.textContent =
@@ -82,10 +94,10 @@
     '#gwm-hdr-keep.on{visibility:visible}' +
     'html[data-hdr-keep]{overflow-y:scroll}' +
     'html[data-hdr-keep="wait"] body{visibility:hidden}' + // the page never shows before its header
-    'html[data-hdr-keep]:not(.pm-intro),html[data-hdr-keep]:not(.pm-intro) body{background-color:var(--keep-bg)!important}' +
+    'html[data-hdr-keep],html[data-hdr-keep] body{background-color:var(--keep-bg)!important}' +
     'html[data-hdr-keep] body .gwm-hdr{visibility:hidden}' +
-    // Home: the header is already there, so its entrance is skipped
-    'html[data-hdr-kept].pm-intro .gwm-home > div[style*="sticky"]:has(.gwm-hdr){translate:none!important;opacity:1!important;transition:none!important}';
+    'html[data-hdr-kept]::after{display:none!important}' + // the model page's dark cover: the old page is there instead
+    'html[data-hdr-calm] [data-reveal],html[data-hdr-calm] [data-rv]{transition:none!important}';
   document.head.appendChild(st);
   var kept = null, css = null;
   try { kept = JSON.parse(sessionStorage.getItem(CSS)); } catch (e) {}
@@ -112,6 +124,7 @@
   d.style.setProperty('--keep-bg', s.bg);
   d.setAttribute('data-hdr-keep', 'wait');
   d.setAttribute('data-hdr-kept', '');
+  d.setAttribute('data-hdr-calm', '');
   d.appendChild(box);
 
   var t0 = performance.now(), shown = false, asked = {};
@@ -125,22 +138,44 @@
     if (!asked[name]) { asked[name] = true; document.fonts.load(face, sample); }
     return document.fonts.check(face, sample);
   }
+  // the first screen does not fade in again on every page
+  function calm() {
+    document.querySelectorAll('[data-reveal]:not([data-in]), [data-rv]:not([data-in])').forEach(function (e) {
+      if (e.getBoundingClientRect().top < innerHeight) e.setAttribute('data-in', '1');
+    });
+  }
+  // the big pictures of the first screen
+  var pics = {};
+  function picturesReady() {
+    var ok = true;
+    document.querySelectorAll('[data-screen-label] [style*="url("], [data-screen-label] [class*="hero"]').forEach(function (e) {
+      var b = e.getBoundingClientRect();
+      if (b.top >= innerHeight || b.width < 300 || b.height < 150) return;
+      var u = (getComputedStyle(e).backgroundImage.match(/url\("([^"]+)"\)/) || [])[1];
+      if (!u) return;
+      if (!pics[u]) { pics[u] = new Image(); pics[u].src = u; }
+      if (!pics[u].complete) ok = false;
+    });
+    return ok;
+  }
   function step() {
-    var late = performance.now() - t0, styled = getComputedStyle(box).getPropertyValue('--fg').trim() !== '';
-    if (!shown && ((styled && fontReady(css ? 'Keep ' + family : family)) || late > 400)) {
-      shown = true; d.setAttribute('data-hdr-keep', 'on');
-      if (styled) box.classList.add('on');
-      var a = line(box); if (a && s.t) a.currentTime = s.t;
-    }
-    var h = real();
-    var own = styleLink();
-    if ((h && h.querySelector('.gwm-lang-btn') && own && own.sheet && fontReady(family)) || late > 6000) {
-      var from = line(box), to = line(h);
-      if (from && to) to.currentTime = from.currentTime;
+    var late = performance.now() - t0, h = real(), own = styleLink(), LIMIT = vt ? 2500 : -1; // no picture of the old page: the header copy is there from the first frame
+    calm();
+    var built = h && h.querySelector('.gwm-lang-btn') && own && own.sheet && fontReady(family);
+    if ((built && (shown || late > Math.min(LIMIT, 900) || picturesReady())) || late > 6000) {
+      var from = shown && line(box), to = line(h);
+      if (to && (from || s.t)) to.currentTime = from ? from.currentTime : s.t;
       box.remove(); if (css) css.remove(); d.removeAttribute('data-hdr-keep'); d.style.removeProperty('--keep-bg');
+      var end = performance.now() + 1200;
+      (function after() { calm(); if (performance.now() < end) requestAnimationFrame(after); else d.removeAttribute('data-hdr-calm'); })();
       return;
     }
+    if (!shown && late > LIMIT) {
+      shown = true; d.setAttribute('data-hdr-keep', 'on');
+      var a = line(box); if (a && s.t) a.currentTime = s.t;
+    }
+    if (shown && getComputedStyle(box).getPropertyValue('--fg').trim() !== '') box.classList.add('on');
     requestAnimationFrame(step);
   }
-  step();
+  requestAnimationFrame(step); // by the first frame the browser has said whether it holds a picture of the old page
 })();

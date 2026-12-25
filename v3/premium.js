@@ -9,7 +9,10 @@
   var finePointer = false;
   try { finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
   d.classList.add('pm');
-  if (!reduce) d.classList.add('pm-motion', 'pm-intro');
+  // coming from another page of the site (header-keep.js): Home opens at once, without the black opening
+  var inside = d.hasAttribute('data-hdr-kept');
+  if (!reduce) d.classList.add('pm-motion');
+  if (!reduce && !inside) d.classList.add('pm-intro');
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -40,7 +43,7 @@
     var play = function () {
       if (started || !logoDone || !picReady) return; started = true;
       requestAnimationFrame(function () { requestAnimationFrame(function () {
-        d.classList.add('pm-go');
+        if (!inside) d.classList.add('pm-go');
         setTimeout(function () { d.classList.remove('pm-intro', 'pm-go'); }, 4600);
       }); });
     };
@@ -262,7 +265,7 @@
 
   /* ---------- 13. Leaving: the page sinks and fades, then the next page opens ---------- */
   function watchLeave() {
-    if (reduce) return;
+    if (reduce || 'onpagereveal' in window) return; // there the browser melts one page into the next (header-keep.js)
     window.addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var a = e.target.closest && e.target.closest('a[href]');
