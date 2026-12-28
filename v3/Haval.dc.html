@@ -147,7 +147,7 @@
       </sc-for>
     </div>
     <div class="hv-bar" role="group" aria-label="Powertrain">
-      <sc-for list="{{ ptChips }}" as="c" hint-placeholder-count="3">
+      <sc-for list="{{ ptChips }}" as="c" hint-placeholder-count="4">
         <button type="button" class="hv-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span><i>{{ c.n }}</i></button>
       </sc-for>
     </div>
@@ -284,7 +284,7 @@ class Component extends DCLogic {
       total: MODELS.length,
       // Body type: "All" + one choice. Powertrain: a toggle (press again to show every powertrain).
       bodyChips: [['', 'All', 'الكل']].concat(BODIES).map(([id, en, a]) => ({ en, ar: a, on: id === body, n: count(id, pt), pick: () => this.setState({ body: id }) })),
-      ptChips: PTS.map(([id, en, a]) => ({ en, ar: a, on: id === pt, n: count(body, id), pick: () => this.setState({ pt: id === pt ? '' : id }) })),
+      ptChips: [['', 'All', 'الكل']].concat(PTS).map(([id, en, a]) => ({ en, ar: a, on: id === pt, n: count(body, id), pick: () => this.setState({ pt: id }) })),
       countEn: `${n} ${n === 1 ? 'model' : 'models'}`, countAr: `${n} طراز`,
       noMatch: n === 0, isAll: n === MODELS.length,
       cards: shown.map(m => {

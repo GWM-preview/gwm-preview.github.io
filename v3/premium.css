@@ -183,13 +183,14 @@ html.pm .gwm-stage { display: flex; flex-direction: column; gap: 28px; padding: 
 html.pm .gwm-stage-main { position: relative; height: 240px; display: flex; align-items: center; justify-content: center; touch-action: pan-y; user-select: none; }
 html.pm .gwm-stage-ghost {
   /* the name stays inside the page grid: premium.js shrinks the type when a long name would run past the gutters */
-  position: absolute; inset-inline: 28px; top: 50%; translate: 0 -62%; text-align: center; white-space: nowrap; pointer-events: none;
+  position: absolute; inset-inline: 28px; top: 50%; translate: 0 -80%; text-align: center; white-space: nowrap; pointer-events: none;
   font-family: var(--font); font-weight: 600; font-size: clamp(56px, 14vw, 220px); line-height: 1; letter-spacing: -.03em;
   /* solid letters fading downward (an outline would show the crossing strokes inside the font's letters) */
   color: transparent; background: linear-gradient(180deg, rgba(var(--fg-rgb), .3), rgba(var(--fg-rgb), .02) 90%); -webkit-background-clip: text; background-clip: text;
 }
 html.pm .gwm-stage-light { position: absolute; left: 50%; bottom: 6%; width: min(90%, 900px); height: 40%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--fg-rgb), .2), rgba(var(--fg-rgb), .05) 60%, transparent); filter: blur(12px); pointer-events: none; }
-html.pm .gwm-stage-car { position: relative; width: min(92%, 980px) !important; }
+/* the car sits a little below the centre of the stage */
+html.pm .gwm-stage-car { position: relative; top: 16px; width: min(92%, 980px) !important; }
 html.pm .gwm-stage-info { display: flex; flex-direction: column; gap: 20px; padding: 0 28px; }
 html.pm .gwm-stage-copy { display: flex; flex-direction: column; gap: 6px; }
 html.pm .gwm-stage-name { margin: 0; font-family: var(--font); font-weight: 600; font-size: 26px; line-height: 1.1; color: var(--fg); }
@@ -207,6 +208,7 @@ html.pm .gwm-stage-thumb:hover .gwm-car { translate: calc(4px * var(--flip)) 0; 
 @media (min-width: 768px) {
   html.pm .gwm-stage { padding: 16px 0 96px; gap: 36px; }
   html.pm .gwm-stage-main { height: clamp(320px, 34vw, 480px); }
+  html.pm .gwm-stage-car { top: 36px; }
   html.pm .gwm-stage-ghost { inset-inline: var(--gut, 40px); }
   html.pm .gwm-home .gwm-stage-main > .gwm-stage-ghost { padding-inline: 0 !important; } /* an old carousel rule in styles.css padded it */
   html.pm .gwm-stage-info { flex-direction: row; align-items: flex-end; justify-content: space-between; padding: 0 var(--gut, 40px); width: 100%; box-sizing: border-box; }
@@ -278,7 +280,8 @@ html.pm[data-theme="light"] .gwm-home .gwm-btn-glass:is(:hover, :focus-visible) 
 /* ================= Models: from 1024px the thumbnails sit on the same grid as the name and buttons above ================= */
 @media (min-width: 1024px) {
   html.pm .gwm-stage-thumbs { width: 100%; box-sizing: border-box; justify-content: flex-start; gap: 12px; overflow: visible; }
-  html.pm .gwm-stage-card { flex: 1 1 0; min-width: 0; }
+  /* every card keeps the width it has in a full row of seven, so a brand with few models does not get giant cards */
+  html.pm .gwm-stage-card { flex: 0 0 calc((100% - 72px) / 7); min-width: 0; }
   html.pm .gwm-stage-thumb { padding: 18px 10px 16px; gap: 12px; border-radius: 16px; }
   html.pm .gwm-stage-thumb-name { font-size: 13px; }
 }
@@ -465,8 +468,10 @@ html.pm .gwm-home a.gwm-btn-ghost:not(.gwm-btn-glass):not([data-name="About GWM"
    The slider fades in once when it scrolls into view (premium.js adds .pm-in to .pm-tc); the current collage animates in on every step.
    The block follows the theme: light panel and dark type in the light theme, dark panel and white type in the dark theme. */
 html.pm .gwm-home .pm-tc { display: flex; flex-direction: column; gap: 24px; padding: 0 28px; }
+/* the pagination sits above the collage, so it shows as soon as the block does, without scrolling past the slide */
+html.pm .gwm-home .pm-tc-ctrls { order: -1; }
 /* slider: the view spans the whole panel, the track moves one collage per step, each collage keeps the page gutters */
-html.pm .gwm-home .pm-tc-view { margin-inline: -28px; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+html.pm .gwm-home .pm-tc-view { margin-inline: -28px; overflow: hidden; overscroll-behavior-x: contain; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 html.pm .pm-tc-track { display: flex; transition: transform .9s cubic-bezier(.65, 0, .35, 1); will-change: transform; }
 html.pm .pm-tc-slide { position: relative; display: flex; flex-direction: column; flex: 0 0 calc(100% - 56px); margin-inline: 28px; box-sizing: border-box; color: var(--fg); }
 html.pm .pm-tc-slide[data-on="false"] { pointer-events: none; }
@@ -513,10 +518,11 @@ html.pm-motion :is(.pm-tc:not(.pm-in) .pm-tc-slide, .pm-tc-slide[data-on="false"
   html.pm .pm-tc-slide { display: block; aspect-ratio: 1200 / 700; }
   html.pm .pm-tc-pics { position: absolute; inset: 0; aspect-ratio: auto; }
   html.pm .pm-tc-img { border-radius: var(--r-card, 16px); }
-  html.pm .pm-tc-main { inset-inline-start: 0; top: 8%; width: 50.5%; height: 71%; }
-  html.pm .pm-tc-t1 { inset-inline-start: 49.3%; inset-inline-end: auto; top: 0; width: 25.2%; height: 26%; }
-  html.pm .pm-tc-t2 { inset-inline-start: 50.5%; inset-inline-end: auto; top: 66%; width: 21%; height: 30%; }
-  html.pm .pm-tc-word { position: absolute; inset-inline-end: 0; top: 33%; margin: 0; max-width: 100%; font-size: clamp(48px, calc(var(--cw, 1200px) * 1.3 / var(--kk)), 150px); line-height: 1; text-align: end; white-space: nowrap; text-wrap: nowrap; }
+  html.pm .pm-tc-main { inset-inline-start: 0; top: 9%; width: 50.5%; height: 76%; }
+  html.pm .pm-tc-t1 { inset-inline-start: 49.3%; inset-inline-end: auto; top: 0; width: 25.2%; height: 29%; }
+  /* the lower photo overlaps the main one's corner and stays clear of the text column on the far side */
+  html.pm .pm-tc-t2 { inset-inline-start: 44%; inset-inline-end: auto; top: 62%; width: 28%; height: 38%; }
+  html.pm .pm-tc-word { position: absolute; inset-inline-end: 0; top: 27%; margin: 0; max-width: 100%; font-size: clamp(48px, calc(var(--cw, 1200px) * 1.3 / var(--kk)), 150px); line-height: 1; text-align: end; white-space: nowrap; text-wrap: nowrap; }
   html.pm .pm-tc-text { position: absolute; inset-inline-end: 0; top: 57%; width: 26%; margin: 0; grid-template-columns: minmax(0, 1fr); justify-items: end; text-align: end; row-gap: 14px; }
   html.pm .pm-tc-count { grid-column: auto; font-size: 14px; }
   html.pm .pm-tc-text .gwm-arrow-btn { width: 64px; height: 64px; }
@@ -525,10 +531,23 @@ html.pm-motion :is(.pm-tc:not(.pm-in) .pm-tc-slide, .pm-tc-slide[data-on="false"
   /* mirrored collage: large photo on the end side, name and text on the start side */
   html.pm .pm-tc-slide[data-o="l"] .pm-tc-main { inset-inline-start: auto; inset-inline-end: 0; }
   html.pm .pm-tc-slide[data-o="l"] .pm-tc-t1 { inset-inline-start: auto; inset-inline-end: 49.3%; }
-  html.pm .pm-tc-slide[data-o="l"] .pm-tc-t2 { inset-inline-start: auto; inset-inline-end: 50.5%; }
+  html.pm .pm-tc-slide[data-o="l"] .pm-tc-t2 { inset-inline-start: auto; inset-inline-end: 44%; }
   html.pm .pm-tc-slide[data-o="l"] .pm-tc-word { inset-inline-end: auto; inset-inline-start: 0; text-align: start; }
   html.pm-motion :is(.pm-tc:not(.pm-in) .pm-tc-slide, .pm-tc-slide[data-on="false"])[data-o="l"] .pm-tc-word { translate: calc(-64px * var(--flip, 1)) 0; }
   html.pm .pm-tc-slide[data-o="l"] .pm-tc-text { inset-inline-end: auto; inset-inline-start: 0; justify-items: start; text-align: start; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  html.pm .pm-tc-text { top: 54%; }
+  /* the car stays clear of the model name on tablets */
+  html.pm .gwm-stage-car { top: 12px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  html.pm .pm-tc-word { top: 21%; }
+  html.pm .pm-tc-text { top: 52%; }
+}
+@media (min-width: 1280px) {
+  /* a lower slide on wide screens; narrower screens keep the taller one, where the giant word needs the height */
+  html.pm .pm-tc-slide { aspect-ratio: 1200 / 540; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.pm .pm-tc-img, html.pm .pm-tc-word, html.pm .pm-tc-text, html.pm .pm-tc-track { transition: none !important; }

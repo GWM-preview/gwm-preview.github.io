@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
 <script src="./models.js?v=2"></script>
+<script src="./service.js?v=1"></script>
 </head>
 <body>
 <x-dc>
@@ -123,17 +124,20 @@
 .ow-sched-top h3 { margin: 0; font-weight: 500; font-size: 22px; line-height: 28px; }
 .ow-sched-car { flex-shrink: 0; width: 120px; aspect-ratio: 2 / 1; background-position: center bottom; background-size: contain; background-repeat: no-repeat; }
 @media (max-width: 767px) { .ow-sched-car { display: none; } }
-.ow-track { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.ow-track::before, .ow-track::after { content: ""; position: absolute; top: 11px; height: 2px; border-radius: 2px; inset-inline-start: 12.5%; }
-.ow-track::before { inset-inline-end: 12.5%; background-color: rgba(var(--fg-rgb),0.14); }
-.ow-track::after { width: calc(75% * var(--p, 0)); background-color: var(--fg); transition: width .6s var(--ease); }
+.ow-engines { display: flex; flex-wrap: wrap; gap: 8px; }
+.ow-track-x { margin: 0 -20px; padding: 8px 20px; overflow-x: auto; scrollbar-width: none; }
+.ow-track-x::-webkit-scrollbar { display: none; }
+.ow-track { position: relative; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); min-width: calc(var(--n, 4) * 62px); }
+.ow-track::before, .ow-track::after { content: ""; position: absolute; top: 11px; height: 2px; border-radius: 2px; inset-inline-start: calc(50% / var(--n, 4)); }
+.ow-track::before { inset-inline-end: calc(50% / var(--n, 4)); background-color: rgba(var(--fg-rgb),0.14); }
+.ow-track::after { width: calc((100% - 100% / var(--n, 4)) * var(--p, 0)); background-color: var(--fg); transition: width .6s var(--ease); }
 .ow-node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; color: rgba(var(--fg-rgb),0.55); transition: color .3s; }
 .ow-dot { width: 24px; height: 24px; margin-bottom: 10px; border-radius: 50%; box-sizing: border-box; background-color: var(--surface); box-shadow: inset 0 0 0 2px rgba(var(--fg-rgb),0.25); transition: box-shadow .3s, background-color .3s, transform .3s; }
 .ow-node[data-past="true"] { color: rgba(var(--fg-rgb),0.85); }
 .ow-node[data-past="true"] .ow-dot { background-color: var(--fg); box-shadow: inset 0 0 0 7px var(--fg), inset 0 0 0 12px var(--surface); }
 .ow-node[aria-selected="true"] { color: var(--fg); }
 .ow-node[aria-selected="true"] .ow-dot { transform: scale(1.15); background-color: var(--fg); box-shadow: 0 0 0 6px rgba(var(--fg-rgb),0.12); }
-.ow-km { font-weight: 600; font-size: 18px; line-height: 22px; }
+.ow-km { font-weight: 600; font-size: 17px; line-height: 22px; }
 .ow-mo { font-size: 12px; line-height: 16px; opacity: .8; }
 .ow-node:hover { color: var(--fg); }
 .ow-tasks { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 32px; }
@@ -144,7 +148,7 @@
 .ow-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
 .ow-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 8px 0; box-sizing: border-box; border-top: 1px solid rgba(var(--fg-rgb),0.08); }
 .ow-list li > span:first-child { font-size: 15px; line-height: 21px; font-weight: 500; }
-.ow-list li > span:last-child { text-align: end; font-size: 13px; line-height: 18px; color: rgba(var(--fg-rgb),0.72); }
+.ow-list li > span:last-child { max-width: 60%; text-align: end; font-size: 13px; line-height: 18px; color: rgba(var(--fg-rgb),0.72); }
 .ow-list li.ow-list-h { min-height: 36px; border-top: 0; }
 .ow-list li.ow-list-h > span { font-size: 12px; line-height: 16px; font-weight: 500; color: rgba(var(--fg-rgb),0.55); }
 .ow-checks { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -239,12 +243,10 @@
 .ow-pw { margin-top: 16px; }
 /* ---------- Contact form ---------- */
 .ow-formwrap { max-width: 920px; }
-.ow-bk .ow-panel > .ow-h3 { margin-bottom: 4px; }
 .ow-bk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px; border-radius: 24px; }
 .ow-bk-photo { aspect-ratio: 16 / 9; border-radius: 18px; background: url(assets/img/875531a9ba3e9921.webp) center 60% / cover no-repeat; }
 .ow-bk-form { padding: 20px 12px 12px; }
 .ow-bk-alt .ow-bk-photo { background-image: url(assets/img/865ca152c952159a.jpg); background-position: center 70%; }
-.ow-mailto { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
 /* CTA at the bottom of Owners pages; the booking and contact pages already hold the form */
 [data-owners-view="booking"] .ow-cta-sec, [data-owners-view="enquiry"] .ow-cta-sec { display: none; }
 .ow-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 28px 24px; border-radius: 24px; }
@@ -256,82 +258,42 @@
 .ow-pop-box { position: relative; width: 100%; max-width: 560px; max-height: calc(100dvh - 32px); display: flex; border-radius: 24px; overflow: hidden; background-color: var(--bg); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),.1), 0 30px 80px rgba(0,0,0,.5); font-family: var(--font); color: var(--fg); }
 [data-theme="dark"] .ow-pop-box { background: linear-gradient(rgba(255,255,255,.06), rgba(255,255,255,.06)), var(--bg); }
 .ow-pop-photo { display: none; }
-.ow-pop-body { flex: 1 1 0; min-width: 0; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
-.ow-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.ow-pop-head .ow-h3 { margin: 0; }
-.ow-pop-x { width: 40px; height: 40px; flex-shrink: 0; border: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--fg); background-color: rgba(var(--fg-rgb),.08); cursor: pointer; }
+.ow-pop-body { position: relative; flex: 1 1 0; min-width: 0; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.ow-pop .gf-h { padding-inline-end: 52px; }
+.ow-pop-x { position: absolute; top: 18px; inset-inline-end: 20px; z-index: 1; width: 40px; height: 40px; flex-shrink: 0; border: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--fg); background-color: rgba(var(--fg-rgb),.08); cursor: pointer; }
 .ow-pop-x:hover { background-color: rgba(var(--fg-rgb),.14); }
-.ow-pop .ow-form { gap: 14px; }
-.ow-pop .ow-input, .ow-pop .ow-tel { height: 44px; border-radius: 14px; }
-.ow-pop .ow-input, .ow-pop .ow-tel-num, .ow-pop .ow-tel-code select { min-height: 0; }
-.ow-pop textarea.ow-input { height: auto; min-height: 88px; padding: 11px 16px; }
-.ow-pop .ow-tel-num:focus, .ow-pop .ow-tel-num:focus-visible, .ow-pop .ow-tel-code select:focus, .ow-pop .ow-tel-code select:focus-visible { outline: none !important; box-shadow: none; }
-@media (min-width: 768px) { .ow-pop { padding: 32px; } .ow-pop-body { padding: 32px; } }
+@media (min-width: 768px) { .ow-pop { padding: 32px; } .ow-pop-body { padding: 32px; } .ow-pop-x { top: 27px; inset-inline-end: 32px; } }
 @media (min-width: 1024px) {
   .ow-pop-box { max-width: 1080px; }
   .ow-pop-photo { display: block; flex: 0 0 40%; background: url(assets/img/875531a9ba3e9921.webp) 45% center / cover no-repeat; }
   .ow-pop-body { padding: 40px; }
+  .ow-pop-x { top: 35px; inset-inline-end: 40px; }
 }
 @keyframes owPopIn { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ow-pop { animation: none; } }
-.ow-bk .ow-form { gap: 14px; }
-.ow-bk .ow-input, .ow-bk .ow-tel { height: 44px; border-radius: 14px; }
-:is(#booking, #enquiry) :is(.ow-input, .ow-tel-num, .ow-tel-code select) { min-height: 0; }
-.ow-bk textarea.ow-input { height: auto; min-height: 88px; padding: 11px 16px; }
-.ow-lab-row { display: flex; align-items: center; gap: 6px; }
-.ow-tip { position: relative; display: inline-flex; }
-.ow-tip-btn { width: 16px; height: 16px; padding: 0; border: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font); font-size: 11px; line-height: 1; font-weight: 600; color: var(--fg); background-color: rgba(var(--fg-rgb),0.14); cursor: help; }
-.ow-tip-box { position: absolute; z-index: 5; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 240px; padding: 8px 12px; border-radius: 10px; font-size: 12px; line-height: 17px; font-weight: 500; color: var(--bg); background-color: var(--fg); box-shadow: 0 8px 24px rgba(0,0,0,.3); opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; pointer-events: none; }
-.ow-tip:hover .ow-tip-box, .ow-tip-btn:focus-visible + .ow-tip-box { opacity: 1; visibility: visible; transition: opacity .15s; }
-.ow-submit { display: flex; flex-direction: column; align-items: stretch; gap: 16px; margin-top: 4px; }
-.ow-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 19px; font-weight: 500; color: rgba(var(--fg-rgb),0.75); cursor: pointer; }
-.ow-consent input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--fg); cursor: pointer; }
-.ow-consent a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
-@media (min-width: 768px) { .ow-submit { flex-direction: row; align-items: center; justify-content: space-between; } .ow-consent { max-width: 340px; } .ow-submit .gx-btn { flex-shrink: 0; } }
 @media (min-width: 768px) { .ow-bk-form { padding: 28px 24px 24px; } }
 @media (min-width: 1024px) {
   .ow-bk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; align-items: stretch; }
   .ow-bk-photo { aspect-ratio: auto; min-height: 100%; background-position: 45% center; }
   .ow-bk-form { padding: 32px; padding-inline-start: 40px; }
 }
-.ow-tel { display: flex; height: 52px; border-radius: 16px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); transition: box-shadow .2s; }
-.ow-tel:focus-within { box-shadow: inset 0 0 0 2px var(--fg); }
 /* one ring around the whole phone field: the code picker and number input inside it draw none of their own */
-:is(#booking, #enquiry) :is(.ow-tel-num, .ow-tel-code select):is(:focus, :focus-visible) { outline: none !important; box-shadow: none; }
-.ow-tel-code { position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 30px 0 14px; font-size: 15px; font-weight: 500; border-inline-end: 1px solid rgba(var(--fg-rgb),0.12); }
-.ow-tel-code .gx-flag { width: 22px; height: 16px; border-radius: 3px; }
-.ow-tel-code::after { content: ""; position: absolute; top: 50%; margin-top: -9px; right: 8px; width: 18px; height: 18px; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; opacity: .7; }
-.ow-tel-code select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
-.ow-tel-num { flex: 1 1 0; min-width: 0; height: 100%; border: 0; background: transparent; padding: 0 16px; font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); outline: none; }
 .ow-formwrap > p { margin: 12px 0 28px; max-width: 640px; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.68); }
 .ow-formwrap > p a { color: var(--fg); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.ow-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.ow-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.ow-field label { font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(var(--fg-rgb),0.7); }
-.ow-input { width: 100%; height: 52px; box-sizing: border-box; border: 0; border-radius: 16px; padding: 0 16px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); -webkit-appearance: none; appearance: none; transition: box-shadow .2s; }
-.ow-input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--fg); }
-textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-height: 22px; resize: vertical; }
-.ow-sel { position: relative; display: block; }
-.ow-sel .ow-input { padding-inline-end: 44px; }
-.ow-sel::after { content: ""; position: absolute; top: 50%; margin-top: -10px; inset-inline-end: 12px; width: 20px; height: 20px; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; pointer-events: none; }
 .ow-hint { font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.6); }
-.ow-form .gx-btn { justify-self: start; }
-.ow-ok { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 18px; margin-bottom: 20px; }
-.ow-ok b { display: block; font-size: 16px; line-height: 22px; font-weight: 600; }
-.ow-ok span span { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.68); }
 @media (min-width: 768px) {
   .ow-grid-2, .ow-grid-3, .ow-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .ow-topics5 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ow-sec { padding-top: 72px; }
   .ow-panel, .ow-sched { padding: 32px; }
+  .ow-track-x { margin: 0 -32px; padding: 8px 32px; }
   .ow-block + .ow-block { margin-top: 72px; }
   .ow-whead { flex-direction: row; align-items: flex-end; justify-content: space-between; }
   .ow-tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ow-sched-car { width: 200px; }
   .ow-acc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 16px 16px; }
   .ow-acc-btn { min-height: 84px; padding: 0 28px; font-size: 20px; }
-  .ow-form { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .ow-f2 { grid-column: span 2; } .ow-f3 { grid-column: span 3; } .ow-f6 { grid-column: 1 / -1; }
+  .ow-f2 { grid-column: span 2; }
   .ow-statement { font-size: 24px; line-height: 36px; }
 }
 @media (min-width: 1024px) {
@@ -343,6 +305,7 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
   .ow-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ow-two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
   .ow-panel, .ow-sched { padding: 40px; }
+  .ow-track-x { margin: 0 -40px; padding: 8px 40px; }
   .ow-h3 { font-size: 28px; line-height: 34px; }
   .ow-block + .ow-block { margin-top: 96px; }
   .ow-planner { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; align-items: start; }
@@ -351,7 +314,6 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
   .ow-model-pic { aspect-ratio: 2 / 1; background-size: auto 72%; background-position: 50% 70%; }
   .ow-sched-top h3 { font-size: 28px; line-height: 34px; }
   .ow-sched-car { width: 260px; }
-  .ow-km { font-size: 24px; line-height: 30px; }
   .ow-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style></helmet>
@@ -368,7 +330,7 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
     <h1><span style="display: var(--en);">Owners</span><span style="display: var(--ar);">الملاك</span></h1>
     <p class="gx-hero-lead"><span style="display: var(--en);">Service, warranty and genuine parts, all in one place.</span><span style="display: var(--ar);">الصيانة والضمان والقطع الأصلية في مكان واحد.</span></p>
     <div class="gx-acts">
-      <button type="button" class="gx-btn gx-btn-p" onClick="{{ openPop }}" aria-haspopup="dialog"><span style="display: var(--en);">Book a service</span><span style="display: var(--ar);">احجز موعد صيانة</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
+      <button type="button" class="gx-btn gx-btn-p" onClick="{{ openBooking }}" aria-haspopup="dialog"><span style="display: var(--en);">Book a service</span><span style="display: var(--ar);">احجز موعد صيانة</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
       <a class="gx-btn gx-btn-g" href="Owners-Warranty.dc.html#roadside"><span style="display: var(--en);">24/7 Roadside assistance</span><span style="display: var(--ar);">المساعدة على الطريق 24/7</span></a>
     </div>
   </section>
@@ -416,24 +378,9 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
     <div class="ow-bk gx-plate">
       <div class="ow-bk-photo" aria-hidden="true"></div>
       <div class="ow-panel ow-bk-form">
-        <h2 class="ow-h3"><span style="display: var(--en);">Book a service</span><span style="display: var(--ar);">احجز موعد صيانة</span></h2>
-        <sc-if value="{{ bookSent }}" hint-placeholder-val="{{ false }}">
-          <div role="status" class="ow-ok gx-plate"><span class="ow-check" aria-hidden="true"></span><span><b><span style="display: var(--en);">Request sent</span><span style="display: var(--ar);">تم إرسال الطلب</span></b><span><span style="display: var(--en);">Thank you. Our team will contact you shortly.</span><span style="display: var(--ar);">شكراً لك. سيتواصل معك فريقنا قريباً.</span></span></span></div>
+        <sc-if value="{{ isBooking }}" hint-placeholder-val="{{ false }}">
+          <dc-import name="GWM Enquiry Form" type="booking" lang="{{ lang }}" hint-size="100%,560px"></dc-import>
         </sc-if>
-        <form class="ow-form" onSubmit="{{ sendBook }}">
-          <div class="ow-field ow-f3"><label for="bk-name"><span style="display: var(--en);">Full name *</span><span style="display: var(--ar);">الاسم الكامل *</span></label><input class="ow-input" id="bk-name" name="name" type="text" required="" autocomplete="name"></div>
-          <div class="ow-field ow-f3"><label for="bk-email"><span style="display: var(--en);">Email</span><span style="display: var(--ar);">البريد الإلكتروني</span></label><input class="ow-input" id="bk-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
-          <div class="ow-field ow-f3"><label for="bk-phone"><span style="display: var(--en);">Phone *</span><span style="display: var(--ar);">رقم الهاتف *</span></label><span class="ow-tel" dir="ltr"><span class="ow-tel-code"><span aria-hidden="true" class="gx-flag" style="background-image: url(assets/flags/{{ bookCode }}.svg);"></span><span aria-hidden="true">{{ bookDial }}</span><select id="bk-code" name="code" aria-label="Country code" onChange="{{ pickCode }}"><sc-for list="{{ dialOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span><input class="ow-tel-num" id="bk-phone" name="phone" type="tel" required="" autocomplete="tel-national" inputmode="tel"></span></div>
-          <sc-for list="{{ bookSelects }}" as="f" hint-placeholder-count="3">
-            <div class="ow-field ow-f3"><label for="{{ f.id }}"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label><span class="ow-sel"><select class="ow-input" id="{{ f.id }}" name="{{ f.id }}" onChange="{{ f.change }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span></div>
-          </sc-for>
-          <div class="ow-field ow-f6"><span class="ow-lab-row"><label for="bk-vin"><span style="display: var(--en);">VIN (vehicle identification number)</span><span style="display: var(--ar);">رقم هيكل المركبة (VIN)</span></label><span class="ow-tip"><button type="button" class="ow-tip-btn" aria-label="VIN help" aria-describedby="bk-vin-hint">i</button><span role="tooltip" class="ow-tip-box" id="bk-vin-hint"><span style="display: var(--en);">Found on your registration card or at the bottom of the windscreen.</span><span style="display: var(--ar);">تجده في استمارة المركبة أو أسفل الزجاج الأمامي.</span></span></span></span><input class="ow-input" id="bk-vin" name="vin" type="text" minlength="17" maxlength="17" placeholder="17 characters" dir="ltr" autocomplete="off"></div>
-          <div class="ow-field ow-f6"><label for="bk-msg"><span style="display: var(--en);">Message</span><span style="display: var(--ar);">الرسالة</span></label><textarea class="ow-input" id="bk-msg" name="message" rows="3"></textarea></div>
-          <div class="ow-f6 ow-submit">
-            <label class="ow-consent"><input type="checkbox" required="" name="consent"><span><span style="display: var(--en);">I agree to the <a href="Privacy-Policy.dc.html">privacy policy</a> and to be contacted about my request.</span><span style="display: var(--ar);">أوافق على <a href="Privacy-Policy.dc.html">سياسة الخصوصية</a> وعلى التواصل معي بخصوص طلبي.</span></span></label>
-            <button class="gx-btn gx-btn-p" type="submit"><span style="display: var(--en);">Submit request</span><span style="display: var(--ar);">إرسال الطلب</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
-          </div>
-        </form>
       </div>
     </div>
   </section>
@@ -457,20 +404,31 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
         <div class="ow-sched-top">
           <div>
             <h3 aria-live="polite"><span style="display: var(--en);">{{ schedTitleEn }}</span><span style="display: var(--ar);">{{ schedTitleAr }}</span></h3>
-            <p class="ow-sub"><span style="display: var(--en);">Every 10,000 km or 12 months.</span><span style="display: var(--ar);">كل 10,000 كم أو 12 شهراً.</span></p>
+            <p class="ow-sub"><span style="display: var(--en);">{{ schedSubEn }}</span><span style="display: var(--ar);">{{ schedSubAr }}</span></p>
           </div>
           <span aria-hidden="true" class="ow-sched-car" style="background-image: {{ schedImg }};"></span>
         </div>
-        <div class="ow-track" role="tablist" aria-label="Service milestones" style="--p: {{ trackP }};">
+        <sc-if value="{{ schedMany }}">
+        <div class="ow-engines" role="group" aria-label="Engine">
+          <sc-for list="{{ schedEngines }}" as="se" hint-placeholder-count="2">
+            <button type="button" class="gx-chip" onClick="{{ se.pick }}" aria-pressed="{{ se.on }}"><span style="display: var(--en);">{{ se.en }}</span><span style="display: var(--ar);">{{ se.ar }}</span></button>
+          </sc-for>
+        </div>
+        </sc-if>
+        <sc-if value="{{ hasSched }}">
+        <div class="ow-track-x">
+        <div class="ow-track" role="tablist" aria-label="Service milestones" style="--p: {{ trackP }}; --n: {{ trackN }};">
           <sc-for list="{{ milestones }}" as="m" hint-placeholder-count="4">
             <button type="button" role="tab" class="ow-node" aria-selected="{{ m.on }}" data-past="{{ m.past }}" onClick="{{ m.pick }}"><span aria-hidden="true" class="ow-dot"></span><span class="ow-km">{{ m.km }}</span><span class="ow-mo"><span style="display: var(--en);">{{ m.en }}</span><span style="display: var(--ar);">{{ m.ar }}</span></span></button>
           </sc-for>
+        </div>
         </div>
         <ul class="ow-tasks" role="tabpanel">
           <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="6">
             <li><span><span style="display: var(--en);">{{ t.en }}</span><span style="display: var(--ar);">{{ t.ar }}</span></span><span class="ow-tag" data-kind="{{ t.kind }}"><span style="display: var(--en);">{{ t.tagEn }}</span><span style="display: var(--ar);">{{ t.tagAr }}</span></span></li>
           </sc-for>
         </ul>
+        </sc-if>
         <p class="ow-note"><span style="display: var(--en);">{{ taskNoteEn }}</span><span style="display: var(--ar);">{{ taskNoteAr }}</span></p>
       </div>
     </div>
@@ -486,13 +444,16 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
     <div class="ow-two">
       <div class="ow-panel gx-plate" data-name="Replacement intervals">
         <h3 class="ow-h3"><span style="display: var(--en);">When to replace parts</span><span style="display: var(--ar);">متى تستبدل القطع</span></h3>
+        <p class="ow-sub"><span style="display: var(--en);">{{ partsForEn }}</span><span style="display: var(--ar);">{{ partsForAr }}</span></p>
+        <sc-if value="{{ hasSched }}">
         <ul class="ow-list" aria-label="Recommended replacement intervals">
-          <li class="ow-list-h" aria-hidden="true"><span><span style="display: var(--en);">Part</span><span style="display: var(--ar);">القطعة</span></span><span><span style="display: var(--en);">Replace every</span><span style="display: var(--ar);">الاستبدال كل</span></span></li>
+          <li class="ow-list-h" aria-hidden="true"><span><span style="display: var(--en);">Part</span><span style="display: var(--ar);">القطعة</span></span><span><span style="display: var(--en);">Interval</span><span style="display: var(--ar);">الفترة</span></span></li>
           <sc-for list="{{ parts }}" as="p" hint-placeholder-count="9">
             <li><span><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span><span><span style="display: var(--en);">{{ p.ien }}</span><span style="display: var(--ar);">{{ p.iar }}</span></span></li>
           </sc-for>
         </ul>
-        <p class="ow-note"><span style="display: var(--en);">Hot, dusty conditions count as severe use: filters and fluids may need changing sooner. Your owner's manual has the exact schedule for your model.</span><span style="display: var(--ar);">تُعد الظروف الحارة والمغبرة استخداماً شاقاً، وقد تحتاج الفلاتر والسوائل إلى تغيير أبكر. يتضمن دليل المالك الجدول الدقيق لطرازك.</span></p>
+        </sc-if>
+        <p class="ow-note"><span style="display: var(--en);">Hot, dusty conditions count as severe use: filters and fluids may need changing sooner. Your service booklet has the full schedule for your vehicle.</span><span style="display: var(--ar);">تُعد الظروف الحارة والمغبرة استخداماً شاقاً، وقد تحتاج الفلاتر والسوائل إلى تغيير أبكر. يتضمن دفتر الصيانة الجدول الكامل لسيارتك.</span></p>
       </div>
       <div class="ow-panel gx-plate" data-name="Routine inspection">
         <h3 class="ow-h3"><span style="display: var(--en);">Multi-point inspection</span><span style="display: var(--ar);">فحص متعدد النقاط</span></h3>
@@ -730,26 +691,9 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
     <div class="ow-bk ow-bk-alt gx-plate">
       <div class="ow-bk-photo" aria-hidden="true"></div>
       <div class="ow-panel ow-bk-form">
-        <div>
-          <h2 class="ow-h3"><span style="display: var(--en);">Contact GWM</span><span style="display: var(--ar);">تواصل مع GWM</span></h2>
-          <p class="ow-sub"><span style="display: var(--en);">For complaints or suggestions, please write to us below or email </span><span style="display: var(--ar);">للشكاوى أو الاقتراحات، يرجى مراسلتنا أدناه أو عبر البريد </span><a href="mailto:gwm@gwm.cn" class="ow-mailto">gwm@gwm.cn</a></p>
-        </div>
-        <sc-if value="{{ enqSent }}" hint-placeholder-val="{{ false }}">
-          <div role="status" class="ow-ok gx-plate"><span class="ow-check" aria-hidden="true"></span><span><b><span style="display: var(--en);">Request sent</span><span style="display: var(--ar);">تم إرسال الطلب</span></b><span><span style="display: var(--en);">Thank you. Our team will contact you shortly.</span><span style="display: var(--ar);">شكراً لك. سيتواصل معك فريقنا قريباً.</span></span></span></div>
+        <sc-if value="{{ isEnquiry }}" hint-placeholder-val="{{ false }}">
+          <dc-import name="GWM Enquiry Form" type="feedback" lang="{{ lang }}" hint-size="100%,560px"></dc-import>
         </sc-if>
-        <form class="ow-form" onSubmit="{{ sendEnq }}">
-          <div class="ow-field ow-f3"><label for="enq-name"><span style="display: var(--en);">Full name *</span><span style="display: var(--ar);">الاسم الكامل *</span></label><input class="ow-input" id="enq-name" name="name" type="text" required="" autocomplete="name"></div>
-          <div class="ow-field ow-f3"><label for="enq-email"><span style="display: var(--en);">Email *</span><span style="display: var(--ar);">البريد الإلكتروني *</span></label><input class="ow-input" id="enq-email" name="email" type="email" required="" autocomplete="email" dir="ltr"></div>
-          <div class="ow-field ow-f3"><label for="enq-mobile"><span style="display: var(--en);">Mobile number *</span><span style="display: var(--ar);">رقم الجوال *</span></label><span class="ow-tel" dir="ltr"><span class="ow-tel-code"><span aria-hidden="true" class="gx-flag" style="background-image: url(assets/flags/{{ enqCode }}.svg);"></span><span aria-hidden="true">{{ enqDial }}</span><select id="enq-code" name="code" aria-label="Country code" onChange="{{ pickEnqCode }}"><sc-for list="{{ enqDialOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span><input class="ow-tel-num" id="enq-mobile" name="mobile" type="tel" required="" autocomplete="tel-national" inputmode="tel"></span></div>
-          <sc-for list="{{ enqSelects }}" as="f" hint-placeholder-count="2">
-            <div class="ow-field {{ f.cls }}"><label for="{{ f.id }}"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label><span class="ow-sel"><select class="ow-input" id="{{ f.id }}" name="{{ f.id }}" onChange="{{ f.change }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span></div>
-          </sc-for>
-          <div class="ow-field ow-f6"><label for="enq-msg"><span style="display: var(--en);">Message *</span><span style="display: var(--ar);">الرسالة *</span></label><textarea class="ow-input" id="enq-msg" name="message" required="" rows="3"></textarea></div>
-          <div class="ow-f6 ow-submit">
-            <label class="ow-consent"><input type="checkbox" required="" name="consent"><span><span style="display: var(--en);">I agree to the <a href="Privacy-Policy.dc.html">privacy policy</a> and to be contacted about my request.</span><span style="display: var(--ar);">أوافق على <a href="Privacy-Policy.dc.html">سياسة الخصوصية</a> وعلى التواصل معي بخصوص طلبي.</span></span></label>
-            <button class="gx-btn gx-btn-p" type="submit"><span style="display: var(--en);">Send message</span><span style="display: var(--ar);">إرسال الرسالة</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
-          </div>
-        </form>
       </div>
     </div>
   </section>
@@ -780,30 +724,11 @@ textarea.ow-input { height: auto; min-height: 140px; padding: 14px 16px; line-he
 </sc-if>
 <sc-if value="{{ popOpen }}" hint-placeholder-val="{{ false }}">
   <div class="ow-pop" onClick="{{ popBackdrop }}">
-    <div class="ow-pop-box" role="dialog" aria-modal="true" aria-labelledby="pp-title">
+    <div class="ow-pop-box" role="dialog" aria-modal="true" aria-labelledby="gf-h">
       <div class="ow-pop-photo" aria-hidden="true"></div>
       <div class="ow-pop-body">
-        <div class="ow-pop-head">
-          <h2 class="ow-h3" id="pp-title"><span style="display: var(--en);">Send a request</span><span style="display: var(--ar);">أرسل طلباً</span></h2>
-          <button type="button" class="ow-pop-x" onClick="{{ closePop }}" aria-label="Close"><span aria-hidden="true" class="ow-ic" style="--i: url(assets/icons/close.svg);"></span></button>
-        </div>
-            <sc-if value="{{ popSent }}" hint-placeholder-val="{{ false }}">
-              <div role="status" class="ow-ok gx-plate"><span class="ow-check" aria-hidden="true"></span><span><b><span style="display: var(--en);">Request sent</span><span style="display: var(--ar);">تم إرسال الطلب</span></b><span><span style="display: var(--en);">Thank you. Our team will contact you shortly.</span><span style="display: var(--ar);">شكراً لك. سيتواصل معك فريقنا قريباً.</span></span></span></div>
-            </sc-if>
-            <form class="ow-form" onSubmit="{{ sendPop }}">
-              <div class="ow-field ow-f3"><label for="pp-name"><span style="display: var(--en);">Full name *</span><span style="display: var(--ar);">الاسم الكامل *</span></label><input class="ow-input" id="pp-name" name="name" type="text" required="" autocomplete="name"></div>
-              <div class="ow-field ow-f3"><label for="pp-email"><span style="display: var(--en);">Email</span><span style="display: var(--ar);">البريد الإلكتروني</span></label><input class="ow-input" id="pp-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
-              <div class="ow-field ow-f3"><label for="pp-phone"><span style="display: var(--en);">Phone *</span><span style="display: var(--ar);">رقم الهاتف *</span></label><span class="ow-tel" dir="ltr"><span class="ow-tel-code"><span aria-hidden="true" class="gx-flag" style="background-image: url(assets/flags/{{ bookCode }}.svg);"></span><span aria-hidden="true">{{ bookDial }}</span><select id="pp-code" name="code" aria-label="Country code" onChange="{{ pickCode }}"><sc-for list="{{ dialOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span><input class="ow-tel-num" id="pp-phone" name="phone" type="tel" required="" autocomplete="tel-national" inputmode="tel"></span></div>
-              <sc-for list="{{ popSelects }}" as="f" hint-placeholder-count="3">
-                <div class="ow-field ow-f3"><label for="{{ f.id }}"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label><span class="ow-sel"><select class="ow-input" id="{{ f.id }}" name="{{ f.id }}" onChange="{{ f.change }}"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span></div>
-              </sc-for>
-              <div class="ow-field ow-f6"><span class="ow-lab-row"><label for="pp-vin"><span style="display: var(--en);">VIN (vehicle identification number)</span><span style="display: var(--ar);">رقم هيكل المركبة (VIN)</span></label><span class="ow-tip"><button type="button" class="ow-tip-btn" aria-label="VIN help" aria-describedby="pp-vin-hint">i</button><span role="tooltip" class="ow-tip-box" id="pp-vin-hint"><span style="display: var(--en);">Found on your registration card or at the bottom of the windscreen.</span><span style="display: var(--ar);">تجده في استمارة المركبة أو أسفل الزجاج الأمامي.</span></span></span></span><input class="ow-input" id="pp-vin" name="vin" type="text" minlength="17" maxlength="17" placeholder="17 characters" dir="ltr" autocomplete="off"></div>
-              <div class="ow-field ow-f6"><label for="pp-msg"><span style="display: var(--en);">Message</span><span style="display: var(--ar);">الرسالة</span></label><textarea class="ow-input" id="pp-msg" name="message" rows="3"></textarea></div>
-              <div class="ow-f6 ow-submit">
-                <label class="ow-consent"><input type="checkbox" required="" name="consent"><span><span style="display: var(--en);">I agree to the <a href="Privacy-Policy.dc.html">privacy policy</a> and to be contacted about my request.</span><span style="display: var(--ar);">أوافق على <a href="Privacy-Policy.dc.html">سياسة الخصوصية</a> وعلى التواصل معي بخصوص طلبي.</span></span></label>
-                <button class="gx-btn gx-btn-p" type="submit"><span style="display: var(--en);">Submit request</span><span style="display: var(--ar);">إرسال الطلب</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
-              </div>
-            </form>
+        <button type="button" class="ow-pop-x" onClick="{{ closePop }}" aria-label="Close"><span aria-hidden="true" class="ow-ic" style="--i: url(assets/icons/close.svg);"></span></button>
+        <dc-import name="GWM Enquiry Form" type="{{ popType }}" lang="{{ lang }}" hint-size="100%,560px"></dc-import>
       </div>
     </div>
   </div>
@@ -824,7 +749,7 @@ const OWN_TITLE = { care: 'GWM — GWM Care', booking: 'GWM — Service booking'
 class Component extends DCLogic {
   state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, mIdx: 0, eIdx: 0, fit: 'V7', fitBrand: 'haval', manualBrand: 'all', warrBrand: 'all',
     wOpen: { cover: false, notcover: false, claim: false }, vin: '', vinChecked: false, vinError: false,
-    bookCountry: 'ae', bookCode: 'ae', bookSent: false, popOpen: false, popSent: false, schedBrand: 'haval', schedModel: 'H6', enqCountry: 'ae', enqSent: false };
+    popOpen: false, popType: 'service', schedBrand: 'haval', schedModel: 'H6', schedEngine: null };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
@@ -835,19 +760,20 @@ class Component extends DCLogic {
     if (h) this._goTo(h);
   }
   componentWillUnmount() { clearInterval(this._goT); document.removeEventListener('keydown', this._onPopKey); document.body.style.overflow = ''; }
+  openPop(popType) { this._popFrom = document.activeElement; this.setState({ popOpen: true, popType }); }
   closePop() { this.setState({ popOpen: false }); }
-  // Request popup: lock page scroll, focus the first field, Esc closes, Tab stays inside, focus returns to the CTA button
+  // Request popup: lock page scroll, focus the close button, Esc closes, Tab stays inside, focus returns to the CTA button
   _popOpened(on) {
     document.body.style.overflow = on ? 'hidden' : '';
     if (on) {
       this._onPopKey = (e) => { const box = document.querySelector('.ow-pop-box'); if (!box) return;
-        if (e.key === 'Escape') { e.preventDefault(); this.closePop(); return; }
+        if (e.key === 'Escape') { if (!e.defaultPrevented) { e.preventDefault(); this.closePop(); } return; } // an open models list closes first
         if (e.key !== 'Tab') return;
         const f = [...box.querySelectorAll('button, a[href], input, select, textarea')].filter(el => el.offsetParent !== null); if (!f.length) return;
         const first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } };
       document.addEventListener('keydown', this._onPopKey);
-      requestAnimationFrame(() => { const n = document.getElementById('pp-name'); if (n) n.focus(); });
+      requestAnimationFrame(() => { const n = document.querySelector('.ow-pop-x'); if (n) n.focus(); });
     } else {
       document.removeEventListener('keydown', this._onPopKey);
       if (this._popFrom && this._popFrom.focus) this._popFrom.focus();
@@ -876,7 +802,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const { warrBrand } = this.state;
-    const { theme, lang, mIdx, eIdx, fit, fitBrand, manualBrand, wOpen, vin, vinChecked, vinError, bookCountry, bookCode, bookSent, popOpen, popSent, schedBrand, schedModel, enqCountry, enqSent } = this.state;
+    const { theme, lang, mIdx, eIdx, fit, fitBrand, manualBrand, wOpen, vin, vinChecked, vinError, popOpen, schedBrand, schedModel, schedEngine } = this.state;
     const F = (en, ar, extra) => ({ en, ar, ...(extra || {}) });
     const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
     const chip = (on) => ({ bg: on ? 'var(--fg)' : 'transparent', ring: on ? 'none' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.25)', color: on ? 'var(--bg)' : 'var(--fg)' }); // hidden Owner's manuals block
@@ -920,13 +846,13 @@ class Component extends DCLogic {
       F('Customer support', 'دعم العملاء', { icon: 'ic-headset', bg: img('360f502390386123.jpg', 'center 70% / cover'), den: 'Dedicated assistance through our authorised network.', dar: 'مساعدة مخصصة عبر شبكتنا المعتمدة.' }),
     ];
 
-    const COUNTRIES = [['ae', 'United Arab Emirates', 'الإمارات العربية المتحدة', '+971'], ['sa', 'Saudi Arabia', 'السعودية', '+966'], ['kw', 'Kuwait', 'الكويت', '+965'], ['bh', 'Bahrain', 'البحرين', '+973'], ['om', 'Oman', 'عُمان', '+968'],
-      ['qa', 'Qatar', 'قطر', '+974'], ['lb', 'Lebanon', 'لبنان', '+961'], ['iq', 'Iraq', 'العراق', '+964'], ['jo', 'Jordan', 'الأردن', '+962'], ['sy', 'Syria', 'سوريا', '+963']];
 
-    const schedBrands = BRANDS.map(([id, label]) => ({ label, on: String(schedBrand === id), pick: () => { const first = MODELS.find(m => m[0] === id); this.setState({ schedBrand: id, schedModel: first ? first[2] : null, mIdx: 0 }); }, ...LOGO(id) }));
+    const trackStart = () => { const t = document.querySelector('.ow-track-x'); if (t) t.scrollLeft = 0; };
+    const schedBrands = BRANDS.map(([id, label]) => ({ label, on: String(schedBrand === id), pick: () => { const first = MODELS.find(m => m[0] === id); this.setState({ schedBrand: id, schedModel: first ? first[2] : null, schedEngine: null, mIdx: 0 }); trackStart(); }, ...LOGO(id) }));
     const schedModels = MODELS.filter(m => m[0] === schedBrand).map(([id, brand, name, f]) => ({ brand, name, img: f ? `url(assets/img/${f})` : 'none', empty: String(!f), ...LOGO(id),
-      on: String(name === schedModel), pick: () => this.setState({ schedModel: name, mIdx: 0 }) }));
+      on: String(name === schedModel), pick: () => { this.setState({ schedModel: name, schedEngine: null, mIdx: 0 }); trackStart(); } }));
     const curModel = MODELS.find(m => m[2] === schedModel) || MODELS[2];
+    const curName = `${curModel[1]} ${curModel[2].replace(/^(Tank|Ora|Poer|Wingle) ?/, '')}`.trim();
 
     const W = (en, ar, ven, vAr) => ({ en, ar, ven, var: vAr });
     const VW = (y, km) => W('Vehicle warranty', 'ضمان المركبة', `${y} years / ${km} km`, `${y} سنوات / ${km} كم`);
@@ -947,53 +873,22 @@ class Component extends DCLogic {
     ].map((k, i) => ({ ...k, n: i + 1 }));
     const roadsideChips = [F('Towing to nearest GWM centre', 'السحب إلى أقرب مركز GWM', { icon: 'ic-truck' }), F('Battery jump start', 'تشغيل البطارية', { icon: 'ic-battery' }), F('Flat tyre change', 'تغيير الإطار المثقوب', { icon: 'ic-wrench' })];
 
-    const opt = (arr) => arr.map(([v, label]) => ({ v, label }));
-    // Contact us: the one unified contact form (complaints and suggestions to GWM); topic is a dropdown
-    const enqSelects = [
-      { id: 'enq-country', cls: 'ow-f3', en: 'Country', ar: 'الدولة', options: COUNTRIES.map(c => ({ v: c[0], label: lang === 'ar' ? c[2] : c[1], sel: c[0] === enqCountry })), change: (e) => this.setState({ enqCountry: e.target.value, enqCode: e.target.value }) },
-      { id: 'enq-topic', cls: 'ow-f6', en: 'Topic', ar: 'الموضوع', options: opt(lang === 'ar' ? [['general', 'استفسار عام'], ['feedback', 'ملاحظات'], ['suggestion', 'اقتراح'], ['complaint', 'شكوى']] : [['general', 'General enquiry'], ['feedback', 'Feedback'], ['suggestion', 'Suggestion'], ['complaint', 'Complaint']]), change: () => {} },
-    ];
-    const enqDial = (COUNTRIES.find(c => c[0] === (this.state.enqCode || enqCountry)) || COUNTRIES[0])[3];
-    const enqDialOpts = COUNTRIES.map(c => ({ v: c[0], label: `${lang === 'ar' ? c[2] : c[1]} (${c[3]})`, sel: c[0] === (this.state.enqCode || enqCountry) }));
-    // Service booking: one universal request form (request type preset to a service booking)
-    const bookSelects = [
-      { id: 'bk-country', en: 'Country', ar: 'الدولة', options: COUNTRIES.map(c => ({ v: c[0], label: lang === 'ar' ? c[2] : c[1], sel: c[0] === bookCountry })), change: (e) => this.setState({ bookCountry: e.target.value, bookCode: e.target.value }) },
-      { id: 'bk-type', en: 'Request type', ar: 'نوع الطلب', options: opt(lang === 'ar' ? [['booking', 'حجز صيانة'], ['service', 'استفسار خدمة'], ['parts', 'استفسار قطع غيار'], ['complaint', 'شكوى خدمة'], ['other', 'أخرى']] : [['booking', 'Service booking'], ['service', 'Service Enquiry'], ['parts', 'Parts Enquiry'], ['complaint', 'Service Complaint'], ['other', 'Others']]), change: () => {} },
-      { id: 'bk-model', en: 'Vehicle model', ar: 'طراز المركبة', options: opt([['', lang === 'ar' ? 'اختر الطراز' : 'Select model'], ...MODELS.map(m => [m[2], `${m[1]} ${m[2]}`])]), change: () => {} },
-    ];
-    const bookDial = (COUNTRIES.find(c => c[0] === bookCode) || COUNTRIES[0])[3];
-    const dialOpts = COUNTRIES.map(c => ({ v: c[0], label: `${lang === 'ar' ? c[2] : c[1]} (${c[3]})`, sel: c[0] === bookCode }));
-
     // ---- US-5.1
-    // ---- US-5.2 milestones (indicative schedule, to be confirmed per model)
-    const R = (en, ar) => ({ en, ar, kind: 'R' }), I = (en, ar) => ({ en, ar, kind: 'I' });
-    const base = [R('Engine oil & oil filter', 'زيت المحرك وفلتر الزيت'), R('Cabin air filter', 'فلتر هواء المقصورة'), I('Brakes, pads & discs', 'المكابح والفحمات والأقراص'), I('Tyres: pressure, wear & rotation', 'الإطارات: الضغط والتآكل والتدوير'), I('Fluids & leaks', 'السوائل والتسريبات'), I('Diagnostic system scan', 'فحص النظام التشخيصي')];
-    const MS = [
-      { km: '10K', en: '12 mo', ar: '12 شهراً', tasks: base },
-      { km: '20K', en: '24 mo', ar: '24 شهراً', tasks: [...base, R('Engine air filter', 'فلتر هواء المحرك'), I('Drive belt', 'سير الملحقات')] },
-      { km: '40K', en: '48 mo', ar: '48 شهراً', tasks: [...base, R('Engine air filter', 'فلتر هواء المحرك'), R('Spark plugs', 'شمعات الإشعال'), R('Brake fluid', 'سائل المكابح'), I('Suspension & steering', 'التعليق والتوجيه')] },
-      { km: '80K', en: '96 mo', ar: '96 شهراً', tasks: [...base, R('Engine air filter', 'فلتر هواء المحرك'), R('Spark plugs', 'شمعات الإشعال'), R('Brake fluid', 'سائل المكابح'), R('Coolant', 'سائل التبريد'), R('Drive belt', 'سير الملحقات')] },
-    ];
-    const milestones = MS.map((m, i) => ({ ...m, on: String(i === mIdx), past: String(i <= mIdx), pick: () => this.setState({ mIdx: i }),
-      bg: i === mIdx ? 'var(--fg)' : 'transparent', color: i === mIdx ? 'var(--bg)' : 'var(--fg)' }));
-    const tasks = MS[mIdx].tasks.map(t => t.kind === 'R'
-      ? { ...t, tagEn: 'Replace', tagAr: 'استبدال', bg: 'var(--accent-strong)', ring: 'none', color: 'rgb(255,255,255)' }
-      : { ...t, tagEn: 'Inspect', tagAr: 'فحص', bg: 'transparent', ring: 'inset 0 0 0 1px rgba(var(--fg-rgb),0.3)', color: 'var(--fg)' });
-    const kmFull = ['10,000', '20,000', '40,000', '80,000'][mIdx];
-    const taskNoteEn = `${kmFull} km service · about ${[1.5, 2, 3, 3.5][mIdx]} hours at the dealer`;
-    const taskNoteAr = `صيانة ${kmFull} كم · نحو ${[1.5, 2, 3, 3.5][mIdx]} ساعة لدى الوكيل`;
-
-    const parts = [
-      F('Engine oil & filter', 'زيت المحرك والفلتر', { ien: '10,000 km / 12 months', iar: '10,000 كم / 12 شهراً' }),
-      F('Cabin air filter', 'فلتر هواء المقصورة', { ien: '10,000 km / 12 months', iar: '10,000 كم / 12 شهراً' }),
-      F('Engine air filter', 'فلتر هواء المحرك', { ien: '20,000 km', iar: '20,000 كم' }),
-      F('Spark plugs', 'شمعات الإشعال', { ien: '40,000 km', iar: '40,000 كم' }),
-      F('Brake fluid', 'سائل المكابح', { ien: '40,000 km / 2 years', iar: '40,000 كم / سنتان' }),
-      F('Drive belt', 'سير الملحقات', { ien: 'Inspect 20,000 km, replace 80,000 km', iar: 'فحص 20,000 كم، استبدال 80,000 كم' }),
-      F('Coolant', 'سائل التبريد', { ien: '80,000 km / 4 years', iar: '80,000 كم / 4 سنوات' }),
-      F('Wiper blades', 'شفرات المساحات', { ien: '12 months', iar: '12 شهراً' }),
-      F('12 V battery', 'بطارية 12 فولت', { ien: 'Test every service', iar: 'فحص في كل صيانة' }),
-    ];
+    // ---- US-5.2 service schedule per model and engine, from service.js
+    const SVC = window.GWM_SERVICE;
+    const engines = SVC ? SVC.of(curModel[2]) : [];
+    const sched = engines.find(v => v.id === schedEngine) || engines[0] || null;
+    const schedEngines = engines.map(v => ({ en: v.en, ar: v.ar, on: String(v === sched), pick: () => { this.setState({ schedEngine: v.id, mIdx: 0 }); trackStart(); } }));
+    const TAG = { R: ['Replace', 'استبدال'], C: ['Clean', 'تنظيف'], L: ['Lubricate', 'تشحيم'], I: ['Inspect', 'فحص'] };
+    const milestones = !sched ? [] : sched.km.map((k, i) => ({ km: `${k}K`, en: `${sched.mo[i]} mo`, ar: `${sched.mo[i]} ${sched.mo[i] < 11 ? 'أشهر' : 'شهراً'}`, on: String(i === mIdx), past: String(i <= mIdx),
+      pick: (e) => { this.setState({ mIdx: i }); e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } }));
+    const tasks = !sched ? [] : SVC.tasks(sched, mIdx).map(t => ({ ...t, tagEn: TAG[t.kind][0], tagAr: TAG[t.kind][1] }));
+    const parts = !sched ? [] : SVC.intervals(sched);
+    const schedSub = sched ? SVC.summary(sched) : { en: 'Schedule to be confirmed.', ar: 'سيتم تأكيد الجدول.' };
+    const taskNoteEn = sched ? 'Fluids, belts and other parts with their own interval are listed below.' : 'Your GWM dealer can confirm the service intervals for this model.';
+    const taskNoteAr = sched ? 'السوائل والسيور والقطع الأخرى ذات الفترات الخاصة مدرجة أدناه.' : 'يمكن لوكيل GWM تأكيد فترات الصيانة لهذا الطراز.';
+    const partsForEn = !sched ? `${curName}: to be confirmed by your GWM dealer.` : engines.length > 1 ? `${curName}, ${sched.en}` : curName;
+    const partsForAr = !sched ? `${curName}: يؤكدها وكيل GWM.` : engines.length > 1 ? `${curName}، ${sched.ar}` : curName;
     const inspections = [
       F('Brakes', 'المكابح'), F('Steering & suspension', 'التوجيه والتعليق'), F('Tyres & wheels', 'الإطارات والعجلات'), F('Lights & signals', 'الأضواء والإشارات'),
       F('Battery & charging', 'البطارية والشحن'), F('Fluid levels', 'مستويات السوائل'), F('Underbody & exhaust', 'أسفل الهيكل والعادم'), F('Hybrid system', 'النظام الهجين'),
@@ -1100,15 +995,14 @@ class Component extends DCLogic {
       quick: quick.map(q => { const k = this._subOf(q.href.slice(1)), t = OWN_TOPIC[k]; return { ...q, k, den: t.sub[0], dar: t.sub[1],
         href: OWN_PAGE[k], cur: k === this._view() ? 'page' : 'false' }; }),
       subOn: this._view() !== 'hub',
-      trackP: String(mIdx / 3), schedImg: curModel[3] ? `url(assets/img/${curModel[3]})` : 'none', popOpen, popSent, popSelects: bookSelects.map(f => ({ ...f, id: f.id.replace('bk-', 'pp-') })),
-      openPop: () => { this._popFrom = document.activeElement; this.setState({ popOpen: true, popSent: false }); },
+      trackP: String(sched ? mIdx / (sched.km.length - 1) : 0), trackN: String(sched ? sched.km.length : 1), hasSched: !!sched, schedMany: engines.length > 1, schedEngines, schedSubEn: schedSub.en, schedSubAr: schedSub.ar, partsForEn, partsForAr, schedImg: curModel[3] ? `url(assets/img/${curModel[3]})` : 'none', popOpen,
+      openPop: () => this.openPop('service'), openBooking: () => this.openPop('booking'), popType: this.state.popType,
       closePop: () => this.closePop(),
       popBackdrop: (e) => { if (e.target === e.currentTarget) this.closePop(); },
-      sendPop: (e) => { e.preventDefault(); this.setState({ popSent: true }); try { e.target.reset(); } catch (err) {} },
-      careCards, bookSelects, bookDial, bookCode, dialOpts, pickCode: (e) => this.setState({ bookCode: e.target.value }), bookSent, sendBook: (e) => { e.preventDefault(); this.setState({ bookSent: true }); try { e.target.reset(); } catch (err) {} }, milestones, tasks, taskNoteEn, taskNoteAr, parts,
-      schedBrands, schedModels, schedTitleEn: `Service schedule: ${curModel[1]} ${curModel[2]}`, schedTitleAr: `جدول الصيانة: ${curModel[1]} ${curModel[2]}`,
-      modelWarranty, warrBrands, keepValid, roadsideChips, enqSelects, enqDial, enqDialOpts, enqCode: this.state.enqCode || enqCountry, pickEnqCode: (e) => this.setState({ enqCode: e.target.value }), enqSent,
-      sendEnq: (e) => { e.preventDefault(); this.setState({ enqSent: true }); try { e.target.reset(); } catch (err) {} },
+      isBooking: this._view() === 'booking', isEnquiry: this._view() === 'enquiry',
+      careCards, milestones, tasks, taskNoteEn, taskNoteAr, parts,
+      schedBrands, schedModels, schedTitleEn: `Service schedule: ${curName}`, schedTitleAr: `جدول الصيانة: ${curName}`,
+      modelWarranty, warrBrands, keepValid, roadsideChips,
       inspections: inspections.map((x, i) => ({ ...x, num: String(i + 1).padStart(2, '0'), den: [
         ['Pads, discs and fluid', 'الفحمات والأقراص والسائل'], ['Joints, shocks and alignment', 'المفاصل والمساعدات والمزانية'], ['Tread, pressure and damage', 'النقشة والضغط والأضرار'], ['Every exterior lamp', 'جميع الأضواء الخارجية'],
         ['Health test and terminals', 'فحص الحالة والأقطاب'], ['Oil, coolant, brake and washer', 'الزيت والتبريد والمكابح والغسيل'], ['Leaks, mounts and heat shields', 'التسربات والمساند والدروع الحرارية'], ['HV battery and cooling', 'بطارية الجهد العالي والتبريد'],

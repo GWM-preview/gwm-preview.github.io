@@ -45,7 +45,7 @@
         </sc-if>
         <sc-if value="{{ hasPtBar }}" hint-placeholder-val="{{ false }}">
           <div class="gx-bar" role="group" aria-label="Powertrain">
-            <sc-for list="{{ ptChips }}" as="c" hint-placeholder-count="3">
+            <sc-for list="{{ ptChips }}" as="c" hint-placeholder-count="4">
               <button type="button" class="gx-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span><i>{{ c.n }}</i></button>
             </sc-for>
           </div>
@@ -174,7 +174,7 @@ class Component extends DCLogic {
       modelsWordEn: word(MODELS.length, 'Model', 'Models'), bodyWordEn: word(bodies.length, 'Body type', 'Body types'), ptWordEn: word(pts.length, 'Powertrain', 'Powertrains'),
       hasFilters: hasBodyBar || hasPtBar, hasBodyBar, hasPtBar,
       bodyChips: [['', 'All', 'الكل']].concat(bodies.map(id => [id, G.BODIES[id][0], G.BODIES[id][1]])).map(([id, en, a]) => ({ en, ar: a, on: id === body, n: count(id, pt), pick: () => this.setState({ body: id }) })),
-      ptChips: pts.map(id => ({ en: G.PTS[id][0], ar: G.PTS[id][1], on: id === pt, n: count(body, id), pick: () => this.setState({ pt: id === pt ? '' : id }) })),
+      ptChips: [['', 'All', 'الكل']].concat(pts.map(id => [id, G.PTS[id][0], G.PTS[id][1]])).map(([id, en, a]) => ({ en, ar: a, on: id === pt, n: count(body, id), pick: () => this.setState({ pt: id }) })),
       countEn: `${n} ${word(n, 'model', 'models')}`, countAr: `${n} طراز`,
       noMatch: n === 0, shownN: String(n),
       cards: shown.map(m => ({ name: m.name, img: m.img, href: m.href, label: `Explore ${m.full}`,

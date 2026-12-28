@@ -41,7 +41,7 @@ class Component extends DCLogic {
       'Fleet Solutions Overview': 'Fleet-Business.dc.html', 'Fleet Sales Enquiry': 'Fleet-Sales-Enquiry.dc.html', 'Government & Public Sector': 'Fleet-Government.dc.html',
       'Service Booking': 'Owners-Service-Booking.dc.html', 'Warranty': 'Owners-Warranty.dc.html', 'Genuine Parts': 'Owners-Genuine-Parts.dc.html',
       "Owner's Manuals": 'Owners-Aftersales.dc.html', 'GWM Care': 'Owners-GWM-Care.dc.html',
-      'Contact Us': 'Contact.dc.html', 'Feedback & Complaints': 'Contact.dc.html#contact-form', 'Customer Service': 'Contact.dc.html' };
+      'Contact Us': 'Contact.dc.html', 'Feedback & Complaints': 'Contact.dc.html?type=feedback#contact-form', 'Customer Service': 'Contact.dc.html' };
     const L = (en, ar, ls) => ({ en, ar, ls: ls ? `calc(${ls}px * var(--ls))` : 'normal', href: PAGES[en] || (en === 'Haval' ? 'Haval.dc.html' : ['Tank', 'Wey', 'Ora', 'Poer', 'Wingle'].includes(en) ? 'Brand.dc.html?b=' + en.toLowerCase() : '#') });
     const border = '1px solid rgba(var(--fg-rgb),0.2)';
     return {

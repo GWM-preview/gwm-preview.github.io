@@ -168,15 +168,15 @@
             </div>
             <div class="cr-field">
               <label for="cr-name"><span style="display: var(--en);">Full name</span><span style="display: var(--ar);">الاسم الكامل</span></label>
-              <input id="cr-name" class="cr-input" type="text" autocomplete="name" dir="auto" required>
+              <input id="cr-name" class="cr-input" type="text" autocomplete="name" dir="auto" required="{{ true }}">
             </div>
             <div class="cr-field">
               <label for="cr-email"><span style="display: var(--en);">Email</span><span style="display: var(--ar);">البريد الإلكتروني</span></label>
-              <input id="cr-email" class="cr-input" type="email" autocomplete="email" dir="ltr" required>
+              <input id="cr-email" class="cr-input" type="email" autocomplete="email" dir="ltr" required="{{ true }}">
             </div>
             <div class="cr-field">
               <label for="cr-phone"><span style="display: var(--en);">Mobile number</span><span style="display: var(--ar);">رقم الجوال</span></label>
-              <input id="cr-phone" class="cr-input" type="tel" autocomplete="tel" dir="ltr" required>
+              <input id="cr-phone" class="cr-input" type="tel" autocomplete="tel" dir="ltr" required="{{ true }}">
             </div>
             <div class="cr-field">
               <label for="cr-link"><span style="display: var(--en);">LinkedIn profile (optional)</span><span style="display: var(--ar);">ملف LinkedIn (اختياري)</span></label>
@@ -184,11 +184,11 @@
             </div>
             <div class="cr-field cr-f2">
               <label for="cr-cv"><span style="display: var(--en);">CV (PDF or Word, up to 5 MB)</span><span style="display: var(--ar);">السيرة الذاتية (PDF أو Word، حتى 5 ميغابايت)</span></label>
-              <input id="cr-cv" class="cr-input cr-file" type="file" accept=".pdf,.doc,.docx" required>
+              <input id="cr-cv" class="cr-input cr-file" type="file" accept=".pdf,.doc,.docx" required="{{ true }}">
             </div>
             <div class="cr-submit cr-f2">
               <label class="cr-consent">
-                <input type="checkbox" required>
+                <input type="checkbox" required="{{ true }}">
                 <span><span style="display: var(--en);">I agree that GWM may store my application and contact me about suitable roles, as described in the</span><span style="display: var(--ar);">أوافق على أن تحتفظ GWM بطلبي وتتواصل معي بخصوص الوظائف المناسبة، وفق</span> <a href="Privacy-Policy.dc.html"><span style="display: var(--en);">Privacy Policy</span><span style="display: var(--ar);">سياسة الخصوصية</span></a></span>
               </label>
               <button class="gx-btn gx-btn-p" type="submit"><span style="display: var(--en);">Submit application</span><span style="display: var(--ar);">إرسال الطلب</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>

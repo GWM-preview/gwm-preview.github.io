@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
 <script src="./carousel.js"></script>
-<link rel="stylesheet" href="premium.css?v=108">
+<link rel="stylesheet" href="premium.css?v=116">
 <script src="./premium.js?v=42"></script>
 </head>
 <body>
@@ -136,12 +136,6 @@
         <span class="gwm-stage-sub"><span style="display: var(--en);">{{ model.en }}</span><span style="display: var(--ar);">{{ model.ar }}</span></span>
       </div>
       <div class="gwm-stage-actions">
-        <sc-if value="{{ modelOne }}" hint-placeholder-val="{{ false }}">
-          <a href="{{ model.href }}" class="gwm-btn-ghost gwm-btn-glass gwm-stage-explore" aria-label="Explore {{ model.name }}">
-            <span><span style="display: var(--en);">Explore</span><span style="display: var(--ar);">استكشف</span></span>
-            <span class="gwm-arrow"></span>
-          </a>
-        </sc-if>
         <sc-if value="{{ modelMany }}" hint-placeholder-val="{{ true }}">
           <div class="gwm-ctrl-group">
             <button type="button" class="gwm-ctrl" aria-label="Previous model" onClick="{{ modelPrev }}"><span class="gwm-arrow is-prev"></span></button>
@@ -150,7 +144,7 @@
         </sc-if>
       </div>
     </div>
-    <sc-if value="{{ modelMany }}" hint-placeholder-val="{{ true }}">
+    <!-- thumbnails always show, even for a brand with a single model -->
       <div role="tablist" aria-label="{{ brand.name }} models" class="gwm-stage-thumbs">
         <sc-for list="{{ modelThumbs }}" as="m" hint-placeholder-count="5">
           <div class="gwm-stage-card" role="presentation" data-on="{{ m.on }}">
@@ -163,7 +157,6 @@
           </div>
         </sc-for>
       </div>
-    </sc-if>
   </section>
 
   <!-- 5 · Technology & Innovation -->
@@ -171,7 +164,7 @@
     <h2 style="margin: 0; padding: 0 28px; font-weight: 600; font-size: 22px; line-height: 1.2; color: var(--fg);"><span style="display: var(--en);">Technology &amp; Innovation</span><span style="display: var(--ar);">التقنية والابتكار</span></h2>
     <!-- slider of three-photo collages, one per technology: large photo, two offset smaller ones, the name in giant type across them; sides alternate -->
     <div class="pm-tc" data-i="{{ techIdx }}" aria-roledescription="carousel" aria-label="GWM technologies">
-      <div class="pm-tc-view" onPointerDown="{{ techDown }}" onPointerUp="{{ techUp }}">
+      <div class="pm-tc-view" onPointerDown="{{ techDown }}" onPointerUp="{{ techUp }}" onWheel="{{ techWheel }}">
         <div class="pm-tc-track" style="transform: translateX({{ techShift }});">
           <sc-for list="{{ techSlides }}" as="s" hint-placeholder-count="6">
             <a href="{{ s.href }}" class="pm-tc-slide" data-o="{{ s.o }}" data-on="{{ s.on }}" aria-hidden="{{ s.hidden }}" tabindex="{{ s.tab }}" draggable="false" onClick="{{ techClick }}">
@@ -441,7 +434,6 @@ class Component extends DCLogic {
       models,
       model: models[Math.min(modelIdx, models.length - 1)] || {},
       modelMany: models.length > 1,
-      modelOne: models.length === 1,
       modelThumbs: models.map((m, i) => ({ ...m, on: i === modelIdx, go: () => this.setState({ modelIdx: i }) })),
       modelPrev: () => this.setState({ modelIdx: (modelIdx - 1 + models.length) % models.length }),
       modelNext: () => this.setState({ modelIdx: (modelIdx + 1) % models.length }),
@@ -458,6 +450,20 @@ class Component extends DCLogic {
       techPrev: () => techGo(techIdx - 1),
       techNext: () => techGo(techIdx + 1),
       // swipe or drag: 40px+ changes technology (mirrored in Arabic); a swipe never opens the link
+      // a sideways two-finger swipe on a touchpad turns one slide; the swipe's momentum events that follow are ignored
+      // until they pause, so one swipe never turns two slides
+      techWheel: (e) => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        const now = Date.now(), gap = now - (this._wt || 0);
+        this._wt = now;
+        if (this._wBusy && gap < 250) return;
+        this._wBusy = false;
+        if (gap > 250) this._wx = 0;
+        this._wx = (this._wx || 0) + e.deltaX;
+        if (Math.abs(this._wx) < 40) return;
+        this._wBusy = true; const d = this._wx; this._wx = 0;
+        techGo(techIdx + ((d > 0) === (lang !== 'ar') ? 1 : -1));
+      },
       techDown: (e) => { this._tx = e.clientX; this._tSwiped = false; },
       techUp: (e) => { if (this._tx == null) return; const dx = e.clientX - this._tx; this._tx = null; if (Math.abs(dx) < 40) return; this._tSwiped = true; techGo(techIdx + ((dx < 0) === (lang !== 'ar') ? 1 : -1)); },
       techClick: (e) => { if (this._tSwiped) { e.preventDefault(); this._tSwiped = false; } },

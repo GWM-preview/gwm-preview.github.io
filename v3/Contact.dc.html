@@ -7,6 +7,7 @@
 <script src="./header-keep.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
+<script src="./models.js?v=2"></script>
 </head>
 <body>
 <x-dc>
@@ -52,44 +53,9 @@
 .ct-sec { scroll-margin-top: 80px; }
 .ct-bk { display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px; border-radius: 24px; }
 .ct-photo { aspect-ratio: 16 / 9; border-radius: 18px; background: url(assets/img/865ca152c952159a.jpg) center 70% / cover no-repeat; }
-.ct-panel { display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 20px 12px 12px; box-sizing: border-box; }
-.ct-h { margin: 0; font-weight: 500; font-size: 24px; line-height: 30px; color: var(--fg); }
-.ct-sub { margin: 6px 0 0; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.62); }
-.ct-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-.ct-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.ct-field label { font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(var(--fg-rgb),0.7); }
-.ct-input { width: 100%; height: 44px; min-height: 0; box-sizing: border-box; border: 0; border-radius: 14px; padding: 0 16px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); -webkit-appearance: none; appearance: none; transition: box-shadow .2s; }
-.ct-input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--fg); }
-textarea.ct-input { height: auto; min-height: 88px; padding: 11px 16px; line-height: 22px; resize: vertical; }
-.ct-sel { position: relative; display: block; }
-.ct-sel .ct-input { padding-inline-end: 44px; }
-.ct-sel::after { content: ""; position: absolute; top: 50%; margin-top: -10px; inset-inline-end: 12px; width: 20px; height: 20px; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; pointer-events: none; }
-.ct-tel { display: flex; height: 44px; border-radius: 14px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); transition: box-shadow .2s; }
-.ct-tel:focus-within { box-shadow: inset 0 0 0 2px var(--fg); }
-.ct-code { position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 30px 0 14px; font-size: 15px; font-weight: 500; border-inline-end: 1px solid rgba(var(--fg-rgb),0.12); }
-.ct-code .gx-flag { width: 22px; height: 16px; border-radius: 3px; }
-.ct-code::after { content: ""; position: absolute; top: 50%; margin-top: -9px; right: 8px; width: 18px; height: 18px; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; opacity: .7; }
-.ct-code select { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; opacity: 0; cursor: pointer; font-size: 16px; }
-.ct-num { flex: 1 1 0; min-width: 0; min-height: 0; height: 100%; border: 0; background: transparent; padding: 0 16px; font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); outline: none; }
-.ct-tel :is(.ct-num, select):is(:focus, :focus-visible) { outline: none !important; box-shadow: none; }
-#contact-form :is(.ct-input, .ct-num, .ct-code select) { min-height: 0; }
-.ct-submit { display: flex; flex-direction: column; align-items: stretch; gap: 16px; margin-top: 4px; }
-.ct-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 19px; font-weight: 500; color: rgba(var(--fg-rgb),0.75); cursor: pointer; }
-.ct-consent input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--fg); cursor: pointer; }
-.ct-consent a { padding-block: 12px; color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
-.ct-ok { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 18px; }
-.ct-ok b { display: block; font-size: 16px; line-height: 22px; font-weight: 600; }
-.ct-ok-t > span { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: rgba(var(--fg-rgb),0.68); }
-.ct-check { width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.08); display: flex; align-items: center; justify-content: center; }
-.ct-check::after { content: ""; width: 14px; height: 14px; background-color: var(--fg); -webkit-mask: url(assets/icons/check-sm.svg) center / contain no-repeat; mask: url(assets/icons/check-sm.svg) center / contain no-repeat; }
-.ct-again { margin-top: 10px; padding: 0; border: 0; background: none; font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ct-panel { min-width: 0; padding: 20px 12px 12px; box-sizing: border-box; }
 @media (min-width: 768px) {
   .ct-panel { padding: 32px; }
-  .ct-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ct-f2 { grid-column: 1 / -1; }
-  .ct-submit { flex-direction: row; align-items: center; justify-content: space-between; }
-  .ct-consent { max-width: 340px; }
-  .ct-submit .gx-btn { flex-shrink: 0; }
 }
 @media (min-width: 1024px) {
   .ct-bk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
@@ -137,27 +103,7 @@ textarea.ct-input { height: auto; min-height: 88px; padding: 11px 16px; line-hei
     <div class="ct-bk gx-plate">
       <div class="ct-photo" aria-hidden="true"></div>
       <div class="ct-panel">
-        <div>
-          <h2 class="ct-h"><span style="display: var(--en);">Send us a message</span><span style="display: var(--ar);">أرسل لنا رسالة</span></h2>
-          <p class="ct-sub"><span style="display: var(--en);">We reply within two working days. For urgent roadside help, call your dealer directly.</span><span style="display: var(--ar);">نرد خلال يومي عمل. للمساعدة العاجلة على الطريق، اتصل بالوكيل مباشرة.</span></p>
-        </div>
-        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
-          <div role="status" class="ct-ok gx-plate"><span class="ct-check" aria-hidden="true"></span><span class="ct-ok-t"><b><span style="display: var(--en);">Message sent</span><span style="display: var(--ar);">تم إرسال رسالتك</span></b><span><span style="display: var(--en);">Thank you. Our team will reply within two working days.</span><span style="display: var(--ar);">شكراً لك. سيرد فريقنا خلال يومي عمل.</span></span><button type="button" class="ct-again" onClick="{{ reset }}"><span style="display: var(--en);">Send another message</span><span style="display: var(--ar);">إرسال رسالة أخرى</span></button></span></div>
-        </sc-if>
-        <sc-if value="{{ formView }}" hint-placeholder-val="{{ true }}">
-        <form class="ct-form" onSubmit="{{ submit }}">
-          <div class="ct-field"><label for="ct-name"><span style="display: var(--en);">Full name *</span><span style="display: var(--ar);">الاسم الكامل *</span></label><input class="ct-input" id="ct-name" name="name" type="text" required="" autocomplete="name" dir="auto"></div>
-          <div class="ct-field"><label for="ct-email"><span style="display: var(--en);">Email *</span><span style="display: var(--ar);">البريد الإلكتروني *</span></label><input class="ct-input" id="ct-email" name="email" type="email" required="" autocomplete="email" dir="ltr"></div>
-          <div class="ct-field"><label for="ct-phone"><span style="display: var(--en);">Mobile number *</span><span style="display: var(--ar);">رقم الجوال *</span></label><span class="ct-tel" dir="ltr"><span class="ct-code"><span aria-hidden="true" class="gx-flag" style="background-image: url(assets/flags/{{ ctCode }}.svg);"></span><span aria-hidden="true">{{ ctDial }}</span><select id="ct-code" name="code" aria-label="Country code" onChange="{{ pickCode }}"><sc-for list="{{ dialOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span><input class="ct-num" id="ct-phone" name="phone" type="tel" required="" autocomplete="tel-national" inputmode="tel"></span></div>
-          <div class="ct-field"><label for="ct-country"><span style="display: var(--en);">Country</span><span style="display: var(--ar);">البلد</span></label><span class="ct-sel"><select class="ct-input" id="ct-country" name="country" required="" onChange="{{ countriesChange }}"><sc-for list="{{ countries }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span></div>
-          <div class="ct-field ct-f2"><label for="ct-topic"><span style="display: var(--en);">Topic</span><span style="display: var(--ar);">الموضوع</span></label><span class="ct-sel"><select class="ct-input" id="ct-topic" name="topic" required="" onChange="{{ topicsChange }}"><sc-for list="{{ topics }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span></div>
-          <div class="ct-field ct-f2"><label for="ct-msg"><span style="display: var(--en);">Your message *</span><span style="display: var(--ar);">رسالتك *</span></label><textarea class="ct-input" id="ct-msg" name="message" required="" rows="3" dir="auto"></textarea></div>
-          <div class="ct-f2 ct-submit">
-            <label class="ct-consent"><input type="checkbox" required="" name="consent"><span><span style="display: var(--en);">I agree that GWM may contact me about this message, as described in the <a href="Privacy-Policy.dc.html">Privacy Policy</a></span><span style="display: var(--ar);">أوافق على أن تتواصل معي GWM بخصوص هذه الرسالة، وفق <a href="Privacy-Policy.dc.html">سياسة الخصوصية</a></span></span></label>
-            <button class="gx-btn gx-btn-p" type="submit"><span style="display: var(--en);">Send message</span><span style="display: var(--ar);">إرسال الرسالة</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
-          </div>
-        </form>
-        </sc-if>
+        <dc-import name="GWM Enquiry Form" type="general" lang="{{ lang }}" hint-size="100%,560px"></dc-import>
       </div>
     </div>
   </section>
@@ -203,7 +149,7 @@ textarea.ct-input { height: auto; min-height: 88px; padding: 11px 16px; line-hei
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
 class Component extends DCLogic {
-  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, topic: 'general', ctCountry: 'ae', ctCode: 'ae', sent: false };
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
@@ -229,24 +175,6 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       openSitemap: () => this.setState({ sitemapOpen: true }),
       closeSitemap: () => this.setState({ sitemapOpen: false }),
-      ...(() => {
-        const ar = lang === 'ar', { topic, ctCountry, ctCode } = this.state;
-        const COUNTRIES = [['ae', 'United Arab Emirates', 'الإمارات العربية المتحدة', '+971'], ['sa', 'Saudi Arabia', 'السعودية', '+966'], ['kw', 'Kuwait', 'الكويت', '+965'], ['bh', 'Bahrain', 'البحرين', '+973'], ['om', 'Oman', 'عُمان', '+968'],
-          ['qa', 'Qatar', 'قطر', '+974'], ['lb', 'Lebanon', 'لبنان', '+961'], ['iq', 'Iraq', 'العراق', '+964'], ['jo', 'Jordan', 'الأردن', '+962'], ['sy', 'Syria', 'سوريا', '+963']];
-        const TOPICS = [['general', 'General', 'عام'], ['sales', 'Sales', 'المبيعات'], ['service', 'Service', 'الصيانة'], ['feedback', 'Feedback', 'ملاحظات']];
-        return {
-          countries: COUNTRIES.map(c => ({ v: c[0], label: ar ? c[2] : c[1], sel: c[0] === ctCountry })),
-          countriesChange: (e) => this.setState({ ctCountry: e.target.value, ctCode: e.target.value }),
-          topics: TOPICS.map(t => ({ v: t[0], label: ar ? t[2] : t[1], sel: t[0] === topic })),
-          topicsChange: (e) => this.setState({ topic: e.target.value }),
-          ctCode, ctDial: (COUNTRIES.find(c => c[0] === ctCode) || COUNTRIES[0])[3],
-          dialOpts: COUNTRIES.map(c => ({ v: c[0], label: `${ar ? c[2] : c[1]} (${c[3]})`, sel: c[0] === ctCode })),
-          pickCode: (e) => this.setState({ ctCode: e.target.value }),
-        };
-      })(),
-      formView: !this.state.sent, sent: this.state.sent,
-      submit: (e) => { try { e.preventDefault(); } catch (x) {} this.setState({ sent: true }); },
-      reset: () => this.setState({ sent: false, topic: 'general' }),
     };
   }
 }

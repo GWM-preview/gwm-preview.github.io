@@ -40,7 +40,7 @@
         </sc-for>
       </div>
       <div class="gx-bar" role="group" aria-label="Powertrain">
-        <sc-for list="{{ ptChips }}" as="c" hint-placeholder-count="4">
+        <sc-for list="{{ ptChips }}" as="c" hint-placeholder-count="5">
           <button type="button" class="gx-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}"><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span><i>{{ c.n }}</i></button>
         </sc-for>
       </div>
@@ -149,7 +149,7 @@ class Component extends DCLogic {
       // Body type: "All" + one choice. Powertrain: a toggle (press again to show every powertrain).
       bodyChips: [['', 'All', 'الكل']].concat(Object.keys(G.BODIES).map(id => [id, G.BODIES[id][0], G.BODIES[id][1]]))
         .map(([id, en, a]) => ({ en, ar: a, on: id === body, n: count(id, pt), pick: () => this.setState({ body: id }) })),
-      ptChips: Object.keys(G.PTS).map(id => ({ en: G.PTS[id][0], ar: G.PTS[id][1], on: id === pt, n: count(body, id), pick: () => this.setState({ pt: id === pt ? '' : id }) })),
+      ptChips: [['', 'All', 'الكل']].concat(Object.keys(G.PTS).map(id => [id, G.PTS[id][0], G.PTS[id][1]])).map(([id, en, a]) => ({ en, ar: a, on: id === pt, n: count(body, id), pick: () => this.setState({ pt: id }) })),
       groups, noMatch: groups.length === 0,
       flags: ['ae', 'sa', 'kw', 'qa', 'bh', 'om', 'jo', 'lb', 'iq', 'sy'],
     };

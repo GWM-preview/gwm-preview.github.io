@@ -25,15 +25,15 @@
 
 /* ---------- Hub hero: the Owners hero, compact so the three pages show below it ---------- */
 .fb-hero { height: 70svh; min-height: 520px; max-height: 660px; }
-.fb-hero h1 { font-weight: 500; font-size: 44px; line-height: 48px; }
-.fb-hero .gx-hero-lead { max-width: 640px; }
+.fb-hero h1 { max-width: 960px; font-weight: 500; font-size: 32px; line-height: 38px; text-wrap: balance; }
+.fb-kick { margin: 0 0 14px; font-size: 16px; line-height: 22px; font-weight: 500; color: rgba(255,255,255,0.88); }
 .fb-hero .gx-acts { margin-top: 28px; }
 .fb-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,8,10,.62) 0%, rgba(8,8,10,.25) 40%, rgba(8,8,10,0) 62%); pointer-events: none; }
 [dir="rtl"] .fb-hero::before { background: linear-gradient(270deg, rgba(8,8,10,.62) 0%, rgba(8,8,10,.25) 40%, rgba(8,8,10,0) 62%); }
 @media (max-width: 767px) { .fb-hero::before { display: none; } }
 .fb-hero + .gx-sec { padding-top: 32px; }
-@media (min-width: 768px) { .fb-hero h1 { font-size: 72px; line-height: 76px; } }
-@media (min-width: 1024px) { .fb-hero h1 { font-size: 88px; line-height: 88px; } }
+@media (min-width: 768px) { .fb-hero h1 { font-size: 56px; line-height: 62px; } }
+@media (min-width: 1024px) { .fb-hero h1 { font-size: 68px; line-height: 74px; } }
 
 /* ---------- Page heading (crumbs, title, line) and the glass topic bar ---------- */
 .fb-head { padding-top: 160px; margin-bottom: -24px; }
@@ -59,8 +59,15 @@
 .fb-sec { padding-top: 56px; }
 .fb-end { height: var(--sec); }
 .fb-list { margin: 0; padding: 0; list-style: none; }
-.fb-h3 { margin: 0; font-weight: 500; font-size: 22px; line-height: 28px; color: var(--fg); }
 .fb-note { margin: 0; font-size: 13px; line-height: 19px; font-weight: 500; color: rgba(var(--fg-rgb),0.6); }
+.fb-txt { margin: 0; max-width: 920px; font-size: 16px; line-height: 25px; font-weight: 500; color: rgba(var(--fg-rgb),0.7); }
+.fb-txt + .fb-txt { margin-top: 12px; }
+.fb-head-t { flex: 1 1 280px; min-width: 0; }
+.fb-head-t .gx-h2 { text-wrap: balance; }
+/* text beside large figures; figures have no plate and no lines */
+.fb-duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.fb-figs .gx-fig { padding-inline: 0 16px; border: 0; }
+.fb-own .fb-figs .gx-fig dd { font-size: 28px; line-height: 34px; }
 .fb-statement { margin: 0; max-width: 920px; font-size: 20px; line-height: 30px; font-weight: 500; color: rgba(var(--fg-rgb),0.42); }
 .fb-statement b { font-weight: 500; color: rgba(var(--fg-rgb),0.88); }
 [data-theme="light"] .fb-statement { color: rgba(var(--fg-rgb),0.52); } /* 42% grey reads under 3:1 on the light page */
@@ -73,12 +80,6 @@
 .fb-checks { display: flex; flex-direction: column; gap: 12px; }
 .fb-checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 22px; font-weight: 500; color: rgba(var(--fg-rgb),0.88); }
 .fb-checks li .fb-check { margin-top: -1px; }
-/* segmented control (ownership tabs, form choices) */
-.fb-seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; width: fit-content; max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; background-color: rgba(var(--fg-rgb),0.06); }
-.fb-seg::-webkit-scrollbar { display: none; }
-.fb-seg button { flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 9px; font-family: var(--font); font-size: 14px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.75); transition: background-color .2s, color .2s; }
-.fb-seg button:hover { color: var(--fg); }
-.fb-seg button:is([aria-selected="true"], [aria-pressed="true"]) { background-color: var(--fg); color: var(--bg); }
 
 /* ---------- Hub: three pages as equal photo tiles, text under the photo ---------- */
 .fb-topics { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -123,85 +124,26 @@
 .fb-own { display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px; border-radius: 24px; margin-top: 16px; }
 .fb-own-pic { aspect-ratio: 16 / 9; border-radius: 18px; background: rgb(8,8,10) var(--img) var(--pos, 50% 50%) / cover no-repeat; }
 .fb-own-t { display: flex; flex-direction: column; gap: 18px; padding: 20px 12px 12px; }
-.fb-own-t > p:not(.fb-note) { margin: 0; font-size: 17px; line-height: 26px; font-weight: 500; color: rgba(var(--fg-rgb),0.85); }
+.fb-own-t > p:first-child { margin: 0; font-size: 17px; line-height: 26px; font-weight: 500; color: rgba(var(--fg-rgb),0.85); }
 .fb-feats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .fb-feat { display: flex; flex-direction: row; align-items: flex-start; gap: 16px; padding: 18px; border-radius: 20px; }
 .fb-feat-t b { display: block; font-weight: 500; font-size: 17px; line-height: 23px; }
-.fb-feat-t > span { display: block; margin-top: 6px; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.65); }
-/* five-step track: vertical on the phone, one horizontal line from tablet up */
-.fb-steps { display: flex; flex-direction: column; padding: 24px 20px; border-radius: 24px; }
+.fb-feats-4 .fb-feat { align-items: center; }
+/* numbered track without a plate: vertical on the phone, one horizontal line from tablet up */
+.fb-steps { display: flex; flex-direction: column; }
 .fb-steps li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; padding-bottom: 26px; }
 .fb-steps li:last-child { padding-bottom: 0; }
 .fb-steps li:not(:last-child)::after { content: ""; position: absolute; top: 48px; bottom: 6px; inset-inline-start: 19.5px; width: 1px; background-color: rgba(var(--fg-rgb),0.18); }
 .fb-num { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: var(--fg); background-color: rgba(var(--fg-rgb),0.06); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.22); }
 .fb-steps li:first-child .fb-num { background-color: var(--fg); color: var(--bg); box-shadow: none; }
 .fb-steps b { padding-top: 9px; font-weight: 500; font-size: 17px; line-height: 23px; }
-.fb-steps span.fb-d { font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.65); }
-.fb-stories { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 82%); gap: 12px; margin: 0 calc(var(--px) * -1); padding: 0 var(--px) 4px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); }
-.fb-stories::-webkit-scrollbar { display: none; }
-.fb-story { scroll-snap-align: start; display: flex; flex-direction: column; gap: 16px; padding: 8px 8px 20px; border-radius: 22px; }
-.fb-story-pic { position: relative; aspect-ratio: 16 / 10; border-radius: 15px; background: rgb(8,8,10) var(--img) var(--pos, 50% 50%) / cover no-repeat; }
-.fb-story-tag { position: absolute; top: 12px; inset-inline-start: 12px; height: 28px; padding: 0 12px; border-radius: 8px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; color: #fff; background-color: rgba(8,8,10,0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.fb-story-b { display: flex; flex-direction: column; gap: 14px; padding: 0 12px; }
-.fb-story-b > b { font-weight: 500; font-size: 20px; line-height: 26px; }
-.fb-story-b > span { margin-top: -10px; font-size: 13px; line-height: 18px; color: rgba(var(--fg-rgb),0.6); }
-.fb-story dl { margin: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(var(--fg-rgb),0.08); }
-.fb-story dt { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--fg); }
-.fb-story dd { margin: 2px 0 0; font-size: 13px; line-height: 19px; color: rgba(var(--fg-rgb),0.55); }
 
 /* ---------- Government & public sector ---------- */
-.fb-uses { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.fb-use { display: flex; flex-direction: column; gap: 22px; padding: 22px; border-radius: 22px; }
-.fb-use-top { display: flex; gap: 16px; align-items: flex-start; }
-.fb-use-cars { display: flex; flex-direction: column; gap: 10px; }
-.fb-use-cars > span { font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(var(--fg-rgb),0.6); }
-.fb-use-cars ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.fb-car { display: flex; flex-direction: column; gap: 4px; padding: 4px 4px 10px; border-radius: 14px; color: var(--fg); background-color: rgba(var(--fg-rgb),0.04); transition: background-color .25s; }
-.fb-car:hover { background-color: rgba(var(--fg-rgb),0.09); }
-.fb-car > span:first-child { display: block; aspect-ratio: 16 / 10; border-radius: 10px; background: var(--car) 50% 80% / auto 66% no-repeat; }
-.fb-car > span:last-child { padding: 0 6px; font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fb-comp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
-.fb-comp-side { display: flex; flex-direction: column; gap: 14px; }
-.fb-acc { display: flex; flex-direction: column; gap: 8px; }
-.fb-acc-item { border-radius: 20px; }
-.fb-acc-btn { width: 100%; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 20px; box-sizing: border-box; font-family: var(--font); font-size: 18px; line-height: 24px; font-weight: 500; color: var(--fg); text-align: start; }
-.fb-pm { position: relative; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.08); transition: background-color .25s; }
-.fb-pm::before, .fb-pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; border-radius: 2px; background-color: var(--fg); transition: transform .35s var(--ease); }
-.fb-pm::after { transform: rotate(90deg); }
-.fb-acc-btn:hover .fb-pm { background-color: rgba(var(--fg-rgb),0.16); }
-.fb-acc-btn[aria-expanded="true"] .fb-pm { background-color: var(--fg); }
-.fb-acc-btn[aria-expanded="true"] .fb-pm::before, .fb-acc-btn[aria-expanded="true"] .fb-pm::after { background-color: var(--bg); }
-.fb-acc-btn[aria-expanded="true"] .fb-pm::after { transform: rotate(0deg); }
-.fb-acc-body { display: flex; flex-direction: column; gap: 16px; padding: 0 20px 22px; }
-.fb-acc-body > p { margin: 0; font-size: 15px; line-height: 23px; font-weight: 500; color: rgba(var(--fg-rgb),0.72); }
 
 /* ---------- Fleet sales enquiry: photo inside the plate, form beside it ---------- */
 .fb-bk { display: grid; grid-template-columns: minmax(0, 1fr); padding: 8px; border-radius: 24px; }
 .fb-bk-photo { aspect-ratio: 16 / 9; border-radius: 18px; background: rgb(8,8,10) url(assets/img/bdeecadfc977998c.webp) 50% 50% / cover no-repeat; }
 .fb-bk-form { display: flex; flex-direction: column; gap: 20px; min-width: 0; padding: 20px 12px 12px; }
-.fb-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.fb-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.fb-field > label, .fb-field > legend { padding: 0; font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(var(--fg-rgb),0.7); }
-.fb-field > legend { margin-bottom: 8px; }
-.fb-input { width: 100%; height: 44px; box-sizing: border-box; border: 0; border-radius: 14px; padding: 0 16px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); -webkit-appearance: none; appearance: none; transition: box-shadow .2s; }
-.fb-input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--fg); }
-textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-height: 22px; resize: vertical; }
-.fb-tel { display: flex; height: 44px; border-radius: 14px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); transition: box-shadow .2s; }
-.fb-tel:focus-within { box-shadow: inset 0 0 0 2px var(--fg); }
-.fb-tel-code { position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 30px 0 14px; font-size: 15px; font-weight: 500; border-inline-end: 1px solid rgba(var(--fg-rgb),0.12); }
-.fb-tel-code .gx-flag { width: 22px; height: 16px; border-radius: 3px; }
-.fb-tel-code::after { content: ""; position: absolute; top: 50%; margin-top: -9px; right: 8px; width: 18px; height: 18px; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; opacity: .7; }
-.fb-tel-code select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
-.fb-tel-num { flex: 1 1 0; min-width: 0; height: 100%; border: 0; background: transparent; padding: 0 16px; font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); outline: none; }
-.fb-tel :is(.fb-tel-num, select):is(:focus, :focus-visible) { outline: none !important; box-shadow: none; }
-.fb-submit { display: flex; flex-direction: column; align-items: stretch; gap: 16px; margin-top: 4px; }
-.fb-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 19px; font-weight: 500; color: rgba(var(--fg-rgb),0.75); cursor: pointer; }
-.fb-consent input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--fg); cursor: pointer; }
-.fb-ok { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; border-radius: 18px; }
-.fb-ok .fb-check { width: 44px; height: 44px; }
-.fb-ok .fb-check::after { inset: 13px; }
-.fb-ok b { font-size: 22px; line-height: 28px; font-weight: 500; }
-.fb-ok p { margin: 0; font-size: 15px; line-height: 22px; color: rgba(var(--fg-rgb),0.7); }
 
 /* ---------- CTA at the bottom of the hub and of the two content pages ---------- */
 .fb-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 28px 24px; border-radius: 24px; }
@@ -224,23 +166,14 @@ textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
   .fb-own-t { padding: 28px 24px 24px; }
   .fb-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .fb-feat { flex-direction: column; gap: 36px; padding: 24px; }
+  .fb-feats-4 .fb-feat { align-items: flex-start; }
   .fb-feat-t b { font-size: 20px; line-height: 26px; }
-  .fb-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; padding: 32px; }
+  .fb-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .fb-steps li { display: flex; flex-direction: column; gap: 10px; padding-bottom: 0; }
   .fb-steps li:not(:last-child)::after { top: 20px; bottom: auto; height: 1px; width: auto; inset-inline-start: 52px; inset-inline-end: -8px; }
   .fb-num { margin-bottom: 8px; }
   .fb-steps b { padding-top: 0; }
-  .fb-stories { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; margin: 0; padding: 0; overflow: visible; gap: 16px; }
-  .fb-uses { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .fb-use { padding: 28px; }
-  .fb-acc-btn { min-height: 84px; padding: 0 28px; font-size: 20px; }
-  .fb-acc-body { padding: 0 28px 28px; }
   .fb-bk-form { padding: 28px 24px 24px; }
-  .fb-form { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .fb-f3 { grid-column: span 3; } .fb-f6 { grid-column: 1 / -1; }
-  .fb-submit { flex-direction: row; align-items: center; justify-content: space-between; }
-  .fb-consent { max-width: 340px; }
-  .fb-submit .gx-btn { flex-shrink: 0; }
   .fb-cta { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; padding: 48px; }
   .fb-cta .gx-btn { flex-shrink: 0; }
 }
@@ -256,15 +189,17 @@ textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
   .fb-why-c { min-height: 300px; padding: 32px; }
   .fb-own { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); margin-top: 24px; }
   .fb-own-pic { aspect-ratio: auto; min-height: 400px; order: 2; }
+  .fb-own-r { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .fb-own-r .fb-own-pic { order: 0; }
+  .fb-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px; align-items: center; }
+  .fb-figs-l { grid-auto-columns: max-content; column-gap: 40px; }
+  .fb-figs-l .gx-fig dd { font-size: 60px; line-height: 64px; }
+  .fb-feats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .fb-own-t { justify-content: center; gap: 22px; padding: 40px; }
-  .fb-own-t > p:not(.fb-note) { font-size: 20px; line-height: 30px; }
-  .fb-feats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fb-own-t > p:first-child { font-size: 20px; line-height: 30px; }
   .fb-feat { gap: 48px; padding: 28px; }
-  .fb-steps { padding: 40px; gap: 24px; }
+  .fb-steps { gap: 24px; }
   .fb-steps li:not(:last-child)::after { inset-inline-end: -12px; }
-  .fb-story-b { padding: 0 14px; }
-  .fb-comp { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; align-items: start; }
-  .fb-comp-side { position: sticky; top: 150px; }
   .fb-bk { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .fb-bk-photo { aspect-ratio: auto; min-height: 100%; }
   .fb-bk-form { padding: 36px; padding-inline-start: 44px; }
@@ -280,10 +215,10 @@ textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
   <!-- ===== HUB: Fleet solutions overview ===== -->
   <section data-name="Hero" data-hub="" class="gx-hero gx-photo fb-hero" style="--img: url(assets/img/b1d9732080b6c28d.webp); --pos: 50% 40%; --pos-m: 58% 50%;">
     <div aria-hidden="true" class="gx-hero-img"></div>
-    <h1><span style="display: var(--en);">Fleets that work harder</span><span style="display: var(--ar);">أساطيل تعمل بكفاءة أكبر</span></h1>
-    <p class="gx-hero-lead"><span style="display: var(--en);">Vehicles, ownership options and service support for companies, government agencies and public services across the Middle East.</span><span style="display: var(--ar);">مركبات وخيارات تملّك ودعم خدمات للشركات والجهات الحكومية والخدمات العامة في الشرق الأوسط.</span></p>
+    <p class="fb-kick"><span style="display: var(--en);">GWM Mobility+ | Fleet Business</span><span style="display: var(--ar);"><bdi dir="ltr">GWM Mobility+</bdi> | أساطيل الأعمال</span></p>
+    <h1><span style="display: var(--en);">Complete mobility solutions to keep your business moving</span><span style="display: var(--ar);">حلول تنقل متكاملة لتبقى أعمالك في حركة دائمة</span></h1>
     <div class="gx-acts">
-      <a class="gx-btn gx-btn-p" href="{{ enquiryHref }}"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
+      <a class="gx-btn gx-btn-p" href="{{ enquiryHref }}"><span style="display: var(--en);">Contact our fleet team</span><span style="display: var(--ar);">تواصل مع فريق الأساطيل</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
     </div>
   </section>
 
@@ -303,12 +238,13 @@ textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
 
   <section data-name="Fleet solutions" data-hub="" class="gx-sec">
     <div class="gx-head" style="display: block; margin-bottom: 0;">
-      <h2 class="gx-h2"><span style="display: var(--en);">Fleet solutions</span><span style="display: var(--ar);">حلول الأساطيل</span></h2>
-      <p class="fb-statement" style="margin-top: 20px;"><span style="display: var(--en);">From a few pool cars to hundreds of work vehicles, GWM helps you choose <b>the right models, the right way to pay and the right service plan</b> — with one point of contact for the whole fleet.</span><span style="display: var(--ar);">من بضع سيارات مشتركة إلى مئات مركبات العمل، تساعدك GWM على اختيار <b>الطرازات المناسبة وطريقة الدفع وخطة الخدمة</b> — مع جهة تواصل واحدة للأسطول بالكامل.</span></p>
+      <h2 class="gx-h2"><span style="display: var(--en);">Your business. Our commitment.</span><span style="display: var(--ar);">أعمالك. التزامنا.</span></h2>
+      <p class="fb-statement" style="margin-top: 20px;"><span style="display: var(--en);">Every vehicle plays an essential role in keeping your business moving. GWM Mobility+ delivers comprehensive fleet solutions that combine <b>reliable vehicles, extensive warranty coverage, and dedicated aftersales support</b> to maximize fleet efficiency, minimize downtime, and provide predictable ownership costs.</span><span style="display: var(--ar);">لكل مركبة دور أساسي في استمرار حركة أعمالك. تقدم <bdi dir="ltr">GWM Mobility+</bdi> حلول أساطيل شاملة تجمع بين <b>مركبات موثوقة وتغطية ضمان واسعة ودعم مخصص لما بعد البيع</b> لرفع كفاءة الأسطول وتقليل فترات التوقف وتوفير تكاليف ملكية يمكن توقعها.</span></p>
+      <p class="fb-txt" style="margin-top: 20px;"><span style="display: var(--en);">With a diverse portfolio ranging from commercial pickups and compact sedans to versatile SUVs and premium off-road vehicles, GWM offers mobility solutions tailored to different business requirements. Our dedicated fleet specialists work closely with you to identify the right vehicles for your operations.</span><span style="display: var(--ar);">بمجموعة متنوعة تمتد من سيارات البيك أب التجارية وسيارات السيدان المدمجة إلى سيارات SUV متعددة الاستخدامات ومركبات الطرق الوعرة الفاخرة، تقدم GWM حلول تنقل مصممة لمختلف متطلبات الأعمال. ويعمل متخصصو الأساطيل لدينا معك عن قرب لتحديد المركبات المناسبة لعملياتك.</span></p>
     </div>
     <ul class="fb-list fb-why">
       <li class="fb-why-c gx-plate">
-        <span class="fb-why-t"><b><span style="display: var(--en);">One partner, six brands</span><span style="display: var(--ar);">شريك واحد وست علامات</span></b><span><span style="display: var(--en);">SUVs, pickups, executive cars and EVs from one supplier.</span><span style="display: var(--ar);">سيارات SUV وبيك أب وسيارات تنفيذية وكهربائية من مورد واحد.</span></span></span>
+        <span class="fb-why-t"><b><span style="display: var(--en);">Six brands</span><span style="display: var(--ar);">ست علامات</span></b><span><span style="display: var(--en);">Commercial pickups, sedans, versatile SUVs and premium off-road vehicles.</span><span style="display: var(--ar);">سيارات بيك أب تجارية وسيدان وSUV متعددة الاستخدامات ومركبات طرق وعرة فاخرة.</span></span></span>
         <span class="fb-logos">
           <sc-for list="{{ brandLogos }}" as="b" hint-placeholder-count="6">
             <a href="{{ b.href }}" aria-label="{{ b.name }}"><span aria-hidden="true" class="gx-logo" style="--logo: {{ b.logo }}; --ratio: {{ b.ratio }};"></span></a>
@@ -324,7 +260,7 @@ textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
         </ul>
       </li>
       <li class="fb-why-c gx-plate">
-        <span class="fb-why-t"><b><span style="display: var(--en);">Regional network</span><span style="display: var(--ar);">شبكة إقليمية</span></b><span><span style="display: var(--en);">Sales and service through authorised GWM dealers across the region.</span><span style="display: var(--ar);">المبيعات والخدمة عبر وكلاء GWM المعتمدين في المنطقة.</span></span></span>
+        <span class="fb-why-t"><b><span style="display: var(--en);">Authorized service network</span><span style="display: var(--ar);">شبكة خدمة معتمدة</span></b><span><span style="display: var(--en);">Convenient access to maintenance and repair services across key regions.</span><span style="display: var(--ar);">وصول مريح إلى خدمات الصيانة والإصلاح في المناطق الرئيسية.</span></span></span>
         <span aria-hidden="true" class="gx-flags"><sc-for list="{{ flags }}" as="fl" hint-placeholder-count="10"><span class="gx-flag" style="background-image: url(assets/flags/{{ fl }}.svg);"></span></sc-for></span>
       </li>
     </ul>
@@ -345,9 +281,60 @@ textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
   </nav>
 
   <!-- ===== BUSINESS FLEETS ===== -->
-  <section data-sub="business" id="business" data-name="Models for your fleet" class="gx-sec fb-sec">
+  <section data-sub="business" id="business" data-name="Minimized fleet downtime" class="gx-sec fb-sec">
+    <h2 class="gx-h2"><span style="display: var(--en);">Maximum uptime. Minimum disruption.</span><span style="display: var(--ar);">أقصى جاهزية. أقل توقف.</span></h2>
+    <div class="fb-own gx-plate">
+      <span aria-hidden="true" class="fb-own-pic" style="--img: url(assets/img/11c340ed55c279ee.webp); --pos: 62% 60%;"></span>
+      <div class="fb-own-t">
+        <p><span style="display: var(--en);">Keeping your fleet operational is essential to maintaining business productivity. GWM is committed to minimizing vehicle downtime through:</span><span style="display: var(--ar);">الحفاظ على جاهزية أسطولك أمر أساسي لاستمرار إنتاجية أعمالك. وتلتزم GWM بتقليل فترات توقف المركبات من خلال:</span></p>
+        <ul class="fb-list fb-checks">
+          <sc-for list="{{ uptime }}" as="p" hint-placeholder-count="4">
+            <li><span aria-hidden="true" class="fb-check"></span><span><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span></li>
+          </sc-for>
+        </ul>
+        <p class="fb-txt"><span style="display: var(--en);">Our extensive authorized service network provides convenient access to maintenance and repair services across key regions. For businesses seeking greater operational flexibility, GWM also supports the establishment of accredited fleet workshops, helping improve service accessibility and fleet efficiency.</span><span style="display: var(--ar);">توفر شبكة الخدمة المعتمدة الواسعة لدينا وصولاً مريحاً إلى خدمات الصيانة والإصلاح في المناطق الرئيسية. وللشركات التي تبحث عن مرونة تشغيلية أكبر، تدعم GWM أيضاً إنشاء ورش أساطيل معتمدة، بما يسهّل الوصول إلى الخدمة ويرفع كفاءة الأسطول.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section data-sub="business" data-name="Comprehensive warranty" class="gx-sec fb-sec">
+    <div class="fb-duo">
+      <div>
+        <h2 class="gx-h2"><span style="display: var(--en);">Built for peace of mind</span><span style="display: var(--ar);">مصممة لراحة بالك</span></h2>
+        <p class="fb-txt" style="margin-top: 20px;"><span style="display: var(--en);">Every GWM vehicle segment benefits from comprehensive warranty coverage of up to 5 years or 150,000 km, whichever comes first.</span><span style="display: var(--ar);">تتمتع كل فئة من مركبات GWM بتغطية ضمان شاملة تصل إلى 5 سنوات أو 150,000 كم، أيهما يأتي أولاً.</span></p>
+        <p class="fb-txt"><span style="display: var(--en);">Whether your fleet consists of commercial pickups, sedans, or SUVs, our warranty commitment provides added confidence, long-term protection, and greater predictability in vehicle ownership costs.</span><span style="display: var(--ar);">سواء كان أسطولك من سيارات البيك أب التجارية أو السيدان أو SUV، يمنحك التزامنا بالضمان ثقة إضافية وحماية طويلة الأمد وقدرة أكبر على توقع تكاليف ملكية المركبات.</span></p>
+        <p class="fb-note" style="margin-top: 16px;"><span style="display: var(--en);">Warranty coverage is subject to applicable terms and conditions.</span><span style="display: var(--ar);">تخضع تغطية الضمان للشروط والأحكام المعمول بها.</span></p>
+      </div>
+      <dl class="gx-figs fb-figs fb-figs-l">
+        <div class="gx-fig"><dt><span style="display: var(--en);">Warranty coverage of up to</span><span style="display: var(--ar);">تغطية ضمان تصل إلى</span></dt><dd>5<small><span style="display: var(--en);">years</span><span style="display: var(--ar);">سنوات</span></small></dd></div>
+        <div class="gx-fig"><dt><span style="display: var(--en);">Or up to, whichever comes first</span><span style="display: var(--ar);">أو حتى، أيهما يأتي أولاً</span></dt><dd>150,000<small><span style="display: var(--en);">km</span><span style="display: var(--ar);">كم</span></small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section data-sub="business" data-name="Decades of pickup expertise" class="gx-sec fb-sec">
+    <h2 class="gx-h2"><span style="display: var(--en);">Proven experience. Built for the Middle East.</span><span style="display: var(--ar);">خبرة مثبتة. مصممة للشرق الأوسط.</span></h2>
+    <div class="fb-own fb-own-r gx-plate">
+      <span aria-hidden="true" class="fb-own-pic" style="--img: url(assets/img/fig/brand-wingle-m.jpg); --pos: 60% 50%;"></span>
+      <div class="fb-own-t">
+        <p><span style="display: var(--en);">With a heritage in pickup manufacturing dating back to 1996 and more than 2.65 million units sold worldwide, GWM brings decades of automotive expertise and proven experience to its vehicle lineup.</span><span style="display: var(--ar);">بإرث في صناعة سيارات البيك أب يعود إلى عام 1996 وأكثر من 2.65 مليون مركبة مبيعة حول العالم، تضع GWM عقوداً من الخبرة في عالم السيارات في مجموعة مركباتها.</span></p>
+        <dl class="gx-figs fb-figs">
+          <div class="gx-fig"><dt><span style="display: var(--en);">Start of pickup manufacturing</span><span style="display: var(--ar);">بداية صناعة البيك أب</span></dt><dd>1996</dd></div>
+          <div class="gx-fig"><dt><span style="display: var(--en);">The Middle East becomes the first export market</span><span style="display: var(--ar);">الشرق الأوسط أول سوق تصدير</span></dt><dd>1997</dd></div>
+          <div class="gx-fig"><dt><span style="display: var(--en);">Units sold worldwide</span><span style="display: var(--ar);">مركبة مبيعة حول العالم</span></dt><dd><span style="display: var(--en);">2.65M+</span><span style="display: var(--ar);">+2.65 <small>مليون</small></span></dd></div>
+        </dl>
+        <p class="fb-txt"><span style="display: var(--en);">The Middle East became GWM’s first export market in 1997, marking the beginning of our long-standing presence in the region. Since then, GWM has continued developing vehicles adapted to the Middle East’s demanding driving conditions, including extreme temperatures and challenging terrain.</span><span style="display: var(--ar);">أصبح الشرق الأوسط أول سوق تصدير لشركة GWM في عام 1997، لتبدأ مسيرة حضورنا الطويل في المنطقة. ومنذ ذلك الحين تواصل GWM تطوير مركبات ملائمة لظروف القيادة الصعبة في الشرق الأوسط، ومنها درجات الحرارة القصوى والتضاريس الوعرة.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section data-sub="business" data-name="Diverse vehicle portfolio" class="gx-sec fb-sec">
     <div class="gx-head">
-      <h2 class="gx-h2"><span style="display: var(--en);">Models for your fleet</span><span style="display: var(--ar);">طرازات لأسطولك</span></h2>
+      <div class="fb-head-t">
+        <h2 class="gx-h2"><span style="display: var(--en);">The right vehicle for every business need</span><span style="display: var(--ar);">المركبة المناسبة لكل احتياج</span></h2>
+        <p class="fb-txt" style="margin-top: 20px;"><span style="display: var(--en);">From hardworking commercial pickups and practical sedans to versatile SUVs and premium off-road vehicles, GWM offers a comprehensive range of mobility solutions designed to support diverse business operations.</span><span style="display: var(--ar);">من سيارات البيك أب التجارية القوية وسيارات السيدان العملية إلى سيارات SUV متعددة الاستخدامات ومركبات الطرق الوعرة الفاخرة، تقدم GWM مجموعة شاملة من حلول التنقل لدعم مختلف الأعمال.</span></p>
+        <p class="fb-txt"><span style="display: var(--en);">Whether your fleet serves daily transportation, field operations, executive mobility, or demanding off-road assignments, our extensive vehicle lineup delivers the practicality, versatility, and capability your business requires.</span><span style="display: var(--ar);">سواء كان أسطولك مخصصاً للنقل اليومي أو العمليات الميدانية أو تنقل التنفيذيين أو المهام الصعبة على الطرق الوعرة، توفر مجموعتنا الواسعة ما تحتاجه أعمالك من عملية وتنوع وقدرة.</span></p>
+      </div>
       <a class="gx-link" href="Brands.dc.html"><span style="display: var(--en);">All models</span><span style="display: var(--ar);">كل الطرازات</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
     </div>
     <div class="gx-filters">
@@ -366,200 +353,88 @@ textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
         </a></li>
       </sc-for>
     </ul>
+    <p class="fb-txt" style="margin-top: 32px;"><span style="display: var(--en);">Our fleet specialists are available to help you select the most suitable vehicles based on your operational needs.</span><span style="display: var(--ar);">متخصصو الأساطيل لدينا جاهزون لمساعدتك في اختيار المركبات الأنسب لاحتياجاتك التشغيلية.</span></p>
   </section>
 
-  <section data-sub="business" data-name="Ownership options" class="gx-sec fb-sec">
-    <h2 class="gx-h2" style="margin-bottom: 24px;"><span style="display: var(--en);">Buy, lease or finance</span><span style="display: var(--ar);">شراء أو تأجير أو تمويل</span></h2>
-    <div class="fb-seg" role="tablist" aria-label="Ownership options">
-      <sc-for list="{{ ownTabs }}" as="t" hint-placeholder-count="3">
-        <button type="button" role="tab" id="{{ t.id }}" aria-controls="fb-own-panel" aria-selected="{{ t.on }}" onClick="{{ t.pick }}"><span style="display: var(--en);">{{ t.en }}</span><span style="display: var(--ar);">{{ t.ar }}</span></button>
-      </sc-for>
-    </div>
-    <div class="fb-own gx-plate" role="tabpanel" id="fb-own-panel" aria-labelledby="{{ ownTabId }}">
-      <span aria-hidden="true" class="fb-own-pic" style="--img: url(assets/img/{{ own.img }}); --pos: {{ own.pos }};"></span>
-      <div class="fb-own-t">
-        <p><span style="display: var(--en);">{{ own.den }}</span><span style="display: var(--ar);">{{ own.dar }}</span></p>
-        <ul class="fb-list fb-checks">
-          <sc-for list="{{ own.points }}" as="p" hint-placeholder-count="3">
-            <li><span aria-hidden="true" class="fb-check"></span><span><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span></li>
-          </sc-for>
-        </ul>
-        <p class="fb-note"><span style="display: var(--en);">Availability depends on your country and our finance partners. Your fleet manager confirms the options in your market.</span><span style="display: var(--ar);">يعتمد التوفر على بلدك وشركاء التمويل لدينا. سيؤكد مدير الأسطول الخيارات المتاحة في سوقك.</span></p>
+  <section data-sub="business" data-name="GWM Fleet Care" class="gx-sec fb-sec">
+    <div class="gx-head">
+      <div class="fb-head-t">
+        <h2 class="gx-h2"><span style="display: var(--en);">Dedicated aftersales support. Every step of the way.</span><span style="display: var(--ar);">دعم مخصص لما بعد البيع. في كل خطوة.</span></h2>
+        <p class="fb-txt" style="margin-top: 20px;"><span style="display: var(--en);">GWM Fleet Care provides comprehensive aftersales solutions designed to maximize vehicle availability, simplify maintenance, and support business continuity. We help businesses maintain reliable and efficient fleet operations while minimizing operational disruptions.</span><span style="display: var(--ar);">تقدم GWM Fleet Care حلولاً شاملة لما بعد البيع لزيادة جاهزية المركبات وتبسيط الصيانة ودعم استمرارية الأعمال. ونساعد الشركات على تشغيل أساطيلها بموثوقية وكفاءة مع تقليل الانقطاعات التشغيلية.</span></p>
       </div>
     </div>
-  </section>
-
-  <section data-sub="business" data-name="Corporate benefits" class="gx-sec fb-sec">
-    <h2 class="gx-h2" style="margin-bottom: 32px;"><span style="display: var(--en);">Corporate customer benefits</span><span style="display: var(--ar);">مزايا عملاء الشركات</span></h2>
-    <ul class="fb-list fb-feats">
-      <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="6">
+    <ul class="fb-list fb-feats fb-feats-4">
+      <sc-for list="{{ care }}" as="b" hint-placeholder-count="8">
         <li class="fb-feat gx-plate">
           <span aria-hidden="true" class="fb-ic-tile"><span class="fb-ic" style="--i: url(assets/icons/{{ b.icon }}.svg);"></span></span>
-          <span class="fb-feat-t"><b><span style="display: var(--en);">{{ b.en }}</span><span style="display: var(--ar);">{{ b.ar }}</span></b><span><span style="display: var(--en);">{{ b.den }}</span><span style="display: var(--ar);">{{ b.dar }}</span></span></span>
+          <span class="fb-feat-t"><b><span style="display: var(--en);">{{ b.en }}</span><span style="display: var(--ar);">{{ b.ar }}</span></b></span>
         </li>
       </sc-for>
     </ul>
-  </section>
-
-  <section data-sub="business" data-name="Fleet management support" class="gx-sec fb-sec">
-    <div class="gx-head">
-      <div>
-        <h2 class="gx-h2"><span style="display: var(--en);">Fleet management support</span><span style="display: var(--ar);">دعم إدارة الأسطول</span></h2>
-        <p class="gx-lead"><span style="display: var(--en);">A dedicated team supports your fleet through its whole life cycle.</span><span style="display: var(--ar);">فريق مخصص يدعم أسطولك طوال دورة حياته.</span></p>
-      </div>
-    </div>
-    <ol class="fb-list fb-steps gx-plate">
-      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
-        <li><span aria-hidden="true" class="fb-num">{{ s.n }}</span><b><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></b><span class="fb-d"><span style="display: var(--en);">{{ s.den }}</span><span style="display: var(--ar);">{{ s.dar }}</span></span></li>
-      </sc-for>
-    </ol>
-  </section>
-
-  <!-- Customer stories: placeholder layout until approved stories are supplied -->
-  <section data-sub="business" data-name="Customer stories" class="gx-sec fb-sec">
-    <div class="gx-head">
-      <div>
-        <h2 class="gx-h2"><span style="display: var(--en);">Customer stories</span><span style="display: var(--ar);">قصص العملاء</span></h2>
-        <p class="gx-lead"><span style="display: var(--en);">How organisations in the region run GWM fleets.</span><span style="display: var(--ar);">كيف تدير المؤسسات في المنطقة أساطيل GWM.</span></p>
-      </div>
-    </div>
-    <ul class="fb-list fb-stories" aria-label="Customer stories">
-      <sc-for list="{{ stories }}" as="c" hint-placeholder-count="3">
-        <li class="fb-story gx-plate">
-          <span class="fb-story-pic" style="--img: url(assets/img/{{ c.img }}); --pos: {{ c.pos }};"><span class="fb-story-tag"><span style="display: var(--en);">{{ c.sEn }}</span><span style="display: var(--ar);">{{ c.sAr }}</span></span></span>
-          <div class="fb-story-b">
-            <b>[Customer name]</b>
-            <span><span style="display: var(--en);">{{ c.cEn }} · Fleet: [XX] × {{ c.model }}</span><span style="display: var(--ar);">{{ c.cAr }} · الأسطول: [XX] × {{ c.model }}</span></span>
-            <dl>
-              <sc-for list="{{ storyParts }}" as="p" hint-placeholder-count="3">
-                <div><dt><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></dt><dd><span style="display: var(--en);">[Approved copy from the customer]</span><span style="display: var(--ar);">[نص معتمد من العميل]</span></dd></div>
-              </sc-for>
-            </dl>
-          </div>
-        </li>
-      </sc-for>
-    </ul>
+    <p class="fb-txt" style="margin-top: 32px;"><span style="display: var(--en);">Supported by an extensive authorized service network and a regional parts centre in Dubai, GWM Fleet Care delivers dependable aftersales support throughout your fleet ownership journey.</span><span style="display: var(--ar);">بدعم من شبكة خدمة معتمدة واسعة ومركز إقليمي لقطع الغيار في دبي، تقدم GWM Fleet Care دعماً موثوقاً لما بعد البيع طوال رحلة ملكية أسطولك.</span></p>
+    <p class="fb-note" style="margin-top: 16px; max-width: 920px;"><span style="display: var(--en);">Fleet Care services, eligibility, and terms may vary by market. Please contact your local authorized GWM distributor for availability and further details.</span><span style="display: var(--ar);">قد تختلف خدمات Fleet Care وشروط الأهلية والأحكام من سوق إلى آخر. يرجى التواصل مع موزع GWM المعتمد في بلدك لمعرفة التوفر ومزيد من التفاصيل.</span></p>
   </section>
 
   <!-- ===== GOVERNMENT & PUBLIC SECTOR ===== -->
   <section data-sub="government" id="government" data-name="Government & public sector" class="gx-sec fb-sec">
-    <p class="fb-statement"><span style="display: var(--en);">Solutions for <b>ministries, government agencies, municipalities and public service providers</b> — from a single official car to a full municipal fleet.</span><span style="display: var(--ar);">حلول <b>للوزارات والجهات الحكومية والبلديات ومقدمي الخدمات العامة</b> — من سيارة رسمية واحدة إلى أسطول بلدي كامل.</span></p>
-  </section>
-
-  <section data-sub="government" data-name="Vehicles for every service" class="gx-sec fb-sec">
-    <h2 class="gx-h2" style="margin-bottom: 32px;"><span style="display: var(--en);">Vehicles for every service</span><span style="display: var(--ar);">مركبات لكل خدمة</span></h2>
-    <ul class="fb-list fb-uses">
-      <sc-for list="{{ govUses }}" as="u" hint-placeholder-count="4">
-        <li class="fb-use gx-plate">
-          <span class="fb-use-top">
-            <span aria-hidden="true" class="fb-ic-tile"><span class="fb-ic" style="--i: url(assets/icons/{{ u.icon }}.svg);"></span></span>
-            <span class="fb-feat-t"><b><span style="display: var(--en);">{{ u.en }}</span><span style="display: var(--ar);">{{ u.ar }}</span></b><span><span style="display: var(--en);">{{ u.den }}</span><span style="display: var(--ar);">{{ u.dar }}</span></span></span>
-          </span>
-          <div class="fb-use-cars">
-            <span><span style="display: var(--en);">Suggested</span><span style="display: var(--ar);">مقترح</span></span>
-            <ul class="fb-list">
-              <sc-for list="{{ u.cars }}" as="c" hint-placeholder-count="3">
-                <li style="display: flex;"><a class="fb-car" href="{{ c.href }}" style="flex: 1 1 auto; min-width: 0;"><span aria-hidden="true" style="--car: url({{ c.img }});"></span><span>{{ c.name }}</span></a></li>
-              </sc-for>
-            </ul>
-          </div>
-        </li>
-      </sc-for>
-    </ul>
-  </section>
-
-  <section data-sub="government" data-name="Compliance" class="gx-sec fb-sec">
-    <div class="fb-comp">
-      <div class="fb-comp-side">
-        <h2 class="gx-h2"><span style="display: var(--en);">Compliance</span><span style="display: var(--ar);">الامتثال</span></h2>
-        <p class="fb-note" style="max-width: 360px;"><span style="display: var(--en);">Only certifications verified for your model and market are listed in tender documents.</span><span style="display: var(--ar);">تُدرج في وثائق المناقصات الشهادات المتحقق منها لطرازك وسوقك فقط.</span></p>
-      </div>
-      <div class="fb-acc">
-        <sc-for list="{{ compliance }}" as="c" hint-placeholder-count="3">
-          <div class="fb-acc-item gx-plate">
-            <button type="button" class="fb-acc-btn" onClick="{{ c.toggle }}" aria-expanded="{{ c.open }}" aria-controls="{{ c.id }}"><span><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></span><span aria-hidden="true" class="fb-pm"></span></button>
-            <sc-if value="{{ c.isOpen }}" hint-placeholder-val="{{ false }}">
-              <div class="fb-acc-body" id="{{ c.id }}">
-                <p><span style="display: var(--en);">{{ c.den }}</span><span style="display: var(--ar);">{{ c.dar }}</span></p>
-                <ul class="fb-list fb-checks">
-                  <sc-for list="{{ c.points }}" as="p" hint-placeholder-count="3">
-                    <li><span aria-hidden="true" class="fb-check"></span><span><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span></li>
-                  </sc-for>
-                </ul>
-              </div>
-            </sc-if>
-          </div>
-        </sc-for>
+    <p class="fb-statement"><span style="display: var(--en);">GWM provides tailored fleet solutions for <b>ministries, municipalities, government agencies, and public service organizations</b>, combining a diverse vehicle portfolio with dedicated fleet expertise and comprehensive aftersales support.</span><span style="display: var(--ar);">تقدم GWM حلول أساطيل مصممة خصيصاً <b>للوزارات والبلديات والجهات الحكومية ومؤسسات الخدمة العامة</b>، تجمع بين مجموعة مركبات متنوعة وخبرة متخصصة في الأساطيل ودعم شامل لما بعد البيع.</span></p>
+    <div class="fb-own gx-plate" style="margin-top: 40px;">
+      <span aria-hidden="true" class="fb-own-pic" style="--img: url(assets/img/360f502390386123.jpg); --pos: 50% 62%;"></span>
+      <div class="fb-own-t">
+        <p><span style="display: var(--en);">Our fleet specialists work closely with government entities to recommend suitable vehicles, ensuring efficient and reliable fleet operations, based on:</span><span style="display: var(--ar);">يعمل متخصصو الأساطيل لدينا عن قرب مع الجهات الحكومية للتوصية بالمركبات المناسبة، بما يضمن تشغيل الأسطول بكفاءة وموثوقية، بناءً على:</span></p>
+        <ul class="fb-list fb-checks">
+          <sc-for list="{{ govBasis }}" as="p" hint-placeholder-count="4">
+            <li><span aria-hidden="true" class="fb-check"></span><span><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span></li>
+          </sc-for>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section data-sub="government" data-name="Tenders, configurations and service" class="gx-sec fb-sec">
-    <h2 class="gx-h2" style="margin-bottom: 32px;"><span style="display: var(--en);">Tenders, configurations &amp; service</span><span style="display: var(--ar);">المناقصات والتجهيزات والخدمة</span></h2>
-    <ul class="fb-list fb-feats">
-      <sc-for list="{{ govSupport }}" as="g" hint-placeholder-count="3">
+  <section data-sub="government" data-name="Support throughout the process" class="gx-sec fb-sec">
+    <div class="gx-head">
+      <div class="fb-head-t">
+        <h2 class="gx-h2"><span style="display: var(--en);">Dedicated support throughout the process</span><span style="display: var(--ar);">دعم مخصص طوال العملية</span></h2>
+        <p class="fb-txt" style="margin-top: 20px;"><span style="display: var(--en);">From vehicle evaluation, tender participation, and procurement to final delivery, GWM and its authorized distributors provide dedicated support.</span><span style="display: var(--ar);">من تقييم المركبات والمشاركة في المناقصات والمشتريات إلى التسليم النهائي، تقدم GWM وموزعوها المعتمدون دعماً مخصصاً.</span></p>
+      </div>
+    </div>
+    <ol class="fb-list fb-steps">
+      <sc-for list="{{ govSteps }}" as="s" hint-placeholder-count="4">
+        <li><span aria-hidden="true" class="fb-num">{{ s.n }}</span><b><span style="display: var(--en);">{{ s.en }}</span><span style="display: var(--ar);">{{ s.ar }}</span></b></li>
+      </sc-for>
+    </ol>
+  </section>
+
+  <section data-sub="government" data-name="Support beyond delivery" class="gx-sec fb-sec">
+    <h2 class="gx-h2" style="margin-bottom: 32px;"><span style="display: var(--en);">Our commitment continues beyond delivery</span><span style="display: var(--ar);">التزامنا يستمر بعد التسليم</span></h2>
+    <ul class="fb-list fb-feats fb-feats-4">
+      <sc-for list="{{ govAfter }}" as="b" hint-placeholder-count="4">
         <li class="fb-feat gx-plate">
-          <span aria-hidden="true" class="fb-ic-tile"><span class="fb-ic" style="--i: url(assets/icons/{{ g.icon }}.svg);"></span></span>
-          <span class="fb-feat-t"><b><span style="display: var(--en);">{{ g.en }}</span><span style="display: var(--ar);">{{ g.ar }}</span></b><span><span style="display: var(--en);">{{ g.den }}</span><span style="display: var(--ar);">{{ g.dar }}</span></span></span>
+          <span aria-hidden="true" class="fb-ic-tile"><span class="fb-ic" style="--i: url(assets/icons/{{ b.icon }}.svg);"></span></span>
+          <span class="fb-feat-t"><b><span style="display: var(--en);">{{ b.en }}</span><span style="display: var(--ar);">{{ b.ar }}</span></b></span>
         </li>
       </sc-for>
     </ul>
   </section>
 
   <!-- ===== FLEET SALES ENQUIRY ===== -->
-  <section data-sub="enquiry" id="fleet-enquiry" data-name="Discuss your fleet" class="gx-sec fb-sec">
+  <section data-sub="enquiry" id="fleet-enquiry" data-name="Fleet sales enquiry" class="gx-sec fb-sec">
     <div class="fb-bk gx-plate">
       <div class="fb-bk-photo" aria-hidden="true"></div>
       <div class="fb-bk-form">
-        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
-          <div role="status" class="fb-ok">
-            <span aria-hidden="true" class="fb-check"></span>
-            <b><span style="display: var(--en);">Thank you</span><span style="display: var(--ar);">شكراً لك</span></b>
-            <p><span style="display: var(--en);">A fleet specialist will contact you within two working days.</span><span style="display: var(--ar);">سيتواصل معك متخصص أساطيل خلال يومي عمل.</span></p>
-            <button type="button" class="gx-btn gx-btn-g" onClick="{{ reset }}"><span style="display: var(--en);">Send another enquiry</span><span style="display: var(--ar);">إرسال استفسار آخر</span></button>
-          </div>
-        </sc-if>
-        <sc-if value="{{ formView }}" hint-placeholder-val="{{ true }}">
-          <form class="fb-form" onSubmit="{{ submit }}">
-            <fieldset class="fb-field fb-f6">
-              <legend><span style="display: var(--en);">Organisation type</span><span style="display: var(--ar);">نوع المؤسسة</span></legend>
-              <div class="fb-seg">
-                <sc-for list="{{ orgChips }}" as="o" hint-placeholder-count="2">
-                  <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}"><span style="display: var(--en);">{{ o.en }}</span><span style="display: var(--ar);">{{ o.ar }}</span></button>
-                </sc-for>
-              </div>
-            </fieldset>
-            <fieldset class="fb-field fb-f6">
-              <legend><span style="display: var(--en);">Fleet size</span><span style="display: var(--ar);">حجم الأسطول</span></legend>
-              <div class="fb-seg" dir="ltr">
-                <sc-for list="{{ sizeChips }}" as="o" hint-placeholder-count="4">
-                  <button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}">{{ o.t }}</button>
-                </sc-for>
-              </div>
-            </fieldset>
-            <sc-for list="{{ fields }}" as="f" hint-placeholder-count="4">
-              <div class="fb-field fb-f3"><label for="{{ f.id }}"><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></label><input id="{{ f.id }}" class="fb-input" type="{{ f.type }}" autocomplete="{{ f.ac }}" dir="{{ f.dir }}" required=""></div>
-            </sc-for>
-            <div class="fb-field fb-f6"><label for="fb-phone"><span style="display: var(--en);">Phone</span><span style="display: var(--ar);">رقم الهاتف</span></label><span class="fb-tel" dir="ltr"><span class="fb-tel-code"><span aria-hidden="true" class="gx-flag" style="background-image: url(assets/flags/{{ code }}.svg);"></span><span aria-hidden="true">{{ dial }}</span><select id="fb-code" name="code" aria-label="Country code" onChange="{{ pickCode }}"><sc-for list="{{ dialOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span><input class="fb-tel-num" id="fb-phone" name="phone" type="tel" required="" autocomplete="tel-national" inputmode="tel"></span></div>
-            <div class="fb-field fb-f6"><label for="fb-msg"><span style="display: var(--en);">Tell us about your needs (optional)</span><span style="display: var(--ar);">أخبرنا عن احتياجاتك (اختياري)</span></label><textarea id="fb-msg" class="fb-input" rows="3"></textarea></div>
-            <div class="fb-f6 fb-submit">
-              <label class="fb-consent"><input type="checkbox" required=""><span><span style="display: var(--en);">I agree that GWM may contact me about this enquiry.</span><span style="display: var(--ar);">أوافق على أن تتواصل معي GWM بخصوص هذا الاستفسار.</span></span></label>
-              <button class="gx-btn gx-btn-p" type="submit"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
-            </div>
-          </form>
-        </sc-if>
+        <dc-import name="GWM Enquiry Form" type="fleet" lang="{{ lang }}" hint-size="100%,560px"></dc-import>
       </div>
     </div>
   </section>
 
   <!-- ===== CTA: hub, Business fleets, Government ===== -->
-  <section data-name="Discuss your fleet CTA" class="gx-sec fb-sec fb-cta-sec">
+  <section data-name="Contact our fleet team" class="gx-sec fb-sec fb-cta-sec">
     <div class="fb-cta gx-plate">
       <div class="fb-cta-t">
-        <h2 class="gx-h2"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span></h2>
-        <p class="gx-lead"><span style="display: var(--en);">Tell us about your organisation and a fleet specialist will contact you.</span><span style="display: var(--ar);">أخبرنا عن مؤسستك وسيتواصل معك أحد متخصصي الأساطيل.</span></p>
+        <h2 class="gx-h2"><span style="display: var(--en);">Let’s move your business forward</span><span style="display: var(--ar);">لندفع أعمالك إلى الأمام</span></h2>
+        <p class="gx-lead"><span style="display: var(--en);">Discover how GWM Mobility+ can support your business with tailored fleet solutions.</span><span style="display: var(--ar);">اكتشف كيف يمكن لـ <bdi dir="ltr">GWM Mobility+</bdi> دعم أعمالك بحلول أساطيل مصممة لك.</span></p>
       </div>
-      <a class="gx-btn gx-btn-p" href="{{ enquiryHref }}"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
+      <a class="gx-btn gx-btn-p" href="{{ enquiryHref }}"><span style="display: var(--en);">Contact our fleet team</span><span style="display: var(--ar);">تواصل مع فريق الأساطيل</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
     </div>
   </section>
   <div class="fb-end" aria-hidden="true"></div>
@@ -593,16 +468,14 @@ textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
 const FLEET_PAGE = { business: 'Fleet-Business-Fleets.dc.html', government: 'Fleet-Government.dc.html', enquiry: 'Fleet-Sales-Enquiry.dc.html' };
 const FLEET_TITLE = { business: 'GWM — Business fleets', government: 'GWM — Government & public sector', enquiry: 'GWM — Fleet sales enquiry' };
 class Component extends DCLogic {
-  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, pt: 'all', own: 0, orgType: 'business', fleetSize: null, compOpen: 0, sent: false, code: 'ae' };
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, pt: 'all' };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
     this.setState({ theme: theme || 'dark', lang: lang || 'en' });
     // Old in-page addresses (#business, #government, #fleet-enquiry) go to the topic's own page
     const to = FLEET_PAGE[{ business: 'business', government: 'government', 'fleet-enquiry': 'enquiry' }[(location.hash || '').slice(1)]];
-    if (to && this._view() === 'hub') { location.replace(to); return; }
-    // the enquiry opened from the Government page (?org=gov) starts with the government organisation type
-    if (this._view() === 'enquiry' && window.GWM && window.GWM.param('org') === 'gov') this.setState({ orgType: 'gov' });
+    if (to && this._view() === 'hub') location.replace(to);
   }
   // Each topic page (Fleet-*.dc.html) imports this component with its own `view`; no view = the hub
   _view() { return this.props.view || 'hub'; }
@@ -619,64 +492,42 @@ class Component extends DCLogic {
   }
   renderVals() {
     const view = this._view();
-    const { theme, lang, pt, own, orgType, fleetSize, compOpen, sent, code } = this.state;
+    const { theme, lang, pt } = this.state;
     const F = (en, ar, extra) => ({ en, ar, ...(extra || {}) });
     const G = window.GWM || { BRANDS: [], MODELS: [], brand: () => null, model: () => null };
     const LOGO = (id) => { const b = G.brand(id); return b ? { logo: b.logo, ratio: b.ratio } : { logo: 'none', ratio: '1' }; };
     const CAR = (id) => { const m = G.model(id); return { href: m ? m.href : 'Brands.dc.html', img: m ? m.img : '' }; };
     const PT = { ice: 'ICE', hev: 'HEV', phev: 'PHEV', bev: 'EV' };
-    const COUNTRIES = [['ae', 'United Arab Emirates', 'الإمارات العربية المتحدة', '+971'], ['sa', 'Saudi Arabia', 'السعودية', '+966'], ['kw', 'Kuwait', 'الكويت', '+965'], ['bh', 'Bahrain', 'البحرين', '+973'], ['om', 'Oman', 'عُمان', '+968'],
-      ['qa', 'Qatar', 'قطر', '+974'], ['lb', 'Lebanon', 'لبنان', '+961'], ['iq', 'Iraq', 'العراق', '+964'], ['jo', 'Jordan', 'الأردن', '+962'], ['sy', 'Syria', 'سوريا', '+963']];
 
     // ---- Pages of the section (titles from the sitemap, lines from each page's own copy)
     const PAGES = {
       business: { en: 'Business fleets', ar: 'أساطيل الأعمال', img: 'bdeecadfc977998c.webp', pos: '50% 55%',
-        den: 'From a few pool cars to hundreds of work vehicles.', dar: 'من بضع سيارات مشتركة إلى مئات مركبات العمل.',
-        lead: ['From a few pool cars to hundreds of work vehicles, GWM helps you choose the right models, the right way to pay and the right service plan.', 'من بضع سيارات مشتركة إلى مئات مركبات العمل، تساعدك GWM على اختيار الطرازات المناسبة وطريقة الدفع وخطة الخدمة.'] },
+        den: 'The right vehicle for every business need.', dar: 'المركبة المناسبة لكل احتياج.',
+        lead: ['Reliable vehicles, extensive warranty coverage, and dedicated aftersales support.', 'مركبات موثوقة وتغطية ضمان واسعة ودعم مخصص لما بعد البيع.'] },
       government: { en: 'Government & public sector', ar: 'القطاع الحكومي والعام', img: 'd28f0cc1381807f8.webp', pos: '50% 40%',
-        den: 'Serving the people who serve the public.', dar: 'في خدمة من يخدمون المجتمع.',
-        lead: ['Serving the people who serve the public.', 'في خدمة من يخدمون المجتمع.'] },
+        den: 'Reliable mobility solutions for public services.', dar: 'حلول تنقل موثوقة للخدمات العامة.',
+        lead: ['Reliable mobility solutions for public services.', 'حلول تنقل موثوقة للخدمات العامة.'] },
       enquiry: { en: 'Fleet sales enquiry', ar: 'استفسارات مبيعات الأساطيل', img: '875531a9ba3e9921.webp', pos: '50% 62%',
-        den: 'Tell us about your organisation and a fleet specialist will contact you.', dar: 'أخبرنا عن مؤسستك وسيتواصل معك أحد متخصصي الأساطيل.',
-        lead: ['Tell us about your organisation and a fleet specialist will contact you.', 'أخبرنا عن مؤسستك وسيتواصل معك أحد متخصصي الأساطيل.'] },
+        den: 'Let’s move your business forward.', dar: 'لندفع أعمالك إلى الأمام.',
+        lead: ['Whether you’re expanding your fleet, replacing existing vehicles, or exploring new mobility opportunities, our dedicated fleet specialists are ready to assist.', 'سواء كنت توسّع أسطولك أو تستبدل مركباتك الحالية أو تبحث عن فرص تنقل جديدة، متخصصو الأساطيل لدينا جاهزون لمساعدتك.'] },
     };
-    const enquiryHref = FLEET_PAGE.enquiry + (view === 'government' ? '?org=gov' : '');
+    const enquiryHref = FLEET_PAGE.enquiry;
     const topics = Object.keys(PAGES).map(k => ({ ...PAGES[k], k, href: k === 'enquiry' ? enquiryHref : FLEET_PAGE[k], cur: k === view ? 'page' : 'false' }));
     const P = PAGES[view];
 
     // ---- Fleet line-up: powertrains as on the Brands page; to be confirmed with GWM ME
     const MODELS = [
-      { id: 'jolion', name: 'Jolion', pt: ['ice', 'hev'], useEn: 'Pool cars and sales teams', useAr: 'سيارات مشتركة وفرق المبيعات' },
-      { id: 'h6', name: 'H6', pt: ['ice', 'hev', 'phev'], useEn: 'Managers and long-distance sales', useAr: 'المديرون والمبيعات لمسافات طويلة' },
-      { id: 'h9', name: 'H9', pt: ['ice'], useEn: 'Field operations off the paved road', useAr: 'العمليات الميدانية خارج الطرق المعبدة' },
-      { id: 'tank300', name: 'Tank 300', pt: ['ice', 'hev'], useEn: 'Site visits, survey and desert work', useAr: 'زيارات المواقع والمسح والعمل الصحراوي' },
-      { id: 'tank500', name: 'Tank 500', pt: ['ice', 'hev'], useEn: 'Executive and VIP transport', useAr: 'نقل التنفيذيين وكبار الشخصيات' },
-      { id: 'v9x', name: 'V9X', pt: ['phev'], useEn: 'Executive shuttles', useAr: 'تنقلات تنفيذية' },
-      { id: 'ora5', name: 'Ora 5', pt: ['bev'], useEn: 'Zero-emission city mobility', useAr: 'تنقل حضري بدون انبعاثات' },
-      { id: 'poer', name: 'Poer 2.4T', pt: ['ice'], useEn: 'Utility, logistics and trades', useAr: 'الخدمات والنقل والحِرف' },
-      { id: 'wingle7', name: 'Wingle 7', pt: ['ice'], useEn: 'Light-duty work and delivery', useAr: 'الأعمال الخفيفة والتوصيل' },
+      { id: 'jolion', name: 'Jolion', pt: ['ice', 'hev'], useEn: 'Daily transportation', useAr: 'النقل اليومي' },
+      { id: 'h6', name: 'H6', pt: ['ice', 'hev', 'phev'], useEn: 'Daily transportation', useAr: 'النقل اليومي' },
+      { id: 'h9', name: 'H9', pt: ['ice'], useEn: 'Demanding off-road assignments', useAr: 'المهام الصعبة على الطرق الوعرة' },
+      { id: 'tank300', name: 'Tank 300', pt: ['ice', 'hev'], useEn: 'Demanding off-road assignments', useAr: 'المهام الصعبة على الطرق الوعرة' },
+      { id: 'tank500', name: 'Tank 500', pt: ['ice', 'hev'], useEn: 'Executive mobility', useAr: 'تنقل التنفيذيين' },
+      { id: 'v9x', name: 'V9X', pt: ['phev'], useEn: 'Executive mobility', useAr: 'تنقل التنفيذيين' },
+      { id: 'ora5', name: 'Ora 5', pt: ['bev'], useEn: 'Daily transportation', useAr: 'النقل اليومي' },
+      { id: 'poer', name: 'Poer 2.4T', pt: ['ice'], useEn: 'Field operations', useAr: 'العمليات الميدانية' },
+      { id: 'wingle7', name: 'Wingle 7', pt: ['ice'], useEn: 'Field operations', useAr: 'العمليات الميدانية' },
     ].map(m => { const g = G.model(m.id) || {}; return { ...m, ...CAR(m.id), ...LOGO(g.brand) }; });
     const PT_CHIPS = [['all', 'All', 'الكل'], ['ice', 'ICE', 'ICE'], ['hev', 'Hybrid (HEV)', 'هجين (HEV)'], ['phev', 'Plug-in (PHEV)', 'قابل للشحن (PHEV)'], ['bev', 'Electric (EV)', 'كهربائي (EV)']];
-
-    const OWN = [
-      { en: 'Purchase', ar: 'الشراء', img: 'fig/brand-tank-d.jpg', pos: '50% 55%', den: 'Buy outright at fleet pricing and keep the vehicles on your balance sheet.', dar: 'اشترِ مباشرةً بأسعار الأساطيل واحتفظ بالمركبات ضمن أصولك.',
-        points: [F('Volume-based fleet pricing', 'أسعار أساطيل حسب الكمية'), F('Staggered delivery to match your rollout', 'تسليم على مراحل حسب خطة التشغيل'), F('Optional pre-paid service plans', 'خطط خدمة مدفوعة مسبقاً اختيارية')] },
-      { en: 'Leasing', ar: 'التأجير', img: 'fig/brand-wey-d.jpg', pos: '45% 60%', den: 'Operating lease through our leasing partners — one fixed monthly payment, no residual-value risk.', dar: 'تأجير تشغيلي عبر شركائنا — دفعة شهرية ثابتة دون مخاطر القيمة المتبقية.',
-        points: [F('12 to 60-month terms', 'مدد من 12 إلى 60 شهراً'), F('Maintenance, insurance and registration can be bundled', 'إمكانية دمج الصيانة والتأمين والتسجيل'), F('Replace or extend at the end of the term', 'الاستبدال أو التمديد عند نهاية المدة')] },
-      { en: 'Financing', ar: 'التمويل', img: '865ca152c952159a.jpg', pos: '50% 60%', den: 'Finance the fleet with partner banks and spread the cost over time.', dar: 'موّل الأسطول عبر البنوك الشريكة ووزّع التكلفة على فترة زمنية.',
-        points: [F('Conventional and Islamic finance options', 'خيارات تمويل تقليدية وإسلامية'), F('Terms tailored to your cash flow', 'شروط مصممة حسب تدفقك النقدي'), F('One credit line for the whole fleet', 'خط ائتمان واحد للأسطول بالكامل')] },
-    ];
-    const COMP = [
-      { en: 'Procurement', ar: 'المشتريات', den: 'We work within government procurement frameworks and supply the documents tenders ask for.', dar: 'نعمل ضمن أطر المشتريات الحكومية ونقدم الوثائق المطلوبة في المناقصات.',
-        points: [F('Supplier registration on procurement portals', 'التسجيل كمورد في بوابات المشتريات'), F('Technical specifications and compliance sheets per model', 'المواصفات الفنية وجداول الامتثال لكل طراز'), F('Certificates of origin and local-content documentation where required', 'شهادات المنشأ ووثائق المحتوى المحلي عند الطلب')] },
-      { en: 'Safety', ar: 'السلامة', den: 'Safety documentation is provided per model and market, as verified for each tender.', dar: 'تُقدم وثائق السلامة لكل طراز وسوق بعد التحقق منها لكل مناقصة.',
-        points: [F('Homologation and type-approval documents', 'وثائق الاعتماد والموافقة على الطراز'), F('Independent crash-test ratings, where available', 'تصنيفات اختبارات التصادم المستقلة عند توفرها'), F('Driver-assistance specification by trim', 'مواصفات مساعدة السائق حسب الفئة')] },
-      { en: 'Accessibility', ar: 'إمكانية الوصول', den: 'Accessible vehicles are delivered through approved conversion partners, where offered in your market.', dar: 'تُوفر المركبات المهيأة عبر شركاء تحويل معتمدين حيثما يتوفر ذلك في سوقك.',
-        points: [F('Wheelchair access and passenger-lift conversions', 'تحويلات لدخول الكراسي المتحركة ورافعات الركاب'), F('Driving aids and adapted controls', 'مساعدات القيادة وأدوات التحكم المهيأة'), F('Conversion documentation for approval', 'وثائق التحويل لأغراض الاعتماد')] },
-    ];
-    const USE_CAR = (id, name) => ({ name, ...CAR(id) });
-    const ORG = [['business', 'Business', 'شركة'], ['gov', 'Government & public sector', 'جهة حكومية أو عامة']];
-    const dial = (COUNTRIES.find(c => c[0] === code) || COUNTRIES[0])[3];
 
     return {
       view, subOn: view !== 'hub',
@@ -684,58 +535,19 @@ class Component extends DCLogic {
       topics, enquiryHref,
       brandLogos: (G.BRANDS || []).map(b => ({ name: b.name, href: b.href, logo: b.logo, ratio: b.ratio })),
       ptCells: [['ICE', 'Petrol', 'بنزين'], ['HEV', 'Hybrid', 'هجين'], ['PHEV', 'Plug-in hybrid', 'هجين قابل للشحن'], ['EV', 'Fully electric', 'كهربائي بالكامل']].map(([c, en, ar]) => ({ code: c, en, ar })),
-      flags: COUNTRIES.map(c => c[0]),
+      flags: ['ae', 'sa', 'kw', 'bh', 'om', 'qa', 'lb', 'iq', 'jo', 'sy'],
       ptChips: PT_CHIPS.map(([v, en, ar]) => ({ en, ar, on: String(pt === v), n: v === 'all' ? MODELS.length : MODELS.filter(m => m.pt.includes(v)).length, pick: () => this.setState({ pt: v }) })),
       models: MODELS.filter(m => pt === 'all' || m.pt.includes(pt)).map(m => ({ ...m, pts: m.pt.map(p => ({ t: PT[p] })) })),
-      ownTabs: OWN.map((o, i) => ({ en: o.en, ar: o.ar, id: 'fb-own-' + i, on: String(own === i), pick: () => this.setState({ own: i }) })),
-      ownTabId: 'fb-own-' + own,
-      own: OWN[own],
-      benefits: [
-        { icon: 'ic-document', en: 'Fleet pricing', ar: 'أسعار الأساطيل', den: 'Volume pricing agreed for your organisation.', dar: 'أسعار حسب الكمية متفق عليها لمؤسستك.' },
-        { icon: 'ic-wrench', en: 'Priority servicing', ar: 'أولوية في الخدمة', den: 'Fast-track workshop slots to keep vehicles on the road.', dar: 'مواعيد ورشة سريعة لإبقاء المركبات على الطريق.' },
-        { icon: 'ic-shield', en: 'Warranty coverage', ar: 'تغطية الضمان', den: 'Manufacturer warranty on every vehicle, with extensions available.', dar: 'ضمان الشركة المصنعة لكل مركبة مع إمكانية التمديد.' },
-        { icon: 'ic-lifebuoy', en: 'Roadside assistance', ar: 'المساعدة على الطريق', den: '24/7 support wherever your drivers are.', dar: 'دعم على مدار الساعة أينما كان سائقوك.' },
-        { icon: 'ic-calendar', en: 'Service plans', ar: 'خطط الخدمة', den: 'Fixed-price maintenance for predictable running costs.', dar: 'صيانة بسعر ثابت لتكاليف تشغيل متوقعة.' },
-        { icon: 'ic-heart', en: 'Dedicated manager', ar: 'مدير مخصص', den: 'One fleet account manager for all your questions.', dar: 'مدير حساب أسطول واحد لكل أسئلتك.' },
+      uptime: [F('Critical spare parts availability', 'توفر قطع الغيار الأساسية'), F('24-hour parts delivery', 'توصيل قطع الغيار خلال 24 ساعة'), F('Skilled technicians', 'فنيون مهرة'), F('Dedicated technical assistance for fleet customers', 'مساعدة فنية مخصصة لعملاء الأساطيل')],
+      care: [
+        F('Dedicated fleet account management', 'إدارة مخصصة لحساب الأسطول', { icon: 'ic-headset' }), F('Priority servicing', 'أولوية في الخدمة', { icon: 'ic-calendar' }),
+        F('Skilled technicians', 'فنيون مهرة', { icon: 'ic-wrench' }), F('Efficient spare parts support', 'دعم فعال لقطع الغيار', { icon: 'ic-gear' }),
+        F('Mobility assistance', 'المساعدة على التنقل', { icon: 'ic-lifebuoy' }), F('Tailored maintenance packages', 'باقات صيانة مصممة لك', { icon: 'ic-clipboard' }),
+        F('Competitive fleet repair pricing', 'أسعار إصلاح تنافسية للأساطيل', { icon: 'ic-truck' }), F('Simplified billing arrangements', 'ترتيبات فوترة مبسطة', { icon: 'ic-document' }),
       ],
-      steps: [
-        F('Fleet assessment', 'تقييم الأسطول', { den: 'We review your routes, usage and running costs to recommend the right mix of models.', dar: 'نراجع مساراتك واستخدامك وتكاليف التشغيل لنوصي بالمزيج المناسب من الطرازات.' }),
-        F('Configuration and quote', 'التجهيز وعرض السعر', { den: 'Trims, colours, livery and equipment are specified once for the whole order.', dar: 'تُحدد الفئات والألوان والهوية والتجهيزات مرة واحدة للطلب بالكامل.' }),
-        F('Delivery and handover', 'التسليم', { den: 'Vehicles are registered, prepared and handed over to your drivers.', dar: 'تُسجل المركبات وتُجهز وتُسلم لسائقيك.' }),
-        F('Service and reporting', 'الخدمة والتقارير', { den: 'Scheduled maintenance across the dealer network, with consolidated invoicing and fleet reports.', dar: 'صيانة مجدولة عبر شبكة الوكلاء مع فواتير موحدة وتقارير للأسطول.' }),
-        F('Renewal and remarketing', 'التجديد وإعادة البيع', { den: 'We plan replacements and help you remarket vehicles at the end of their cycle.', dar: 'نخطط للاستبدال ونساعدك على إعادة بيع المركبات في نهاية دورتها.' }),
-      ].map((s, i) => ({ ...s, n: String(i + 1).padStart(2, '0') })),
-      stories: [
-        { sEn: 'Logistics', sAr: 'الخدمات اللوجستية', cEn: 'UAE', cAr: 'الإمارات', model: 'Poer', img: 'fig/brand-poer-d.jpg', pos: '50% 55%' },
-        { sEn: 'Construction', sAr: 'البناء', cEn: 'Saudi Arabia', cAr: 'السعودية', model: 'Tank 300', img: 'cfab90f553d65db0.webp', pos: '50% 60%' },
-        { sEn: 'Hospitality', sAr: 'الضيافة', cEn: 'Qatar', cAr: 'قطر', model: 'H6 HEV', img: 'efd5cf54caf0db8d.jpg', pos: '50% 55%' },
-      ],
-      storyParts: [F('Challenge', 'التحدي'), F('Solution', 'الحل'), F('Result', 'النتيجة')],
-      govUses: [
-        { icon: 'nav-brands', en: 'Official & executive', ar: 'رسمية وتنفيذية', den: 'Protocol, ministry and VIP transport.', dar: 'المراسم والوزارات ونقل كبار الشخصيات.', cars: [USE_CAR('tank500', 'Tank 500'), USE_CAR('v9x', 'WEY V9X'), USE_CAR('h6', 'H6')] },
-        { icon: 'ic-wrench', en: 'Utility & municipal', ar: 'خدمية وبلدية', den: 'Maintenance crews, inspection and parks services.', dar: 'فرق الصيانة والتفتيش وخدمات الحدائق.', cars: [USE_CAR('poer', 'Poer'), USE_CAR('wingle7', 'Wingle 7'), USE_CAR('tank300', 'Tank 300')] },
-        { icon: 'ic-alert', en: 'Emergency response', ar: 'الاستجابة للطوارئ', den: 'Base vehicles for upfitting by approved converters.', dar: 'مركبات أساسية للتجهيز لدى محوّلين معتمدين.', cars: [USE_CAR('tank300', 'Tank 300'), USE_CAR('h9', 'H9')] },
-        { icon: 'ic-lifebuoy', en: 'Other public services', ar: 'خدمات عامة أخرى', den: 'Patrol, staff mobility, education and health services.', dar: 'الدوريات وتنقل الموظفين وخدمات التعليم والصحة.', cars: [USE_CAR('jolion', 'Jolion'), USE_CAR('h6', 'H6'), USE_CAR('ora5', 'Ora 5')] },
-      ],
-      compliance: COMP.map((c, i) => { const open = compOpen === i; return { ...c, id: 'fb-comp-' + i, isOpen: open, open: String(open), toggle: () => this.setState({ compOpen: open ? -1 : i }) }; }),
-      govSupport: [
-        { icon: 'ic-document', en: 'Tenders & RFQs', ar: 'المناقصات وطلبات الأسعار', den: 'A dedicated government team prepares bids, pricing and technical responses within tender deadlines.', dar: 'فريق حكومي مخصص يعد العروض والأسعار والردود الفنية ضمن مواعيد المناقصات.' },
-        { icon: 'ic-gear', en: 'Special configurations', ar: 'تجهيزات خاصة', den: 'Livery, light bars, partitions, racks and communications fitted by approved upfitters.', dar: 'الهوية والأضواء والفواصل والحوامل وأنظمة الاتصال يركبها مجهزون معتمدون.' },
-        { icon: 'ic-wrench', en: 'Service support', ar: 'دعم الخدمة', den: 'Agreed service levels, priority workshop access, mobile service and parts availability.', dar: 'مستويات خدمة متفق عليها وأولوية في الورش وخدمة متنقلة وتوفر قطع الغيار.' },
-      ],
-      formView: !sent, sent,
-      orgChips: ORG.map(([v, en, ar]) => ({ en, ar, on: String(orgType === v), pick: () => this.setState({ orgType: v }) })),
-      sizeChips: ['1–10', '11–50', '51–200', '200+'].map(t => ({ t, on: String(fleetSize === t), pick: () => this.setState({ fleetSize: t }) })),
-      fields: [
-        { id: 'fb-name', type: 'text', ac: 'name', dir: 'auto', en: 'Full name', ar: 'الاسم الكامل' },
-        { id: 'fb-org', type: 'text', ac: 'organization', dir: 'auto', en: orgType === 'gov' ? 'Agency or department' : 'Company', ar: orgType === 'gov' ? 'الجهة أو الإدارة' : 'الشركة' },
-        { id: 'fb-job', type: 'text', ac: 'organization-title', dir: 'auto', en: 'Job title', ar: 'المسمى الوظيفي' },
-        { id: 'fb-email', type: 'email', ac: 'email', dir: 'ltr', en: 'Work email', ar: 'البريد الإلكتروني للعمل' },
-      ],
-      code, dial, dialOpts: COUNTRIES.map(c => ({ v: c[0], label: `${lang === 'ar' ? c[2] : c[1]} (${c[3]})`, sel: c[0] === code })),
-      pickCode: (e) => this.setState({ code: e.target.value }),
-      submit: (e) => { try { e.preventDefault(); } catch (x) {} this.setState({ sent: true }, () => window.scrollTo({ top: 0, behavior: 'smooth' })); },
-      reset: () => this.setState({ sent: false, fleetSize: null }),
+      govBasis: [F('Operational requirements', 'المتطلبات التشغيلية'), F('Terrain', 'طبيعة التضاريس'), F('Mileage', 'المسافات المقطوعة'), F('Fleet size', 'حجم الأسطول')],
+      govSteps: [F('Vehicle evaluation', 'تقييم المركبات'), F('Tender participation', 'المشاركة في المناقصات'), F('Procurement', 'المشتريات'), F('Final delivery', 'التسليم النهائي')].map((x, i) => ({ ...x, n: String(i + 1).padStart(2, '0') })),
+      govAfter: [F('Maintenance', 'الصيانة', { icon: 'ic-wrench' }), F('Spare parts availability', 'توفر قطع الغيار', { icon: 'ic-gear' }), F('Warranty coverage', 'تغطية الضمان', { icon: 'ic-shield' }), F('Ongoing aftersales assistance', 'مساعدة مستمرة لما بعد البيع', { icon: 'ic-headset' })],
       theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
       menuOpen: this.state.menuOpen, sitemapOpen: this.state.sitemapOpen,
       toggleLang: () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' })),

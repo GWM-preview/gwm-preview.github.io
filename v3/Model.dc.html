@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
 <script src="./models.js?v=2"></script>
-<script src="./model-content.js?v=2"></script>
+<script src="./model-content.js?v=3"></script>
 <!-- Opening: styles load before the first frame and a dark cover hides the page while it is being built, so nothing jumps or flashes white -->
 <style>
 html { background: rgb(8,8,8); }
@@ -159,7 +159,7 @@ html.md-open::after { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .v7-hero-img { animation: none; } .v7-shot-car, .mp-stack > * { transition: none; animation: none !important; } }
 /* ---- Placeholders for models whose content has not arrived yet ---- */
 .md-brand { -webkit-mask: var(--logo); mask: var(--logo); aspect-ratio: var(--ratio); }
-.md-name { font-size: min(96px, 19vw); line-height: 1; white-space: nowrap; }
+.md-name { font-size: min(96px, 19vw, calc((100vw - 40px) / (var(--n) * 0.62))); line-height: 1; white-space: nowrap; }
 .md-hero-img[data-ph="true"] { background: linear-gradient(180deg, rgb(26,27,32) 0%, rgb(12,13,16) 70%, rgb(8,8,10) 100%); }
 .md-hero-car { position: absolute; left: 8%; right: 8%; top: 16%; bottom: 34%; background: center bottom / contain no-repeat; }
 .md-hero-ph { position: absolute; top: 112px; inset-inline-end: var(--px); font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.5); }
@@ -176,9 +176,9 @@ html.md-open::after { opacity: 0; }
 .md-sw > span { width: 30px; height: 30px; border-radius: 50%; background-color: rgba(var(--fg-rgb),0.08); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); }
 @media (max-width: 767px) {
   .md-hero-car { top: 104px; bottom: auto; height: calc(min(62svh, 520px) - 280px); }
-  .md-name { font-size: min(88px, 19vw); }
+  .md-name { font-size: min(88px, 19vw, calc((100vw - 40px) / (var(--n) * 0.62))); }
 }
-@media (min-width: 768px) { .md-name { font-size: min(128px, 14vw); } .md-hero-car { left: 30%; right: 4%; top: 14%; bottom: 30%; } }
+@media (min-width: 768px) { .md-name { font-size: min(128px, 14vw, calc((100vw - 40px) / (var(--n) * 0.62))); } .md-hero-car { left: 30%; right: 4%; top: 14%; bottom: 30%; } }
 @media (min-width: 1024px) { /* a long name gets smaller so the figures beside it always fit */ .md-name { font-size: min(160px, 12vw, calc(32vw / (var(--n) * 0.62))); } .md-hero-car { left: 32%; right: 6%; top: 12%; bottom: 34%; } }
 
 /* ---- Chapters ---- */
@@ -718,9 +718,10 @@ class Component extends DCLogic {
       closeSitemap: () => this.setState({ sitemapOpen: false }),
       // big name under the brand logo, as on the V7 page (HAVAL logo + V7): the brand word is not repeated
       heroName: m.name.indexOf(b.name + ' ') === 0 ? m.name.slice(b.name.length + 1) : m.name,
-      m, b, nameLen: m.name.length, heroLen: (m.name.indexOf(b.name + ' ') === 0 ? m.name.slice(b.name.length + 1) : m.name).length,
-      hero: { no: !c, tag: c ? tx(c.hero.tag) : F(body[0], body[1]), st: 'opacity: 1;' + (c ? ` --img: ${url(c.hero.img)}; --pos: ${c.hero.pos}; --pos-m: ${c.hero.posM};` : '') },
-      ptTabs: pts.map((p, i) => ({ ...PTN[p], on: ptI === i, pick: () => this.setState({ ptIdx: i, ver: sp ? sp.versions.findIndex((v) => v.e === p) : 0 }) })),
+      // length of the hero name in letters; capitals are wider (GWM POER)
+      m, b, nameLen: m.name.length, heroLen: [...(m.name.indexOf(b.name + ' ') === 0 ? m.name.slice(b.name.length + 1) : m.name)].reduce((n, ch) => n + (ch >= 'A' && ch <= 'Z' ? 1.45 : 1), 0),
+      hero: { no: !c, tag: c && c.hero.tag ? tx(c.hero.tag) : F(body[0], body[1]), st: 'opacity: 1;' + (c ? ` --img: ${url(c.hero.img)}; --pos: ${c.hero.pos}; --pos-m: ${c.hero.posM};` : '') },
+      ptTabs: pts.map((p, i) => ({ ...(c && c.engines[p].n ? tx(c.engines[p].n) : PTN[p]), on: ptI === i, pick: () => this.setState({ ptIdx: i, ver: sp ? sp.versions.findIndex((v) => v.e === p) : 0 }) })),
       specs: [fig('Engine', 'المحرك', 'engine'), fig('Max Power', 'القوة القصوى', 'power'), fig('Max Torque', 'عزم الدوران الأقصى', 'torque'), fig('Drive', 'الدفع', 'drive')],
       subOn: !!st.subOn,
       subLinks: [['v7-exterior', 'Exterior', 'التصميم الخارجي'], ['v7-interior', 'Interior', 'المقصورة'], ['v7-performance', 'Performance', 'الأداء'], ['v7-safety', 'Safety', 'السلامة'], ['v7-colours', 'Colors', 'الألوان'], ['v7-specs', 'Specifications', 'المواصفات'], ['v7-dealer', 'Find a Dealer', 'ابحث عن وكيل']].map(([id, en, ar]) => ({ id, en, ar, on: st.subCur === id })),
