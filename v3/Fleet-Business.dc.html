@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <script src="./gate.js"></script>
-<script src="./header-keep.js?v=5"></script>
+<script src="./header-keep.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
 <script src="./models.js?v=2"></script>
@@ -39,8 +39,6 @@
 .fb-head { padding-top: 160px; margin-bottom: -24px; }
 .fb-head .gx-crumbs { margin-bottom: 20px; }
 @media (min-width: 768px) { .fb-head { padding-top: 184px; margin-bottom: -40px; } }
-.fb-crumb { background: none; border: 0; padding: 0; cursor: pointer; color: rgba(var(--fg-rgb),0.6); font: inherit; }
-.fb-crumb:hover { color: var(--fg); }
 .fb-tabbar { position: fixed; z-index: 45; top: 62px; left: 50%; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 18px 4px 4px; border-radius: 0 0 14px 14px; display: flex; font-family: var(--font);
   background-color: rgba(var(--bg-rgb), .3); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%);
   box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb), .1), 0 10px 40px rgba(0, 0, 0, .18);
@@ -51,6 +49,7 @@
 .fb-tabbar-links::-webkit-scrollbar { display: none; }
 .fb-tabbar-links a { flex-shrink: 0; height: 34px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb),0.68); transition: background-color .25s, color .25s; }
 .fb-tabbar-links a:hover { color: var(--fg); }
+.fb-tabbar-links a:focus-visible { outline-offset: -2px; } /* inside the tab: the scrolling bar would cut it off */
 .fb-tabbar-links a[aria-current="page"] { background-color: rgba(var(--fg-rgb),0.1); color: var(--fg); }
 @media (min-width: 768px) { .fb-tabbar { top: 63px; } }
 @media (min-width: 1240px) { .fb-tabbar { top: 64px; } }
@@ -191,7 +190,7 @@ textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
 .fb-tel:focus-within { box-shadow: inset 0 0 0 2px var(--fg); }
 .fb-tel-code { position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 30px 0 14px; font-size: 15px; font-weight: 500; border-inline-end: 1px solid rgba(var(--fg-rgb),0.12); }
 .fb-tel-code .gx-flag { width: 22px; height: 16px; border-radius: 3px; }
-.fb-tel-code::after { content: ""; position: absolute; top: 50%; margin-top: -5px; right: 12px; width: 10px; height: 10px; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; opacity: .7; }
+.fb-tel-code::after { content: ""; position: absolute; top: 50%; margin-top: -9px; right: 8px; width: 18px; height: 18px; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; opacity: .7; }
 .fb-tel-code select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 .fb-tel-num { flex: 1 1 0; min-width: 0; height: 100%; border: 0; background: transparent; padding: 0 16px; font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); outline: none; }
 .fb-tel :is(.fb-tel-num, select):is(:focus, :focus-visible) { outline: none !important; box-shadow: none; }
@@ -284,7 +283,7 @@ textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
     <h1><span style="display: var(--en);">Fleets that work harder</span><span style="display: var(--ar);">أساطيل تعمل بكفاءة أكبر</span></h1>
     <p class="gx-hero-lead"><span style="display: var(--en);">Vehicles, ownership options and service support for companies, government agencies and public services across the Middle East.</span><span style="display: var(--ar);">مركبات وخيارات تملّك ودعم خدمات للشركات والجهات الحكومية والخدمات العامة في الشرق الأوسط.</span></p>
     <div class="gx-acts">
-      <a class="gx-btn gx-btn-p" href="#fleet-enquiry"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
+      <a class="gx-btn gx-btn-p" href="{{ enquiryHref }}"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
     </div>
   </section>
 
@@ -333,7 +332,7 @@ textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
 
   <!-- ===== PAGE HEADING + TOPIC BAR ===== -->
   <header data-name="Page header" data-subhead="" class="gx-intro fb-head">
-    <ol class="gx-crumbs"><li><button type="button" class="fb-crumb" onClick="{{ goHub }}"><span style="display: var(--en);">Fleet Business</span><span style="display: var(--ar);">الأساطيل والأعمال</span></button></li><li aria-current="page"><span style="display: var(--en);">{{ subTitleEn }}</span><span style="display: var(--ar);">{{ subTitleAr }}</span></li></ol>
+    <ol class="gx-crumbs"><li><a href="Fleet-Business.dc.html"><span style="display: var(--en);">Fleet Business</span><span style="display: var(--ar);">الأساطيل والأعمال</span></a></li><li aria-current="page"><span style="display: var(--en);">{{ subTitleEn }}</span><span style="display: var(--ar);">{{ subTitleAr }}</span></li></ol>
     <h1><span style="display: var(--en);">{{ subTitleEn }}</span><span style="display: var(--ar);">{{ subTitleAr }}</span></h1>
     <p class="gx-lead"><span style="display: var(--en);">{{ subSubEn }}</span><span style="display: var(--ar);">{{ subSubAr }}</span></p>
   </header>
@@ -560,7 +559,7 @@ textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
         <h2 class="gx-h2"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span></h2>
         <p class="gx-lead"><span style="display: var(--en);">Tell us about your organisation and a fleet specialist will contact you.</span><span style="display: var(--ar);">أخبرنا عن مؤسستك وسيتواصل معك أحد متخصصي الأساطيل.</span></p>
       </div>
-      <a class="gx-btn gx-btn-p" href="#fleet-enquiry"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
+      <a class="gx-btn gx-btn-p" href="{{ enquiryHref }}"><span style="display: var(--en);">Discuss your fleet</span><span style="display: var(--ar);">ناقش احتياجات أسطولك</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
     </div>
   </section>
   <div class="fb-end" aria-hidden="true"></div>
@@ -590,30 +589,27 @@ textarea.fb-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
+// One page per Fleet Business topic
+const FLEET_PAGE = { business: 'Fleet-Business-Fleets.dc.html', government: 'Fleet-Government.dc.html', enquiry: 'Fleet-Sales-Enquiry.dc.html' };
+const FLEET_TITLE = { business: 'GWM — Business fleets', government: 'GWM — Government & public sector', enquiry: 'GWM — Fleet sales enquiry' };
 class Component extends DCLogic {
-  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, view: 'hub', pt: 'all', own: 0, orgType: 'business', fleetSize: null, compOpen: 0, sent: false, code: 'ae' };
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, pt: 'all', own: 0, orgType: 'business', fleetSize: null, compOpen: 0, sent: false, code: 'ae' };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
     try { theme = localStorage.getItem('gwm.theme') || theme; lang = localStorage.getItem('gwm.lang') || lang; } catch (e) {}
     this.setState({ theme: theme || 'dark', lang: lang || 'en' });
-    // Pages: #business, #government and #fleet-enquiry open on their own; every in-page link to them switches the view
-    const h = (location.hash || '').slice(1); if (this._subOf(h)) this.setState({ view: this._subOf(h) });
-    this._onLink = (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return; const v = this._subOf(a.getAttribute('href').slice(1));
-      if (!v) return; e.preventDefault(); this.openSub(v); };
-    document.addEventListener('click', this._onLink, true);
+    // Old in-page addresses (#business, #government, #fleet-enquiry) go to the topic's own page
+    const to = FLEET_PAGE[{ business: 'business', government: 'government', 'fleet-enquiry': 'enquiry' }[(location.hash || '').slice(1)]];
+    if (to && this._view() === 'hub') { location.replace(to); return; }
+    // the enquiry opened from the Government page (?org=gov) starts with the government organisation type
+    if (this._view() === 'enquiry' && window.GWM && window.GWM.param('org') === 'gov') this.setState({ orgType: 'gov' });
   }
-  componentWillUnmount() { document.removeEventListener('click', this._onLink, true); }
-  _subOf(id) { return { business: 'business', government: 'government', 'fleet-enquiry': 'enquiry' }[id] || null; }
-  openSub(v) {
-    // the enquiry opened from the Government page starts with the government organisation type
-    const extra = v === 'enquiry' && this.state.view === 'government' ? { orgType: 'gov' } : {};
-    this.setState({ view: v, ...extra }, () => window.scrollTo({ top: 0 }));
-    try { history.replaceState(null, '', '#' + (v === 'enquiry' ? 'fleet-enquiry' : v)); } catch (e) {}
-  }
+  // Each topic page (Fleet-*.dc.html) imports this component with its own `view`; no view = the hub
+  _view() { return this.props.view || 'hub'; }
   componentDidUpdate(prev) {
     if (prev && prev.theme !== this.props.theme && this.props.theme) return this.setState({ theme: this.props.theme });
     if (prev && prev.lang !== this.props.lang && this.props.lang) return this.setState({ lang: this.props.lang });
-    if (this._shownView !== this.state.view) { this._shownView = this.state.view;
+    if (!this._titled) { this._titled = true; document.title = FLEET_TITLE[this._view()] || 'GWM — Fleet & Business';
       requestAnimationFrame(() => { document.querySelectorAll('#fb-tabbar-links a[aria-current="page"]').forEach((a) => { const bar = a.parentElement; bar.scrollLeft += (a.getBoundingClientRect().left + a.offsetWidth / 2) - (bar.getBoundingClientRect().left + bar.clientWidth / 2); }); }); }
     const d = document.documentElement;
     d.dataset.theme = this.state.theme; d.dataset.lang = this.state.lang;
@@ -622,7 +618,8 @@ class Component extends DCLogic {
     if (this._saved !== saved) { this._saved = saved; try { localStorage.setItem('gwm.theme', this.state.theme); localStorage.setItem('gwm.lang', this.state.lang); } catch (e) {} }
   }
   renderVals() {
-    const { theme, lang, view, pt, own, orgType, fleetSize, compOpen, sent, code } = this.state;
+    const view = this._view();
+    const { theme, lang, pt, own, orgType, fleetSize, compOpen, sent, code } = this.state;
     const F = (en, ar, extra) => ({ en, ar, ...(extra || {}) });
     const G = window.GWM || { BRANDS: [], MODELS: [], brand: () => null, model: () => null };
     const LOGO = (id) => { const b = G.brand(id); return b ? { logo: b.logo, ratio: b.ratio } : { logo: 'none', ratio: '1' }; };
@@ -633,17 +630,18 @@ class Component extends DCLogic {
 
     // ---- Pages of the section (titles from the sitemap, lines from each page's own copy)
     const PAGES = {
-      business: { en: 'Business fleets', ar: 'أساطيل الأعمال', href: '#business', img: 'bdeecadfc977998c.webp', pos: '50% 55%',
+      business: { en: 'Business fleets', ar: 'أساطيل الأعمال', img: 'bdeecadfc977998c.webp', pos: '50% 55%',
         den: 'From a few pool cars to hundreds of work vehicles.', dar: 'من بضع سيارات مشتركة إلى مئات مركبات العمل.',
         lead: ['From a few pool cars to hundreds of work vehicles, GWM helps you choose the right models, the right way to pay and the right service plan.', 'من بضع سيارات مشتركة إلى مئات مركبات العمل، تساعدك GWM على اختيار الطرازات المناسبة وطريقة الدفع وخطة الخدمة.'] },
-      government: { en: 'Government & public sector', ar: 'القطاع الحكومي والعام', href: '#government', img: 'd28f0cc1381807f8.webp', pos: '50% 40%',
+      government: { en: 'Government & public sector', ar: 'القطاع الحكومي والعام', img: 'd28f0cc1381807f8.webp', pos: '50% 40%',
         den: 'Serving the people who serve the public.', dar: 'في خدمة من يخدمون المجتمع.',
         lead: ['Serving the people who serve the public.', 'في خدمة من يخدمون المجتمع.'] },
-      enquiry: { en: 'Fleet sales enquiry', ar: 'استفسارات مبيعات الأساطيل', href: '#fleet-enquiry', img: '875531a9ba3e9921.webp', pos: '50% 62%',
+      enquiry: { en: 'Fleet sales enquiry', ar: 'استفسارات مبيعات الأساطيل', img: '875531a9ba3e9921.webp', pos: '50% 62%',
         den: 'Tell us about your organisation and a fleet specialist will contact you.', dar: 'أخبرنا عن مؤسستك وسيتواصل معك أحد متخصصي الأساطيل.',
         lead: ['Tell us about your organisation and a fleet specialist will contact you.', 'أخبرنا عن مؤسستك وسيتواصل معك أحد متخصصي الأساطيل.'] },
     };
-    const topics = Object.keys(PAGES).map(k => ({ ...PAGES[k], k, cur: k === view ? 'page' : 'false' }));
+    const enquiryHref = FLEET_PAGE.enquiry + (view === 'government' ? '?org=gov' : '');
+    const topics = Object.keys(PAGES).map(k => ({ ...PAGES[k], k, href: k === 'enquiry' ? enquiryHref : FLEET_PAGE[k], cur: k === view ? 'page' : 'false' }));
     const P = PAGES[view];
 
     // ---- Fleet line-up: powertrains as on the Brands page; to be confirmed with GWM ME
@@ -683,8 +681,7 @@ class Component extends DCLogic {
     return {
       view, subOn: view !== 'hub',
       subTitleEn: P ? P.en : '', subTitleAr: P ? P.ar : '', subSubEn: P ? P.lead[0] : '', subSubAr: P ? P.lead[1] : '',
-      topics,
-      goHub: (e) => { if (e) e.preventDefault(); this.setState({ view: 'hub' }, () => window.scrollTo({ top: 0 })); try { history.replaceState(null, '', location.pathname); } catch (err) {} },
+      topics, enquiryHref,
       brandLogos: (G.BRANDS || []).map(b => ({ name: b.name, href: b.href, logo: b.logo, ratio: b.ratio })),
       ptCells: [['ICE', 'Petrol', 'بنزين'], ['HEV', 'Hybrid', 'هجين'], ['PHEV', 'Plug-in hybrid', 'هجين قابل للشحن'], ['EV', 'Fully electric', 'كهربائي بالكامل']].map(([c, en, ar]) => ({ code: c, en, ar })),
       flags: COUNTRIES.map(c => c[0]),

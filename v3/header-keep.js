@@ -118,6 +118,7 @@
   links.forEach(function (n) {
     var on = n.files.indexOf(page) > -1 ||
       (/^Owners-/.test(page) && n.files.indexOf('Owners-Aftersales.dc.html') > -1) ||
+      (/^Fleet-/.test(page) && n.files.indexOf('Fleet-Business.dc.html') > -1) ||
       (page === 'Careers.dc.html' && n.files.indexOf('About.dc.html') > -1);
     if (on) n.link.setAttribute('aria-current', 'true'); else n.link.removeAttribute('aria-current');
   });
