@@ -7,7 +7,7 @@
 <script src="./header-keep.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
-<script src="./models.js?v=2"></script>
+<script src="./models.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -132,7 +132,7 @@
     <dl class="gx-figs">
       <div class="gx-fig"><dt><span style="display: var(--en);">Models</span><span style="display: var(--ar);">طرازات</span></dt><dd>{{ total }}</dd></div>
       <div class="gx-fig"><dt><span style="display: var(--en);">Body types</span><span style="display: var(--ar);">أنواع الهيكل</span></dt><dd>3</dd></div>
-      <div class="gx-fig"><dt><span style="display: var(--en);">Powertrains</span><span style="display: var(--ar);">أنظمة الدفع</span></dt><dd>ICE · HEV · PHEV</dd></div>
+      <div class="gx-fig"><dt><span style="display: var(--en);">Powertrains</span><span style="display: var(--ar);">أنظمة الدفع</span></dt><dd><span style="display: var(--en);">{{ ptListEn }}</span><span style="display: var(--ar);">{{ ptListAr }}</span></dd></div>
     </dl>
   </section>
 
@@ -160,7 +160,7 @@
         <a href="{{ m.href }}" class="gx-card gx-plate" aria-label="{{ m.label }}">
           <span aria-hidden="true" class="gx-pic"><span style="background-image: url(assets/img/own/{{ m.f }}.png);"></span></span>
           <span class="gx-card-row"><span class="gx-card-t"><b>{{ m.name }}</b><span><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span></span></span></span>
-          <span class="gx-tags"><sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2"><span class="gx-tag">{{ p }}</span></sc-for></span>
+          <span class="gx-tags"><sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2"><span class="gx-tag"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span></sc-for></span>
         </a>
       </sc-for>
     </div>
@@ -255,19 +255,12 @@ class Component extends DCLogic {
   renderVals() {
     const { theme, lang, body, pt } = this.state;
     const ar = lang === 'ar';
-    // HAVAL line-up: same models, body types and powertrains as the Brands catalogue.
+    // HAVAL line-up from models.js: same models, body types and powertrains as the Brands page.
     // Pictures: the same-angle studio cut-outs in assets/img/own, so the family reads as one row.
     const BODIES = [['city', 'City SUV', 'SUV للمدينة'], ['offroad', 'Offroad SUV', 'SUV للطرق الوعرة'], ['crossover', 'Cross-over', 'كروس أوفر']];
-    const PTS = [['ice', 'ICE', 'محرك احتراق'], ['hev', 'HEV', 'هجين'], ['phev', 'PHEV', 'هجين قابل للشحن']];
-    const MODELS = [
-      { name: 'V7', pt: ['ice'], body: 'offroad', f: 'v7', href: 'Model.dc.html?m=v7' },
-      { name: 'H6', pt: ['ice', 'hev', 'phev'], body: 'city', f: 'h6' },
-      { name: 'H6 GT', pt: ['ice'], body: 'crossover', f: 'h6gt' },
-      { name: 'Jolion', pt: ['ice', 'hev'], body: 'crossover', f: 'jolion' },
-      { name: 'Jolion Max', pt: ['ice'], body: 'city', f: 'jolion-max' },
-      { name: 'H7', pt: ['ice', 'hev'], body: 'city', f: 'h7' },
-      { name: 'H9', pt: ['ice'], body: 'offroad', f: 'h9' },
-    ];
+    const G = window.GWM;
+    const MODELS = G.brand('haval').models;
+    const PTS = Object.keys(G.PTS).filter(id => MODELS.some(m => m.pt.includes(id))).map(id => [id, G.PTS[id][0], G.PTS[id][1]]);
     const match = (m, b, p) => (!b || m.body === b) && (!p || m.pt.includes(p));
     const shown = MODELS.filter(m => match(m, body, pt));
     const count = (b, p) => MODELS.filter(m => match(m, b, p)).length;
@@ -281,7 +274,7 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       openSitemap: () => this.setState({ sitemapOpen: true }),
       closeSitemap: () => this.setState({ sitemapOpen: false }),
-      total: MODELS.length,
+      total: MODELS.length, ptListEn: G.pts(PTS.map(p => p[0])).map(p => p.en).join(' · '), ptListAr: G.pts(PTS.map(p => p[0])).map(p => p.ar).join(' · '),
       // Body type: "All" + one choice. Powertrain: a toggle (press again to show every powertrain).
       bodyChips: [['', 'All', 'الكل']].concat(BODIES).map(([id, en, a]) => ({ en, ar: a, on: id === body, n: count(id, pt), pick: () => this.setState({ body: id }) })),
       ptChips: [['', 'All', 'الكل']].concat(PTS).map(([id, en, a]) => ({ en, ar: a, on: id === pt, n: count(body, id), pick: () => this.setState({ pt: id }) })),
@@ -289,8 +282,8 @@ class Component extends DCLogic {
       noMatch: n === 0, isAll: n === MODELS.length,
       cards: shown.map(m => {
         const b = BODIES.find(x => x[0] === m.body);
-        return { name: m.name, f: m.f, href: m.href || 'Model.dc.html?m=' + m.f, label: `Explore HAVAL ${m.name}`, bodyEn: b[1], bodyAr: b[2],
-          pts: m.pt.map(p => PTS.find(x => x[0] === p)[1]) };
+        return { name: m.name, f: m.id, href: m.href, label: `Explore HAVAL ${m.name}`, bodyEn: b[1], bodyAr: b[2],
+          pts: G.pts(m.pt) };
       }),
       // other GWM brands, same strip as on the other brand pages (models.js)
       others: window.GWM.BRANDS.filter(o => o.id !== 'haval').map(o => ({ name: o.name, href: o.href, logo: o.logo, ratio: o.ratio,

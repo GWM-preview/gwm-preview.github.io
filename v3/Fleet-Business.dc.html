@@ -7,7 +7,7 @@
 <script src="./header-keep.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
-<script src="./models.js?v=2"></script>
+<script src="./models.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -349,7 +349,7 @@
         <li style="display: flex;"><a class="gx-card gx-plate" href="{{ m.href }}" style="flex: 1 1 auto;">
           <span aria-hidden="true" class="gx-pic"><span class="gx-logo fb-mlogo" style="--logo: {{ m.logo }}; --ratio: {{ m.ratio }};"></span><span style="background-image: url({{ m.img }});"></span></span>
           <span class="gx-card-row"><span class="gx-card-t"><b>{{ m.name }}</b><span><span style="display: var(--en);">{{ m.useEn }}</span><span style="display: var(--ar);">{{ m.useAr }}</span></span></span><span aria-hidden="true" class="gx-go"></span></span>
-          <span class="gx-tags"><sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2"><span class="gx-tag">{{ p.t }}</span></sc-for></span>
+          <span class="gx-tags"><sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2"><span class="gx-tag"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span></sc-for></span>
         </a></li>
       </sc-for>
     </ul>
@@ -497,7 +497,7 @@ class Component extends DCLogic {
     const G = window.GWM || { BRANDS: [], MODELS: [], brand: () => null, model: () => null };
     const LOGO = (id) => { const b = G.brand(id); return b ? { logo: b.logo, ratio: b.ratio } : { logo: 'none', ratio: '1' }; };
     const CAR = (id) => { const m = G.model(id); return { href: m ? m.href : 'Brands.dc.html', img: m ? m.img : '' }; };
-    const PT = { ice: 'ICE', hev: 'HEV', phev: 'PHEV', bev: 'EV' };
+    const PT = { ice: ['Petrol', 'بنزين'], diesel: ['Diesel', 'ديزل'], hev: ['HEV', 'HEV'], phev: ['PHEV', 'PHEV'], bev: ['EV', 'EV'] };
 
     // ---- Pages of the section (titles from the sitemap, lines from each page's own copy)
     const PAGES = {
@@ -517,17 +517,17 @@ class Component extends DCLogic {
 
     // ---- Fleet line-up: powertrains as on the Brands page; to be confirmed with GWM ME
     const MODELS = [
-      { id: 'jolion', name: 'Jolion', pt: ['ice', 'hev'], useEn: 'Daily transportation', useAr: 'النقل اليومي' },
-      { id: 'h6', name: 'H6', pt: ['ice', 'hev', 'phev'], useEn: 'Daily transportation', useAr: 'النقل اليومي' },
-      { id: 'h9', name: 'H9', pt: ['ice'], useEn: 'Demanding off-road assignments', useAr: 'المهام الصعبة على الطرق الوعرة' },
+      { id: 'jolion', name: 'Jolion', pt: ['ice'], useEn: 'Daily transportation', useAr: 'النقل اليومي' },
+      { id: 'h6', name: 'H6', pt: ['ice', 'hev'], useEn: 'Daily transportation', useAr: 'النقل اليومي' },
+      { id: 'h9', name: 'H9', pt: ['ice', 'diesel'], useEn: 'Demanding off-road assignments', useAr: 'المهام الصعبة على الطرق الوعرة' },
       { id: 'tank300', name: 'Tank 300', pt: ['ice', 'hev'], useEn: 'Demanding off-road assignments', useAr: 'المهام الصعبة على الطرق الوعرة' },
       { id: 'tank500', name: 'Tank 500', pt: ['ice', 'hev'], useEn: 'Executive mobility', useAr: 'تنقل التنفيذيين' },
       { id: 'v9x', name: 'V9X', pt: ['phev'], useEn: 'Executive mobility', useAr: 'تنقل التنفيذيين' },
       { id: 'ora5', name: 'Ora 5', pt: ['bev'], useEn: 'Daily transportation', useAr: 'النقل اليومي' },
-      { id: 'poer', name: 'Poer 2.4T', pt: ['ice'], useEn: 'Field operations', useAr: 'العمليات الميدانية' },
+      { id: 'poer', name: 'Poer 2.4T', pt: ['diesel'], useEn: 'Field operations', useAr: 'العمليات الميدانية' },
       { id: 'wingle7', name: 'Wingle 7', pt: ['ice'], useEn: 'Field operations', useAr: 'العمليات الميدانية' },
     ].map(m => { const g = G.model(m.id) || {}; return { ...m, ...CAR(m.id), ...LOGO(g.brand) }; });
-    const PT_CHIPS = [['all', 'All', 'الكل'], ['ice', 'ICE', 'ICE'], ['hev', 'Hybrid (HEV)', 'هجين (HEV)'], ['phev', 'Plug-in (PHEV)', 'قابل للشحن (PHEV)'], ['bev', 'Electric (EV)', 'كهربائي (EV)']];
+    const PT_CHIPS = [['all', 'All', 'الكل'], ['ice', 'Petrol', 'بنزين'], ['diesel', 'Diesel', 'ديزل'], ['hev', 'Hybrid (HEV)', 'هجين (HEV)'], ['phev', 'Plug-in (PHEV)', 'قابل للشحن (PHEV)'], ['bev', 'Electric (EV)', 'كهربائي (EV)']];
 
     return {
       view, subOn: view !== 'hub',
@@ -537,7 +537,7 @@ class Component extends DCLogic {
       ptCells: [['ICE', 'Petrol', 'بنزين'], ['HEV', 'Hybrid', 'هجين'], ['PHEV', 'Plug-in hybrid', 'هجين قابل للشحن'], ['EV', 'Fully electric', 'كهربائي بالكامل']].map(([c, en, ar]) => ({ code: c, en, ar })),
       flags: ['ae', 'sa', 'kw', 'bh', 'om', 'qa', 'lb', 'iq', 'jo', 'sy'],
       ptChips: PT_CHIPS.map(([v, en, ar]) => ({ en, ar, on: String(pt === v), n: v === 'all' ? MODELS.length : MODELS.filter(m => m.pt.includes(v)).length, pick: () => this.setState({ pt: v }) })),
-      models: MODELS.filter(m => pt === 'all' || m.pt.includes(pt)).map(m => ({ ...m, pts: m.pt.map(p => ({ t: PT[p] })) })),
+      models: MODELS.filter(m => pt === 'all' || m.pt.includes(pt)).map(m => ({ ...m, pts: m.pt.map(p => ({ en: PT[p][0], ar: PT[p][1] })) })),
       uptime: [F('Critical spare parts availability', 'توفر قطع الغيار الأساسية'), F('24-hour parts delivery', 'توصيل قطع الغيار خلال 24 ساعة'), F('Skilled technicians', 'فنيون مهرة'), F('Dedicated technical assistance for fleet customers', 'مساعدة فنية مخصصة لعملاء الأساطيل')],
       care: [
         F('Dedicated fleet account management', 'إدارة مخصصة لحساب الأسطول', { icon: 'ic-headset' }), F('Priority servicing', 'أولوية في الخدمة', { icon: 'ic-calendar' }),

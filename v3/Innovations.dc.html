@@ -83,7 +83,7 @@
 .in-nums dt { font-size: 14px; line-height: 20px; color: rgba(255,255,255,.65); }
 .in-nums dd { margin: 0; font-weight: 500; font-size: 38px; line-height: 42px; white-space: nowrap; color: #fff; }
 .in-nums dd[data-soft="true"] { color: rgba(255,255,255,.4); }
-/* "265 kW" keeps its order in Arabic */
+/* "260 kW" keeps its order in Arabic */
 [dir="rtl"] .in-nums dd, [dir="rtl"] .in-big { unicode-bidi: plaintext; text-align: right; }
 @media (min-width: 768px) {
   .in-stage { padding: 400px var(--px) 64px; }
@@ -494,7 +494,7 @@ class Component extends DCLogic {
     const img = (f, pos) => `url(assets/img/${f}${f.startsWith('innov/') ? '?v=4' : ''}) ${pos || 'center / cover'} no-repeat`;
     const S = (v, en, ar, soft) => ({ v, en, ar, soft: soft ? 'true' : 'false' });
     // each chip opens that model's page, with the same addresses as the Brands section
-    const LINK = { 'H6': 'h6', 'H6 PHEV': 'h6', 'H7': 'h7', 'Jolion HEV': 'jolion', 'V9X': 'v9x', 'Tank 500': 'tank500', 'Tank 700 Hi4T': 'tank700' };
+    const LINK = { 'V7 PHEV': 'v7', 'H6': 'h6', 'H7': 'h7', 'V9X': 'v9x', 'Tank 500': 'tank500', 'Tank 700': 'tank700', 'Tank 700 Hi4T': 'tank700' };
     const M = (...names) => names.map(name => ({ name, href: 'Model.dc.html?m=' + LINK[name] }));
     const P = (en, ar) => ({ en, ar });
     const C = (bgf, en, ar, den, dar) => ({ bg: img(bgf), en, ar, den, dar });
@@ -534,7 +534,7 @@ class Component extends DCLogic {
           SP('hi4-rear', 'ic-bolt', 'cut-rear', 'Rear drive module', 'وحدة الدفع الخلفية', [P('150 kW high-efficiency drive motor, peak efficiency above 96.5%', 'محرك دفع عالي الكفاءة بقوة 150 كيلوواط وكفاءة قصوى تتجاوز 96.5%'), P('Hairpin flat-wire motor, low-harmonic winding and skewed-pole rotor', 'محرك بأسلاك مسطحة وملفات منخفضة التوافقيات ودوّار بأقطاب مائلة'), P('Fully in-house controller with redundant active-safety design and multi-core control chip', 'وحدة تحكم مطورة بالكامل داخلياً بتصميم سلامة نشطة احتياطي وشريحة تحكم متعددة النوى')]),
           SP('hi4-battery', 'ic-battery', 'cut-battery', 'Power battery', 'بطارية القوة', [P('Intrinsic safety redundancy in the cells, integrated vehicle and pack protection, 24-hour cloud monitoring', 'احتياطية سلامة جوهرية في الخلايا، وحماية متكاملة للمركبة والحزمة، ومراقبة سحابية على مدار 24 ساعة'), P('Stacked low-internal-resistance design for high-rate performance', 'تصميم مكدّس منخفض المقاومة الداخلية لأداء عالي المعدل')]),
         ],
-        models: M('H6 PHEV', 'Jolion HEV', 'V9X') },
+        models: M('V7 PHEV', 'V9X') },
 
       { id: 'hi4-t', name: 'Hi4-T', tagEn: 'Off-road hybrid', tagAr: 'هجين للطرق الوعرة', bg: img('fig/brand-tank-d.jpg', '50% 62% / cover'),
         video: true, videoEn: 'Watch: Hi4-T', videoAr: 'شاهد: Hi4-T', vsrc: 'https://www.gwm-global.com/dist/images/polymerization/hi4-t/v1.mp4', vpage: 'https://www.gwm-global.com/innovation/hi4-t.html',
@@ -579,7 +579,7 @@ class Component extends DCLogic {
         body: [
           P('A 3.0L twin-turbo V6 petrol engine with direct injection, paired with China’s first longitudinal 9AT transmission.', 'محرك بنزين V6 سعة 3.0 لتر مزدوج التوربو بالحقن المباشر، يقترن بأول ناقل حركة طولي 9AT في الصين.'),
         ],
-        stats: [S('3.0L', 'Displacement', 'السعة'), S('265 kW', 'Rated power', 'القوة المقدرة'), S('500 N·m', 'Maximum torque', 'أقصى عزم')],
+        stats: [S('3.0L', 'Displacement', 'السعة'), S('260 kW', 'Rated power', 'القوة المقدرة'), S('560 N·m', 'Maximum torque', 'أقصى عزم')],
         groups: [
           G('Built for demanding roads', 'مصمم للطرق الصعبة', [
             C('innov/cut-9at.webp', 'China’s first longitudinal 9AT', 'أول ناقل 9AT طولي في الصين', 'Class-leading torque density, up to 750 N·m, and a wide gear-ratio spread in a lightweight design: smoother power delivery and greater efficiency.', 'كثافة عزم رائدة في فئتها تصل إلى 750 نيوتن·م ونطاق واسع لنسب التروس بتصميم خفيف: نقل قوة أكثر سلاسة وكفاءة أعلى.'),
@@ -587,7 +587,7 @@ class Component extends DCLogic {
           ]),
         ],
         specs: [],
-        models: M('Tank 700 Hi4T') },
+        models: M('Tank 500', 'Tank 700') },
 
       { id: 'coffee-os', name: 'Coffee OS', tagEn: 'Intelligent cockpit', tagAr: 'المقصورة الذكية', bg: img('9b544c59126d2e19.webp'),
         leadEn: 'GWM’s in-house intelligent cockpit platform.', leadAr: 'منصة المقصورة الذكية المطورة داخلياً من GWM.',

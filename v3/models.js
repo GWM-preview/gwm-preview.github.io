@@ -1,6 +1,6 @@
 /* GWM line-up shared by the Brands section (All brands, brand pages, model pages).
    One source for names, body types, powertrains, pictures and links, so every page shows the same data.
-   Values are taken from the existing Brands catalogue; open questions are listed in the content report. */
+   Powertrains of the models with a brochure follow the brochure; the others are from the earlier Brands catalogue. */
 (function () {
   var BODIES = {
     city: ['City SUV', 'SUV للمدينة'],
@@ -8,8 +8,10 @@
     crossover: ['Cross-over', 'كروس أوفر'],
     pickup: ['Pickup', 'بيك أب'],
   };
+  // [name, Arabic name in the filters, Arabic name on the cards when it differs from the English one]
   var PTS = {
-    ice: ['ICE', 'محرك احتراق'],
+    ice: ['Petrol', 'بنزين', 'بنزين'],
+    diesel: ['Diesel', 'ديزل', 'ديزل'],
     hev: ['HEV', 'هجين'],
     phev: ['PHEV', 'هجين قابل للشحن'],
     bev: ['BEV', 'كهربائية بالكامل'],
@@ -37,18 +39,18 @@
   ];
   // name: as shown under the brand logo; full: with the brand, for labels and titles
   var MODELS = [
-    { id: 'v7', brand: 'haval', name: 'V7', full: 'HAVAL V7', body: 'offroad', pt: ['ice'], href: 'Model.dc.html?m=v7' },
-    { id: 'h6', brand: 'haval', name: 'H6', full: 'HAVAL H6', body: 'city', pt: ['ice', 'hev', 'phev'] },
+    { id: 'v7', brand: 'haval', name: 'V7', full: 'HAVAL V7', body: 'offroad', pt: ['ice', 'phev'], href: 'Model.dc.html?m=v7' },
+    { id: 'h6', brand: 'haval', name: 'H6', full: 'HAVAL H6', body: 'city', pt: ['ice', 'hev'] },
     { id: 'h6gt', brand: 'haval', name: 'H6 GT', full: 'HAVAL H6 GT', body: 'crossover', pt: ['ice'] },
-    { id: 'jolion', brand: 'haval', name: 'Jolion', full: 'HAVAL Jolion', body: 'crossover', pt: ['ice', 'hev'] },
+    { id: 'jolion', brand: 'haval', name: 'Jolion', full: 'HAVAL Jolion', body: 'crossover', pt: ['ice'] },
     { id: 'jolion-max', brand: 'haval', name: 'Jolion Max', full: 'HAVAL Jolion Max', body: 'city', pt: ['ice'] },
     { id: 'h7', brand: 'haval', name: 'H7', full: 'HAVAL H7', body: 'city', pt: ['ice', 'hev'] },
-    { id: 'h9', brand: 'haval', name: 'H9', full: 'HAVAL H9', body: 'offroad', pt: ['ice'] },
+    { id: 'h9', brand: 'haval', name: 'H9', full: 'HAVAL H9', body: 'offroad', pt: ['ice', 'diesel'] },
     { id: 'tank300', brand: 'tank', name: 'TANK 300', full: 'TANK 300', body: 'offroad', pt: ['ice', 'hev'] },
     { id: 'tank500', brand: 'tank', name: 'TANK 500', full: 'TANK 500', body: 'offroad', pt: ['ice', 'hev'] },
-    { id: 'tank700', brand: 'tank', name: 'TANK 700', full: 'TANK 700', body: 'offroad', pt: ['hev', 'phev'] },
+    { id: 'tank700', brand: 'tank', name: 'TANK 700', full: 'TANK 700', body: 'offroad', pt: ['ice'] },
     { id: 'v9x', brand: 'wey', name: 'V9X', full: 'WEY V9X', body: 'city', pt: ['phev'] },
-    { id: 'poer', brand: 'poer', name: 'GWM POER', full: 'GWM POER', body: 'pickup', pt: ['ice'] },
+    { id: 'poer', brand: 'poer', name: 'GWM POER', full: 'GWM POER', body: 'pickup', pt: ['ice', 'diesel'] },
     { id: 'ora5', brand: 'ora', name: 'ORA 5', full: 'ORA 5', body: 'crossover', pt: ['bev'] },
     { id: 'wingle7', brand: 'wingle', name: 'WINGLE 7', full: 'WINGLE 7', body: 'pickup', pt: ['ice'] },
     { id: 'wingle5', brand: 'wingle', name: 'WINGLE 5', full: 'WINGLE 5', body: 'pickup', pt: ['ice'] },
@@ -65,6 +67,8 @@
     BODIES: BODIES, PTS: PTS, BRANDS: BRANDS, MODELS: MODELS,
     brand: function (id) { return BRANDS.filter(function (b) { return b.id === id; })[0]; },
     model: function (id) { return MODELS.filter(function (m) { return m.id === id; })[0]; },
+    // powertrain names for a card or a list, English and Arabic
+    pts: function (ids) { return ids.map(function (p) { return { en: PTS[p][0], ar: PTS[p][2] || PTS[p][0] }; }); },
     param: function (key) { try { return new URLSearchParams(location.search).get(key) || ''; } catch (e) { return ''; } },
   };
 })();

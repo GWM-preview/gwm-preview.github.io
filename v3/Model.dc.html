@@ -7,7 +7,7 @@
 <script src="./header-keep.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
-<script src="./models.js?v=2"></script>
+<script src="./models.js?v=3"></script>
 <script src="./model-content.js?v=3"></script>
 <!-- Opening: styles load before the first frame and a dark cover hides the page while it is being built, so nothing jumps or flashes white -->
 <style>
@@ -64,10 +64,11 @@ html.md-open::after { opacity: 0; }
 @media (min-width: 768px) { .v7-sub { top: 63px; } }
 @media (min-width: 1240px) { .v7-sub { top: 64px; } }
 @media (prefers-reduced-motion: reduce) { .v7-sub, .v7-sub[data-on="true"] { transition: none; } }
-/* Colours: the car is "repainted" (crossfade) with the colour name behind it */
+/* Colours: the model name in large type on top, the car below it. The car is "repainted": the new colour fades in over
+   the old one, which stays until it is covered, so nothing shines through and the car does not move. */
 .v7-stage { position: relative; overflow: hidden; isolation: isolate; container-type: inline-size; aspect-ratio: 4 / 3; border-radius: 24px; }
-.v7-wm { position: absolute; inset: 0; z-index: -1; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-weight: 600; line-height: 1; color: rgba(var(--fg-rgb),0.06); pointer-events: none; transform: translateY(-24%); }
-.v7-wm > span { font-size: min(22cqi, calc(88cqi / (var(--n) * 0.68))); }
+.v7-wm { position: absolute; inset: 0; z-index: -1; display: flex; align-items: flex-start; justify-content: center; padding-top: 3cqi; white-space: nowrap; font-weight: 600; line-height: 1; color: rgba(var(--fg-rgb),0.16); pointer-events: none; }
+.v7-wm > span { font-size: min(20cqi, calc(88cqi / (var(--n) * 0.62))); }
 .v7-stage[data-kind="int"] .v7-wm { display: none; }
 /* Colour glow: follows the selected swatch. Any colour works: it is re-lit to a fixed lightness
    and given a bit more saturation (oklch), so dark paints still glow and new colours need no extra CSS. */
@@ -75,11 +76,11 @@ html.md-open::after { opacity: 0; }
 .v7-stage { transition: --glow .6s ease; }
 .v7-glow { --neon: oklch(from var(--glow) 0.78 min(calc(c * 1.8 + 0.02), 0.26) h); position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity .4s; }
 .v7-glow::before { content: ""; position: absolute; left: 14%; right: 14%; bottom: 2%; height: 42%; border-radius: 50%; background: radial-gradient(50% 50% at 50% 62%, var(--neon) 0%, transparent 100%); opacity: 0.5; filter: blur(32px); }
-.v7-glow::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--neon) 30%, var(--neon) 70%, transparent); height: 2px; box-shadow: 0 0 14px 2px var(--neon), 0 0 44px 6px var(--neon); opacity: 0.9; }
+.v7-glow::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 9%; background: radial-gradient(50% 100% at 50% 100%, var(--neon) 0%, transparent 100%); opacity: 0.8; }
 [data-theme="light"] .v7-glow::before { opacity: 0.55; }
 .v7-stage[data-kind="int"] .v7-glow { opacity: 0; }
-.v7-shot-car { position: absolute; inset: 13% 2% 1%; background: center 85% / contain no-repeat; opacity: 0; transition: opacity .6s ease; }
-.v7-shot-car[data-on="true"] { opacity: 1; }
+.v7-shot-car { position: absolute; inset: 30% 2% 2%; background: center bottom / contain no-repeat; opacity: 0; transition: opacity .2s ease .5s; }
+.v7-shot-car[data-on="true"] { opacity: 1; z-index: 1; transition: opacity .5s ease; }
 .v7-stage[data-kind="int"] .v7-shot-car { inset: 0; background-size: cover; background-position: center; }
 .v7-col-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 20px; }
 .v7-sw { display: flex; gap: 6px; }
@@ -137,6 +138,9 @@ html.md-open::after { opacity: 0; }
   .v7-brand { width: 200px; }
   .v7-tag { font-size: 20px; line-height: 28px; }
   .v7-stage { aspect-ratio: 21 / 9; border-radius: 28px; }
+  .v7-wm { padding-top: 1.2cqi; }
+  .v7-wm > span { font-size: min(16cqi, calc(88cqi / (var(--n) * 0.62))); }
+  .v7-shot-car { top: 31%; }
   .v7-spec { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: start; }
   .v7-side { position: sticky; top: 156px; }
 }
@@ -672,7 +676,7 @@ class Component extends DCLogic {
       return { k: x ? tx(x.k) : F(en, ar), themes: list, anyCap: list.some((t) => t.cap.has) };
     };
     const ex = c && c.exterior, co = c && c.colours, sp = c && c.specs;
-    const PTN = { ice: F('ICE', 'ICE'), hev: F('Hybrid (HEV)', 'هجين (HEV)'), phev: F('Plug-in Hybrid (PHEV)', 'هجين قابل للشحن (PHEV)'), bev: F('Electric (BEV)', 'كهربائية (BEV)') };
+    const PTN = { ice: F('Petrol', 'بنزين'), hev: F('Hybrid (HEV)', 'هجين (HEV)'), phev: F('Plug-in Hybrid (PHEV)', 'هجين قابل للشحن (PHEV)'), bev: F('Electric (BEV)', 'كهربائية (BEV)') };
     const pts = c ? Object.keys(c.engines) : m.pt;
     const ptI = Math.min(st.ptIdx || 0, pts.length - 1);
     const eng = c ? c.engines[pts[ptI]] : null;
@@ -683,6 +687,8 @@ class Component extends DCLogic {
     const ci = Math.min(st.colourIdx || 0, Math.max(set.length - 1, 0));
     const split = !!(co && co.photo && ct === 0);
     const shots = set.map((s, i) => ({ on: ci === i, bg: url(s.img) }));
+    // length of a name in letters; capitals are wider (GWM POER)
+    const letters = (t) => [...t].reduce((n, ch) => n + (ch >= 'A' && ch <= 'Z' ? 1.45 : 1), 0);
     // specifications: rows of the chosen version; rows the brochure leaves empty for it are not shown
     const ver = sp ? Math.min(st.ver || 0, sp.versions.length - 1) : 0;
     const open = st.openAcc || { 0: true };
@@ -718,8 +724,7 @@ class Component extends DCLogic {
       closeSitemap: () => this.setState({ sitemapOpen: false }),
       // big name under the brand logo, as on the V7 page (HAVAL logo + V7): the brand word is not repeated
       heroName: m.name.indexOf(b.name + ' ') === 0 ? m.name.slice(b.name.length + 1) : m.name,
-      // length of the hero name in letters; capitals are wider (GWM POER)
-      m, b, nameLen: m.name.length, heroLen: [...(m.name.indexOf(b.name + ' ') === 0 ? m.name.slice(b.name.length + 1) : m.name)].reduce((n, ch) => n + (ch >= 'A' && ch <= 'Z' ? 1.45 : 1), 0),
+      m, b, nameLen: letters(m.name), heroLen: letters(m.name.indexOf(b.name + ' ') === 0 ? m.name.slice(b.name.length + 1) : m.name),
       hero: { no: !c, tag: c && c.hero.tag ? tx(c.hero.tag) : F(body[0], body[1]), st: 'opacity: 1;' + (c ? ` --img: ${url(c.hero.img)}; --pos: ${c.hero.pos}; --pos-m: ${c.hero.posM};` : '') },
       ptTabs: pts.map((p, i) => ({ ...(c && c.engines[p].n ? tx(c.engines[p].n) : PTN[p]), on: ptI === i, pick: () => this.setState({ ptIdx: i, ver: sp ? sp.versions.findIndex((v) => v.e === p) : 0 }) })),
       specs: [fig('Engine', 'المحرك', 'engine'), fig('Max Power', 'القوة القصوى', 'power'), fig('Max Torque', 'عزم الدوران الأقصى', 'torque'), fig('Drive', 'الدفع', 'drive')],

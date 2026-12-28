@@ -7,7 +7,7 @@
 <script src="./header-keep.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
-<script src="./models.js?v=2"></script>
+<script src="./models.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -62,7 +62,7 @@
             <a href="{{ m.href }}" class="gx-card gx-plate" aria-label="{{ m.label }}">
               <span aria-hidden="true" class="gx-pic"><span style="background-image: url({{ m.img }});"></span></span>
               <span class="gx-card-row"><span class="gx-card-t"><b>{{ m.name }}</b><span><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span></span></span></span>
-              <span class="gx-tags"><sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2"><span class="gx-tag">{{ p }}</span></sc-for></span>
+              <span class="gx-tags"><sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2"><span class="gx-tag"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span></sc-for></span>
             </a>
           </sc-for>
         </div>
@@ -132,7 +132,7 @@ class Component extends DCLogic {
     const count = (bd, p) => G.MODELS.filter(m => match(m, bd, p)).length;
     const word = (k, one, many) => (k === 1 ? one : many);
     const card = m => ({ name: m.name, img: m.img, href: m.href, label: `Explore ${m.full}`,
-      bodyEn: G.BODIES[m.body][0], bodyAr: G.BODIES[m.body][1], pts: m.pt.map(p => G.PTS[p][0]) });
+      bodyEn: G.BODIES[m.body][0], bodyAr: G.BODIES[m.body][1], pts: G.pts(m.pt) });
     const groups = G.BRANDS.map(b => ({ id: b.id, name: b.name, en: b.en, ar: b.ar, logo: b.logo, ratio: b.ratio, href: b.href,
       cards: b.models.filter(m => match(m, body, pt)).map(card) })).filter(g => g.cards.length);
     return {

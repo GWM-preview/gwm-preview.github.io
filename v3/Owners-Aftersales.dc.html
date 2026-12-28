@@ -7,7 +7,7 @@
 <script src="./header-keep.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
-<script src="./models.js?v=2"></script>
+<script src="./models.js?v=3"></script>
 <script src="./service.js?v=1"></script>
 </head>
 <body>
@@ -858,7 +858,8 @@ class Component extends DCLogic {
     const VW = (y, km) => W('Vehicle warranty', 'ضمان المركبة', `${y} years / ${km} km`, `${y} سنوات / ${km} كم`);
     const PW = W('Powertrain warranty', 'ضمان نظام الدفع', '10 years / 1,000,000 km', '10 سنوات / 1,000,000 كم');
     const BW = W('Battery warranty', 'ضمان البطارية', '8 years / 150,000 km', '8 سنوات / 150,000 كم');
-    const WARR = [['Tank 500', [VW(6, '200,000'), PW]], ['Tank 300', [VW(6, '200,000'), PW]], ['Tank 700', [VW(6, '200,000'), BW, PW]], ['V9X', [VW(6, '200,000'), BW, PW]],
+    const BWH = W('Battery warranty (HEV)', 'ضمان البطارية (HEV)', '8 years / 160,000 km', '8 سنوات / 160,000 كم');
+    const WARR = [['Tank 500', [VW(6, '200,000'), BWH, PW]], ['Tank 300', [VW(6, '200,000'), PW]], ['Tank 700', [VW(6, '200,000'), PW]], ['V9X', [VW(6, '200,000'), BW, PW]],
       ['H6', [VW(6, '200,000')]], ['H7', [VW(6, '200,000')]], ['H9', [VW(6, '200,000')]], ['Jolion', [VW(6, '200,000')]], ['Dargo', [VW(6, '200,000')]], ['V7', [VW(6, '200,000')]],
       ['Poer', [VW(6, '200,000')]], ['Ora 5', [VW(6, '200,000')]], ['Wingle 7', [VW(3, '100,000')]]];
     const warrAll = WARR.map(([n, lines]) => ({ n, lines, m: MODELS.find(x => x[2] === n) }));

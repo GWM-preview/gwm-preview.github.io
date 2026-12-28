@@ -7,7 +7,7 @@
 <script src="./header-keep.js?v=6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
-<script src="./models.js?v=2"></script>
+<script src="./models.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -26,7 +26,7 @@
     <dl class="gx-figs">
       <div class="gx-fig"><dt><span style="display: var(--en);">{{ modelsWordEn }}</span><span style="display: var(--ar);">طرازات</span></dt><dd>{{ total }}</dd></div>
       <div class="gx-fig"><dt><span style="display: var(--en);">{{ bodyWordEn }}</span><span style="display: var(--ar);">أنواع الهيكل</span></dt><dd>{{ bodyCount }}</dd></div>
-      <div class="gx-fig"><dt><span style="display: var(--en);">{{ ptWordEn }}</span><span style="display: var(--ar);">أنظمة الدفع</span></dt><dd>{{ ptList }}</dd></div>
+      <div class="gx-fig"><dt><span style="display: var(--en);">{{ ptWordEn }}</span><span style="display: var(--ar);">أنظمة الدفع</span></dt><dd><span style="display: var(--en);">{{ ptListEn }}</span><span style="display: var(--ar);">{{ ptListAr }}</span></dd></div>
     </dl>
   </section>
 
@@ -63,7 +63,7 @@
             <span class="gx-card-t"><b>{{ m.name }}</b><span><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span></span></span>
             <span aria-hidden="true" class="gx-go"></span>
           </span>
-          <span class="gx-tags"><sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2"><span class="gx-tag">{{ p }}</span></sc-for></span>
+          <span class="gx-tags"><sc-for list="{{ m.pts }}" as="p" hint-placeholder-count="2"><span class="gx-tag"><span style="display: var(--en);">{{ p.en }}</span><span style="display: var(--ar);">{{ p.ar }}</span></span></sc-for></span>
         </a>
       </sc-for>
     </div>
@@ -170,7 +170,7 @@ class Component extends DCLogic {
       openSitemap: () => this.setState({ sitemapOpen: true }),
       closeSitemap: () => this.setState({ sitemapOpen: false }),
       b,
-      total: MODELS.length, bodyCount: bodies.length, ptList: pts.map(p => G.PTS[p][0]).join(' · '),
+      total: MODELS.length, bodyCount: bodies.length, ptListEn: G.pts(pts).map(p => p.en).join(' · '), ptListAr: G.pts(pts).map(p => p.ar).join(' · '),
       modelsWordEn: word(MODELS.length, 'Model', 'Models'), bodyWordEn: word(bodies.length, 'Body type', 'Body types'), ptWordEn: word(pts.length, 'Powertrain', 'Powertrains'),
       hasFilters: hasBodyBar || hasPtBar, hasBodyBar, hasPtBar,
       bodyChips: [['', 'All', 'الكل']].concat(bodies.map(id => [id, G.BODIES[id][0], G.BODIES[id][1]])).map(([id, en, a]) => ({ en, ar: a, on: id === body, n: count(id, pt), pick: () => this.setState({ body: id }) })),
@@ -178,7 +178,7 @@ class Component extends DCLogic {
       countEn: `${n} ${word(n, 'model', 'models')}`, countAr: `${n} طراز`,
       noMatch: n === 0, shownN: String(n),
       cards: shown.map(m => ({ name: m.name, img: m.img, href: m.href, label: `Explore ${m.full}`,
-        bodyEn: G.BODIES[m.body][0], bodyAr: G.BODIES[m.body][1], pts: m.pt.map(p => G.PTS[p][0]) })),
+        bodyEn: G.BODIES[m.body][0], bodyAr: G.BODIES[m.body][1], pts: G.pts(m.pt) })),
       others: G.BRANDS.filter(o => o.id !== b.id).map(o => ({ name: o.name, href: o.href, logo: o.logo, ratio: o.ratio,
         countEn: `${o.models.length} ${word(o.models.length, 'model', 'models')}`, countAr: `${o.models.length} طراز` })),
       flags: ['ae', 'sa', 'kw', 'qa', 'bh', 'om', 'jo', 'lb', 'iq', 'sy'],

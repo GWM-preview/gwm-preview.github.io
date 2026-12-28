@@ -49,7 +49,7 @@
                       <a href="{{ m.href }}" class="gwm-mm-car">
                         <span aria-hidden="true" class="gwm-mm-pic"><span style="background-image: {{ m.ci }};"></span></span>
                         <span class="gwm-mm-name">{{ m.name }}</span>
-                        <span class="gwm-mm-meta"><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span><span class="gwm-mm-pt">{{ m.pt }}</span></span>
+                        <span class="gwm-mm-meta"><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span><span class="gwm-mm-pt"><span style="display: var(--en);">{{ m.ptEn }}</span><span style="display: var(--ar);">{{ m.ptAr }}</span></span></span>
                       </a>
                     </sc-for>
                   </div>
@@ -117,7 +117,7 @@
             <span class="gwm-srch-txt">
               <span class="gwm-srch-brand">{{ m.brand }}</span>
               <span class="gwm-srch-name">{{ m.name }}</span>
-              <span class="gwm-srch-meta"><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span><span class="gwm-srch-pt">{{ m.pt }}</span></span>
+              <span class="gwm-srch-meta"><span style="display: var(--en);">{{ m.bodyEn }}</span><span style="display: var(--ar);">{{ m.bodyAr }}</span><span class="gwm-srch-pt"><span style="display: var(--en);">{{ m.ptEn }}</span><span style="display: var(--ar);">{{ m.ptAr }}</span></span></span>
             </span>
           </a>
         </sc-for>
@@ -284,27 +284,28 @@ class Component extends DCLogic {
       { id: 'wingle', name: 'WINGLE', en: 'Tough, dependable work pickups', ar: 'بيك أب عملية قوية يُعتمد عليها', lw: 94, lh: 12, mask: 'url(assets/img/d4f2bd2a33c00a92.png) 10.685% 52.724% / 124.031% 318.846% no-repeat' },
     ];
     const BODY = { city: ['City SUV', 'SUV للمدينة'], offroad: ['Offroad SUV', 'SUV للطرق الوعرة'], crossover: ['Cross-over', 'كروس أوفر'], pickup: ['Pickup', 'بيك أب'] };
-    const PT = { ice: 'ICE', hev: 'HEV', phev: 'PHEV', bev: 'BEV' };
+    // powertrains as in models.js
+    const PT = { ice: ['Petrol', 'بنزين'], diesel: ['Diesel', 'ديزل'], hev: ['HEV', 'HEV'], phev: ['PHEV', 'PHEV'], bev: ['BEV', 'BEV'] };
     // cut-outs trimmed to the car (assets/img/own), shown whole with their own proportions on one ground line
     const M = [
-      ['haval', 'HAVAL V7', ['ice'], 'offroad', 'v7', 'Model.dc.html?m=v7'],
-      ['haval', 'H6', ['ice', 'hev', 'phev'], 'city', 'h6'],
+      ['haval', 'HAVAL V7', ['ice', 'phev'], 'offroad', 'v7', 'Model.dc.html?m=v7'],
+      ['haval', 'H6', ['ice', 'hev'], 'city', 'h6'],
       ['haval', 'H6 GT', ['ice'], 'crossover', 'h6gt'],
-      ['haval', 'JOLION', ['ice', 'hev'], 'crossover', 'jolion'],
+      ['haval', 'JOLION', ['ice'], 'crossover', 'jolion'],
       ['haval', 'JOLION MAX', ['ice'], 'city', 'jolion-max'],
       ['haval', 'H7', ['ice', 'hev'], 'city', 'h7'],
-      ['haval', 'H9', ['ice'], 'offroad', 'h9'],
+      ['haval', 'H9', ['ice', 'diesel'], 'offroad', 'h9'],
       ['tank', 'TANK 300', ['ice', 'hev'], 'offroad', 'tank300'],
       ['tank', 'TANK 500', ['ice', 'hev'], 'offroad', 'tank500'],
-      ['tank', 'TANK 700', ['hev', 'phev'], 'offroad', 'tank700'],
+      ['tank', 'TANK 700', ['ice'], 'offroad', 'tank700'],
       ['wey', 'WEY V9X', ['phev'], 'city', 'v9x'],
-      ['poer', 'GWM POER', ['ice'], 'pickup', 'poer'],
+      ['poer', 'GWM POER', ['ice', 'diesel'], 'pickup', 'poer'],
       ['ora', 'ORA 5', ['bev'], 'crossover', 'ora5'],
       ['wingle', 'WINGLE 7', ['ice'], 'pickup', 'wingle7'],
       ['wingle', 'WINGLE 5', ['ice'], 'pickup', 'wingle5'],
     ];
     const car = ([b, name, pt, body, f, href]) => ({
-      name, brand: BR.find(x => x.id === b).name, href: href || 'Model.dc.html?m=' + f, bodyEn: BODY[body][0], bodyAr: BODY[body][1], pt: pt.map(p => PT[p]).join(' · '),
+      name, brand: BR.find(x => x.id === b).name, href: href || 'Model.dc.html?m=' + f, bodyEn: BODY[body][0], bodyAr: BODY[body][1], ptEn: pt.map(p => PT[p][0]).join(' · '), ptAr: pt.map(p => PT[p][1]).join(' · '),
       ci: `url(assets/img/own/${f}.png)`,
     });
     return { BR, M, car };
