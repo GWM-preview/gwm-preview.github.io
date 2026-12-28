@@ -119,7 +119,7 @@
     </div>
   </section>
 
-  <!-- GWM in the Middle East: network beside workshops, milestones, CSR -->
+  <!-- GWM in the Middle East: network beside workshops, milestones -->
   <section data-name="GWM in the Middle East" class="gx-sec">
     <div class="dv-two" data-even="true" data-top="true">
       <div class="dv-copy">
@@ -154,18 +154,6 @@
         </ol>
       </div>
       <div class="gwm-ctrls gwm-auto-ctrls" data-label="Milestone" style="color: var(--fg);"></div>
-    </div>
-
-    <div class="ms-block" data-name="CSR">
-      <h3 class="dv-h3"><span style="display: var(--en);">Corporate social responsibility</span><span style="display: var(--ar);">المسؤولية الاجتماعية</span></h3>
-      <ul class="dv-cards" data-cols="3">
-        <sc-for list="{{ csr }}" as="c" hint-placeholder-count="3">
-          <li><article class="dv-card gx-plate">
-            <span aria-hidden="true" class="dv-card-pic"><span style="--img: {{ c.img }}; --pos: {{ c.pos }};"></span></span>
-            <span class="dv-card-t"><b><span style="display: var(--en);">{{ c.en }}</span><span style="display: var(--ar);">{{ c.ar }}</span></b><span><span style="display: var(--en);">{{ c.den }}</span><span style="display: var(--ar);">{{ c.dar }}</span></span></span>
-          </article></li>
-        </sc-for>
-      </ul>
     </div>
   </section>
 
@@ -404,11 +392,6 @@ class Component extends DCLogic {
       meNetwork: [
         { v: '10', en: 'Countries', ar: 'دول' }, { v: '90+', en: 'Sales network', ar: 'شبكة المبيعات' }, { v: '93', en: 'Service network', ar: 'شبكة الخدمة' },
       ],
-      csr: [
-        F('Road-safety education', 'التوعية بالسلامة المرورية', { bg: img('6c6e218a0f134d63.jpg'), den: 'Safe-driving programmes with schools and young drivers.', dar: 'برامج القيادة الآمنة مع المدارس والسائقين الشباب.' }),
-        F('Desert & environment', 'الصحراء والبيئة', { bg: img('d32dd88afa3a02ed.webp'), den: 'Clean-up drives and responsible off-roading with the TANK community.', dar: 'حملات تنظيف وقيادة مسؤولة على الطرق الوعرة مع مجتمع TANK.' }),
-        F('Skills & careers', 'المهارات والوظائف', { bg: img('acd20dee64020abd.webp'), den: 'Technician training and local hiring across our dealer network.', dar: 'تدريب الفنيين والتوظيف المحلي عبر شبكة الوكلاء.' }),
-      ].map(pic),
       meWorkshops: [['Saudi Arabia', 'السعودية', 70], ['UAE', 'الإمارات', 6], ['Iraq', 'العراق', 6], ['Oman', 'عُمان', 5], ['Qatar', 'قطر', 3], ['Kuwait', 'الكويت', 2], ['Bahrain', 'البحرين', 1]].map(([en, ar, n], i) => ({ en, ar, n, c: ['sa', 'ae', 'iq', 'om', 'qa', 'kw', 'bh'][i], w: (n / 70 * 100).toFixed(1) + '%' })),
       clubValues: [F('Adventure', 'المغامرة'), F('Community', 'المجتمع'), F('Responsibility', 'المسؤولية'), F('Learning', 'التعلّم'), F('Discovery', 'الاكتشاف')],
       clubPerks: [

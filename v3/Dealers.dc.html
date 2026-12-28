@@ -443,58 +443,45 @@ class Component extends DCLogic {
     this.syncMap();
   }
 
-  // ---------- Data: real network for SA, KW, QA, LB, IQ, JO, BH, OM, SY (distributor sheets); UAE is still a sample ----------
+  // ---------- Data: real network for all 10 countries (distributor sheets) ----------
   data() {
     if (this._d) return this._d;
     const SERVICES = { S: ['Showroom', 'معرض'], C: ['Service center', 'مركز خدمة'], P: ['Spare parts', 'قطع غيار'] };
-    const H_GCC = ['Sat–Thu 9:00–22:00\nFri 16:00–22:00', 'السبت–الخميس 9:00–22:00\nالجمعة 16:00–22:00'];
-    const H_UAE = ['Mon–Sat 9:00–21:00\nSun 14:00–21:00', 'الاثنين–السبت 9:00–21:00\nالأحد 14:00–21:00'];
-    const H_SVC = ['Sat–Thu 7:30–17:30\nFri closed', 'السبت–الخميس 7:30–17:30\nالجمعة مغلق'];
-    // [id, en, ar, flag, dial, bbox [minLat, minLon, maxLat, maxLon], hours, cities]
-    // city: [id, en, ar, lat, lon, dealers]; dealer: [areaEn, areaAr, services, dLat, dLon, telegram?]
+    // [id, en, ar, flag, dial, bbox [minLat, minLon, maxLat, maxLon]]
     const RAW = [
-      ['ae', 'UAE', 'الإمارات', '🇦🇪', '+971', [22.6, 51.6, 26.1, 56.4], H_UAE, [
-        ['dubai', 'Dubai', 'دبي', 25.20, 55.27, [['Al Quoz', 'القوز', 'SCP', 0.03, -0.08], ['Deira', 'ديرة', 'S', 0.07, 0.06], ['Jebel Ali', 'جبل علي', 'CP', -0.17, -0.2]]],
-        ['abudhabi', 'Abu Dhabi', 'أبوظبي', 24.45, 54.38, [['Al Khalidiyah', 'الخالدية', 'S', 0.02, -0.02], ['Mussafah', 'مصفح', 'CP', -0.1, 0.12]]],
-        ['sharjah', 'Sharjah', 'الشارقة', 25.35, 55.42, [['Industrial Area', 'المنطقة الصناعية', 'SCP', -0.02, 0.0]]],
-      ]],
-      ['sa', 'Saudi Arabia', 'السعودية', '🇸🇦', '+966', [16.4, 34.6, 32.2, 55.6], H_GCC, [
-        ['riyadh', 'Riyadh', 'الرياض', 24.71, 46.68, [['Al Olaya', 'العليا', 'S', 0.0, 0.0], ['Al Malqa', 'الملقا', 'SC', 0.1, -0.05], ['Al Sulay', 'السلي', 'CP', -0.05, 0.12]]],
-        ['jeddah', 'Jeddah', 'جدة', 21.54, 39.17, [['Al Rawdah', 'الروضة', 'SCP', 0.05, 0.0], ['Al Khumrah', 'الخمرة', 'CP', -0.2, 0.05]]],
-        ['dammam', 'Dammam', 'الدمام', 26.42, 50.09, [['Al Faisaliyah', 'الفيصلية', 'SCP', 0.0, 0.0]]],
-      ]],
-      ['kw', 'Kuwait', 'الكويت', '🇰🇼', '+965', [28.5, 46.5, 30.1, 48.4], H_GCC, [
-        ['kuwaitcity', 'Kuwait City', 'مدينة الكويت', 29.37, 47.98, [['Al Rai', 'الري', 'SCP', -0.07, -0.05], ['Shuwaikh', 'الشويخ', 'C', -0.03, -0.04]]],
-      ]],
-      ['qa', 'Qatar', 'قطر', '🇶🇦', '+974', [24.5, 50.7, 26.2, 51.7], H_GCC, [
-        ['doha', 'Doha', 'الدوحة', 25.29, 51.53, [['Salwa Road', 'طريق سلوى', 'SCP', -0.03, -0.04], ['Industrial Area', 'المنطقة الصناعية', 'CP', -0.09, -0.13]]],
-      ]],
-      ['bh', 'Bahrain', 'البحرين', '🇧🇭', '+973', [25.8, 50.35, 26.35, 50.85], H_GCC, [
-        ['manama', 'Manama', 'المنامة', 26.23, 50.59, [['Sitra', 'سترة', 'SCP', -0.1, 0.04]]],
-      ]],
-      ['om', 'Oman', 'عُمان', '🇴🇲', '+968', [16.7, 52.0, 26.4, 59.8], H_GCC, [
-        ['muscat', 'Muscat', 'مسقط', 23.59, 58.41, [['Al Ghubrah', 'الغبرة', 'SCP', 0.0, -0.1], ['Ghala', 'غلا', 'CP', -0.02, -0.14]]],
-      ]],
-      ['jo', 'Jordan', 'الأردن', '🇯🇴', '+962', [29.2, 34.9, 33.4, 39.3], H_GCC, [
-        ['amman', 'Amman', 'عمّان', 31.95, 35.93, [['Mecca Street', 'شارع مكة', 'SC', 0.0, -0.06], ['Sahab', 'سحاب', 'CP', -0.1, 0.1]]],
-      ]],
-      ['lb', 'Lebanon', 'لبنان', '🇱🇧', '+961', [33.05, 35.1, 34.7, 36.6], H_UAE, [
-        ['beirut', 'Beirut', 'بيروت', 33.89, 35.50, [['Dora', 'الدورة', 'SCP', 0.0, 0.06]]],
-      ]],
-      ['iq', 'Iraq', 'العراق', '🇮🇶', '+964', [29.1, 38.8, 37.4, 48.6], H_GCC, [
-        ['baghdad', 'Baghdad', 'بغداد', 33.31, 44.37, [['Al Mansour', 'المنصور', 'SC', 0.0, -0.06]]],
-        ['erbil', 'Erbil', 'أربيل', 36.19, 44.01, [['Gulan Street', 'شارع كولان', 'SCP', 0.0, 0.0]]],
-      ]],
-      ['sy', 'Syria', 'سوريا', '🇸🇾', '+963', [32.3, 35.7, 37.3, 42.4], H_GCC, [
-        ['damascus', 'Damascus', 'دمشق', 33.51, 36.29, [['Mezzeh', 'المزة', 'SC', -0.01, -0.04]]],
-      ]],
+      ['ae', 'UAE', 'الإمارات', '🇦🇪', '+971', [22.6, 51.6, 26.1, 56.4]],
+      ['sa', 'Saudi Arabia', 'السعودية', '🇸🇦', '+966', [16.4, 34.6, 32.2, 55.6]],
+      ['kw', 'Kuwait', 'الكويت', '🇰🇼', '+965', [28.5, 46.5, 30.1, 48.4]],
+      ['qa', 'Qatar', 'قطر', '🇶🇦', '+974', [24.5, 50.7, 26.2, 51.7]],
+      ['bh', 'Bahrain', 'البحرين', '🇧🇭', '+973', [25.8, 50.35, 26.35, 50.85]],
+      ['om', 'Oman', 'عُمان', '🇴🇲', '+968', [16.7, 52.0, 26.4, 59.8]],
+      ['jo', 'Jordan', 'الأردن', '🇯🇴', '+962', [29.2, 34.9, 33.4, 39.3]],
+      ['lb', 'Lebanon', 'لبنان', '🇱🇧', '+961', [33.05, 35.1, 34.7, 36.6]],
+      ['iq', 'Iraq', 'العراق', '🇮🇶', '+964', [29.1, 38.8, 37.4, 48.6]],
+      ['sy', 'Syria', 'سوريا', '🇸🇾', '+963', [32.3, 35.7, 37.3, 42.4]],
     ];
-    // Real network (Master network sheets from the distributors: Saudi Arabia, Kuwait, Lebanon, Iraq, Jordan).
+    // Real network (Master network sheets from the distributors: UAE, Saudi Arabia, Kuwait, Lebanon, Iraq, Jordan).
     // city: [id, en, ar, lat, lon, map view (null = use the country map), locations]
     // location: [nameEn, nameAr, addrEn, addrAr, services, lat, lon, phone, hoursEn, hoursAr, map link]
     // Coordinates come from the sheets' map links (DMS, full Google Maps links, and the places their short links open);
     // `map` keeps the sheet's own map link (not shown on the tiles).
     const REAL = {
+      ae: {"dist": ["Swaidan Trading Co. LLC", "سويدان للتجارة ش.ذ.م.م"], "site": "https://gwmuae.com", "cities": [
+        ["dubai", "Dubai", "دبي", 25.2, 55.27, "dubai", [
+          ["Dubai - Sheikh Zayed Road", "معرض دبي - شارع الشيخ زايد", "679 Sheikh Zayed Rd, Dubai", "679 شارع الشيخ زايد، دبي", "S", 25.1456132, 55.2225721, "800 496 823", "Mon-Sat 9am-8pm\nSun 12pm-8pm", "الاثنين-السبت: 9 ص-8 م\nالأحد: 12 م-8 م", "https://maps.app.goo.gl/JeZWnJFF6Ashb4aa6"],
+          ["Dubai - Deira", "معرض دبي - ديرة", "Al Ittihad Rd, Deira, Dubai", "شارع الاتحاد، ديرة، دبي", "S", 25.2659377, 55.3383505, "800 496 823", "Mon-Sat 9am-8pm\nSun 12pm-8pm", "الاثنين-السبت: 9 ص-8 م\nالأحد: 12 م-8 م", "https://goo.gl/maps/CBiFL7U7ck2cvbJD7"],
+          ["Rashidiya Service Center", "مركز خدمة الراشدية", "Umm Ramool, Dubai", "أم رمول، دبي", "CP", 25.2354448, 55.3650923, "800 496 823", "Service: Mon-Fri 8am-1pm and 2pm-5:30pm; Sat 8am-1pm; Sun closed\nSpare parts: Mon-Sat 8am-1pm and 2pm-6pm; Sun closed", "الخدمة: الاثنين-الجمعة: 8 ص-1 م و2 م-5:30 م؛ السبت: 8 ص-1 م؛ الأحد: مغلق\nقطع الغيار: الاثنين-السبت: 8 ص-1 م و2 م-6 م؛ الأحد: مغلق", "https://maps.app.goo.gl/jUjyGziMyiMcoC9R8"],
+          ["Deira Workshop", "ورشة ديرة", "Al Khabaisi, Dubai", "الخبيصي، دبي", "C", 25.2662772, 55.3379308, "800 496 823", "Mon-Fri 8am-1pm and 2pm-5:30pm\nSat 8am-1pm\nSun closed", "الاثنين-الجمعة: 8 ص-1 م و2 م-5:30 م\nالسبت: 8 ص-1 م\nالأحد: مغلق", "https://maps.app.goo.gl/mJ3S7LbDGesXSiTj8"],
+          ["Al Quoz Workshop", "ورشة القوز", "Al Quoz Industrial Area 3, Dubai", "منطقة القوز الصناعية 3، القوز، دبي", "C", 25.1346384, 55.2170566, "800 496 823", "Mon-Fri 8am-1pm and 2pm-5:30pm\nSat 8am-1pm\nSun closed", "الاثنين-الجمعة: 8 ص-1 م و2 م-5:30 م\nالسبت: 8 ص-1 م\nالأحد: مغلق", "https://maps.app.goo.gl/fvGbpTprVJg8Swuj9"]]],
+        ["abudhabi", "Abu Dhabi", "أبوظبي", 24.45, 54.38, null, [
+          ["Abu Dhabi (Muroor)", "معرض أبوظبي (مرور)", "71 Al Masi St, Hadbat Al Za'faranah, Zone 1, Abu Dhabi", "71 شارع المسعى، حدبة الزعفرانة، المنطقة 1، أبوظبي", "S", 24.4461588, 54.4004452, "800 496 823", "Sun-Fri 9am-8pm\nSat 12pm-8pm", "الأحد-الجمعة: 9 ص-8 م\nالسبت: 12 م-8 م", "https://maps.app.goo.gl/CFJiyTMmQ3BZbJrd6"],
+          ["Abu Dhabi (Al Najda)", "معرض أبوظبي (النجدة)", "Al Danah, E11, Abu Dhabi", "الدانة، E11، أبوظبي", "S", 24.4863848, 54.3736767, "800 496 823", "Mon-Fri 9am-8pm\nSat 12pm-8pm\nSun 9am-8pm", "الاثنين-الجمعة: 9 ص-8 م\nالسبت: 12 م-8 م\nالأحد: 9 ص-8 م", "https://maps.app.goo.gl/fipvwgos1T17ywsa7"],
+          ["Abu Dhabi Service Center", "مركز خدمة أبوظبي", "22 As Sawari 1 St, Musaffah, M-13, Abu Dhabi", "22 شارع السواري 1، مصفح، M-13، أبوظبي", "C", 24.3720606, 54.4991584, "800 496 823", "Mon-Fri 8am-1pm and 2pm-5:30pm\nSat 8am-1pm\nSun closed", "الاثنين-الجمعة: 8 ص-1 م و2 م-5:30 م\nالسبت: 8 ص-1 م\nالأحد: مغلق", "https://maps.app.goo.gl/KnJaWmEMSAyCNXRN6"]]],
+        ["sharjah", "Sharjah", "الشارقة", 25.33, 55.41, null, [
+          ["Sharjah Showroom", "معرض الشارقة", "Al Wahda St., Sharjah", "شارع الوحدة، الشارقة", "S", 25.3345526, 55.3996115, "800 496 823", "Mon-Thu 9am-8pm\nFri 2pm-8pm\nSat-Sun 9am-8pm", "الاثنين-الخميس: 9 ص-8 م\nالجمعة: 2 م-8 م\nالسبت-الأحد: 9 ص-8 م", "https://goo.gl/maps/46tmnG8guwt7mt1z6"],
+          ["Sharjah Service Center", "مركز خدمة الشارقة", "King Abdul Aziz Rd, Industrial Area 6, Sharjah", "شارع الملك عبد العزيز، المنطقة الصناعية 6، الشارقة", "C", 25.3240846, 55.4282037, "800 496 823", "Mon-Fri 8am-1pm and 2pm-5:30pm\nSat 8am-1pm\nSun closed", "الاثنين-الجمعة: 8 ص-1 م و2 م-5:30 م\nالسبت: 8 ص-1 م\nالأحد: مغلق", "https://goo.gl/maps/pxed8dyG1WGLmwBu9"]]],
+        ["fujairah", "Fujairah", "الفجيرة", 25.13, 56.33, null, [
+          ["Fujairah Showroom and Service Center", "معرض ومركز خدمة الفجيرة", "Madab, Fujairah", "مدب، الفجيرة", "SC", 25.1350979, 56.3332729, "800 496 823", "Showroom: Mon-Thu 9am-8pm; Fri 2pm-8pm; Sat-Sun 9am-8pm\nService: Mon-Fri 8am-1pm and 2pm-5:30pm; Sat 8am-1pm; Sun closed", "المعرض: الاثنين-الخميس: 9 ص-8 م؛ الجمعة: 2 م-8 م؛ السبت-الأحد: 9 ص-8 م\nالخدمة: الاثنين-الجمعة: 8 ص-1 م و2 م-5:30 م؛ السبت: 8 ص-1 م؛ الأحد: مغلق", "https://maps.app.goo.gl/6R2gsN1RFLcxtdYd9"]]]]},
       sa: { dist: ["Automotive Distribution & Marketing Company (ADMC)", "شركة توزيع وتسويق السيارات المحدودة"], site: "https://www.haval.com.sa/", cities: [
         ["riyadh", "Riyadh", "الرياض", 24.71, 46.68, "riyadh", [
           ["North Ring Showroom", "صالة عرض الدائري الشمالي", "North Ring Road", "طريق الدائري الشمالي", "SCP", 24.7806309, 46.6964699, "800 124 2223", "Showroom: 8:30 AM - 12:30 PM / 4:30 - 8:30\nService & Spare parts: 8:30 AM - 6:00 PM", "المعرض: 8:30 AM - 12:30 PM / 4:30 - 8:30\nالخدمة وقطع الغيار: 8:30 AM - 6:00 PM", "https://g.co/kgs/DP1ndcc"],
@@ -602,33 +589,7 @@ class Component extends DCLogic {
         }),
       })),
     });
-    const countries = RAW.map(([id, en, ar, flag, dial, bbox, hours, cities]) => REAL[id] ? real(id, en, ar, flag, dial, bbox, REAL[id]) : ({
-      id, en, ar, flag, dial, bbox,
-      global: '#', distEn: '', distAr: '', // US-6.2: per-country GWM Global URL, configured in CMS
-      cities: cities.map(([cid, cen, car, lat, lon, ds]) => ({
-        id: cid, en: cen, ar: car, lat, lon,
-        dealers: ds.map(([aen, aar, svc, dlat, dlon], k) => {
-          n += 1;
-          const slug = `${cid}-${aen.toLowerCase().replace(/[^a-z]+/g, '-')}`;
-          const num = `${dial} ${String(800 + n).padStart(3, '0')} ${String(1000 + n * 37).slice(-4)}`;
-          const serviceOnly = !svc.includes('S');
-          return {
-            id: `dealer-${slug}`, country: id, city: cid, svc,
-            en: `GWM ${cen} — ${aen}`, ar: `GWM ${car} — ${aar}`,
-            cityEn: `${cen}, ${en}`, cityAr: `${car}، ${ar}`,
-            addrEn: `Building ${10 + n}, Main Road, ${aen}, ${cen}`, addrAr: `مبنى ${10 + n}، الطريق الرئيسي، ${aar}، ${car}`,
-            phone: num, tel: `tel:${num.replace(/\s/g, '')}`,
-            email: `${slug}@example.com`, mailto: `mailto:${slug}@example.com`,
-            hoursEn: (serviceOnly ? H_SVC : hours)[0], hoursAr: (serviceOnly ? H_SVC : hours)[1],
-            lat: lat + dlat, lon: lon + dlon,
-            telegram: k === 0 && ['ae', 'iq', 'jo'].includes(id),
-            distEn: '', distAr: '', hasDist: false, hasEmail: true, hasApps: true, site: '#',
-            map: `https://www.google.com/maps/search/?api=1&query=${(lat + dlat).toFixed(4)},${(lon + dlon).toFixed(4)}`,
-            svcs: svc.split('').map(c => ({ code: c, en: SERVICES[c][0], ar: SERVICES[c][1] })),
-          };
-        }),
-      })),
-    }));
+    const countries = RAW.map(([id, en, ar, flag, dial, bbox]) => real(id, en, ar, flag, dial, bbox, REAL[id]));
     this._d = { countries, SERVICES };
     return this._d;
   }

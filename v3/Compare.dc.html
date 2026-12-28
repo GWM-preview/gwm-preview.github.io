@@ -8,6 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
 <script src="./models.js?v=3"></script>
+<script src="./model-content.js?v=3"></script>
+<script src="./compare-specs.js?v=1"></script>
 </head>
 <body>
 <x-dc>
@@ -344,7 +346,7 @@
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
 class Component extends DCLogic {
   state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, pickerOpen: false, pickerBrand: 'all', diffOnly: false,
-    items: ['v7-high-2wd', 'v7-top-4wd', 'v7-top-phev'], open: { overview: true, chassis: true, exterior: false, interior: false, seats: false, safety: true, security: false, media: false, glass: false, lights: false, climate: false } };
+    items: ['v7-high-2wd', 'v7-top-4wd', 'v7-top-phev'], open: { overview: true, size: true, chassis: false, exterior: false, interior: false, seats: false, safety: true, security: false, media: false, glass: false, lights: false, climate: false, warranty: false } };
   componentWillUnmount() { if (this._io) this._io.disconnect(); document.removeEventListener('keydown', this._onKey); document.documentElement.style.overflow = ''; }
   componentDidMount() {
     this._onKey = (e) => { if (e.key === 'Escape' && this.state.pickerOpen) { e.preventDefault(); this.setState({ pickerOpen: false }); } };
@@ -387,159 +389,27 @@ class Component extends DCLogic {
   }
 
   // ---------- Catalogue ----------
-  // HAVAL V7: versions and values follow the V7 brochure; rows the brochure does not have come from "V7 Specs.xlsx".
-  // Other models are listed so cross-brand comparison works; their detailed specs are TBC.
+  // Models with a brochure: one car per version, values from compare-specs.js (brochure tables of model-content.js).
+  // Models without a brochure are listed with their powertrains only; their detailed specs are TBC.
   // Pictures and brand logos: the line-up cut-outs and logo masks of models.js (Brands section).
   catalogue() {
     if (this._cat) return this._cat;
     const G = window.GWM;
     const pic = (f) => `url(assets/img/own/${f}.png)`;
-    const C = [
-      { id: 'v7-high-2wd', bid: 'haval', name: 'V7', trimEn: 'Medium · 2.0T 2WD', trimAr: 'Medium · ‏2.0T دفع ثنائي', car: pic('v7'), spec: 'A' },
-      { id: 'v7-top-4wd', bid: 'haval', name: 'V7', trimEn: 'High · 2.0T 4WD', trimAr: 'High · ‏2.0T دفع رباعي', car: pic('v7'), spec: 'B' },
-      { id: 'v7-top-phev', bid: 'haval', name: 'V7', trimEn: '1.5T PHEV · Hi4 4WD', trimAr: '1.5T PHEV · ‏Hi4 دفع رباعي', car: pic('v7'), spec: 'C' },
-    ];
+    const C = window.GWM_COMPARE.versions().map(v => ({ ...v, car: pic(v.pic) }));
     const O = [
-      ['haval', 'Jolion', ['ice'], 'jolion'], ['haval', 'Jolion Max', ['ice'], 'jolion-max'],
-      ['haval', 'H6', ['ice', 'hev'], 'h6'], ['haval', 'H6 GT', ['ice'], 'h6gt'],
-      ['haval', 'H7', ['ice', 'hev'], 'h7'], ['haval', 'H9', ['ice', 'diesel'], 'h9'],
-      ['tank', 'Tank 300', ['ice', 'hev'], 'tank300'], ['tank', 'Tank 500', ['ice', 'hev'], 'tank500'],
-      ['tank', 'Tank 700', ['ice'], 'tank700'], ['tank', 'Tank 700 Hi4T', ['phev'], 'tank700'],
-      ['wey', 'V9X', ['phev'], 'v9x'], ['ora', 'Ora 5', ['bev'], 'ora5'],
-      ['poer', 'Poer 2.0T', ['ice'], 'poer'], ['poer', 'Poer 2.4T', ['diesel'], 'poer'],
+      ['haval', 'H6 GT', ['ice'], 'h6gt'], ['haval', 'H7', ['ice', 'hev'], 'h7'],
+      ['tank', 'Tank 700 Hi4T', ['phev'], 'tank700'], ['wey', 'V9X', ['phev'], 'v9x'], ['ora', 'Ora 5', ['bev'], 'ora5'],
       ['wingle', 'Wingle 5', ['ice'], 'wingle5'], ['wingle', 'Wingle 7', ['ice'], 'wingle7'],
-    ].map(([bid, name, pt, f]) => ({ id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), bid, name, trimEn: G.pts(pt).map(p => p.en).join(' · '), trimAr: G.pts(pt).map(p => p.ar).join(' · '), car: pic(f), spec: null }));
-    this._cat = C.concat(O).map(c => {
+    ].map(([bid, name, pt, f]) => ({ id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), bid, name, trimEn: G.pts(pt).map(p => p.en).join(' · '), trimAr: G.pts(pt).map(p => p.ar).join(' · '), car: pic(f), pt, spec: null }));
+    const order = ['haval', 'tank', 'wey', 'ora', 'poer', 'wingle'];
+    this._cat = C.concat(O).sort((x, y) => order.indexOf(x.bid) - order.indexOf(y.bid)).map(c => {
       const b = G.brand(c.bid);
       return { ...c, brand: b ? b.name : c.bid.toUpperCase(), logo: b ? b.logo : 'none', ratio: b ? b.ratio : '8 / 1' };
     });
     return this._cat;
   }
   car(id) { return this.catalogue().find(c => c.id === id); }
-
-  // ---------- Spec data (A = 2.0T 2WD Medium, B = 2.0T 4WD High, C = 1.5T PHEV Hi4 4WD) ----------
-  // 1 = standard, 0 = not available, 2 = optional, [en, ar] = text value
-  specs() {
-    const T = (en, ar) => [en, ar || en];
-    const R = (en, ar, a, b, c) => ({ en, ar, v: { A: a, B: b, C: c } });
-    return [
-      { id: 'overview', en: 'Overview', ar: 'نظرة عامة', rows: [
-        R('Powertrain', 'نظام الدفع', T('Petrol (ICE)', 'بنزين (ICE)'), T('Petrol (ICE)', 'بنزين (ICE)'), T('Plug-in hybrid (PHEV)', 'هجين قابل للشحن (PHEV)')),
-        R('Engine', 'المحرك', T('2.0T (4N20A)'), T('2.0T (4N20A)'), T('1.5T (4B15M) + e-motor', '1.5T (4B15M) + محرك كهربائي')),
-        R('Transmission', 'ناقل الحركة', T('9-speed DCT', 'DCT بـ9 سرعات'), T('9-speed DCT', 'DCT بـ9 سرعات'), T('3-speed DHT', 'DHT بـ3 سرعات')),
-        R('Drive', 'الدفع', T('2WD', 'ثنائي'), T('4WD', 'رباعي'), T('Hi4 4WD', 'Hi4 رباعي')),
-        R('Wheels & tyres', 'العجلات والإطارات', T('18" · 265/60 R18'), T('19" · 255/60 R19'), T('19" · 255/60 R19')),
-        R('Emissions', 'الانبعاثات', T('Euro 5 / Euro 6b', 'يورو 5 / يورو 6b'), T('Euro 5 / Euro 6b', 'يورو 5 / يورو 6b'), T('Euro 5 / Euro 6b', 'يورو 5 / يورو 6b')),
-        R('Driving modes', 'أوضاع القيادة', T('5 modes', '5 أوضاع'), T('9 modes', '9 أوضاع'), T('9 modes', '9 أوضاع')),
-      ] },
-      { id: 'chassis', en: 'Chassis & steering', ar: 'الهيكل والتوجيه', rows: [
-        R('MacPherson front / multi-link rear suspension', 'تعليق ماكفرسون أمامي / متعدد الوصلات خلفي', 1, 1, 1),
-        R('Speed-sensitive electric power steering', 'توجيه كهربائي متغير حسب السرعة', 1, 1, 1),
-        R('Steering modes: Sport, Comfort, Light', 'أوضاع التوجيه: رياضي، مريح، خفيف', 1, 1, 1),
-        R('Electronic parking brake + auto hold', 'فرامل يد إلكترونية + تثبيت تلقائي', 1, 1, 1),
-        R('Braking torque control (BTC)', 'التحكم بعزم الكبح (BTC)', 1, 1, 1),
-        R('Intelligent electronic 4WD', 'دفع رباعي إلكتروني ذكي', 0, 1, 0),
-        R('Electric-motor 4WD', 'دفع رباعي بمحرك كهربائي', 0, 0, 1),
-        R('Rear electronic differential lock', 'قفل تفاضلي خلفي إلكتروني', 0, 1, 1),
-        R('Column-mounted gear shifter', 'ذراع تبديل على عمود التوجيه', 1, 1, 1),
-        R('Brakes', 'المكابح', T('Vented front / disc rear', 'أمامية مهواة / خلفية قرصية'), T('Vented front / disc rear', 'أمامية مهواة / خلفية قرصية'), T('Vented front & rear', 'مهواة أمامية وخلفية')),
-        R('Stationary charging mode', 'الشحن أثناء التوقف', 0, 0, 1),
-        R('Rear-mounted full-size spare wheel', 'إطار احتياطي كامل الحجم خلفي', 1, 1, 1),
-        R('Smart start-stop', 'نظام التشغيل والإيقاف الذكي', 1, 1, 0),
-      ] },
-      { id: 'exterior', en: 'Exterior', ar: 'الخارجية', rows: [
-        R('Panoramic sunroof', 'فتحة سقف بانورامية', 2, 1, 1),
-        R('Rain-sensing wipers', 'مساحات بحساس مطر', 1, 1, 1),
-        R('Roof rails', 'قضبان السقف', 1, 1, 1),
-        R('Gloss black window trim', 'إطار نوافذ أسود لامع', 1, 1, 1),
-        R('Fender trim', 'زخرفة الرفارف', 0, 1, 1),
-        R('Vehicle-to-load (V2L) power station', 'محطة طاقة متنقلة (V2L)', 0, 0, 1),
-        R('Remote engine start (key)', 'تشغيل عن بُعد (المفتاح)', 1, 1, 1),
-      ] },
-      { id: 'interior', en: 'Interior', ar: 'المقصورة', rows: [
-        R('Microfibre leather multi-function steering wheel', 'مقود متعدد الوظائف بجلد مايكروفايبر', 1, 1, 1),
-        R('50 W wireless charging', 'شحن لاسلكي 50 واط', 1, 1, 1),
-        R('Soft-touch dashboard & door panels', 'لوحة قيادة وأبواب ناعمة الملمس', 1, 1, 1),
-        R('Cooled centre armrest box', 'صندوق مسند ذراع مبرّد', 1, 1, 1),
-        R('Rear sunshades', 'ستائر شمسية خلفية', 0, 0, 1),
-        R('Camping lights', 'أضواء التخييم', 0, 0, 1),
-        R('Paddle shifters', 'مبدلات خلف المقود', 1, 1, 0),
-        R('220 V power outlet', 'مخرج كهرباء 220 فولت', T('400 W', '400 واط'), T('400 W', '400 واط'), T('2.2 kW', '2.2 كيلوواط')),
-        R('12 V outlets (front & boot)', 'مخارج 12 فولت (أمامي وصندوق)', 1, 1, 1),
-        R('Fixed cargo hooks', 'خطافات تثبيت أمتعة', 1, 0, 0),
-      ] },
-      { id: 'seats', en: 'Seats', ar: 'المقاعد', rows: [
-        R('Leatherette upholstery', 'تنجيد جلد صناعي', 1, 1, 1),
-        R('Driver seat', 'مقعد السائق', T('6-way power', 'كهربائي 6 اتجاهات'), T('8-way power', 'كهربائي 8 اتجاهات'), T('8-way power', 'كهربائي 8 اتجاهات')),
-        R('Passenger seat', 'مقعد الراكب', T('4-way manual', 'يدوي 4 اتجاهات'), T('4-way power', 'كهربائي 4 اتجاهات'), T('4-way power', 'كهربائي 4 اتجاهات')),
-        R('Driver lumbar support', 'دعم أسفل الظهر للسائق', T('2-way power', 'كهربائي باتجاهين'), T('4-way power', 'كهربائي 4 اتجاهات'), T('4-way power', 'كهربائي 4 اتجاهات')),
-        R('Ventilated front seats', 'مقاعد أمامية مهواة', 1, 1, 1),
-        R('Driver seat memory + welcome function', 'ذاكرة مقعد السائق + وضع الترحيب', 1, 1, 1),
-        R('Front seat heating', 'تدفئة المقاعد الأمامية', 1, 1, 1),
-        R('Heated steering wheel', 'تدفئة المقود', 2, 2, 2),
-        R('60/40 split-folding rear seats', 'مقاعد خلفية قابلة للطي 60/40', 1, 1, 1),
-        R('Reclining rear backrest (2 positions)', 'مسند ظهر خلفي قابل للإمالة (وضعان)', 1, 1, 1),
-        R('Rear centre armrest with cupholders', 'مسند ذراع خلفي مع حامل أكواب', 1, 1, 1),
-      ] },
-      { id: 'safety', en: 'Safety & driver assistance', ar: 'السلامة ومساعدة السائق', rows: [
-        R('Front, side & curtain airbags', 'وسائد هوائية أمامية وجانبية وستائرية', 1, 1, 1),
-        R('ISOFIX child-seat anchors', 'نقاط تثبيت مقاعد الأطفال ISOFIX', 1, 1, 1),
-        R('Traction control & rollover mitigation', 'التحكم بالجر ومنع الانقلاب', 1, 1, 1),
-        R('Hill descent control & hill start assist', 'التحكم بالنزول ومساعد الانطلاق على المرتفعات', 1, 1, 1),
-        R('Brake control system', 'نظام التحكم بالمكابح', T('ESP'), T('ESP'), T('IBC')),
-        R('Tyre pressure monitoring', 'مراقبة ضغط الإطارات', 1, 1, 1),
-        R('360° camera', 'كاميرا 360°', 1, 1, 1),
-        R('Parking sensors (front / rear)', 'حساسات الركن (أمامي / خلفي)', T('4 / 4 · 6 / 6 opt.', '4 / 4 · 6 / 6 اختياري'), T('6 / 6'), T('6 / 6')),
-        R('Automatic parking + reverse tracking', 'ركن تلقائي + تتبع مسار الرجوع', 2, 1, 1),
-        R('Cruise control', 'مثبت السرعة', T('Standard', 'عادي'), T('Adaptive', 'تكيّفي'), T('Adaptive', 'تكيّفي')),
-        R('Forward collision warning + AEB', 'تحذير الاصطدام الأمامي + كبح طارئ', 1, 1, 1),
-        R('Lane departure, keeping & centering', 'تحذير مغادرة المسار والحفاظ عليه وتوسيطه', 1, 1, 1),
-        R('Traffic jam & intelligent cruise assist', 'مساعد الازدحام والقيادة الذكية', 1, 1, 1),
-        R('Blind-spot detection + lane change assist', 'رصد النقطة العمياء + مساعد تغيير المسار', 1, 1, 1),
-        R('Emergency lane keeping', 'الحفاظ الطارئ على المسار', 1, 1, 1),
-        R('Rear cross-traffic warning & braking', 'تحذير وكبح حركة المرور الخلفية', 1, 1, 1),
-        R('Rear collision & door opening warning', 'تحذير الاصطدام الخلفي وفتح الأبواب', 1, 1, 1),
-        R('Traffic sign recognition', 'التعرف على إشارات المرور', 1, 1, 1),
-        R('Driver fatigue monitoring', 'مراقبة إرهاق السائق', 1, 1, 1),
-        R('Off-road expert mode', 'وضع خبير الطرق الوعرة', 0, 1, 0),
-        R('Low-speed off-road cruise control', 'مثبت السرعة المنخفضة للطرق الوعرة', 0, 1, 1),
-      ] },
-      { id: 'security', en: 'Security & access', ar: 'الأمان والدخول', rows: [
-        R('Smart keys (2) + push-button start', 'مفتاحان ذكيان + تشغيل بزر', 1, 1, 1),
-        R('Keyless entry (front doors)', 'دخول بدون مفتاح (الأبواب الأمامية)', 1, 1, 1),
-        R('Anti-theft alarm + immobiliser', 'إنذار ضد السرقة + مانع تشغيل', 1, 1, 1),
-        R('Automatic unlock after collision', 'فتح تلقائي للأقفال بعد الاصطدام', 1, 1, 1),
-      ] },
-      { id: 'media', en: 'Multimedia', ar: 'الوسائط المتعددة', rows: [
-        R('12.3" digital instrument cluster', 'عدادات رقمية 12.3 بوصة', 1, 1, 1),
-        R('15.6" touchscreen', 'شاشة لمس 15.6 بوصة', 1, 1, 1),
-        R('9" head-up display', 'شاشة عرض أمامية 9 بوصات', 0, 2, 1),
-        R('Audio system', 'النظام الصوتي', T('8 speakers', '8 سماعات'), T('10 premium speakers + amp', '10 سماعات فاخرة + مضخم'), T('10 premium speakers + amp', '10 سماعات فاخرة + مضخم')),
-        R('Bluetooth & voice recognition', 'بلوتوث والتعرف على الصوت', 1, 1, 1),
-        R('Transparent chassis view', 'رؤية أسفل السيارة الشفافة', 1, 1, 1),
-        R('Off-road information display', 'شاشة معلومات الطرق الوعرة', 0, 1, 1),
-        R('USB-A + USB-C, front & rear', 'منافذ USB-A وUSB-C أمامية وخلفية', 1, 1, 1),
-      ] },
-      { id: 'glass', en: 'Glass & mirrors', ar: 'الزجاج والمرايا', rows: [
-        R('Auto-dimming rear-view mirror', 'مرآة داخلية ذاتية التعتيم', 0, 1, 1),
-        R('One-touch windows with anti-pinch', 'نوافذ بلمسة واحدة مع منع الانحشار', 1, 1, 1),
-        R('Heated, power-folding mirrors', 'مرايا خارجية مدفأة قابلة للطي كهربائياً', 1, 1, 1),
-        R('Mirror memory + reverse tilt-down', 'ذاكرة المرايا + الإمالة عند الرجوع', 0, 0, 1),
-        R('Acoustic front glass', 'زجاج أمامي عازل للصوت', 1, 1, 1),
-      ] },
-      { id: 'lights', en: 'Lighting', ar: 'الإضاءة', rows: [
-        R('LED headlights & taillights', 'مصابيح أمامية وخلفية LED', 1, 1, 1),
-        R('Auto headlights + follow-me-home', 'مصابيح تلقائية + إضاءة المرافقة', 1, 1, 1),
-        R('Automatic high beam', 'تبديل تلقائي للضوء العالي', 0, 1, 1),
-        R('Multi-colour ambient lighting', 'إضاءة محيطية متعددة الألوان', 0, 1, 1),
-      ] },
-      { id: 'climate', en: 'Climate', ar: 'التكييف', rows: [
-        R('Dual-zone automatic climate control', 'تكييف تلقائي ثنائي المناطق', 1, 1, 1),
-        R('Rear air vents', 'فتحات تكييف خلفية', 1, 1, 1),
-        R('High-temperature climate package', 'باقة المناخ الحار', 1, 1, 1),
-      ] },
-    ];
-  }
 
   cell(val) {
     const base = { isYes: false, isNo: false, isOpt: false, isText: false, isTbc: false, en: '', ar: '' };
@@ -562,13 +432,16 @@ class Component extends DCLogic {
       remove: () => setItems(items.filter((_, j) => j !== i)),
     } : { filled: false, empty: true });
 
-    const sections = this.specs().map(sec => {
-      let rows = sec.rows.map(r => {
-        const vals = cars.map(c => !c ? null : (c.spec ? r.v[c.spec] : (sec.id === 'overview' && r.en === 'Powertrain' ? [c.trimEn, c.trimAr] : undefined)));
+    const D = window.GWM_COMPARE, known = cars.some(c => c && c.spec);
+    const powertrain = (c) => [0, 1].map(i => c.pt.map(p => D.PT[p][i]).join(' · '));
+    const sections = D.sections.map(sec => {
+      // a row that none of the chosen cars has in its brochure is left out
+      let rows = sec.rows.map(r => ({ r, vals: cars.map(c => !c ? null : c.spec ? D.value(r, c.spec) : r[2] === '*' ? powertrain(c) : undefined) }))
+        .filter(x => !known || x.vals.some(v => v !== null && v !== undefined)).map(({ r, vals }) => {
         const cells = vals.map(v => this.cell(v));
         const keys = cells.filter(c => c.key !== null).map(c => c.key);
         const same = keys.length > 1 && keys.every(k => k === keys[0]);
-        return { en: r.en, ar: r.ar, cells, same };
+        return { en: r[0], ar: r[1], cells, same };
       });
       const total = rows.length;
       if (diffOnly) rows = rows.filter(r => !r.same);
@@ -578,8 +451,9 @@ class Component extends DCLogic {
         count: diffOnly ? `${rows.length}/${total}` : `${total}`,
         allSame: diffOnly && rows.length === 0,
         toggle: () => this.setState(s => ({ open: { ...s.open, [sec.id]: !s.open[sec.id] } })),
+        total,
       };
-    });
+    }).filter(sec => sec.total > 0);
 
     const full = items.length >= 3;
     const G = window.GWM;

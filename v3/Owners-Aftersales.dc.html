@@ -221,26 +221,21 @@
 .ow-steps li:not(:last-child)::before { content: ""; position: absolute; top: 34px; bottom: 2px; inset-inline-start: 15.5px; width: 1px; background-color: rgba(var(--fg-rgb),0.2); }
 .ow-steps li > span:last-child { padding-top: 6px; font-size: 15px; line-height: 22px; color: rgba(var(--fg-rgb),0.85); }
 /* ---------- Parts ---------- */
-/* compatibility: both bars span the panel; brand logos in one row from tablet up, model chips share the row */
-.ow-fitbar { max-width: none; }
-@media (min-width: 768px) { .ow-fitbar { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.ow-fitmodels { width: 100%; }
-.ow-fitmodels .gx-chip { flex: 1 0 auto; justify-content: center; }
-.ow-fit { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
-.ow-fit li { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(var(--fg-rgb),0.08); font-size: 15px; line-height: 21px; font-weight: 500; }
-.ow-fit li > span:last-child { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 13px; }
-.ow-fit li[data-ok="true"] > span:last-child::before { content: ""; width: 14px; height: 14px; background-color: currentColor; -webkit-mask: url(assets/icons/check-sm.svg) center / contain no-repeat; mask: url(assets/icons/check-sm.svg) center / contain no-repeat; }
-.ow-fit li[data-ok="false"] { color: rgba(var(--fg-rgb),0.5); }
-.ow-vs { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
-.ow-vs > span { display: flex; align-items: center; min-height: 52px; padding: 8px 10px; box-sizing: border-box; font-size: 14px; line-height: 20px; border-top: 1px solid rgba(var(--fg-rgb),0.08); }
-.ow-vs > span:nth-child(3n+1) { padding-inline-start: 0; font-weight: 500; }
-.ow-vs > span:nth-child(3n+2) { justify-content: center; background-color: rgba(var(--fg-rgb),0.07); border-top-color: transparent; }
-.ow-vs > span:nth-child(3n) { justify-content: center; text-align: center; font-size: 13px; color: rgba(var(--fg-rgb),0.62); }
-.ow-vs > span:nth-child(-n+3) { border-top: 0; font-size: 13px; font-weight: 600; color: var(--fg); }
-.ow-vs > span:nth-child(2) { border-radius: 14px 14px 0 0; }
-.ow-vs > span:nth-last-child(2) { border-radius: 0 0 14px 14px; }
-.ow-yes { width: 18px; height: 18px; background-color: var(--fg); -webkit-mask: url(assets/icons/check-sm.svg) center / contain no-repeat; mask: url(assets/icons/check-sm.svg) center / contain no-repeat; }
-.ow-pw { margin-top: 16px; }
+.ow-gp .ow-bk-photo { background-image: url(assets/img/acd20dee64020abd.webp); background-position: 50% 50%; }
+.ow-gp .ow-bk-form { justify-content: center; gap: 28px; }
+.ow-gp-text { margin: 0; font-size: 18px; line-height: 28px; font-weight: 500; }
+@media (min-width: 1024px) { .ow-gp .ow-bk-form { min-height: 420px; } .ow-gp-text { font-size: 20px; line-height: 32px; } }
+/* ---------- Manuals and recalls ---------- */
+[data-owners-view="manuals"] [data-sub]:not([data-sub="manuals"]) { display: none !important; }
+.ow-mdl { display: flex; flex-direction: column; margin: 0 10px; }
+.ow-mdl a { min-height: 44px; display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 21px; font-weight: 500; color: var(--fg); }
+.ow-mdl a + a { border-top: 1px solid rgba(var(--fg-rgb),0.08); }
+.ow-mdl a > span:last-child { margin-inline-start: auto; font-size: 13px; color: rgba(var(--fg-rgb),0.62); white-space: nowrap; }
+.ow-mdl a:hover .ow-ic { transform: translateY(2px); }
+.ow-mdl .ow-ic { width: 16px; height: 16px; transition: transform .2s; }
+.ow-mnote { margin-top: 24px; font-size: 15px; line-height: 22px; }
+.ow-mnote a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) { .ow-mdl { margin: 0; padding-inline-end: 6px; } }
 /* ---------- Contact form ---------- */
 .ow-formwrap { max-width: 920px; }
 .ow-bk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px; border-radius: 24px; }
@@ -248,7 +243,7 @@
 .ow-bk-form { padding: 20px 12px 12px; }
 .ow-bk-alt .ow-bk-photo { background-image: url(assets/img/865ca152c952159a.jpg); background-position: center 70%; }
 /* CTA at the bottom of Owners pages; the booking and contact pages already hold the form */
-[data-owners-view="booking"] .ow-cta-sec, [data-owners-view="enquiry"] .ow-cta-sec { display: none; }
+[data-owners-view="booking"] .ow-cta-sec, [data-owners-view="enquiry"] .ow-cta-sec, [data-owners-view="manuals"] .ow-cta-sec { display: none; }
 .ow-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 28px 24px; border-radius: 24px; }
 .ow-cta-t { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
 .ow-cta-t .gx-h2, .ow-cta-t .gx-lead { margin: 0; }
@@ -283,7 +278,6 @@
 .ow-hint { font-size: 12px; line-height: 17px; color: rgba(var(--fg-rgb),0.6); }
 @media (min-width: 768px) {
   .ow-grid-2, .ow-grid-3, .ow-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .ow-topics5 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ow-sec { padding-top: 72px; }
   .ow-panel, .ow-sched { padding: 32px; }
   .ow-track-x { margin: 0 -32px; padding: 8px 32px; }
@@ -299,9 +293,6 @@
 @media (min-width: 1024px) {
   .ow-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* hub with 5 topics: 3 on top, 2 wider below, no empty slot */
-  .ow-grid-3.ow-topics5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .ow-topics5 > * { grid-column: span 2; }
-  .ow-topics5 > :nth-child(n+4):nth-last-child(-n+2) { grid-column: span 3; }
   .ow-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ow-two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
   .ow-panel, .ow-sched { padding: 40px; }
@@ -336,7 +327,7 @@
   </section>
 
   <nav data-name="Owners topics" data-hub="" class="gx-sec" aria-label="Owners topics">
-    <div class="ow-grid ow-grid-3 ow-topics5">
+    <div class="ow-grid ow-grid-3">
       <sc-for list="{{ quick }}" as="q" hint-placeholder-count="6">
         <a class="ow-topic gx-plate" href="{{ q.href }}">
           <span class="ow-topic-top"><span aria-hidden="true" class="ow-feat-ic"><span class="ow-ic" style="--i: url(assets/icons/{{ q.icon }}.svg);"></span></span><span aria-hidden="true" class="gx-go"></span></span>
@@ -564,127 +555,57 @@
 
   <!-- ===== US-5.4 GENUINE PARTS & ACCESSORIES ===== -->
   <section data-sub="parts" id="parts" data-name="Genuine parts &amp; accessories" class="gx-sec ow-sec">
-    <ul class="ow-grid ow-grid-4" aria-label="Parts and accessories categories">
-      <sc-for list="{{ partCats }}" as="pc" hint-placeholder-count="4">
-        <li class="ow-feat gx-plate">
-          <span aria-hidden="true" class="ow-feat-ic"><span class="ow-ic" style="--i: url(assets/icons/{{ pc.icon }}.svg);"></span></span>
-          <span class="ow-feat-t"><b><span style="display: var(--en);">{{ pc.en }}</span><span style="display: var(--ar);">{{ pc.ar }}</span></b><span><span style="display: var(--en);">{{ pc.den }}</span><span style="display: var(--ar);">{{ pc.dar }}</span></span></span>
+    <div class="ow-bk ow-gp gx-plate">
+      <div class="ow-bk-photo" aria-hidden="true"></div>
+      <div class="ow-panel ow-bk-form">
+        <p class="ow-gp-text"><span style="display: var(--en);">Keep your GWM authentically GWM with Genuine Parts and Accessories. Developed and tested to the highest standards, they deliver seamless fit, lasting quality and dependable performance, while helping preserve the integrity and value of your vehicle for years to come.</span><span style="display: var(--ar);">حافظ على أصالة سيارتك GWM مع القطع والإكسسوارات الأصلية. طُوّرت واختُبرت وفق أعلى المعايير لتمنحك ملاءمة دقيقة وجودة تدوم وأداءً يُعتمد عليه، مع المساعدة في الحفاظ على سلامة مركبتك وقيمتها لسنوات قادمة.</span></p>
+        <dl class="gx-figs" data-name="Parts warranty">
+          <div class="gx-fig"><dt><span style="display: var(--en);">Warranty on genuine parts bought and fitted at a GWM dealer</span><span style="display: var(--ar);">ضمان القطع الأصلية المشتراة والمركّبة لدى وكيل GWM</span></dt><dd>12<small><span style="display: var(--en);">months</span><span style="display: var(--ar);">شهراً</span></small></dd></div>
+          <div class="gx-fig"><dt><span style="display: var(--en);">Whichever comes first</span><span style="display: var(--ar);">أيهما أسبق</span></dt><dd>20,000<small><span style="display: var(--en);">km</span><span style="display: var(--ar);">كم</span></small></dd></div>
+        </dl>
+        <a class="gx-btn gx-btn-g" href="Dealers.dc.html" style="align-self: flex-start;"><span aria-hidden="true" class="gx-ico" style="--i: url(assets/icons/pin.svg);"></span><span style="display: var(--en);">Find an authorised dealer</span><span style="display: var(--ar);">ابحث عن وكيل معتمد</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- US-5.6 OWNER'S MANUALS: only models whose PDF GWM has supplied (assets/manuals) -->
+  <section data-sub="manuals" id="manuals" data-name="Owner's manuals" class="gx-sec ow-sec">
+    <div class="ow-whead">
+      <h2 class="gx-h2" style="margin: 0;"><span style="display: var(--en);">Owner's manuals</span><span style="display: var(--ar);">أدلة المالك</span></h2>
+      <div class="gx-bar ow-logos" role="group" aria-label="Filter by brand">
+        <sc-for list="{{ manualBrands }}" as="mb" hint-placeholder-count="3">
+          <button type="button" class="gx-chip" onClick="{{ mb.pick }}" aria-pressed="{{ mb.on }}" aria-label="{{ mb.en }}"><span style="display: {{ mb.textDisp }};"><span style="display: var(--en);">{{ mb.en }}</span><span style="display: var(--ar);">{{ mb.ar }}</span></span><span aria-hidden="true" class="gx-logo" style="display: {{ mb.logoDisp }}; --logo: {{ mb.logo }}; --ratio: {{ mb.ratio }};"></span></button>
+        </sc-for>
+      </div>
+    </div>
+    <ul class="ow-grid ow-grid-4">
+      <sc-for list="{{ manuals }}" as="mn" hint-placeholder-count="4">
+        <li class="ow-wcard gx-plate">
+          <span aria-hidden="true" class="ow-wpic" data-empty="{{ mn.empty }}" style="background-image: {{ mn.img }};"><span class="gx-logo" style="--logo: {{ mn.logo }}; --ratio: {{ mn.ratio }};"></span></span>
+          <b>{{ mn.name }}</b>
+          <div class="ow-mdl">
+            <sc-for list="{{ mn.files }}" as="mf" hint-placeholder-count="1">
+              <a href="{{ mf.href }}" target="_blank" rel="noopener" aria-label="{{ mf.label }}"><span aria-hidden="true" class="ow-ic" style="--i: url(assets/icons/download.svg);"></span><span><span style="display: var(--en);">{{ mf.en }}</span><span style="display: var(--ar);">{{ mf.ar }}</span></span><span>{{ mf.size }}</span></a>
+            </sc-for>
+          </div>
         </li>
       </sc-for>
     </ul>
+    <p class="ow-sub ow-mnote"><span style="display: var(--en);">Can't find your model or language? Ask your</span><span style="display: var(--ar);">لم تجد طرازك أو لغتك؟ اسأل</span> <a href="Dealers.dc.html"><span style="display: var(--en);">GWM dealer</span><span style="display: var(--ar);">وكيل GWM</span></a>.</p>
   </section>
-  <section data-sub="parts" data-name="Compatibility and comparison" class="gx-sec ow-sec">
-    <div class="ow-two">
-      <div class="ow-panel gx-plate" data-name="Compatibility">
-        <div>
-          <h3 class="ow-h3"><span style="display: var(--en);">Check compatibility</span><span style="display: var(--ar);">تحقق من التوافق</span></h3>
-          <p class="ow-sub"><span style="display: var(--en);">Select your model to see which accessories fit.</span><span style="display: var(--ar);">اختر طرازك لمعرفة الإكسسوارات المناسبة.</span></p>
-        </div>
-        <div class="ow-step">
-          <span class="ow-label" id="fit-brand"><span style="display: var(--en);">Brand</span><span style="display: var(--ar);">العلامة</span></span>
-          <div class="gx-bar ow-logos ow-g3 ow-fitbar" role="group" aria-labelledby="fit-brand">
-            <sc-for list="{{ fitBrandChips }}" as="fb" hint-placeholder-count="6">
-              <button type="button" class="gx-chip" onClick="{{ fb.pick }}" aria-pressed="{{ fb.on }}" aria-label="{{ fb.label }}"><span aria-hidden="true" class="gx-logo" style="--logo: {{ fb.logo }}; --ratio: {{ fb.ratio }};"></span></button>
-            </sc-for>
-          </div>
-        </div>
-        <div class="ow-step" style="padding-top: 0; border-top: 0;">
-          <span class="ow-label" id="fit-model"><span style="display: var(--en);">Model</span><span style="display: var(--ar);">الطراز</span></span>
-          <div class="gx-bar ow-chips ow-fitmodels" role="group" aria-labelledby="fit-model">
-            <sc-for list="{{ fitModelChips }}" as="fm" hint-placeholder-count="4">
-              <button type="button" class="gx-chip" onClick="{{ fm.pick }}" aria-pressed="{{ fm.on }}">{{ fm.label }}</button>
-            </sc-for>
-          </div>
-        </div>
-        <ul class="ow-fit" aria-live="polite">
-          <sc-for list="{{ fitList }}" as="f" hint-placeholder-count="5">
-            <li data-ok="{{ f.ok }}"><span><span style="display: var(--en);">{{ f.en }}</span><span style="display: var(--ar);">{{ f.ar }}</span></span><span><span style="display: var(--en);">{{ f.sen }}</span><span style="display: var(--ar);">{{ f.sar }}</span></span></li>
-          </sc-for>
-        </ul>
+  <!-- US-5.5 RECALLS: no online VIN check until GWM provides a recall source -->
+  <section data-sub="manuals" id="recalls" data-name="Recall information" class="gx-sec ow-sec">
+    <div class="ow-cta gx-plate">
+      <div class="ow-cta-t">
+        <h2 class="gx-h2"><span style="display: var(--en);">Recall information</span><span style="display: var(--ar);">معلومات الاستدعاء</span></h2>
+        <p class="gx-lead"><span style="display: var(--en);">To find out if your vehicle has an open recall, contact an authorised GWM dealer. Have your vehicle identification number (VIN) ready.</span><span style="display: var(--ar);">لمعرفة ما إذا كانت مركبتك مشمولة باستدعاء مفتوح، تواصل مع وكيل GWM معتمد. جهّز رقم هيكل المركبة (VIN).</span></p>
       </div>
-      <div class="ow-panel gx-plate" data-name="Genuine vs aftermarket">
-        <h3 class="ow-h3"><span style="display: var(--en);">Genuine vs aftermarket</span><span style="display: var(--ar);">الأصلية مقابل التجارية</span></h3>
-        <div class="ow-vs" role="table" aria-label="Genuine vs aftermarket parts">
-          <span role="columnheader"></span>
-          <span role="columnheader"><span style="display: var(--en);">GWM Genuine</span><span style="display: var(--ar);">GWM الأصلية</span></span>
-          <span role="columnheader"><span style="display: var(--en);">Aftermarket</span><span style="display: var(--ar);">تجارية</span></span>
-          <sc-for list="{{ versus }}" as="vs" hint-placeholder-count="5">
-            <span role="rowheader"><span style="display: var(--en);">{{ vs.en }}</span><span style="display: var(--ar);">{{ vs.ar }}</span></span><span role="cell" aria-label="Yes"><span aria-hidden="true" class="ow-yes"></span></span><span role="cell"><span style="display: var(--en);">{{ vs.aen }}</span><span style="display: var(--ar);">{{ vs.aar }}</span></span>
-          </sc-for>
-        </div>
+      <div class="gx-acts ow-cta-btn" style="margin: 0;">
+        <a class="gx-btn gx-btn-p" href="Dealers.dc.html"><span style="display: var(--en);">Find a dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span><span aria-hidden="true" class="gx-ico gx-arr"></span></a>
+        <button type="button" class="gx-btn gx-btn-g" onClick="{{ openPop }}" aria-haspopup="dialog"><span style="display: var(--en);">Send a request</span><span style="display: var(--ar);">أرسل طلباً</span></button>
       </div>
     </div>
-    <div class="ow-panel gx-plate ow-pw" data-name="Parts warranty and purchase">
-      <dl class="gx-figs">
-        <div class="gx-fig"><dt><span style="display: var(--en);">Parts warranty when dealer-fitted</span><span style="display: var(--ar);">ضمان القطع عند التركيب لدى الوكيل</span></dt><dd><span style="display: var(--en);">12 mo</span><span style="display: var(--ar);">12 شهراً</span></dd></div>
-        <div class="gx-fig"><dt><span style="display: var(--en);">By GWM-trained technicians</span><span style="display: var(--ar);">بواسطة فنيين مدربين من GWM</span></dt><dd><span style="display: var(--en);">Fitted</span><span style="display: var(--ar);">التركيب</span></dd></div>
-      </dl>
-      <a class="gx-btn gx-btn-g" href="Dealers.dc.html" style="align-self: flex-start;"><span aria-hidden="true" class="gx-ico" style="--i: url(assets/icons/pin.svg);"></span><span style="display: var(--en);">Find an authorised dealer</span><span style="display: var(--ar);">ابحث عن وكيل معتمد</span></a>
-    </div>
   </section>
-
-  <!-- US-5.5 RECALLS -->
-  <!-- Hidden for now (kept for future use): remove the display: none to bring it back -->
-  <section data-sub="recalls" id="recalls" data-name="Recall information" hidden="" style="display: none; position: relative; z-index: 1; flex-direction: column; gap: 20px; padding: calc(32px * var(--sp, 1)) var(--px, 28px); box-sizing: border-box">
-    <div style="display: flex; flex-direction: column; gap: 12px;">
-      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Recall information</span><span style="display: var(--ar);">معلومات الاستدعاء</span></h2>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Check your VIN for open recalls. Recall repairs are always free.</span><span style="display: var(--ar);">تحقق من رقم الهيكل لمعرفة الاستدعاءات المفتوحة. إصلاحات الاستدعاء مجانية دائماً.</span></p>
-    </div>
-    <form onSubmit="{{ checkVin }}" style="display: flex; flex-direction: column; gap: 10px;">
-      <label for="vin" style="font-weight: 700; font-size: 12px; line-height: 18px; letter-spacing: calc(1.5px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;"><span style="display: var(--en);">Vehicle identification number (VIN)</span><span style="display: var(--ar);">رقم هيكل المركبة (VIN)</span></label>
-      <input id="vin" name="vin" type="text" inputmode="text" autocomplete="off" maxlength="17" placeholder="LGWEF6A5XNH000000" value="{{ vin }}" onChange="{{ onVin }}" aria-describedby="vin-hint" aria-invalid="{{ vinInvalid }}" dir="ltr" style="height: 52px; border-radius: 20px; border: 0; outline-offset: 2px; background-color: var(--surface); box-shadow: {{ vinRing }}; padding: 0 18px; font-family: var(--font); font-weight: 600; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg);">
-      <span id="vin-hint" style="font-weight: 500; font-size: 12px; line-height: 18px; color: {{ vinHintColor }};"><span style="display: var(--en);">{{ vinHintEn }}</span><span style="display: var(--ar);">{{ vinHintAr }}</span></span>
-      <button class="gwm-btn" type="submit" style="margin-top: 6px; height: 52px; border-radius: 12px; background-color: var(--fg); display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; color: var(--bg);">
-        <span style="width: 14px; height: 14px; flex-shrink: 0; background-color: currentColor; mask: url(assets/icons/search.svg) center / contain no-repeat;"></span>
-        <span style="font-weight: 700; font-size: 14px; white-space: nowrap; line-height: 21px; letter-spacing: calc(1.5px * var(--ls)); text-transform: uppercase;"><span style="display: var(--en);">Check recalls</span><span style="display: var(--ar);">تحقق من الاستدعاءات</span></span>
-      </button>
-    </form>
-    <sc-if value="{{ vinChecked }}" hint-placeholder-val="{{ false }}">
-      <div role="status" style="display: flex; flex-direction: row; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 16px; background-color: var(--surface); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.08);">
-        <span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 100px; background-color: rgba(var(--fg-rgb),0.08); display: flex; justify-content: center; align-items: center;"><span style="width: 16px; height: 16px; background-color: var(--accent-check); mask: url(assets/icons/check.svg) center / contain no-repeat;"></span></span>
-        <span style="display: flex; flex-direction: column; gap: 4px;">
-          <span style="font-weight: 700; font-size: 16px; line-height: 22px; color: var(--fg);"><span style="display: var(--en);">No open recalls</span><span style="display: var(--ar);">لا توجد استدعاءات مفتوحة</span></span>
-          <span style="font-weight: 500; font-size: 14px; line-height: 21px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">VIN {{ vinShown }} has no outstanding recalls or service campaigns.</span><span style="display: var(--ar);">لا توجد حملات استدعاء أو خدمة معلّقة للرقم {{ vinShown }}.</span></span>
-        </span>
-      </div>
-    </sc-if>
-    <p style="margin: 0; font-weight: 500; font-size: 12px; line-height: 1.5; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Find your VIN on the registration card or at the base of the windscreen.</span><span style="display: var(--ar);">تجد رقم الهيكل في استمارة المركبة أو أسفل الزجاج الأمامي.</span></p>
-  </section>
-
-  <!-- US-5.6 OWNER'S MANUALS -->
-  <!-- Hidden for now (kept for future use): remove the display: none to bring it back -->
-  <section data-sub="manuals" id="manuals" data-name="Owner's manuals" hidden="" style="display: none; position: relative; z-index: 1; flex-direction: column; gap: 20px; padding: 32px 0; box-sizing: border-box">
-    <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 var(--px, 28px);">
-      <h2 style="margin: 0; font-weight: 600; font-size: 24px; line-height: 30px; color: var(--fg);"><span style="display: var(--en);">Owner's manuals</span><span style="display: var(--ar);">أدلة المالك</span></h2>
-      <p style="margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.7);"><span style="display: var(--en);">Download the manual for your model in English or Arabic.</span><span style="display: var(--ar);">حمّل دليل طرازك باللغة الإنجليزية أو العربية.</span></p>
-    </div>
-    <div role="group" aria-label="Brand" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 0 var(--px, 28px);">
-      <sc-for list="{{ manualBrands }}" as="mb" hint-placeholder-count="7">
-        <button type="button" onClick="{{ mb.pick }}" aria-pressed="{{ mb.on }}" style="height: 36px; border-radius: 12px; padding: 0 14px; background-color: {{ mb.bg }}; box-shadow: {{ mb.ring }}; color: {{ mb.color }}; font-weight: 700; font-size: 12px; line-height: 18px; white-space: nowrap;"><span style="display: var(--en);">{{ mb.en }}</span><span style="display: var(--ar);">{{ mb.ar }}</span></button>
-      </sc-for>
-    </div>
-    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid var(--line-strong);">
-      <sc-for list="{{ manuals }}" as="mn" hint-placeholder-count="6">
-        <li style="min-height: 64px; display: flex; flex-direction: row; gap: 12px; justify-content: space-between; align-items: center; padding: 8px var(--px, 28px); box-sizing: border-box; border-bottom: 1px solid var(--line-strong);">
-          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
-            <span style="font-weight: 600; font-size: 10px; line-height: 14px; letter-spacing: calc(1px * var(--ls)); color: rgba(var(--fg-rgb),0.7); text-transform: uppercase;">{{ mn.brand }}</span>
-            <span style="font-weight: 600; font-size: 18px; line-height: 22px; color: var(--fg);">{{ mn.name }}</span>
-          </span>
-          <span style="display: flex; flex-direction: row; gap: 8px; flex-shrink: 0;">
-            <a href="#" aria-label="{{ mn.enLabel }}" style="height: 40px; min-width: 56px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; flex-direction: row; gap: 6px; padding: 0 12px; justify-content: center; align-items: center; color: var(--fg);">
-              <span style="width: 14px; height: 14px; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
-              <span style="font-weight: 700; font-size: 12px; line-height: 18px;">EN</span>
-            </a>
-            <a href="#" aria-label="{{ mn.arLabel }}" style="height: 40px; min-width: 56px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.25); display: flex; flex-direction: row; gap: 6px; padding: 0 12px; justify-content: center; align-items: center; color: var(--fg);">
-              <span style="width: 14px; height: 14px; background-color: currentColor; mask: url(assets/icons/download.svg) center / contain no-repeat;"></span>
-              <span style="font-weight: 700; font-size: 12px; line-height: 18px;">AR</span>
-            </a>
-          </span>
-        </li>
-      </sc-for>
-    </ul>
-  </section>
-
 
   <!-- ===== SERVICE BOOKING & ENQUIRY FORM ===== -->
   <section data-sub="enquiry" id="enquiry" data-name="Contact us" class="gx-sec ow-sec">
@@ -744,11 +665,11 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:414,&quot;height&quot;:896},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en' | 'ar'&quot;}}">
 // One page per Owners topic
-const OWN_PAGE = { care: 'Owners-GWM-Care.dc.html', booking: 'Owners-Service-Booking.dc.html', schedule: 'Owners-Service-Schedule.dc.html', warranty: 'Owners-Warranty.dc.html', parts: 'Owners-Genuine-Parts.dc.html' };
-const OWN_TITLE = { care: 'GWM — GWM Care', booking: 'GWM — Service booking', schedule: 'GWM — Service schedule & parts', warranty: 'GWM — Warranty & roadside', parts: 'GWM — Genuine parts & accessories' };
+const OWN_PAGE = { care: 'Owners-GWM-Care.dc.html', booking: 'Owners-Service-Booking.dc.html', schedule: 'Owners-Service-Schedule.dc.html', warranty: 'Owners-Warranty.dc.html', parts: 'Owners-Genuine-Parts.dc.html', manuals: 'Owners-Manuals.dc.html' };
+const OWN_TITLE = { care: 'GWM — GWM Care', booking: 'GWM — Service booking', schedule: 'GWM — Service schedule & parts', warranty: 'GWM — Warranty & roadside', parts: 'GWM — Genuine parts & accessories', manuals: "GWM — Owner's manuals & recalls" };
 class Component extends DCLogic {
-  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, mIdx: 0, eIdx: 0, fit: 'V7', fitBrand: 'haval', manualBrand: 'all', warrBrand: 'all',
-    wOpen: { cover: false, notcover: false, claim: false }, vin: '', vinChecked: false, vinError: false,
+  state = { theme: 'dark', lang: 'en', menuOpen: false, sitemapOpen: false, mIdx: 0, eIdx: 0, manualBrand: 'all', warrBrand: 'all',
+    wOpen: { cover: false, notcover: false, claim: false },
     popOpen: false, popType: 'service', schedBrand: 'haval', schedModel: 'H6', schedEngine: null };
   componentDidMount() {
     let theme = this.props.theme, lang = this.props.lang;
@@ -756,7 +677,7 @@ class Component extends DCLogic {
     this.setState({ theme: theme || 'dark', lang: lang || 'en' });
     // Old in-page addresses (#booking, #roadside…) go to the topic's own page
     const h = (location.hash || '').slice(1), to = OWN_PAGE[this._subOf(h)];
-    if (to && this._view() === 'hub') { location.replace(to + (h === 'roadside' ? '#roadside' : '')); return; }
+    if (to && this._view() === 'hub') { location.replace(to + (h === 'roadside' || h === 'recalls' ? '#' + h : '')); return; }
     if (h) this._goTo(h);
   }
   componentWillUnmount() { clearInterval(this._goT); document.removeEventListener('keydown', this._onPopKey); document.body.style.overflow = ''; }
@@ -779,7 +700,7 @@ class Component extends DCLogic {
       if (this._popFrom && this._popFrom.focus) this._popFrom.focus();
     }
   }
-  _subOf(id) { return { care: 'care', booking: 'booking', schedule: 'schedule', warranty: 'warranty', roadside: 'warranty', parts: 'parts' /* hidden for now: enquiry: 'enquiry' */ }[id] || null; }
+  _subOf(id) { return { care: 'care', booking: 'booking', schedule: 'schedule', warranty: 'warranty', roadside: 'warranty', parts: 'parts', manuals: 'manuals', recalls: 'manuals' /* hidden for now: enquiry: 'enquiry' */ }[id] || null; }
   // Styles and images arrive after the first render: keep the target block in place for 1.5 s, unless the visitor scrolls
   _goTo(id) {
     const end = Date.now() + 1500, stop = () => clearInterval(this._goT);
@@ -802,17 +723,16 @@ class Component extends DCLogic {
   }
   renderVals() {
     const { warrBrand } = this.state;
-    const { theme, lang, mIdx, eIdx, fit, fitBrand, manualBrand, wOpen, vin, vinChecked, vinError, popOpen, schedBrand, schedModel, schedEngine } = this.state;
+    const { theme, lang, mIdx, eIdx, manualBrand, wOpen, popOpen, schedBrand, schedModel, schedEngine } = this.state;
     const F = (en, ar, extra) => ({ en, ar, ...(extra || {}) });
     const img = (f, pos) => `url(assets/img/${f}) ${pos || 'center / cover'} no-repeat`;
-    const chip = (on) => ({ bg: on ? 'var(--fg)' : 'transparent', ring: on ? 'none' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.25)', color: on ? 'var(--bg)' : 'var(--fg)' }); // hidden Owner's manuals block
 
     // ---- Quick links
     const quick = [
       F('GWM Care', 'GWM Care', { href: '#care', icon: 'ic-heart' }), F('Service booking', 'حجز الصيانة', { href: '#booking', icon: 'ic-calendar' }),
       F('Service schedule & parts', 'جدول الصيانة والقطع', { href: '#schedule', icon: 'ic-wrench' }), F('Warranty & roadside', 'الضمان والمساعدة على الطريق', { href: '#warranty', icon: 'ic-shield' }),
-      F('Genuine parts & accessories', 'القطع والإكسسوارات الأصلية', { href: '#parts', icon: 'ic-gear' }), /* hidden for now: F('Recall information', 'معلومات الاستدعاء', { href: '#recalls', icon: 'ic-alert' }), */
-      /* hidden for now: F("Owner's manuals", 'أدلة المالك', { href: '#manuals', icon: 'ic-book' }), */ /* hidden for now: F('Contact us', 'اتصل بنا', { href: '#enquiry', icon: 'ic-headset' }), */
+      F('Genuine parts & accessories', 'القطع والإكسسوارات الأصلية', { href: '#parts', icon: 'ic-gear' }),
+      F("Owner's manuals & recalls", 'أدلة المالك والاستدعاءات', { href: '#manuals', icon: 'ic-book' }), /* hidden for now: F('Contact us', 'اتصل بنا', { href: '#enquiry', icon: 'ic-headset' }), */
     ];
 
     // ---- Topic photos and one-line summaries (the lines are the topics' own intro copy)
@@ -822,6 +742,7 @@ class Component extends DCLogic {
       schedule: { img: '11c340ed55c279ee.webp', pos: '50% 55%', sub: ['Regular servicing keeps your GWM safe, reliable and ready.', 'الصيانة المنتظمة تبقي سيارتك آمنة وموثوقة وجاهزة.'] },
       warranty: { img: 'efd5cf54caf0db8d.jpg', pos: '50% 62%', sub: ['Comprehensive cover, backed by authorised GWM dealers.', 'تغطية شاملة بدعم من وكلاء GWM المعتمدين.'] },
       parts: { img: 'acd20dee64020abd.webp', pos: '50% 50%', sub: ['Perfect fit, lasting quality and protected value.', 'ملاءمة مثالية وجودة تدوم وقيمة محفوظة.'] },
+      manuals: { img: '9b544c59126d2e19.webp', pos: '50% 50%', sub: ['Download the manual for your model or ask about recalls.', 'حمّل دليل طرازك أو استفسر عن الاستدعاءات.'] },
       enquiry: { img: '360f502390386123.jpg', pos: '50% 60%', sub: ['Complaints or enquiries: gwm@gwm.cn', 'الشكاوى والاستفسارات: gwm@gwm.cn'] },
     };
 
@@ -858,9 +779,9 @@ class Component extends DCLogic {
     const VW = (y, km) => W('Vehicle warranty', 'ضمان المركبة', `${y} years / ${km} km`, `${y} سنوات / ${km} كم`);
     const PW = W('Powertrain warranty', 'ضمان نظام الدفع', '10 years / 1,000,000 km', '10 سنوات / 1,000,000 كم');
     const BW = W('Battery warranty', 'ضمان البطارية', '8 years / 150,000 km', '8 سنوات / 150,000 كم');
-    const BWH = W('Battery warranty (HEV)', 'ضمان البطارية (HEV)', '8 years / 160,000 km', '8 سنوات / 160,000 كم');
-    const WARR = [['Tank 500', [VW(6, '200,000'), BWH, PW]], ['Tank 300', [VW(6, '200,000'), PW]], ['Tank 700', [VW(6, '200,000'), PW]], ['V9X', [VW(6, '200,000'), BW, PW]],
-      ['H6', [VW(6, '200,000')]], ['H7', [VW(6, '200,000')]], ['H9', [VW(6, '200,000')]], ['Jolion', [VW(6, '200,000')]], ['Dargo', [VW(6, '200,000')]], ['V7', [VW(6, '200,000')]],
+    const BWH = (km) => W('Battery warranty (HEV)', 'ضمان البطارية (HEV)', `8 years / ${km} km`, `8 سنوات / ${km} كم`); // service booklets: 96 months
+    const WARR = [['Tank 500', [VW(6, '200,000'), BWH('160,000'), PW]], ['Tank 300', [VW(6, '200,000'), BWH('150,000'), PW]], ['Tank 700', [VW(6, '200,000'), PW]], ['V9X', [VW(6, '200,000'), BW, PW]],
+      ['H6', [VW(6, '200,000'), BWH('160,000')]], ['H7', [VW(6, '200,000')]], ['H9', [VW(6, '200,000')]], ['Jolion', [VW(6, '200,000')]], ['Dargo', [VW(6, '200,000')]], ['V7', [VW(6, '200,000')]],
       ['Poer', [VW(6, '200,000')]], ['Ora 5', [VW(6, '200,000')]], ['Wingle 7', [VW(3, '100,000')]]];
     const warrAll = WARR.map(([n, lines]) => ({ n, lines, m: MODELS.find(x => x[2] === n) }));
     const warrBrands = [['all', 'All', 'الكل'], ...BRANDS.filter(([id]) => warrAll.some(w => w.m[0] === id)).map(([id, b]) => [id, b, b])].map(([id, en, ar]) => ({ en, ar, on: String(warrBrand === id), pick: () => this.setState({ warrBrand: id }),
@@ -940,45 +861,16 @@ class Component extends DCLogic {
       color: i === eIdx ? 'var(--fg)' : 'rgba(var(--fg-rgb),0.7)', line: i === eIdx ? 'var(--accent)' : 'transparent' }));
     const emergSteps = EM[eIdx].steps.map((s, i) => ({ ...s, n: i + 1 }));
 
-    // ---- US-5.4
-    const partCats = [
-      F('Maintenance parts', 'قطع الصيانة', { den: 'Filters, oils, pads and batteries.', dar: 'فلاتر وزيوت وفحمات وبطاريات.', icon: 'ic-engine' }),
-      F('Exterior accessories', 'إكسسوارات خارجية', { den: 'Roof racks, side steps, tow bars and mud flaps.', dar: 'حوامل سقف ودرجات جانبية وقضبان سحب وواقيات طين.', icon: 'ic-truck' }),
-      F('Interior accessories', 'إكسسوارات داخلية', { den: 'All-weather mats, cargo liners and organisers.', dar: 'دواسات لكل الأجواء وبطانات صندوق ومنظمات.', icon: 'ic-layers' }),
-      F('Off-road gear', 'معدات الطرق الوعرة', { den: 'Recovery points, skid plates and auxiliary lights.', dar: 'نقاط سحب وواقيات سفلية وأضواء إضافية.', icon: 'ic-mountain' }),
-    ];
-    // sample fitment data
-    const ACCS = [['Roof crossbars', 'قضبان السقف العرضية'], ['All-weather floor mats', 'دواسات لكل الأجواء'], ['Tow bar kit', 'طقم قضيب السحب'], ['Side steps', 'درجات جانبية'], ['Bed liner', 'بطانة صندوق البيك أب']];
-    const FIT = { 'V7': [1,1,1,1,0], 'H6': [1,1,1,0,0], 'Jolion': [1,1,0,0,0], 'Tank 300': [1,1,1,1,0], 'Tank 500': [1,1,1,1,0], 'Ora 5': [0,1,0,0,0], 'Poer': [0,1,1,1,1], 'Wingle 7': [0,1,1,1,1] };
-    // Brand → model selects (sample fitment by vehicle type)
-    const FIT_BRANDS = [['haval', 'HAVAL', ['Jolion', 'Jolion Max', 'H6', 'H6 GT', 'H7', 'H9', 'V7']], ['tank', 'TANK', ['Tank 300', 'Tank 500', 'Tank 700', 'Tank 700 Hi4T']], ['wey', 'WEY', ['V9X']], ['ora', 'ORA', ['Ora 5']], ['poer', 'POER', ['Poer 2.0T', 'Poer 2.4T']], ['wingle', 'WINGLE', ['Wingle 5', 'Wingle 7']]];
-    const TYPE_FIT = { suv: [1,1,1,0,0], offroad: [1,1,1,1,0], pickup: [0,1,1,1,1], ev: [0,1,0,0,0] };
-    const typeOf = (m) => /Tank|H9|V7/.test(m) ? 'offroad' : /Poer|Wingle/.test(m) ? 'pickup' : /Ora/.test(m) ? 'ev' : 'suv';
-    FIT_BRANDS.forEach(([, , ms]) => ms.forEach(m => { if (!FIT[m]) FIT[m] = TYPE_FIT[typeOf(m)]; }));
-    const curBrand = FIT_BRANDS.find(b => b[0] === fitBrand) || FIT_BRANDS[0];
-    const fitBrandChips = FIT_BRANDS.map(([id, label, ms]) => ({ label, on: String(fitBrand === id), pick: () => this.setState({ fitBrand: id, fit: ms[0] }), ...LOGO(id) }));
-    const fitModelChips = curBrand[2].map(m => ({ label: m, on: String(fit === m), pick: () => this.setState({ fit: m }) }));
-    const fitList = ACCS.map(([en, ar], i) => FIT[fit][i]
-      ? { en, ar, sen: 'Fits', sar: 'متوافق', ok: 'true' }
-      : { en, ar, sen: 'Not for this model', sar: 'غير متوافق', ok: 'false' });
-    const versus = [
-      F('Exact fit for your model', 'ملاءمة دقيقة لطرازك', { aen: 'Varies', aar: 'متفاوت' }),
-      F('Tested to GWM quality standards', 'مختبرة وفق معايير جودة GWM', { aen: 'Not tested', aar: 'غير مختبرة' }),
-      F('Keeps your vehicle warranty valid', 'تحافظ على صلاحية ضمان المركبة', { aen: 'May affect', aar: 'قد تؤثر' }),
-      F('Own parts warranty', 'ضمان خاص بالقطع', { aen: 'Varies', aar: 'متفاوت' }),
-      F('Fitted by GWM-trained technicians', 'تركيب بواسطة فنيين مدربين من GWM', { aen: 'No', aar: 'لا' }),
-    ];
-
-    // ---- US-5.6
-    const MANUALS = [['haval', 'HAVAL', ['Jolion', 'Jolion Max', 'H6', 'H6 GT', 'H7', 'H9', 'V7']], ['tank', 'TANK', ['Tank 300', 'Tank 500', 'Tank 700', 'Tank 700 Hi4T']], ['wey', 'WEY', ['V9X']], ['ora', 'ORA', ['Ora 5']], ['poer', 'POER', ['Poer 2.0T', 'Poer 2.4T']], ['wingle', 'WINGLE', ['Wingle 5', 'Wingle 7']]];
-    const manualBrands = [['all', 'All', 'الكل'], ...MANUALS.map(([id, b]) => [id, b, b])].map(([id, en, ar]) => ({ en, ar, on: manualBrand === id, pick: () => this.setState({ manualBrand: id }), ...chip(manualBrand === id) }));
-    const manuals = MANUALS.filter(([id]) => manualBrand === 'all' || manualBrand === id)
-      .flatMap(([, brand, models]) => models.map(name => ({ brand, name, enLabel: `Download ${brand} ${name} manual, English PDF`, arLabel: `Download ${brand} ${name} manual, Arabic PDF` })));
-
-    // ---- US-5.5 VIN
-    const clean = vin.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, '');
-    const vinHintEn = vinError ? 'Enter all 17 characters. VINs never use the letters I, O or Q.' : `${clean.length}/17 characters`;
-    const vinHintAr = vinError ? 'أدخل 17 خانة كاملة. لا يحتوي رقم الهيكل على الأحرف I أو O أو Q.' : `${clean.length}/17 خانة`;
+    // ---- US-5.6 manuals supplied by GWM: [model in MODELS, name shown, file, sizes in MB by language]
+    const MANUALS = [['Jolion', 'HAVAL Jolion', 'haval-jolion', { en: 6.5 }], ['H6', 'HAVAL H6', 'haval-h6', { en: 6.1 }], ['H6', 'HAVAL H6 HEV', 'haval-h6-hev', { en: 5.8 }], ['H6 GT', 'HAVAL H6 GT', 'haval-h6-gt', { en: 5.6 }],
+      ['V7', 'HAVAL V7', 'haval-v7', { en: 4.6, ar: 9 }], ['Dargo', 'HAVAL Dargo', 'haval-dargo', { en: 6.2 }],
+      ['Tank 300', 'TANK 300', 'tank-300', { en: 5.2 }], ['Tank 300', 'TANK 300 HEV', 'tank-300-hev', { en: 6.6 }], ['Tank 500', 'TANK 500', 'tank-500', { en: 5.6 }], ['Tank 500', 'TANK 500 HEV', 'tank-500-hev', { en: 7.2 }],
+      ['Tank 700', 'TANK 700', 'tank-700', { en: 5.2, ar: 8.1 }]].map(([m, name, file, sizes]) => ({ m: MODELS.find(x => x[2] === m), name, file, sizes }));
+    const manualBrands = [['all', 'All', 'الكل'], ...BRANDS.filter(([id]) => MANUALS.some(x => x.m[0] === id)).map(([id, b]) => [id, b, b])].map(([id, en, ar]) => ({ en, ar, on: String(manualBrand === id), pick: () => this.setState({ manualBrand: id }),
+      textDisp: id === 'all' ? 'inline' : 'none', logoDisp: id === 'all' ? 'none' : 'block', ...(id === 'all' ? { logo: 'none', ratio: '1' } : LOGO(id)) }));
+    const manuals = MANUALS.filter(x => manualBrand === 'all' || x.m[0] === manualBrand).map(({ m, name, file, sizes }) => ({ name, img: m[3] ? `url(assets/img/${m[3]})` : 'none', empty: String(!m[3]), ...LOGO(m[0]),
+      files: Object.entries(sizes).map(([l, mb]) => ({ href: `assets/manuals/${file}-${l}.pdf`, en: l === 'ar' ? 'Arabic' : 'English', ar: l === 'ar' ? 'العربية' : 'الإنجليزية', size: `PDF, ${mb} MB`,
+        label: lang === 'ar' ? `تنزيل دليل ${name}، ${l === 'ar' ? 'العربية' : 'الإنجليزية'}، PDF` : `Download ${name} owner's manual, ${l === 'ar' ? 'Arabic' : 'English'}, PDF` })) }));
 
     return {
       theme, lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
@@ -991,7 +883,7 @@ class Component extends DCLogic {
       closeSitemap: () => this.setState({ sitemapOpen: false }),
       blobs: [[100,700,330,152],[-71,1300,330,152],[146,2100,330,154],[-89,2900,194,182],[211,3700,287,103],[-28,4500,287,103],[120,5400,287,103],[-60,6300,287,103]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--blob)' })).concat([[-140,20,271,208],[370,900,271,208],[-230,1900,271,208],[370,2900,271,208]].map(([x,y,w,h]) => ({ x, y, w, h, c: 'var(--glow-red)' }))),
       view: this._view(),
-      ...(() => { const T = { care: ['GWM Care', 'GWM Care'], booking: ['Service booking', 'حجز الصيانة'], schedule: ['Service schedule & parts', 'جدول الصيانة والقطع'], warranty: ['Warranty & roadside', 'الضمان والمساعدة على الطريق'], parts: ['Genuine parts & accessories', 'القطع والإكسسوارات الأصلية'], enquiry: ['Contact us', 'اتصل بنا'] }[this._view()] || ['', '']; const t = OWN_TOPIC[this._view()], S = t ? t.sub : null; return { subTitleEn: T[0], subTitleAr: T[1], subSubEn: S ? S[0] : '', subSubAr: S ? S[1] : '',
+      ...(() => { const T = { care: ['GWM Care', 'GWM Care'], booking: ['Service booking', 'حجز الصيانة'], schedule: ['Service schedule & parts', 'جدول الصيانة والقطع'], warranty: ['Warranty & roadside', 'الضمان والمساعدة على الطريق'], parts: ['Genuine parts & accessories', 'القطع والإكسسوارات الأصلية'], manuals: ["Owner's manuals & recalls", 'أدلة المالك والاستدعاءات'], enquiry: ['Contact us', 'اتصل بنا'] }[this._view()] || ['', '']; const t = OWN_TOPIC[this._view()], S = t ? t.sub : null; return { subTitleEn: T[0], subTitleAr: T[1], subSubEn: S ? S[0] : '', subSubAr: S ? S[1] : '',
         subImg: t ? `url(assets/img/${t.img})` : 'none', subPos: t ? t.pos : '50% 50%' }; })(),
       quick: quick.map(q => { const k = this._subOf(q.href.slice(1)), t = OWN_TOPIC[k]; return { ...q, k, den: t.sub[0], dar: t.sub[1],
         href: OWN_PAGE[k], cur: k === this._view() ? 'page' : 'false' }; }),
@@ -1012,13 +904,7 @@ class Component extends DCLogic {
         'فحص الحالة والأقطاب', 'الزيت والتبريد والمكابح والغسيل', 'التسربات والمساند والدروع الحرارية', 'بطارية الجهد العالي والتبريد',
       ][i] })),
       warrantyStats, warrantyAcc, emergTabs, emergSteps,
-      partCats, fitBrandChips, fitModelChips, fitList, versus,
       manualBrands, manuals,
-      vin, vinShown: clean, vinChecked, vinInvalid: vinError,
-      vinRing: vinError ? 'inset 0 0 0 2px var(--accent)' : 'inset 0 0 0 1px rgba(var(--fg-rgb),0.15)',
-      vinHintColor: vinError ? 'var(--accent)' : 'rgba(var(--fg-rgb),0.7)', vinHintEn, vinHintAr,
-      onVin: (e) => this.setState({ vin: e.target.value, vinChecked: false, vinError: false }),
-      checkVin: (e) => { e.preventDefault(); const ok = clean.length === 17; this.setState({ vinChecked: ok, vinError: !ok }); },
     };
   }
 }
