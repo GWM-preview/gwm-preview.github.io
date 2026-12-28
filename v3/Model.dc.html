@@ -16,7 +16,7 @@ html::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; backg
 html.md-open::after { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { html::after { transition: none; } }
 </style>
-<link rel="stylesheet" href="styles.css?v=112">
+<link rel="stylesheet" href="styles.css?v=113">
 <script>setTimeout(function () { document.documentElement.classList.add('md-open'); }, 4000);</script>
 </head>
 <body>
@@ -126,9 +126,7 @@ html.md-open::after { opacity: 0; }
 }
 @media (min-width: 1024px) {
   .v7-hero { padding-bottom: 56px; }
-  .v7-hero-c { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 64px; }
   .v7-ctas { flex-wrap: nowrap; }
-  .v7-hero-side { align-items: flex-end; border-top: 0; padding-top: 0; }
   .v7-hero .gx-fig dd { font-size: 40px; line-height: 44px; }
   /* figures sized to their content, equal gaps between them (short values like 1.5T leave no hole) */
   .v7-hero .gx-figs { grid-auto-columns: max-content; }
@@ -142,6 +140,22 @@ html.md-open::after { opacity: 0; }
   .v7-spec { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: start; }
   .v7-side { position: sticky; top: 156px; }
 }
+/* the figures stand beside the name only when both fit the 1200px grid; on narrower screens they keep their own row below */
+@media (min-width: 1280px) {
+  .v7-hero-c { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; }
+  .v7-hero-side { align-items: flex-end; border-top: 0; padding-top: 0; }
+}
+/* tablets: figures sized to their content, and room for the bottom bar under them */
+@media (min-width: 768px) and (max-width: 1047px) { .v7-hero { padding-bottom: 120px; } }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .v7-hero .gx-figs { grid-auto-columns: max-content; }
+  .v7-hero .gx-fig { padding-inline: 18px; }
+  .v7-hero .gx-fig:first-child { padding-inline-start: 0; }
+  .v7-hero .gx-fig:last-child { padding-inline-end: 0; }
+  .v7-hero .gx-fig dd { font-size: 30px; line-height: 36px; }
+}
+/* small phones: both hero buttons stay in one row */
+@media (max-width: 389px) { .v7-ctas { gap: 8px; } .v7-ctas .gx-btn { padding-inline: 16px; } }
 @media (prefers-reduced-motion: reduce) { .v7-hero-img { animation: none; } .v7-shot-car, .mp-stack > * { transition: none; animation: none !important; } }
 /* ---- Placeholders for models whose content has not arrived yet ---- */
 .md-brand { -webkit-mask: var(--logo); mask: var(--logo); aspect-ratio: var(--ratio); }
@@ -387,7 +401,7 @@ html.md-open::after { opacity: 0; }
         <h1><span role="img" aria-label="{{ b.name }}" class="v7-brand md-brand" style="--logo: {{ b.logo }}; --ratio: {{ b.ratio }};"></span><span class="v7-name md-name" style="--n: {{ heroLen }};">{{ heroName }}</span></h1>
         <p class="v7-tag"><span style="display: var(--en);">{{ hero.tag.en }}</span><span style="display: var(--ar);">{{ hero.tag.ar }}</span></p>
         <div class="v7-ctas">
-          <a href="Dealers.dc.html" class="gx-btn gx-btn-p"><span style="display: var(--en);">Test Drive</span><span style="display: var(--ar);">تجربة قيادة</span></a>
+          <a href="Dealers.dc.html" class="gx-btn gx-btn-p"><span style="display: var(--en);">Find a Dealer</span><span style="display: var(--ar);">ابحث عن وكيل</span></a>
           <a href="Compare.dc.html" class="gx-btn gx-btn-g"><span aria-hidden="true" class="gx-ico" style="--i: url(assets/icons/plus.svg);"></span><span style="display: var(--en);">Compare Cars</span><span style="display: var(--ar);">قارن السيارات</span></a>
         </div>
       </div>

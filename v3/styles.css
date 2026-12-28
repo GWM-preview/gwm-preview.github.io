@@ -1121,6 +1121,7 @@ html[data-pm-hide] .gwm-hdr-cta::before { animation-play-state: paused; }
 @container gwmhdr (min-width: 1240px) {
   .gwm-hdr-bar { margin: 14px max(20px, calc((100% - 1360px) / 2)) 0; padding-inline: 24px 14px !important; }
   .gwm-dnav-link { padding: 0 11px; }
+  .gwm-dnav { justify-content: flex-start; margin-inline-start: 12px; } /* the menu starts next to the logo; free space goes before the icons */
 }
 
 /* ---- Mobile bottom bar: a floating glass dock, the active tab is a sliding lens,
