@@ -272,6 +272,9 @@
   .ow-bk-photo { aspect-ratio: auto; min-height: 100%; background-position: 45% center; }
   .ow-bk-form { padding: 32px; padding-inline-start: 40px; }
 }
+/* the booking form has the same panel as Contact Us */
+@media (min-width: 768px) { #booking .ow-bk-form { padding: 32px; } }
+@media (min-width: 1024px) { #booking .ow-bk-form { padding: 40px; } }
 /* one ring around the whole phone field: the code picker and number input inside it draw none of their own */
 .ow-formwrap > p { margin: 12px 0 28px; max-width: 640px; font-size: 16px; line-height: 24px; color: rgba(var(--fg-rgb),0.68); }
 .ow-formwrap > p a { color: var(--fg); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
