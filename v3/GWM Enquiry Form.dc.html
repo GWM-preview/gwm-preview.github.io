@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js?v=2"></script>
-<script src="./models.js?v=3"></script>
 </head>
 <body>
 <x-dc>
@@ -15,7 +14,7 @@
 .gf-sub { margin: 10px 0 0; font-size: 15px; line-height: 23px; font-weight: 500; color: rgba(var(--fg-rgb),0.68); }
 .gf-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .gf-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.gf-field label, .gf-lab { font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(var(--fg-rgb),0.7); }
+.gf-field label { font-size: 13px; line-height: 18px; font-weight: 500; color: rgba(var(--fg-rgb),0.7); }
 .gf-input { width: 100%; height: 48px; box-sizing: border-box; border: 0; border-radius: 14px; padding: 0 16px; background-color: rgba(var(--fg-rgb),0.05); box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.12); font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--fg); -webkit-appearance: none; appearance: none; transition: box-shadow .2s; }
 .gf-input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--fg); }
 textarea.gf-input { height: auto; min-height: 96px; padding: 11px 16px; line-height: 22px; resize: vertical; }
@@ -37,19 +36,8 @@ textarea.gf-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
 .gf-ok b { font-size: 22px; line-height: 28px; font-weight: 500; }
 .gf-ok p { margin: 0; font-size: 15px; line-height: 22px; color: rgba(var(--fg-rgb),0.7); }
 .gf-sel { position: relative; display: block; }
-.gf-sel .gf-input, .gf-ms-btn { padding-inline-end: 44px; }
-.gf-sel::after, .gf-ms-btn::after { content: ""; position: absolute; top: 50%; margin-top: -10px; inset-inline-end: 12px; width: 20px; height: 20px; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; pointer-events: none; }
-/* models of interest: a dropdown with several choices */
-.gf-ms { position: relative; }
-.gf-ms-btn { position: relative; font-size: 16px; text-align: start; }
-.gf-ms-btn > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gf-ms-menu { position: absolute; top: calc(100% + 6px); inset-inline: 0; z-index: 40; display: flex; flex-direction: column; gap: 10px; padding: 14px 6px 6px; max-height: 320px; box-sizing: border-box; overflow-y: auto; border-radius: 14px; background-color: var(--surface); box-shadow: 0 18px 44px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(var(--fg-rgb),0.1); }
-.gf-ms-logo { display: block; height: 10px; width: auto; margin: 0 12px 6px; opacity: .6; }
-.gf-ms-item { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-family: var(--font); font-size: 14px; font-weight: 500; color: var(--fg); text-align: start; }
-.gf-ms-item:hover { background-color: rgba(var(--fg-rgb),0.07); }
-.gf-ms-box { position: relative; width: 18px; height: 18px; flex-shrink: 0; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(var(--fg-rgb),0.4); }
-.gf-ms-item[aria-checked="true"] .gf-ms-box { background-color: var(--fg); box-shadow: none; }
-.gf-ms-item[aria-checked="true"] .gf-ms-box::after { content: ""; position: absolute; inset: 3px; background-color: var(--bg); -webkit-mask: url(assets/icons/check-sm.svg) center / contain no-repeat; mask: url(assets/icons/check-sm.svg) center / contain no-repeat; }
+.gf-sel .gf-input { padding-inline-end: 44px; }
+.gf-sel::after { content: ""; position: absolute; top: 50%; margin-top: -10px; inset-inline-end: 12px; width: 20px; height: 20px; background-color: var(--fg); -webkit-mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; mask: url(assets/icons/chevron-down.svg) center / contain no-repeat; pointer-events: none; }
 .gf-consent a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
 @media (min-width: 768px) {
   .gf-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -64,38 +52,22 @@ textarea.gf-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
     <div role="status" tabindex="-1" class="gf-ok">
       <span aria-hidden="true" class="gf-check"></span>
       <b id="gf-h"><span style="display: var(--en);">Thank you</span><span style="display: var(--ar);">شكراً لك</span></b>
-      <p><span style="display: var(--en);">{{ T.okEn }}</span><span style="display: var(--ar);">{{ T.okAr }}</span></p>
+      <p><span style="display: var(--en);">Our team will reply within two working days.</span><span style="display: var(--ar);">سيرد فريقنا خلال يومي عمل.</span></p>
       <button type="button" class="gx-btn gx-btn-g" onClick="{{ reset }}"><span style="display: var(--en);">Send another enquiry</span><span style="display: var(--ar);">إرسال استفسار آخر</span></button>
     </div>
   </sc-if>
   <sc-if value="{{ formView }}" hint-placeholder-val="{{ true }}">
     <div>
-      <h2 class="gf-h" id="gf-h"><span style="display: var(--en);">{{ T.hEn }}</span><span style="display: var(--ar);">{{ T.hAr }}</span></h2>
-      <p class="gf-sub"><span style="display: var(--en);">{{ T.subEn }}</span><span style="display: var(--ar);">{{ T.subAr }}</span></p>
+      <h2 class="gf-h" id="gf-h"><span style="display: var(--en);">Send us a message</span><span style="display: var(--ar);">أرسل لنا رسالة</span></h2>
+      <p class="gf-sub"><span style="display: var(--en);">We reply within two working days. For urgent roadside help, call your dealer directly.</span><span style="display: var(--ar);">نرد خلال يومي عمل. للمساعدة العاجلة على الطريق، اتصل بالوكيل مباشرة.</span></p>
     </div>
     <form class="gf-form" onSubmit="{{ submit }}">
       <div class="gf-field gf-f2"><label for="gf-type"><span style="display: var(--en);">Type of enquiry</span><span style="display: var(--ar);">نوع الاستفسار</span></label><span class="gf-sel"><select id="gf-type" class="gf-input" name="type" required="{{ true }}" onChange="{{ pickType }}"><sc-for list="{{ typeOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span></div>
       <div class="gf-field"><label for="gf-name"><span style="display: var(--en);">Full name</span><span style="display: var(--ar);">الاسم الكامل</span></label><input id="gf-name" class="gf-input" name="name" type="text" autocomplete="name" dir="auto" required="{{ true }}"></div>
       <div class="gf-field"><label for="gf-phone"><span style="display: var(--en);">Contact number</span><span style="display: var(--ar);">رقم التواصل</span></label><span class="gf-tel" dir="ltr"><span class="gf-tel-code"><span aria-hidden="true" class="gx-flag" style="background-image: url(assets/flags/{{ code }}.svg);"></span><span aria-hidden="true">{{ dial }}</span><select id="gf-code" name="code" aria-label="Country code" onChange="{{ pickCode }}"><sc-for list="{{ dialOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span><input class="gf-tel-num" id="gf-phone" name="phone" type="tel" required="{{ true }}" autocomplete="tel-national" inputmode="tel"></span></div>
       <div class="gf-field"><label for="gf-email"><span style="display: var(--en);">Email address</span><span style="display: var(--ar);">البريد الإلكتروني</span></label><input id="gf-email" class="gf-input" name="email" type="email" autocomplete="email" dir="ltr" required="{{ true }}"></div>
-      <sc-if value="{{ isFleet }}" hint-placeholder-val="{{ false }}">
-        <div class="gf-field"><label for="gf-org"><span style="display: var(--en);">Company / organization name</span><span style="display: var(--ar);">اسم الشركة / المؤسسة</span></label><input id="gf-org" class="gf-input" name="organization" type="text" autocomplete="organization" dir="auto" required="{{ true }}"></div>
-      </sc-if>
       <div class="gf-field"><label for="gf-country"><span style="display: var(--en);">Country</span><span style="display: var(--ar);">البلد</span></label><span class="gf-sel"><select id="gf-country" class="gf-input" name="country" required="{{ true }}" onChange="{{ pickCountry }}"><sc-for list="{{ countryOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.label }}</option></sc-for></select></span></div>
-      <sc-if value="{{ hasModels }}" hint-placeholder-val="{{ false }}">
-        <div class="gf-field gf-ms {{ msCls }}" id="gf-ms"><span class="gf-lab" id="gf-ms-l"><span style="display: var(--en);">Models of interest (optional)</span><span style="display: var(--ar);">الطرازات المطلوبة (اختياري)</span></span><button type="button" class="gf-input gf-ms-btn" aria-expanded="{{ msOpen }}" aria-controls="gf-ms-menu" aria-labelledby="gf-ms-l gf-ms-v" onClick="{{ msToggle }}"><span id="gf-ms-v">{{ msText }}</span></button>
-          <sc-if value="{{ msOpen }}" hint-placeholder-val="{{ false }}">
-              <div role="group" aria-labelledby="gf-ms-l" class="gf-ms-menu" id="gf-ms-menu">
-                <sc-for list="{{ msBrands }}" as="b" hint-placeholder-count="6">
-                  <div role="group" aria-label="{{ b.name }}"><span aria-hidden="true" class="gx-logo gf-ms-logo" style="--logo: {{ b.logo }}; --ratio: {{ b.ratio }};"></span>
-                    <sc-for list="{{ b.items }}" as="m" hint-placeholder-count="3"><button type="button" role="checkbox" class="gf-ms-item" aria-checked="{{ m.on }}" onClick="{{ m.pick }}"><span aria-hidden="true" class="gf-ms-box"></span>{{ m.name }}</button></sc-for>
-                  </div>
-                </sc-for>
-              </div>
-            </sc-if>
-        </div>
-      </sc-if>
-      <div class="gf-field gf-f2"><label for="gf-msg"><span style="display: var(--en);">{{ T.msgEn }}</span><span style="display: var(--ar);">{{ T.msgAr }}</span></label><textarea id="gf-msg" class="gf-input" name="message" rows="3" dir="auto" required="{{ msgReq }}"></textarea></div>
+      <div class="gf-field gf-f2"><label for="gf-msg"><span style="display: var(--en);">Your message</span><span style="display: var(--ar);">رسالتك</span></label><textarea id="gf-msg" class="gf-input" name="message" rows="3" dir="auto" required="{{ true }}"></textarea></div>
       <div class="gf-f2 gf-submit">
         <label class="gf-consent"><input type="checkbox" name="consent" required="{{ true }}"><span><span style="display: var(--en);">I agree that GWM may contact me about this enquiry, as described in the <a href="Privacy-Policy.dc.html">Privacy Policy</a>.</span><span style="display: var(--ar);">أوافق على أن تتواصل معي GWM بخصوص هذا الاستفسار، وفق <a href="Privacy-Policy.dc.html">سياسة الخصوصية</a>.</span></span></label>
         <button class="gx-btn gx-btn-p" type="submit"><span style="display: var(--en);">Send enquiry</span><span style="display: var(--ar);">إرسال الاستفسار</span><span aria-hidden="true" class="gx-ico gx-arr"></span></button>
@@ -105,64 +77,36 @@ textarea.gf-input { height: auto; min-height: 96px; padding: 11px 16px; line-hei
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:640,&quot;height&quot;:720},&quot;type&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;general&quot;,&quot;sales&quot;,&quot;testdrive&quot;,&quot;fleet&quot;,&quot;booking&quot;,&quot;service&quot;,&quot;parts&quot;,&quot;feedback&quot;],&quot;default&quot;:&quot;general&quot;},&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;ar&quot;],&quot;default&quot;:&quot;en&quot;}}">
-// The one enquiry form of the site (Contact Us, Fleet sales enquiry, Owners); only Careers has its own. The page preselects the type with `type`;
+// The one enquiry form of the site (Contact Us, Fleet sales enquiry, Owners); only Careers has its own. The fields are the same for every type; the page only preselects the type with `type`;
 // a link can do it too: Contact.dc.html?type=feedback#contact-form. The visitor can always change it.
-// Fleet copy comes from the client's "GWM Fleet Business website page" document.
-// `models`: models of interest, several
-const TYPES = [{ v: 'general', en: 'General enquiry', ar: 'استفسار عام' }, { v: 'sales', en: 'Vehicle sales', ar: 'مبيعات المركبات', models: true }, { v: 'testdrive', en: 'Test drive', ar: 'تجربة قيادة', models: true },
-  { v: 'fleet', en: 'Fleet & business', ar: 'الأساطيل والأعمال', models: true }, { v: 'booking', en: 'Service booking', ar: 'حجز صيانة' }, { v: 'service', en: 'Service enquiry', ar: 'استفسار خدمة' },
+const TYPES = [{ v: 'general', en: 'General enquiry', ar: 'استفسار عام' }, { v: 'sales', en: 'Vehicle sales', ar: 'مبيعات المركبات' }, { v: 'testdrive', en: 'Test drive', ar: 'تجربة قيادة' },
+  { v: 'fleet', en: 'Fleet & business', ar: 'الأساطيل والأعمال' }, { v: 'booking', en: 'Service booking', ar: 'حجز صيانة' }, { v: 'service', en: 'Service enquiry', ar: 'استفسار خدمة' },
   { v: 'parts', en: 'Parts enquiry', ar: 'استفسار قطع غيار' }, { v: 'feedback', en: 'Feedback or complaint', ar: 'ملاحظات أو شكوى' }];
 const COUNTRIES = [['ae', 'United Arab Emirates', 'الإمارات العربية المتحدة', '+971'], ['sa', 'Saudi Arabia', 'السعودية', '+966'], ['kw', 'Kuwait', 'الكويت', '+965'], ['bh', 'Bahrain', 'البحرين', '+973'], ['om', 'Oman', 'عُمان', '+968'],
   ['qa', 'Qatar', 'قطر', '+974'], ['lb', 'Lebanon', 'لبنان', '+961'], ['iq', 'Iraq', 'العراق', '+964'], ['jo', 'Jordan', 'الأردن', '+962'], ['sy', 'Syria', 'سوريا', '+963']];
-const TEXT = {
-  fleet: { hEn: 'Contact our fleet team', hAr: 'تواصل مع فريق الأساطيل',
-    subEn: 'Complete the enquiry form below, and your request will be directed to the authorized GWM distributor in your market. A fleet specialist will contact you to discuss your requirements, available vehicles, aftersales support, and pricing.', subAr: 'املأ نموذج الاستفسار أدناه وسيُحال طلبك إلى موزع GWM المعتمد في سوقك. وسيتواصل معك متخصص أساطيل لمناقشة متطلباتك والمركبات المتاحة ودعم ما بعد البيع والأسعار.',
-    msgEn: 'Additional comments / fleet requirements (optional)', msgAr: 'ملاحظات إضافية / متطلبات الأسطول (اختياري)',
-    okEn: 'A fleet specialist will contact you to discuss your requirements, available vehicles, aftersales support, and pricing.', okAr: 'سيتواصل معك متخصص أساطيل لمناقشة متطلباتك والمركبات المتاحة ودعم ما بعد البيع والأسعار.' },
-  other: { hEn: 'Send us a message', hAr: 'أرسل لنا رسالة',
-    subEn: 'We reply within two working days. For urgent roadside help, call your dealer directly.', subAr: 'نرد خلال يومي عمل. للمساعدة العاجلة على الطريق، اتصل بالوكيل مباشرة.',
-    msgEn: 'Your message', msgAr: 'رسالتك',
-    okEn: 'Our team will reply within two working days.', okAr: 'سيرد فريقنا خلال يومي عمل.' },
-};
 class Component extends DCLogic {
-  state = { type: '', sent: false, code: 'ae', country: '', models: [], msOpen: false };
+  state = { type: '', sent: false, code: 'ae', country: '' };
   componentDidMount() {
     const q = new URLSearchParams(location.search).get('type');
     if (TYPES.some(t => t.v === q)) this.setState({ type: q });
     // the page is drawn after the browser looked for the #address, so go to the form's section from here
     setTimeout(() => { const f = document.querySelector('.gf'), sec = f && f.closest('section[id]'); if (sec && location.hash === '#' + sec.id) sec.scrollIntoView({ block: 'start' }); }, 150);
-    // the models list closes on Escape and on a click outside it
-    this._esc = (e) => { if (e.key === 'Escape' && this.state.msOpen) { e.preventDefault(); this.setState({ msOpen: false }); const b = document.querySelector('#gf-ms button'); if (b) b.focus(); } };
-    this._outside = (e) => { if (this.state.msOpen && !(e.target.closest && e.target.closest('#gf-ms'))) this.setState({ msOpen: false }); };
-    document.addEventListener('keydown', this._esc, true); // before a popup around the form hears it
-    document.addEventListener('pointerdown', this._outside);
-  }
-  componentWillUnmount() {
-    document.removeEventListener('keydown', this._esc, true);
-    document.removeEventListener('pointerdown', this._outside);
   }
   renderVals() {
-    const { sent, code, country, models: picked, msOpen } = this.state;
-    const ar = this.props.lang === 'ar', want = this.state.type || this.props.type, cur = TYPES.find(t => t.v === want) || TYPES[0], type = cur.v, isFleet = type === 'fleet';
-    const G = window.GWM || { BRANDS: [], model: () => null };
+    const { sent, code, country } = this.state;
+    const ar = this.props.lang === 'ar', want = this.state.type || this.props.type, type = (TYPES.find(t => t.v === want) || TYPES[0]).v;
     return {
-      T: TEXT[type] || TEXT.other, isFleet, msgReq: !isFleet,
-      hasModels: !!cur.models, msCls: isFleet ? '' : 'gf-f2',
       typeOpts: TYPES.map(t => ({ v: t.v, label: ar ? t.ar : t.en, sel: t.v === type })),
-      pickType: (e) => this.setState({ type: e.target.value, msOpen: false }),
+      pickType: (e) => this.setState({ type: e.target.value }),
       code, dial: (COUNTRIES.find(c => c[0] === code) || COUNTRIES[0])[3],
       dialOpts: COUNTRIES.map(c => ({ v: c[0], label: `${ar ? c[2] : c[1]} (${c[3]})`, sel: c[0] === code })),
       pickCode: (e) => this.setState({ code: e.target.value }),
       countryOpts: [{ v: '', label: ar ? 'اختر البلد' : 'Select country', sel: !country }, ...COUNTRIES.map(c => ({ v: c[0], label: ar ? c[2] : c[1], sel: c[0] === country }))],
       pickCountry: (e) => { const v = e.target.value; this.setState(v ? { country: v, code: v } : { country: v }); }, // the phone code follows the country
-      msOpen, msToggle: () => this.setState({ msOpen: !msOpen }),
-      msText: picked.length ? picked.map(id => (G.model(id) || {}).full).join(', ') : (ar ? 'اختر الطرازات' : 'Select models'),
-      msBrands: G.BRANDS.map(b => ({ name: b.name, logo: b.logo, ratio: b.ratio, items: b.models.map(m => ({ name: m.name, on: String(picked.includes(m.id)),
-        pick: () => this.setState(st => ({ models: st.models.includes(m.id) ? st.models.filter(x => x !== m.id) : [...st.models, m.id] })) })) })),
       formView: !sent, sent,
-      submit: (e) => { e.preventDefault(); this.setState({ sent: true, msOpen: false }); setTimeout(() => { const ok = document.querySelector('.gf-ok'); if (ok) { ok.focus({ preventScroll: true }); ok.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, 60); },
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); setTimeout(() => { const ok = document.querySelector('.gf-ok'); if (ok) { ok.focus({ preventScroll: true }); ok.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, 60); },
       // a new enquiry starts with the page's own type again
-      reset: () => this.setState({ sent: false, type: '', code: 'ae', country: '', models: [], msOpen: false }),
+      reset: () => this.setState({ sent: false, type: '', code: 'ae', country: '' }),
     };
   }
 }
